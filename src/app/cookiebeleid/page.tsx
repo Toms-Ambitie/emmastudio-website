@@ -4,7 +4,9 @@ import { BEDRIJF, ADRES_KORT, NUMMERS_KORT } from '@/data/bedrijf';
 
 /* Cookiebeleid. Beschrijft wat er FEITELIJK laadt op deze site:
    CookieYes (CMP), Google Tag Manager (pas ná toestemming, zie Analytics.tsx)
-   en Vercel als host.
+   en Vercel als host. Microsoft Clarity wordt bij naam genoemd (sinds 1.1, 1-12-2026): Tom gebruikt
+   het bewust (29-11) en de cookiebanner noemde het niet. Cookienamen en duren gemeten op 29-11
+   met een browser die alles accepteerde.
 
    Google Fonts staat hier bewust NIET meer bij: de lettertypen worden sinds
    augustus 2026 self-hosted via next/font, dus er gaat geen verzoek en geen
@@ -35,7 +37,7 @@ export default function Cookiebeleid() {
             </div>
 
             <h1>Cookiebeleid</h1>
-            <p className="legal__meta">Toms Ambitie · Versie 1.0 · Ingangsdatum: 9 augustus 2026</p>
+            <p className="legal__meta">Toms Ambitie · Versie 1.1 · Ingangsdatum: 1 december 2026</p>
 
             <p>
               Dit cookiebeleid legt uit welke cookies en vergelijkbare technieken wij gebruiken op
@@ -101,6 +103,15 @@ export default function Cookiebeleid() {
             </table>
 
             <p>
+              <b>Microsoft Clarity.</b> Geef je toestemming, dan laadt Google Tag Manager ook Microsoft
+              Clarity. Daarmee zien wij hoe bezoekers de site gebruiken: waar je klikt en hoe ver je
+              scrolt, als heatmap en als opname van een bezoek. Zo zien we waar de site onduidelijk is.
+              Clarity plaatst daarvoor cookies op emmastudio.nl (<code>_clck</code>, een jaar;{" "}
+              <code>_clsk</code>, een dag) en cookies van Microsoft zelf (onder meer <code>CLID</code>{" "}
+              en <code>MUID</code>, tot ruim een jaar). Geef je geen toestemming, dan laadt Clarity niet.
+            </p>
+
+            <p>
               <b>Over de lettertypen.</b> Die staan op onze eigen server. Er gaat daarvoor geen
               enkel verzoek naar Google en dus ook geen IP-adres. Hier stond eerder dat we daar
               nog mee bezig waren; dat is sinds augustus 2026 geregeld.
@@ -141,6 +152,11 @@ export default function Cookiebeleid() {
               sub-verwerkers hanteert CookieYes een verwerkersovereenkomst met
               EU-standaardcontractbepalingen. Gegevens die je invoert <em>in</em> het
               Emma-platform staan op servers binnen de Europese Unie (Frankfurt).
+            </p>
+            <p>
+              Microsoft Clarity is een dienst van Microsoft. Microsoft kan de gegevens van Clarity ook
+              buiten de Europese Unie verwerken. Hoe Microsoft met die gegevens omgaat, staat in de{" "}
+              <a href="https://www.microsoft.com/nl-nl/privacy/privacystatement" target="_blank" rel="noopener noreferrer">privacyverklaring van Microsoft</a>.
             </p>
 
             <h2>7. Het Emma-platform is iets anders dan deze website</h2>
