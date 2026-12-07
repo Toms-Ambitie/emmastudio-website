@@ -2,22 +2,42 @@
 
 import { useEffect } from 'react';
 import { APP_URL } from '@/data/modules';
+import {
+  gaSessieId,
+  ruimDomeincookiesOp,
+  toestemmingUitCookie,
+  toestemmingVoorDeApp,
+  type Toestemming,
+} from '@/lib/domeincookies';
 
 /**
  * Geeft elke link naar de app zijn herkomst mee, zodat een aanmelding te
- * koppelen is aan de campagne en de advertentie die hem veroorzaakte. Drie
+ * koppelen is aan de campagne en de advertentie die hem veroorzaakte. Vijf
  * soorten parameters, elk met een eigen voorwaarde:
  *
- *   mkt=<GA4 client_id>     als de _ga-cookie er is. Die zet GA4 pas na
- *                           toestemming voor analytics, dus dat is de poort.
+ *   mkt=<GA4 client_id>     met CookieYes-toestemming voor analytics en als de
+ *                           _ga-cookie er is.
+ *   mkt_sessie=<session_id> onder dezelfde voorwaarde, als er precies één
+ *                           _ga_<stream>-cookie is en de waarde te lezen is.
+ *   toestemming=analytics:yes,advertisement:no
+ *                           de keuze in de banner, zodra er gekozen is, ook
+ *                           als die keuze nee is. Draagt geen id.
  *   utm_source … utm_content  alleen met CookieYes-toestemming voor analytics.
  *   gclid, gbraid, wbraid,    alleen met CookieYes-toestemming voor
  *   fbclid, ttclid,           advertenties.
  *   li_fat_id, msclkid
  *
- * Zonder toestemming wordt er niets bewaard en niets meegegeven. De app vangt
- * mkt op in src/lib/marketing.ts; de utm's en klik-ID's horen bij de
- * meetopdracht v2 aan de app-kant. Namen worden letterlijk doorgegeven.
+ * Zonder toestemming wordt er niets bewaard en gaat er alleen de keuze zelf
+ * mee. De app vangt mkt op in src/lib/marketing.ts; de utm's en klik-ID's
+ * horen bij de meetopdracht v2 aan de app-kant. Namen worden letterlijk
+ * doorgegeven.
+ *
+ * WAAROM mkt_sessie EN toestemming (securityaudit A13, 7 december 2026). De
+ * app las de sessie uit `_ga_<stream>` en de keuze uit `emma_toestemming`,
+ * omdat die op .emmastudio.nl stonden. Die cookies staan nu alleen nog op
+ * www.emmastudio.nl (zie src/lib/domeincookies.ts), zodat ze niet meer
+ * meereizen naar admin en app. Wat de app daar las, krijgt hij nu hier mee,
+ * op dezelfde manier als mkt al ging.
  *
  * FIRST-TOUCH, PER GROEP. De utm-waarden en de klik-ID's van de pagina waarop
  * iemand binnenkwam, gaan in sessionStorage. Komt hij in dezelfde sessie via
@@ -77,7 +97,6 @@ const APP_HOST = new URL(APP_URL).hostname;
 /** Langer dan dit is geen campagnewaarde meer maar rommel; afkappen. */
 const MAX_LENGTE = 200;
 
-type Toestemming = { analytics: boolean; advertenties: boolean };
 type Velden = Record<string, string>;
 
 const GROEPEN: ReadonlyArray<{
@@ -96,23 +115,6 @@ const GROEPEN: ReadonlyArray<{
     vereist: 'advertenties',
   },
 ];
-
-const GEEN_TOESTEMMING: Toestemming = { analytics: false, advertenties: false };
-
-/** De toestemming zoals CookieYes hem in zijn cookie heeft gezet. */
-function toestemmingUitCookie(): Toestemming {
-  const match = document.cookie.match(/(?:^|;\s*)cookieyes-consent=([^;]*)/);
-  if (!match) return GEEN_TOESTEMMING;
-  let waarde: string;
-  try {
-    waarde = decodeURIComponent(match[1]);
-  } catch {
-    return GEEN_TOESTEMMING;
-  }
-  const ja = (categorie: string) =>
-    new RegExp(`(?:^|,)\\s*${categorie}:yes\\s*(?:,|$)`).test(waarde);
-  return { analytics: ja('analytics'), advertenties: ja('advertisement') };
-}
 
 /**
  * De toestemming uit het `cookieyes_consent_update`-event. Het detail heeft de
@@ -216,6 +218,9 @@ function gaClientId(): string | null {
 
 /** Alles wat er op dit moment mee mag naar de app. */
 function herkomst(): Velden {
+  // Eerst de oude kopieën van .emmastudio.nl weg, zodat ze niet meegaan naar
+  // de app en de sessie hieronder uit de nieuwe kopie komt.
+  ruimDomeincookiesOp();
   const toestemming = toestemmingUitCookie();
   bijwerken(toestemming);
 
@@ -227,8 +232,17 @@ function herkomst(): Velden {
     Object.assign(mee, uitOpslag(groep.opslag, groep.velden) ?? uitAdres(groep.velden));
   }
 
-  const clientId = gaClientId();
-  if (clientId) mee.mkt = clientId;
+  if (toestemming.analytics) {
+    const clientId = gaClientId();
+    if (clientId) {
+      mee.mkt = clientId;
+      const sessie = gaSessieId();
+      if (sessie) mee.mkt_sessie = sessie;
+    }
+  }
+
+  const keuze = toestemmingVoorDeApp();
+  if (keuze) mee.toestemming = keuze;
   return mee;
 }
 

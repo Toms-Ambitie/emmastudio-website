@@ -8,7 +8,7 @@ import ScrollReveal from '@/components/ScrollReveal';
 import ScrollReset from '@/components/ScrollReset';
 import ChatKnop from '@/components/ChatKnop';
 import AppLinkAttributie from '@/components/AppLinkAttributie';
-import ToestemmingDelen from '@/components/ToestemmingDelen';
+import DomeincookiesOpruimen from '@/components/DomeincookiesOpruimen';
 
 /* Fonts self-hosted via next/font (was: een render-blokkerende @import naar
    fonts.googleapis.com boven in globals.css). next/font haalt de fonts bij de
@@ -71,11 +71,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Nu is de standaard fail-closed: gaat er iets mis met de CMP, dan blijft
             het denied. security_storage staat op granted (strikt noodzakelijk,
             bv. fraudepreventie). wait_for_update geeft de CMP 500ms om de keuze
-            van een terugkerende bezoeker door te geven voordat tags beslissen. */}
+            van een terugkerende bezoeker door te geven voordat tags beslissen.
+
+            COOKIE_DOMAIN 'none': de Google-cookies (_ga, _ga_<stream>) komen alleen
+            op de host van de website te staan (www.emmastudio.nl) en niet meer op
+            .emmastudio.nl. Op dat hoofddomein reisden ze mee naar
+            admin.emmastudio.nl en app.emmastudio.nl (securityaudit A13, gemeten
+            7 dec 2026). De Google-tag uit GTM neemt deze set-regel over, ook al
+            staat hij vóór GTM; gemeten op productie met dezelfde regel. Een
+            terugkerende bezoeker houdt zijn client_id: gtag neemt de waarde van de
+            oude cookie over. De oude kopie op .emmastudio.nl ruimt
+            DomeincookiesOpruimen.tsx op. De app krijgt client_id, sessie en
+            toestemming voortaan als parameter op de knop (AppLinkAttributie.tsx). */}
         <script
           id="consent-default"
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',wait_for_update:500});`,
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',wait_for_update:500});gtag('set',{cookie_domain:'none'});`,
           }}
         />
 
@@ -99,10 +110,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             vandaan komen. */}
         <AppLinkAttributie />
 
-        {/* Zet de cookiekeuze ook op .emmastudio.nl (emma_toestemming), omdat
-            CookieYes zijn eigen cookie alleen op www zet en de app hem anders
-            niet kan lezen. Rendert niets. */}
-        <ToestemmingDelen />
+        {/* Haalt de oude kopieën van _ga, _ga_<stream> en emma_toestemming van
+            .emmastudio.nl weg, zodat ze niet meer meereizen naar admin en app.
+            Rendert niets. */}
+        <DomeincookiesOpruimen />
 
         <ScrollReset />
         <a
