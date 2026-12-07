@@ -23,6 +23,9 @@ const MERK_DOMEINEN = ['emmastudio.eu', 'emmacorp.nl', 'emmaregelt.nl'];
 const metOfZonderWww = (domein: string) => `(www\\.)?${domein.replace(/\./g, '\\.')}`;
 
 const nextConfig: NextConfig = {
+  // Geen `x-powered-by: Next.js` (H11/securityhercontrole 6 dec 2026): vertelt
+  // een aanvaller alleen welk framework hij moet proberen.
+  poweredByHeader: false,
   async redirects() {
     return [
       // Alles van emmastudio.nl (zonder www) → https://www.emmastudio.nl

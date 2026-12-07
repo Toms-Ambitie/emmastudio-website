@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { headers } from 'next/headers';
 import { Bricolage_Grotesque, Hanken_Grotesk, Spline_Sans_Mono } from 'next/font/google';
 import './globals.css';
 import Nav from '@/components/Nav';
@@ -47,7 +48,12 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Nonce uit src/proxy.ts (afgedwongen CSP, zie src/lib/csp.ts). Door deze
+  // headers()-aanroep rendert elke pagina per verzoek; dat is nodig, want een
+  // vooraf gebouwde pagina kan geen nonce per bezoeker dragen.
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
+
   return (
     <html lang="nl" className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable}`}>
       <body>
@@ -85,6 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             toestemming voortaan als parameter op de knop (AppLinkAttributie.tsx). */}
         <script
           id="consent-default"
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',wait_for_update:500});gtag('set',{cookie_domain:'none'});`,
           }}
@@ -101,7 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Een consent-keten die op één plek lekt is geen consent-keten. Weg dus.
 
             Consent Mode v2 (Advanced): CookieYes eerst, GTM geketend erná. Zie Analytics.tsx. */}
-        <Analytics />
+        <Analytics nonce={nonce} />
 
         {/* Geeft links naar app.emmastudio.nl hun herkomst mee: ?mkt=<GA client_id>
             plus de first-touch utm_* en klik-ID's, elk alleen met de bijbehorende

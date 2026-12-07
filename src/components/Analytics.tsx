@@ -31,10 +31,15 @@ import { useState } from 'react';
  * `afterInteractive` is hier correct: bij Advanced Consent Mode telt de volgorde
  * ten opzichte van de defaults, niet hoe vroeg de container laadt.
  *
+ * CSP (H11, dec 2026): de nonce uit src/proxy.ts komt via layout.tsx binnen
+ * en staat op beide scripts. De GTM-snippet is de nonce-variant van Google: hij
+ * zet de nonce ook op gtm.js, zodat GTM hem doorgeeft aan Custom-HTML-tags.
+ * Zonder die regel blokkeert de afgedwongen CSP de inline Custom-HTML-tag.
+ *
  * Er is bewust GEEN GTM <noscript>-iframe (zie de toelichting in layout.tsx):
  * die laadde onvoorwaardelijk, buiten de CMP om.
  */
-export default function Analytics() {
+export default function Analytics({ nonce }: { nonce?: string }) {
   const [consentReady, setConsentReady] = useState(false);
 
   return (
@@ -43,14 +48,15 @@ export default function Analytics() {
         id="cookieyes"
         src="https://cdn-cookieyes.com/client_data/7e6a2f80d6d54df29d71857763b07b13/script.js"
         strategy="afterInteractive"
+        nonce={nonce}
         onLoad={() => setConsentReady(true)}
       />
       {consentReady && (
-        <Script id="gtm-init" strategy="afterInteractive">
+        <Script id="gtm-init" strategy="afterInteractive" nonce={nonce}>
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;var n=d.querySelector('[nonce]');n&&j.setAttribute('nonce',n.nonce||n.getAttribute('nonce'));f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-PL387HVM');`}
         </Script>
       )}
