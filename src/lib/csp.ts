@@ -62,7 +62,19 @@ const CONNECT_HOSTS = [
   'https://api.taggrs.io',
 ];
 
-export function bouwCsp(nonce: string, isDev = false): string {
+// Alleen op Vercel-previews (VERCEL_ENV=preview): de Vercel-toolbar (commentaar,
+// deelknop) laadt een iframe en verbindingen van vercel.live. Productie krijgt
+// deze bronnen nooit; daar staat VERCEL_ENV op 'production'.
+const VERCEL_TOOLBAR = {
+  frame: ['https://vercel.live'],
+  connect: ['https://vercel.live', 'wss://ws-us3.pusher.com'],
+  img: ['https://vercel.live', 'https://vercel.com'],
+  font: ['https://vercel.live', 'https://assets.vercel.com'],
+  style: ['https://vercel.live'],
+};
+
+export function bouwCsp(nonce: string, isDev = false, isPreview = false): string {
+  const tb = (soort: keyof typeof VERCEL_TOOLBAR) => (isPreview ? VERCEL_TOOLBAR[soort] : []);
   const richtlijnen: string[] = [
     "default-src 'self'",
     [
@@ -74,11 +86,11 @@ export function bouwCsp(nonce: string, isDev = false): string {
       ...SCRIPT_HOSTS_TERUGVAL,
       ...(isDev ? ["'unsafe-eval'"] : []),
     ].join(' '),
-    "style-src 'self' 'unsafe-inline'",
-    ['img-src', "'self'", 'data:', 'blob:', ...IMG_HOSTS].join(' '),
-    "font-src 'self'",
-    ['connect-src', "'self'", ...CONNECT_HOSTS].join(' '),
-    'frame-src https://www.googletagmanager.com',
+    ['style-src', "'self'", "'unsafe-inline'", ...tb('style')].join(' '),
+    ['img-src', "'self'", 'data:', 'blob:', ...IMG_HOSTS, ...tb('img')].join(' '),
+    ['font-src', "'self'", ...tb('font')].join(' '),
+    ['connect-src', "'self'", ...CONNECT_HOSTS, ...tb('connect')].join(' '),
+    ['frame-src', 'https://www.googletagmanager.com', ...tb('frame')].join(' '),
     "worker-src 'self' blob:",
     "manifest-src 'self'",
     "object-src 'none'",

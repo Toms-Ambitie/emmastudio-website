@@ -12,7 +12,7 @@ import { bouwCsp } from '@/lib/csp';
  */
 export function proxy(request: NextRequest) {
   const nonce = btoa(crypto.randomUUID());
-  const csp = bouwCsp(nonce, process.env.NODE_ENV === 'development');
+  const csp = bouwCsp(nonce, process.env.NODE_ENV === 'development', process.env.VERCEL_ENV === 'preview');
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-nonce', nonce);
