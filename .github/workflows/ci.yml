@@ -1,0 +1,35 @@
+# CI voor www.emmastudio.nl (H10, security-hercontrole 6 dec 2026).
+# Draait bij elke push en pull request: installeren uit de lockfile, lint,
+# productiebuild en een bibliotheekcontrole die faalt op hoog of kritiek.
+# Vercel bouwt en zet zelf uit; deze workflow is de poort ervoor, geen deploy.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+      - run: npm audit --audit-level=high
