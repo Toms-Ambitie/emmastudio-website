@@ -12,12 +12,12 @@ export function ScrollEffects() {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
 
-    let lenis: any = null;
+    let lenis: InstanceType<typeof import("lenis").default> | null = null;
     // References captured for a complete teardown. The old cleanup only called
     // lenis.destroy(), leaving the gsap.ticker callback firing on a dead Lenis,
     // lagSmoothing disabled and every ScrollTrigger alive across navigations.
-    let gsapRef: any = null;
-    let ScrollTriggerRef: any = null;
+    let gsapRef: typeof import("gsap").gsap | null = null;
+    let ScrollTriggerRef: typeof import("gsap/ScrollTrigger").ScrollTrigger | null = null;
     let tickerCb: ((time: number) => void) | null = null;
     let onLinkClick: ((e: MouseEvent) => void) | null = null;
 
@@ -31,15 +31,16 @@ export function ScrollEffects() {
       gsap.registerPlugin(ScrollTrigger);
 
       // Lenis smooth scroll
-      lenis = new Lenis({
+      const l = new Lenis({
         duration: 1.1,
         easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
         touchMultiplier: 1.5,
       });
+      lenis = l;
 
-      lenis.on("scroll", ScrollTrigger.update);
-      tickerCb = (time: number) => lenis.raf(time * 1000);
+      l.on("scroll", ScrollTrigger.update);
+      tickerCb = (time: number) => l.raf(time * 1000);
       gsap.ticker.add(tickerCb);
       gsap.ticker.lagSmoothing(0);
 
@@ -68,13 +69,13 @@ export function ScrollEffects() {
         // scrollpositie terugzetten en verschijnt de nieuwe pagina kort op die
         // diepte (§7.5, bug 2). Next scrollt daarna naar top; ScrollReset borgt.
         if (url.pathname !== window.location.pathname || url.search !== window.location.search) {
-          lenis.stop();
+          l.stop();
           return;
         }
         // Same page, no hash → return to the top through Lenis.
         if (!url.hash || url.hash === "#") {
           e.preventDefault();
-          lenis.scrollTo(0);
+          l.scrollTo(0);
           return;
         }
         // Same page with a hash → smooth-scroll to the target if it exists.
@@ -85,7 +86,7 @@ export function ScrollEffects() {
           // scrollY): dat verrekent de GSAP-pin-inflatie die lenis.scrollTo(el)
           // via offsetTop mist. Offset -80 voor de vaste nav (64px).
           const target = el.getBoundingClientRect().top + window.scrollY - 80;
-          lenis.scrollTo(target, { duration: 1, force: true });
+          l.scrollTo(target, { duration: 1, force: true });
         }
       };
       document.addEventListener("click", onLinkClick, { capture: true });
@@ -196,7 +197,7 @@ export function ScrollEffects() {
       if (onLinkClick) document.removeEventListener("click", onLinkClick, { capture: true });
       if (tickerCb && gsapRef) gsapRef.ticker.remove(tickerCb);
       if (gsapRef) gsapRef.ticker.lagSmoothing(500, 33); // restore GSAP's default
-      if (ScrollTriggerRef) ScrollTriggerRef.getAll().forEach((t: any) => t.kill());
+      if (ScrollTriggerRef) ScrollTriggerRef.getAll().forEach((t) => t.kill());
       if (lenis) lenis.destroy();
     };
   }, []);

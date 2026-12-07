@@ -64,7 +64,7 @@ export function KineticText({
   }, [children]);
 
   return (
-    <Tag ref={ref as any} className={className} style={{ overflow: "hidden" }}>
+    <Tag ref={ref} className={className} style={{ overflow: "hidden" }}>
       {children}
     </Tag>
   );

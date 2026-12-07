@@ -35,6 +35,7 @@ export function AnimatedCounter({
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReduced) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- eenmalige sync met de media-query van de browser
       setDisplay(formatNumber(value));
       return;
     }

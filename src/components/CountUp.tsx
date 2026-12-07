@@ -12,6 +12,7 @@ export default function CountUp({ to, prefix = '', suffix = '', duration = 1500 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- eenmalige sync met de media-query van de browser
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setVal(to); return; }
     const io = new IntersectionObserver(entries => {
       if (!entries[0].isIntersecting || started.current) return;
