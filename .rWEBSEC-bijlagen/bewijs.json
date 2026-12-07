@@ -1,0 +1,1070 @@
+[
+  {
+    "pad": "/",
+    "breedte": 1280,
+    "keuze": "accept",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": true,
+    "gtmObject": true,
+    "gtmCustomHtmlMetNonce": true,
+    "clarityGeladen": true,
+    "clarityObject": true,
+    "ga4Hit": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/g/collect"
+    ],
+    "toekomstPaden": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/_/service_worker/6c10/sw_iframe.html"
+    ],
+    "derdeHosts": [
+      "api.taggrs.io",
+      "c.clarity.ms",
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "q.clarity.ms",
+      "scripts.clarity.ms",
+      "toekomst.emmastudio.nl",
+      "vercel.live",
+      "www.clarity.ms",
+      "www.googletagmanager.com"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent",
+      "toekomst.emmastudio.nl/g/collect",
+      "c.clarity.ms/c.gif",
+      "q.clarity.ms/collect"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [
+      "G111",
+      "G111",
+      null,
+      null,
+      null,
+      null
+    ],
+    "hitsVoor": 0,
+    "hitsNa": 6,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 89
+  },
+  {
+    "pad": "/",
+    "breedte": 1280,
+    "keuze": "reject",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": false,
+    "gtmObject": false,
+    "gtmCustomHtmlMetNonce": false,
+    "clarityGeladen": false,
+    "clarityObject": false,
+    "ga4Hit": [],
+    "toekomstPaden": [],
+    "derdeHosts": [
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "vercel.live"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [],
+    "hitsVoor": 0,
+    "hitsNa": 0,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 88
+  },
+  {
+    "pad": "/pakketten",
+    "breedte": 1280,
+    "keuze": "accept",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": true,
+    "gtmObject": true,
+    "gtmCustomHtmlMetNonce": true,
+    "clarityGeladen": true,
+    "clarityObject": true,
+    "ga4Hit": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/g/collect"
+    ],
+    "toekomstPaden": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/_/service_worker/6c10/sw_iframe.html"
+    ],
+    "derdeHosts": [
+      "api.taggrs.io",
+      "c.clarity.ms",
+      "cdn-cookieyes.com",
+      "e.clarity.ms",
+      "log.cookieyes.com",
+      "scripts.clarity.ms",
+      "toekomst.emmastudio.nl",
+      "vercel.live",
+      "www.clarity.ms",
+      "www.googletagmanager.com"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent",
+      "toekomst.emmastudio.nl/g/collect",
+      "c.clarity.ms/c.gif",
+      "e.clarity.ms/collect"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [
+      "G111",
+      "G111",
+      null,
+      null,
+      null,
+      null
+    ],
+    "hitsVoor": 0,
+    "hitsNa": 6,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 33
+  },
+  {
+    "pad": "/pakketten",
+    "breedte": 1280,
+    "keuze": "reject",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": false,
+    "gtmObject": false,
+    "gtmCustomHtmlMetNonce": false,
+    "clarityGeladen": false,
+    "clarityObject": false,
+    "ga4Hit": [],
+    "toekomstPaden": [],
+    "derdeHosts": [
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "vercel.live"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [],
+    "hitsVoor": 0,
+    "hitsNa": 0,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 33
+  },
+  {
+    "pad": "/veiligheid",
+    "breedte": 1280,
+    "keuze": "accept",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": true,
+    "gtmObject": true,
+    "gtmCustomHtmlMetNonce": true,
+    "clarityGeladen": true,
+    "clarityObject": true,
+    "ga4Hit": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/g/collect"
+    ],
+    "toekomstPaden": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/_/service_worker/6c10/sw_iframe.html"
+    ],
+    "derdeHosts": [
+      "api.taggrs.io",
+      "c.clarity.ms",
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "s.clarity.ms",
+      "scripts.clarity.ms",
+      "toekomst.emmastudio.nl",
+      "vercel.live",
+      "www.clarity.ms",
+      "www.googletagmanager.com"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent",
+      "toekomst.emmastudio.nl/g/collect",
+      "c.clarity.ms/c.gif",
+      "s.clarity.ms/collect"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [
+      "G111",
+      "G111",
+      null,
+      null,
+      null,
+      null
+    ],
+    "hitsVoor": 0,
+    "hitsNa": 6,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 36
+  },
+  {
+    "pad": "/veiligheid",
+    "breedte": 1280,
+    "keuze": "reject",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": false,
+    "gtmObject": false,
+    "gtmCustomHtmlMetNonce": false,
+    "clarityGeladen": false,
+    "clarityObject": false,
+    "ga4Hit": [],
+    "toekomstPaden": [],
+    "derdeHosts": [
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "vercel.live"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [],
+    "hitsVoor": 0,
+    "hitsNa": 0,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 36
+  },
+  {
+    "pad": "/privacy",
+    "breedte": 1280,
+    "keuze": "accept",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": true,
+    "gtmObject": true,
+    "gtmCustomHtmlMetNonce": true,
+    "clarityGeladen": true,
+    "clarityObject": true,
+    "ga4Hit": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/g/collect"
+    ],
+    "toekomstPaden": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/_/service_worker/6c10/sw_iframe.html"
+    ],
+    "derdeHosts": [
+      "api.taggrs.io",
+      "c.clarity.ms",
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "o.clarity.ms",
+      "scripts.clarity.ms",
+      "toekomst.emmastudio.nl",
+      "vercel.live",
+      "www.clarity.ms",
+      "www.googletagmanager.com"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent",
+      "toekomst.emmastudio.nl/g/collect",
+      "c.clarity.ms/c.gif",
+      "o.clarity.ms/collect"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [
+      "G111",
+      "G111",
+      null,
+      null,
+      null,
+      null
+    ],
+    "hitsVoor": 0,
+    "hitsNa": 6,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 33
+  },
+  {
+    "pad": "/privacy",
+    "breedte": 1280,
+    "keuze": "reject",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": false,
+    "gtmObject": false,
+    "gtmCustomHtmlMetNonce": false,
+    "clarityGeladen": false,
+    "clarityObject": false,
+    "ga4Hit": [],
+    "toekomstPaden": [],
+    "derdeHosts": [
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "vercel.live"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [],
+    "hitsVoor": 0,
+    "hitsNa": 0,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 33
+  },
+  {
+    "pad": "/contact",
+    "breedte": 1280,
+    "keuze": "accept",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": true,
+    "gtmObject": true,
+    "gtmCustomHtmlMetNonce": true,
+    "clarityGeladen": true,
+    "clarityObject": true,
+    "ga4Hit": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/g/collect"
+    ],
+    "toekomstPaden": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/_/service_worker/6c10/sw_iframe.html"
+    ],
+    "derdeHosts": [
+      "api.taggrs.io",
+      "c.clarity.ms",
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "scripts.clarity.ms",
+      "t.clarity.ms",
+      "toekomst.emmastudio.nl",
+      "vercel.live",
+      "www.clarity.ms",
+      "www.googletagmanager.com"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent",
+      "toekomst.emmastudio.nl/g/collect",
+      "c.clarity.ms/c.gif",
+      "t.clarity.ms/collect"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [
+      "G111",
+      "G111",
+      null,
+      null,
+      null,
+      null
+    ],
+    "hitsVoor": 0,
+    "hitsNa": 6,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 37
+  },
+  {
+    "pad": "/contact",
+    "breedte": 1280,
+    "keuze": "reject",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": false,
+    "gtmObject": false,
+    "gtmCustomHtmlMetNonce": false,
+    "clarityGeladen": false,
+    "clarityObject": false,
+    "ga4Hit": [],
+    "toekomstPaden": [],
+    "derdeHosts": [
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "vercel.live"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [],
+    "hitsVoor": 0,
+    "hitsNa": 0,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 37
+  },
+  {
+    "pad": "/kennisbank/emmastudio-voor-isolatie",
+    "breedte": 1280,
+    "keuze": "accept",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": true,
+    "gtmObject": true,
+    "gtmCustomHtmlMetNonce": true,
+    "clarityGeladen": true,
+    "clarityObject": true,
+    "ga4Hit": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/g/collect"
+    ],
+    "toekomstPaden": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/_/service_worker/6c10/sw_iframe.html"
+    ],
+    "derdeHosts": [
+      "api.taggrs.io",
+      "c.clarity.ms",
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "scripts.clarity.ms",
+      "t.clarity.ms",
+      "toekomst.emmastudio.nl",
+      "vercel.live",
+      "www.clarity.ms",
+      "www.googletagmanager.com"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent",
+      "toekomst.emmastudio.nl/g/collect",
+      "c.clarity.ms/c.gif",
+      "t.clarity.ms/collect"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [
+      "G111",
+      "G111",
+      null,
+      null,
+      null,
+      null
+    ],
+    "hitsVoor": 0,
+    "hitsNa": 6,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 36
+  },
+  {
+    "pad": "/kennisbank/emmastudio-voor-isolatie",
+    "breedte": 1280,
+    "keuze": "reject",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": false,
+    "gtmObject": false,
+    "gtmCustomHtmlMetNonce": false,
+    "clarityGeladen": false,
+    "clarityObject": false,
+    "ga4Hit": [],
+    "toekomstPaden": [],
+    "derdeHosts": [
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "vercel.live"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [],
+    "hitsVoor": 0,
+    "hitsNa": 0,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 36
+  },
+  {
+    "pad": "/",
+    "breedte": 393,
+    "keuze": "accept",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": true,
+    "gtmObject": true,
+    "gtmCustomHtmlMetNonce": true,
+    "clarityGeladen": true,
+    "clarityObject": true,
+    "ga4Hit": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/g/collect"
+    ],
+    "toekomstPaden": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/_/service_worker/6c10/sw_iframe.html"
+    ],
+    "derdeHosts": [
+      "api.taggrs.io",
+      "c.clarity.ms",
+      "cdn-cookieyes.com",
+      "g.clarity.ms",
+      "log.cookieyes.com",
+      "scripts.clarity.ms",
+      "toekomst.emmastudio.nl",
+      "vercel.live",
+      "www.clarity.ms",
+      "www.googletagmanager.com"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent",
+      "toekomst.emmastudio.nl/g/collect",
+      "c.clarity.ms/c.gif",
+      "g.clarity.ms/collect"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [
+      "G111",
+      "G111",
+      null,
+      null,
+      null,
+      null
+    ],
+    "hitsVoor": 0,
+    "hitsNa": 6,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 27
+  },
+  {
+    "pad": "/",
+    "breedte": 393,
+    "keuze": "reject",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": false,
+    "gtmObject": false,
+    "gtmCustomHtmlMetNonce": false,
+    "clarityGeladen": false,
+    "clarityObject": false,
+    "ga4Hit": [],
+    "toekomstPaden": [],
+    "derdeHosts": [
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "vercel.live"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [],
+    "hitsVoor": 0,
+    "hitsNa": 0,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 27
+  },
+  {
+    "pad": "/pakketten",
+    "breedte": 393,
+    "keuze": "accept",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": true,
+    "gtmObject": true,
+    "gtmCustomHtmlMetNonce": true,
+    "clarityGeladen": true,
+    "clarityObject": true,
+    "ga4Hit": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/g/collect"
+    ],
+    "toekomstPaden": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/_/service_worker/6c10/sw_iframe.html"
+    ],
+    "derdeHosts": [
+      "api.taggrs.io",
+      "c.clarity.ms",
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "q.clarity.ms",
+      "scripts.clarity.ms",
+      "toekomst.emmastudio.nl",
+      "vercel.live",
+      "www.clarity.ms",
+      "www.googletagmanager.com"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent",
+      "toekomst.emmastudio.nl/g/collect",
+      "c.clarity.ms/c.gif",
+      "q.clarity.ms/collect"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [
+      "G111",
+      "G111",
+      null,
+      null,
+      null,
+      null
+    ],
+    "hitsVoor": 0,
+    "hitsNa": 6,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 24
+  },
+  {
+    "pad": "/pakketten",
+    "breedte": 393,
+    "keuze": "reject",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": false,
+    "gtmObject": false,
+    "gtmCustomHtmlMetNonce": false,
+    "clarityGeladen": false,
+    "clarityObject": false,
+    "ga4Hit": [],
+    "toekomstPaden": [],
+    "derdeHosts": [
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "vercel.live"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [],
+    "hitsVoor": 0,
+    "hitsNa": 0,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 24
+  },
+  {
+    "pad": "/veiligheid",
+    "breedte": 393,
+    "keuze": "accept",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": true,
+    "gtmObject": true,
+    "gtmCustomHtmlMetNonce": true,
+    "clarityGeladen": true,
+    "clarityObject": true,
+    "ga4Hit": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/g/collect"
+    ],
+    "toekomstPaden": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/_/service_worker/6c10/sw_iframe.html"
+    ],
+    "derdeHosts": [
+      "api.taggrs.io",
+      "c.clarity.ms",
+      "cdn-cookieyes.com",
+      "e.clarity.ms",
+      "log.cookieyes.com",
+      "scripts.clarity.ms",
+      "toekomst.emmastudio.nl",
+      "vercel.live",
+      "www.clarity.ms",
+      "www.googletagmanager.com"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent",
+      "toekomst.emmastudio.nl/g/collect",
+      "c.clarity.ms/c.gif",
+      "e.clarity.ms/collect"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [
+      "G111",
+      "G111",
+      null,
+      null,
+      null,
+      null
+    ],
+    "hitsVoor": 0,
+    "hitsNa": 6,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 24
+  },
+  {
+    "pad": "/veiligheid",
+    "breedte": 393,
+    "keuze": "reject",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": false,
+    "gtmObject": false,
+    "gtmCustomHtmlMetNonce": false,
+    "clarityGeladen": false,
+    "clarityObject": false,
+    "ga4Hit": [],
+    "toekomstPaden": [],
+    "derdeHosts": [
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "vercel.live"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [],
+    "hitsVoor": 0,
+    "hitsNa": 0,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 24
+  },
+  {
+    "pad": "/privacy",
+    "breedte": 393,
+    "keuze": "accept",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": true,
+    "gtmObject": true,
+    "gtmCustomHtmlMetNonce": true,
+    "clarityGeladen": true,
+    "clarityObject": true,
+    "ga4Hit": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/g/collect"
+    ],
+    "toekomstPaden": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/_/service_worker/6c10/sw_iframe.html"
+    ],
+    "derdeHosts": [
+      "api.taggrs.io",
+      "c.clarity.ms",
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "q.clarity.ms",
+      "scripts.clarity.ms",
+      "toekomst.emmastudio.nl",
+      "vercel.live",
+      "www.clarity.ms",
+      "www.googletagmanager.com"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent",
+      "toekomst.emmastudio.nl/g/collect",
+      "c.clarity.ms/c.gif",
+      "q.clarity.ms/collect"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [
+      "G111",
+      "G111",
+      null,
+      null,
+      null,
+      null
+    ],
+    "hitsVoor": 0,
+    "hitsNa": 6,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 23
+  },
+  {
+    "pad": "/privacy",
+    "breedte": 393,
+    "keuze": "reject",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": false,
+    "gtmObject": false,
+    "gtmCustomHtmlMetNonce": false,
+    "clarityGeladen": false,
+    "clarityObject": false,
+    "ga4Hit": [],
+    "toekomstPaden": [],
+    "derdeHosts": [
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "vercel.live"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [],
+    "hitsVoor": 0,
+    "hitsNa": 0,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 23
+  },
+  {
+    "pad": "/contact",
+    "breedte": 393,
+    "keuze": "accept",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": true,
+    "gtmObject": true,
+    "gtmCustomHtmlMetNonce": true,
+    "clarityGeladen": true,
+    "clarityObject": true,
+    "ga4Hit": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/g/collect"
+    ],
+    "toekomstPaden": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/_/service_worker/6c10/sw_iframe.html"
+    ],
+    "derdeHosts": [
+      "api.taggrs.io",
+      "c.clarity.ms",
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "scripts.clarity.ms",
+      "toekomst.emmastudio.nl",
+      "u.clarity.ms",
+      "vercel.live",
+      "www.clarity.ms",
+      "www.googletagmanager.com"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent",
+      "toekomst.emmastudio.nl/g/collect",
+      "c.clarity.ms/c.gif",
+      "u.clarity.ms/collect"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [
+      "G111",
+      "G111",
+      null,
+      null,
+      null,
+      null
+    ],
+    "hitsVoor": 0,
+    "hitsNa": 6,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 25
+  },
+  {
+    "pad": "/contact",
+    "breedte": 393,
+    "keuze": "reject",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": false,
+    "gtmObject": false,
+    "gtmCustomHtmlMetNonce": false,
+    "clarityGeladen": false,
+    "clarityObject": false,
+    "ga4Hit": [],
+    "toekomstPaden": [],
+    "derdeHosts": [
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "vercel.live"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [],
+    "hitsVoor": 0,
+    "hitsNa": 0,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 25
+  },
+  {
+    "pad": "/kennisbank/emmastudio-voor-isolatie",
+    "breedte": 393,
+    "keuze": "accept",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": true,
+    "gtmObject": true,
+    "gtmCustomHtmlMetNonce": true,
+    "clarityGeladen": true,
+    "clarityObject": true,
+    "ga4Hit": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/g/collect"
+    ],
+    "toekomstPaden": [
+      "toekomst.emmastudio.nl/g/collect",
+      "toekomst.emmastudio.nl/_/service_worker/6c10/sw_iframe.html"
+    ],
+    "derdeHosts": [
+      "api.taggrs.io",
+      "c.clarity.ms",
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "q.clarity.ms",
+      "scripts.clarity.ms",
+      "toekomst.emmastudio.nl",
+      "vercel.live",
+      "www.clarity.ms",
+      "www.googletagmanager.com"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent",
+      "toekomst.emmastudio.nl/g/collect",
+      "c.clarity.ms/c.gif",
+      "q.clarity.ms/collect"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [
+      "G111",
+      "G111",
+      null,
+      null,
+      null,
+      null
+    ],
+    "hitsVoor": 0,
+    "hitsNa": 6,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 26
+  },
+  {
+    "pad": "/kennisbank/emmastudio-voor-isolatie",
+    "breedte": 393,
+    "keuze": "reject",
+    "banner": true,
+    "cspOvertredingen": 0,
+    "overtredingDetail": [],
+    "cspConsole": [],
+    "consoleFouten": [],
+    "gtmGeladen": false,
+    "gtmObject": false,
+    "gtmCustomHtmlMetNonce": false,
+    "clarityGeladen": false,
+    "clarityObject": false,
+    "ga4Hit": [],
+    "toekomstPaden": [],
+    "derdeHosts": [
+      "cdn-cookieyes.com",
+      "log.cookieyes.com",
+      "vercel.live"
+    ],
+    "afgebroken": [
+      "log.cookieyes.com/api/v1/log",
+      "log.cookieyes.com/api/v1/consent"
+    ],
+    "gcsVoorKlik": [],
+    "gcsNaKlik": [],
+    "hitsVoor": 0,
+    "hitsNa": 0,
+    "clarityVoor": false,
+    "gtmVoorKlik": false,
+    "aantalVanPreview": 26
+  }
+]
