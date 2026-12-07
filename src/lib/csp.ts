@@ -25,6 +25,9 @@
  *   omdat Clarity's pixel op c.clarity.ms daarheen doorverwijst; de melding
  *   noemt dan de oorspronkelijke host (c.clarity.ms), vandaar die meldingen.
  *
+ * frame-src: toekomst.emmastudio.nl laadt na toestemming een iframe (de
+ *   service-worker-helper van de servercontainer); gemeten in de preview.
+ *
  * Meldingen gaan naar de bestaande meldfunctie csp-melding van de app.
  * Nieuw domein nodig (bijv. een nieuwe tag in GTM die naar een andere host
  * meldt)? Hier toevoegen; zonder dat blokkeert de browser het verzoek.
@@ -90,7 +93,7 @@ export function bouwCsp(nonce: string, isDev = false, isPreview = false): string
     ['img-src', "'self'", 'data:', 'blob:', ...IMG_HOSTS, ...tb('img')].join(' '),
     ['font-src', "'self'", ...tb('font')].join(' '),
     ['connect-src', "'self'", ...CONNECT_HOSTS, ...tb('connect')].join(' '),
-    ['frame-src', 'https://www.googletagmanager.com', ...tb('frame')].join(' '),
+    ['frame-src', 'https://www.googletagmanager.com', 'https://toekomst.emmastudio.nl', ...tb('frame')].join(' '),
     "worker-src 'self' blob:",
     "manifest-src 'self'",
     "object-src 'none'",
