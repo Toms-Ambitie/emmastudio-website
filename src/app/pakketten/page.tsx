@@ -8,8 +8,8 @@ import WaitlistForm from '@/components/WaitlistForm';
 const SITE = 'https://www.emmastudio.nl';
 const emmaName = (id: string) => `Emma${MODULES[id]?.name ?? id.charAt(0).toUpperCase() + id.slice(1)}`;
 
-const META_TITLE = 'Emma-pakketten · Software per branche voor salons, horeca en installateurs';
-const META_DESC = 'Emma bundelt modules per branche: voor salons, horeca of installateurs. 10% korting op de losse prijs. Stap nu los in en houd je prijs. Emma voor Salons: €49,50 per maand.';
+const META_TITLE = 'EmmaStudio-pakketten · Voor salons, horeca en installateurs';
+const META_DESC = 'EmmaStudio bundelt modules per branche, met 10% korting op de losse prijs. Emma voor Salons en Emma voor Installateurs €49,50, Emma voor Horeca €41,40 per maand.';
 
 export const metadata: Metadata = {
   title: META_TITLE,
@@ -39,7 +39,7 @@ export default function Pakketten() {
         </div>
       </section>
 
-      {/* Pakketkaarten. Emma voor Salons is koopbaar en krijgt de CTA; de rest toont zijn status. */}
+      {/* Pakketkaarten. Koopbare pakketten krijgen de CTA; de rest toont zijn status. */}
       <section className="px-5 pt-8 md:px-8 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -121,7 +121,7 @@ export default function Pakketten() {
           <h2 className="font-display text-2xl font-bold text-emma-ink">{PACKAGES_SECTION.waitlist.heading}</h2>
           <p className="mt-2 text-sm leading-relaxed text-emma-ink-2">{PACKAGES_SECTION.waitlist.sub}</p>
           <div className="mt-6">
-            <WaitlistForm submitLabel={PACKAGES_SECTION.waitlist.button} note="Geen spam. Je hoort het als de andere pakketten er zijn." />
+            <WaitlistForm submitLabel={PACKAGES_SECTION.waitlist.button} note="Geen spam. Je hoort het als Emma Compleet er is." />
           </div>
         </div>
       </section>

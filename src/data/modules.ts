@@ -79,8 +79,8 @@ export const MODULE_PRICE: Record<string, number> = {
  *  van modules/[id]/page.tsx. */
 export const MODULE_SEO: Record<string, { title: string; desc: string }> = {
   boekt: {
-    title: 'EmmaBoekt · e-Boekhouden makkelijker, facturen in een klik',
-    desc: 'EmmaBoekt legt een rustige schil over e-Boekhouden.nl. Facturen maken, bonnetjes scannen, offertes versturen. Sneller werken, je boekhouding blijft waar hij is.',
+    title: 'EmmaBoekt · Schil om e-Boekhouden.nl en Moneybird',
+    desc: 'EmmaBoekt legt een rustige schil over e-Boekhouden.nl of Moneybird. Facturen maken, bonnetjes inlezen, offertes versturen. Je boekhouding blijft waar hij is.',
   },
   waakt: {
     title: 'EmmaWaakt · Financieel dashboard en advies op je cijfers',
@@ -92,11 +92,11 @@ export const MODULE_SEO: Record<string, { title: string; desc: string }> = {
   },
   vindt: {
     title: 'EmmaVindt · Personeel werven in je eigen regio',
-    desc: 'EmmaVindt zoekt kandidaten in je regio via het openbare KvK-register, met een fit-score per match. Lokaal, licht, zonder dure recruitmenttool.',
+    desc: 'EmmaVindt zoekt vakmensen in je regio via het openbare KvK-register en openbare teampagina\'s, en zet ze op één bord tot het eerste contact. Zonder dure recruitmenttool.',
   },
   coacht: {
     title: 'EmmaCoacht · Medewerkers coachen met structuur en cijfers',
-    desc: 'EmmaCoacht maakt coaching consistent: scorecards per medewerker, gesprekken vastgelegd en een aanzet op echte cijfers. Jij voert het gesprek, Emma denkt mee.',
+    desc: 'EmmaCoacht: gesprekken met je team op een vast ritme, scorecards per functie en onderwerpen op je laatste cijfers. Jij voert het gesprek, Emma denkt mee. €9 per maand.',
   },
   ziet: {
     title: 'EmmaZiet · Concurrenten in de buurt in beeld, automatisch',
@@ -125,7 +125,7 @@ export const MODULE_RELATED: Record<string, { lead: string; links: { href: strin
   waakt: { lead: 'EmmaWaakt werkt goed samen met', links: [
     { href: '/modules/boekt', anchor: 'EmmaBoekt als bron voor je cijfers' },
     { href: '/modules/coacht', anchor: 'EmmaCoacht om je team te begeleiden' },
-    { href: '/modules/promoot', anchor: 'EmmaPromoot om je advertenties op omzet te meten' },
+    { href: '/modules/ziet', anchor: 'EmmaZiet om je prijzen naast die van de buurt te leggen' },
   ] },
   loont: { lead: 'EmmaLoont werkt goed samen met', links: [
     { href: '/modules/boekt', anchor: 'EmmaBoekt zodat de loonkosten in je boekhouding landen' },
@@ -133,8 +133,8 @@ export const MODULE_RELATED: Record<string, { lead: string; links: { href: strin
     { href: '/modules/vindt', anchor: 'EmmaVindt om nieuw personeel te vinden' },
   ] },
   vindt: { lead: 'EmmaVindt werkt goed samen met', links: [
-    { href: '/modules/schrijft', anchor: 'EmmaSchrijft om je aanbod te schrijven' },
-    { href: '/modules/coacht', anchor: 'EmmaCoacht om nieuwe mensen in te werken' },
+    { href: '/modules/loont', anchor: 'EmmaLoont om het contract vast te leggen als je iemand aanneemt' },
+    { href: '/modules/coacht', anchor: 'EmmaCoacht om nieuwe mensen te laten groeien' },
     { href: '/modules/ziet', anchor: 'EmmaZiet om je marktgebied te kennen' },
   ] },
   coacht: { lead: 'EmmaCoacht werkt goed samen met', links: [
@@ -144,7 +144,7 @@ export const MODULE_RELATED: Record<string, { lead: string; links: { href: strin
   ] },
   ziet: { lead: 'EmmaZiet werkt goed samen met', links: [
     { href: '/modules/vindt', anchor: 'EmmaVindt om personeel te werven' },
-    { href: '/modules/schrijft', anchor: 'EmmaSchrijft om je content te plannen' },
+    { href: '/modules/waakt', anchor: 'EmmaWaakt om je eigen cijfers ernaast te zien' },
     { href: '/pakketten', anchor: 'een branchepakket waarin EmmaZiet zit' },
   ] },
   schrijft: { lead: 'EmmaSchrijft werkt goed samen met', links: [
@@ -181,8 +181,9 @@ export const LAUNCHED = true;
  *  journaalpost en cao-beheer zijn alle gebouwd en op dev gedraaid.
  *  EmmaZiet is niet langer "gedeeltelijk": prijsvergelijking, reviews en
  *  sentiment-over-tijd draaien ook, dus het roadmap-blok is vervallen.
- *  Coacht, Schrijft en Promoot bestaan niet: geen scherm, geen tabel, geen
- *  edge function. Die blijven "Binnenkort" zonder datum (briefing: "Geen
+ *  EmmaCoacht draait sinds december 2026 en is te koop (plans en entitlements
+ *  op prod, gemeten 9 december 2026). Schrijft en Promoot bestaan niet: geen
+ *  scherm, geen tabel, geen edge function. Die blijven "Binnenkort" zonder datum (briefing: "Geen
  *  datums. [...] Een gemiste datum doet meer schade dan geen datum.").
  *
  *  `live` staat hier bewust LOS van `LAUNCHED`. `live` beschrijft of de
@@ -217,6 +218,7 @@ export const MODULE_SHOT: Record<string, string> = {
   loont: '/assets/app/loont.jpg',
   vindt: '/assets/app/vindt.jpg',
   ziet:  '/assets/app/ziet.jpg',
+  coacht: '/assets/app/coacht.jpg',
 };
 
 export const MODULE_STATUS: Record<string, ModuleStatus> = {
@@ -224,7 +226,7 @@ export const MODULE_STATUS: Record<string, ModuleStatus> = {
   waakt:    { live: true, when: '' },
   loont:    { live: true, when: '' },
   vindt:    { live: true, when: '' },
-  coacht:   { live: false, when: 'Binnenkort' },
+  coacht:   { live: true, when: '' },
   ziet:     { live: true, when: '' },
   schrijft: { live: false, when: 'Binnenkort' },
   promoot:  { live: false, when: 'Binnenkort' },
@@ -255,9 +257,9 @@ export const PROVEN_IN_PRACTICE = ['boekt', 'waakt', 'ziet'];
 export const MODULES: Record<string, ModuleData> = {
   boekt:{
     id:'boekt', name:'Boekt', num:'01', price:9, accentVar:'--m-boekt',
-    chip:'Werkt bovenop e-Boekhouden.nl',
+    chip:'Werkt bovenop e-Boekhouden.nl of Moneybird',
     head:'Boekhouden zonder je boekhoud­software aan te raken.',
-    intro:'EmmaBoekt is de schil om e-Boekhouden.nl. Je boekhouding blijft daar staan, maar het werk doe je in Emma: bonnetjes doorsturen, facturen maken, offertes versturen. Je logt bijna nooit meer rechtstreeks in.',
+    intro:'EmmaBoekt is de schil om e-Boekhouden.nl of Moneybird. Je boekhouding blijft daar staan, maar het werk doe je in Emma: bonnetjes doorsturen, facturen maken, offertes versturen. Je logt bijna nooit meer rechtstreeks in.',
     heroVig:'boekt_inlezen',
     does:{
       title:'Wat EmmaBoekt voor je doet.',
@@ -279,24 +281,24 @@ export const MODULES: Record<string, ModuleData> = {
           p:'Debiteuren en crediteuren live uit je boekhouding, met per klant het openstaande bedrag en de betaalgeschiedenis. Loopt een factuur te ver achter, dan zegt Emma dat, en verstuur je met een paar klikken een herinnering.',
           list:['Debiteuren en crediteuren live uit je boekhouding','Openstaand bedrag en betaalgedrag per klant','Herinnering en laatste aanmaning vanuit Emma'],
           vig:'boekt_openstaand' },
-        { tag:'e-Boekhouden.nl blijft', h:'De motor blijft waar hij is.',
-          p:'EmmaBoekt werkt bovenop e-Boekhouden.nl. Alles wat je in Emma doet, staat gewoon in je boekhouding. Geen migratie, geen dubbel werk, en je accountant houdt toegang zoals altijd. SnelStart en Moneybird staan op de planning.',
-          list:['Koppeling in een paar minuten, sleutel versleuteld','Geen migratie, geen dubbel werk','Je accountant houdt gewoon toegang'],
+        { tag:'Je pakket blijft', h:'De motor blijft waar hij is.',
+          p:'EmmaBoekt werkt bovenop e-Boekhouden.nl of Moneybird. Alles wat je in Emma doet, staat gewoon in je boekhouding. Geen migratie, geen dubbel werk, en je accountant houdt toegang zoals altijd. SnelStart volgt later, nog zonder datum.',
+          list:['Koppeling in een paar minuten, toegang versleuteld','Geen migratie, geen dubbel werk','Je accountant houdt gewoon toegang'],
           vig:'boekt_schil' },
       ],
     },
     steps:{ title:'Zo werkt het.', items:[
-      { n:'01 · KOPPEL', h:'Verbind e-Boekhouden.nl', p:'Koppel je boekhouding in een paar minuten. Je sleutel wordt versleuteld opgeslagen en nooit getoond.' },
+      { n:'01 · KOPPEL', h:'Verbind je boekhoudpakket', p:'Koppel e-Boekhouden.nl of Moneybird in een paar minuten. Je toegang wordt versleuteld opgeslagen en nooit getoond.' },
       { n:'02 · STUUR DOOR', h:'Bonnen naar je inbox', p:'Stuur bonnetjes en inkomende facturen door of sleep ze in je inbox. Emma leest ze en zet een voorstel klaar.' },
       { n:'03 · BEVESTIG', h:'Jij houdt de regie', p:'Controleer het voorstel van Emma, pas aan waar nodig en klik op Boeken. Niets gebeurt zonder jou.' },
-      { n:'04 · KLAAR', h:'Alles staat in je boekhouding', p:'Elke boeking en factuur staat direct goed in e-Boekhouden.nl. Je btw-aangifte doe je daar of bij je boekhouder, zoals je gewend bent.' },
+      { n:'04 · KLAAR', h:'Alles staat in je boekhouding', p:'Elke boeking en factuur staat direct goed in je boekhoudpakket. Je btw-aangifte doe je daar of bij je boekhouder, zoals je gewend bent.' },
     ] },
     faq:[
-      { q:'Vervangt EmmaBoekt e-Boekhouden.nl?', a:'Nee, juist niet. e-Boekhouden.nl blijft de motor van je boekhouding en alles blijft daar netjes staan. Emma is de schil eromheen die het dagelijkse werk makkelijker, sneller en leuker maakt. Je logt alleen bijna nooit meer rechtstreeks in.' },
+      { q:'Vervangt EmmaBoekt mijn boekhoudpakket?', a:'Nee, juist niet. e-Boekhouden.nl of Moneybird blijft de motor van je boekhouding en alles blijft daar netjes staan. Emma is de schil eromheen die het dagelijkse werk makkelijker, sneller en leuker maakt. Je logt alleen bijna nooit meer rechtstreeks in.' },
       { q:'Boekt Emma dingen automatisch?', a:'Nee. Emma leest je bonnen en facturen, herkent de bedragen en stelt de juiste boeking voor, met de reden erbij. Jij controleert en bevestigt. Niets verdwijnt vanzelf in je administratie.' },
-      { q:'Werkt het samen met mijn accountant?', a:'Ja. Je accountant houdt gewoon toegang tot e-Boekhouden.nl en blijft eindverantwoordelijk. Emma neemt het voorbereidende werk over, zodat er minder uren overblijven om te factureren.' },
-      { q:'Ik gebruik SnelStart. Kan ik ook meedoen?', a:'Nog niet. EmmaBoekt werkt met e-Boekhouden.nl. De koppelingen met SnelStart en Moneybird staan op de planning, maar hebben nog geen datum. Laat je e-mail achter, dan hoor je het als ze er zijn.' },
-      { q:'Wat kost EmmaBoekt?', a:'€9 per maand, exclusief btw. Je probeert Emma eerst 14 dagen gratis en je kunt maandelijks opzeggen. Betaal je per jaar, dan krijg je 10% korting.' },
+      { q:'Werkt het samen met mijn accountant?', a:'Ja. Je accountant houdt gewoon toegang tot je boekhoudpakket en blijft eindverantwoordelijk. Emma neemt het voorbereidende werk over, zodat er minder uren overblijven om te factureren.' },
+      { q:'Ik gebruik SnelStart. Kan ik ook meedoen?', a:'Nog niet. EmmaBoekt werkt met e-Boekhouden.nl en Moneybird. De koppeling met SnelStart volgt later, nog zonder datum. Laat je e-mail achter, dan hoor je het als ze er zijn.' },
+      { q:'Wat kost EmmaBoekt?', a:'€9 per maand, exclusief btw. Je probeert Emma eerst 14 dagen gratis en je kunt maandelijks opzeggen.' },
       { q:'Kan ik de boekhoudmodule nu al gebruiken?', a: LAUNCHED
           ? 'Ja. De boekhoudmodule is de eerste module van Emma en is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup en je bent binnen een paar minuten gekoppeld.'
           : 'EmmaBoekt draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het op de dag dat je kunt starten.' },
@@ -335,7 +337,7 @@ export const MODULES: Record<string, ModuleData> = {
     faq:[
       { q:'Heb ik verstand van cijfers nodig?', a:'Nee. EmmaWaakt is juist bedoeld voor ondernemers die geen analist willen worden. Je krijgt de paar inzichten die ertoe doen in gewone taal, met een concrete suggestie erbij.' },
       { q:'Werkt EmmaWaakt samen met EmmaBoekt?', a:'Ja. Heb je EmmaBoekt, dan leest Waakt die cijfers direct mee. Heb je Boekt niet, dan upload je je omzet en kosten zelf. Waakt werkt allebei de manieren.' },
-      { q:'Wat kost EmmaWaakt?', a:'€9 per maand, exclusief btw. Je probeert Emma eerst 14 dagen gratis en je kunt maandelijks opzeggen. Betaal je per jaar, dan krijg je 10% korting.' },
+      { q:'Wat kost EmmaWaakt?', a:'€9 per maand, exclusief btw. Je probeert Emma eerst 14 dagen gratis en je kunt maandelijks opzeggen.' },
       { q:'Kan ik het nu al gebruiken?', a: LAUNCHED
           ? 'Ja. EmmaWaakt is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
           : 'EmmaWaakt draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het op de dag dat je kunt starten.' },
@@ -358,7 +360,7 @@ export const MODULES: Record<string, ModuleData> = {
           list:['Doorrekenen zonder iemand in dienst te nemen','Netto voor de kandidaat, bruto en lasten voor jou','Bewaren en later teruglezen'], vig:'loont_strook' },
         { tag:'Cao', h:'Je cao ernaast, als die er is.', p:`Emma leest openbare cao-loontabellen in en bewaart ze per versie. ${caoDekkingZin()} Bij het vastleggen van een contract zie je die schaal ernaast staan, met een waarschuwing als je eronder gaat zitten. Volg je geen cao, dan werkt de module net zo goed: je legt het contract vast zonder schaal ernaast.`,
           list:[`Gecontroleerd en te kiezen: ${CAO_GEVALIDEERD.join(', ')}`,'De schaal staat naast je contract, als hulp','Geen cao? Dan gewoon zonder schaal'], vig:'loont_contract' },
-        { tag:'Contracten', h:'Contracten vastgelegd en ondertekend.', p:'Leg per medewerker het contract vast met uren, functie en beloning. Elke wijziging wordt een nieuwe versie, zodat je altijd terug kunt zien wat er wanneer gold. Werkgever en medewerker ondertekenen allebei in de app; Emma legt vast wie er wanneer tekende.',
+        { tag:'Contracten', h:'Contracten vastgelegd en ondertekend.', p:'Leg per medewerker het contract vast met uren, functie en beloning. Elke wijziging wordt een nieuwe versie, zodat je altijd terug kunt zien wat er wanneer gold. Werkgever en medewerker ondertekenen allebei in EmmaStudio; Emma legt vast wie er wanneer tekende.',
           list:['Contract per medewerker, met versiehistorie','Ondertekend in Emma, door beide kanten','De cao-schaal ernaast als ondergrens'], vig:'loont_contract' },
         { tag:'Verlof, verzuim & declaraties', h:'Bijgehouden zonder rekenwerk.', p:'Je medewerker vraagt verlof aan, jij keurt goed. Ziekmeldingen en declaraties lopen langs dezelfde weg: indienen, beoordelen, afhandelen.',
           list:['Verlof aanvragen en goedkeuren','Verzuim in- en uitmelden','Declaraties indienen, beoordelen en verwerken'], vig:'loont_verlof' },
@@ -366,7 +368,7 @@ export const MODULES: Record<string, ModuleData> = {
           list:['Eigen loonstroken openen en bewaren','Verlof aanvragen, met het saldo erbij','Declaratie indienen met bon of factuur'], vig:'loont_verlof' },
         { tag:'Boekhouding', h:'De loonkosten in je boekhouding.', p:'Na de loonronde zet Emma de loonjournaalpost klaar. Heb je EmmaBoekt, dan boekt hij door naar je boekhouding. Heb je die niet, dan krijg je een CSV voor je eigen pakket of je kantoor.',
           list:['Loonjournaalpost automatisch klaargezet','Grootboekrekeningen eenmalig gekoppeld','Zonder EmmaBoekt: export als CSV'], vig:'loont_strook' },
-        { tag:'Wel en niet', h:'Wat EmmaLoont wel en niet doet.', p:'EmmaLoont rekent het loon, maakt de loonstroken, legt contracten vast en laat ze in de app ondertekenen, houdt verlof, verzuim en declaraties bij, en zet de loonkosten in je boekhouding. De loonaangifte bij de Belastingdienst doe je zelf via Mijn Belastingdienst Zakelijk, of via je administratiekantoor.',
+        { tag:'Wel en niet', h:'Wat EmmaLoont wel en niet doet.', p:'EmmaLoont rekent het loon, maakt de loonstroken, legt contracten vast en laat ze in EmmaStudio ondertekenen, houdt verlof, verzuim en declaraties bij, en zet de loonkosten in je boekhouding. De loonaangifte bij de Belastingdienst doe je zelf via Mijn Belastingdienst Zakelijk, of via je administratiekantoor.',
           list:['Loon, loonstroken, contracten en verlof: ja','Loonkosten in je boekhouding: ja','Loonaangifte bij de Belastingdienst: nee, die blijft bij jou'], vig:'loont_strook' },
       ],
     },
@@ -381,27 +383,27 @@ export const MODULES: Record<string, ModuleData> = {
       { q:'Welke cao\'s ondersteunt het?', a:`${caoDekkingZin()} Er staan er meer ingelezen, maar die zijn nog niet gecontroleerd en kun je dus nog niet kiezen. ${CAO_REGEL}` },
       { q:'Vervangt het mijn loonbureau?', a:'Grotendeels, maar niet helemaal. EmmaLoont rekent het loon, maakt de loonstroken, legt contracten vast, houdt verlof, verzuim en declaraties bij en zet de loonkosten in je boekhouding. De loonaangifte bij de Belastingdienst doe je zelf via Mijn Belastingdienst Zakelijk, wat mag bij tien of minder werknemers, of je laat die bij je administratiekantoor.' },
       { q:'Krijgen mijn medewerkers zelf toegang?', a:'Als je dat wilt. Je nodigt ze uit met hun e-mailadres en de rol medewerker. Ze zien dan alleen hun eigen scherm: hun loonstroken, hun verlofsaldo en hun declaraties. Niet de cijfers van het bedrijf en niet het loon van collega\'s. Nodig je niemand uit, dan doe jij het werk en verstrek je de loonstroken zelf.' },
-      { q:'Kunnen contracten in Emma ondertekend worden?', a:'Ja. Werkgever en medewerker ondertekenen het contract allebei in de app, en Emma legt vast wie er wanneer tekende. Op het contract staat dan: ondertekend in Emma. Het is geen gekwalificeerde elektronische handtekening met certificaat; wie die specifiek nodig heeft, regelt dat buiten Emma om.' },
+      { q:'Kunnen contracten in Emma ondertekend worden?', a:'Ja. Werkgever en medewerker ondertekenen het contract allebei in EmmaStudio, en Emma legt vast wie er wanneer tekende. Op het contract staat dan: ondertekend in Emma. Het is geen gekwalificeerde elektronische handtekening met certificaat; wie die specifiek nodig heeft, regelt dat buiten Emma om.' },
       { q:'Wat als ik onder de cao-schaal wil betalen?', a:'Dat mag, en Emma houdt je niet tegen. Er zijn legitieme redenen voor, bijvoorbeeld een andere urenbasis of functie. Wat Emma wel doet: de schaal ernaast zetten en waarschuwen als je eronder gaat zitten, zodat je het bewust doet.' },
       { q:'Wat kost EmmaLoont en kan ik het nu gebruiken?', a: LAUNCHED
-          ? 'Ja, EmmaLoont is nu te gebruiken. €19 per maand, exclusief btw, met 10% korting bij jaarbetaling. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
-          : '€19 per maand, exclusief btw, met 10% korting bij jaarbetaling. EmmaLoont draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
+          ? 'Ja, EmmaLoont is nu te gebruiken. €19 per maand, exclusief btw. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
+          : '€19 per maand, exclusief btw. EmmaLoont draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
     ],
   },
   vindt:{
     id:'vindt', name:'Vindt', num:'04', price:9, accentVar:'--m-vindt',
     chip:'werving in je eigen regio',
     head:'Vind personeel dat past.',
-    intro:'Een zoeker voor personeelswerving: lokale kandidaten vinden, scoren en in een pijplijn zetten, tot aan het eerste contact.',
+    intro:'Een zoeker voor personeelswerving: vakmensen in je regio vinden, op één bord zetten en opvolgen, tot aan het eerste contact.',
     heroVig:'vindt_pipeline',
     does:{
       title:'Wat EmmaVindt voor je doet.',
       sub:'Werven begint met de juiste mensen in beeld krijgen. Rustig, gericht, en netjes vastgelegd.',
       feats:[
-        { tag:'Recruitment', h:'Kandidaten in de buurt.', p:'Ontdek kandidaten binnen een straal die je zelf instelt, met een score die laat zien wie past, en een pipeline om het overzicht te houden.',
-          list:['Straal zelf instelbaar, per kilometer','Score met de reden erbij, geen kaal cijfer','Pipeline van eerste contact tot match'], vig:'vindt_score' },
-        { tag:'Eerste contact', h:'Een bericht dat niet als sjabloon leest.', p:'Emma schrijft een concept voor het eerste bericht, op basis van wat er openbaar over iemand te vinden is. Jij leest het na, past het aan en verstuurt het. Wat je afspreekt en wanneer, leg je erbij vast.',
-          list:['Berichtconcept op openbare informatie','Jij bewerkt en verstuurt, nooit Emma','Notities en volgende stap per contact'], vig:'vindt_pipeline' },
+        { tag:'Recruitment', h:'Kandidaten in de buurt.', p:'Emma zoekt binnen een straal die je zelf instelt naar vakmensen in je regio, en je kunt ook zelf iemand toevoegen. Iedereen staat op één bord: nieuw, contact, in gesprek, match of afgewezen. Wie drie weken of langer niets van je hoorde, staat op slapend.',
+          list:['Straal zelf instelbaar, per kilometer','Eén bord van nieuw tot match','Slapend na drie weken zonder contact'], vig:'vindt_pipeline' },
+        { tag:'Eerste contact', h:'Een bericht dat niet als sjabloon leest.', p:'Emma schrijft een concept voor het eerste bericht, op basis van wat er openbaar over iemand te vinden is. Jij leest het na, past het aan en verstuurt het, via WhatsApp of e-mail. Onder elk bericht staat hoe iemand zich afmeldt. Wat je afspreekt en wanneer, leg je erbij vast.',
+          list:['Berichtconcept op openbare informatie','Jij verstuurt, via WhatsApp of e-mail','Afmelden staat er altijd onder'], vig:'vindt_pipeline' },
         { tag:'Vacatures', h:'Je vacature netjes op papier.', p:'Leg je vacature vast in Emma: functie, uren en wat je zoekt. Emma schrijft er een tekstconcept bij dat alleen gebruikt wat jij hebt ingevuld, zonder verzonnen details. Jij leest het na en plaatst het waar jij wilt; Emma publiceert niets. Kandidaten uit je pipeline koppel je aan de vacature, zodat je ziet wie waarvoor in beeld is.',
           list:['Vacature met status, van open tot vervuld','Tekstconcept door Emma, publiceren doe jij','Kandidaten uit je pipeline eraan gekoppeld'], vig:'vindt_pipeline' },
         { tag:'AVG-proof', h:'Netjes en navolgbaar.', p:'Een audit-log houdt bij wat er gebeurt, zodat je werving voldoet aan de privacyregels.',
@@ -410,7 +412,7 @@ export const MODULES: Record<string, ModuleData> = {
     },
     steps:{ title:'Zo werkt het ontdekken.', items:[
       { n:'01 · STEL IN', h:'Bepaal je vak en straal', p:'Geef op in welk vak je werft en hoe ver je wilt zoeken. Emma zoekt binnen jouw buurt en branche.' },
-      { n:'02 · SCOOR', h:'Zie wie past', p:'Kandidaten krijgen een score, zodat je je tijd steekt in wie er echt toe doet.' },
+      { n:'02 · ZET OP HET BORD', h:'Houd overzicht', p:'Kandidaten uit de regio of die je zelf toevoegt, op één bord. Emma laat zien wie al te lang niets van je hoorde.' },
       { n:'03 · VOLG OP', h:'Houd je pipeline', p:'Van eerste contact tot match, alles netjes en AVG-proof vastgelegd.' },
     ] },
     faq:[
@@ -421,39 +423,44 @@ export const MODULES: Record<string, ModuleData> = {
       { q:'Verstuurt Emma zelf berichten?', a:'Nee. Emma schrijft een concept, jij leest het na en verstuurt het. Geeft iemand aan geen berichten te willen, dan legt Emma dat vast en houdt ze die persoon buiten je berichten.' },
       { q:'Vindt Emma ook mensen die niet op zoek zijn?', a:'Het uitgangspunt is het openbare KvK-register, dus je vindt vooral ondernemers en zelfstandigen in jouw vak. Dat is precies de groep die niet op vacaturebanken kijkt. Of iemand openstaat voor een gesprek, weet je pas als je het vraagt.' },
       { q:'Wat kost het en kan ik het nu gebruiken?', a: LAUNCHED
-          ? '€9 per maand, exclusief btw, met 10% korting bij jaarbetaling. EmmaVindt is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
-          : '€9 per maand, exclusief btw, met 10% korting bij jaarbetaling. EmmaVindt is nog in ontwikkeling. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
+          ? '€9 per maand, exclusief btw. EmmaVindt is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
+          : '€9 per maand, exclusief btw. EmmaVindt draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
     ],
   },
   coacht:{
     id:'coacht', name:'Coacht', num:'05', price:9, accentVar:'--m-coacht',
-    chip:'gekoppeld aan EmmaWaakt',
+    chip:'gesprekken met je team',
     head:'Je team laten groeien, rustig.',
-    intro:'Coaching-administratie die het makkelijk maakt om je mensen te ontwikkelen. Scorecards, gesprekken en voortgangsdoelen per persoon, met slimme suggesties voor je gesprekken.',
+    intro:'Gesprekken met je team op een vast ritme, met de vorige afspraken erbij. Emma geeft onderwerpen op de laatste cijfers; wat eruit volgt, besluit jij.',
     heroVig:'coacht_scorecard',
     does:{
       title:'Wat EmmaCoacht voor je doet.',
       sub:'Goede gesprekken beginnen met goede voorbereiding. Emma houdt de lijn vast, zodat jij je op je mensen kunt richten.',
       feats:[
-        { tag:'Scorecards', h:'Voortgang per persoon.', p:'Scorecards en voortgangsdoelen per medewerker, zodat je ziet hoe iemand zich ontwikkelt.',
-          list:['Scorecards per medewerker','Voortgangsdoelen die je samen zet','Overzicht zonder spreadsheets'], vig:'coacht_scorecard' },
-        { tag:'Check-ins', h:'Gesprekken die je niet vergeet.', p:'Periodieke check-ins met herinneringen en een log, zodat elk gesprek voortbouwt op het vorige.',
-          list:['Gesprekslogs op één plek','Herinneringen voor je check-ins','Elk gesprek bouwt verder'], vig:'coacht_checkin' },
-        { tag:'Slimme vragen', h:'Goed voorbereid het gesprek in.', p:'Suggesties voor coachvragen op basis van de cijfers uit EmmaWaakt, zodat je het over de juiste dingen hebt.',
-          list:['Suggesties op basis van prestaties','Gericht op wat speelt','Jij voert het gesprek, Emma denkt mee'], vig:'coacht_vraag' },
+        { tag:'Gesprekken', h:'Op een vast ritme, met de vorige afspraken erbij.', p:'Je ziet wie er aan de beurt is: wie volgens het ritme een gesprek heeft openstaan, nu of binnen twee weken. Bij elk gesprek staan de open afspraken van de vorige keer, zodat het ene gesprek voortbouwt op het andere.',
+          list:['Wie er aan de beurt is, op jouw ritme','Open afspraken van de vorige keer erbij','Gepland, begonnen of nog niet gevoerd, in één lijst'], vig:'coacht_checkin' },
+        { tag:'Scorecards', h:'Vaste punten per functie.', p:'Een scorecard is het lijstje punten waarop je in elk gesprek kijkt. Je richt er een in per functie, en een voor jezelf. De score per punt vul je in het gesprek zelf in.',
+          list:['Scorecard per functie, zelf aan te passen','Score per punt, ingevuld in het gesprek','Een eigen scorecard voor jouw voortgang'], vig:'coacht_scorecard' },
+        { tag:'Onderwerpen', h:'Goed voorbereid het gesprek in.', p:'Emma stelt onderwerpen voor op basis van de laatste cijfers. Het blijft een voorstel: Emma beoordeelt geen mensen, en wat er uit het gesprek volgt, besluit jij.',
+          list:['Onderwerpen op de laatste cijfers','Een voorstel, geen oordeel over personen','Jij voert het gesprek en besluit'], vig:'coacht_vraag' },
+        { tag:'Open', h:'Niets wat alleen jij ziet.', p:'Wat je over iemand vastlegt, kan die persoon zelf lezen bij Mijn coaching. Zo weet je medewerker waar hij aan toe is, en blijft het een gesprek in plaats van een dossier.',
+          list:['Je medewerker leest mee bij Mijn coaching','Je team uitnodigen per e-mail','Eigen voortgang voor jou als ondernemer'], vig:'coacht_checkin' },
       ],
     },
     steps:{ title:'Zo coach je rustiger.', items:[
-      { n:'01 · ZET DOELEN', h:'Doelen per persoon', p:'Bepaal samen met je medewerker waar het naartoe gaat. Emma houdt de voortgang bij.' },
-      { n:'02 · PLAN', h:'Plan je check-ins', p:'Zet periodieke gesprekken klaar. Emma herinnert je er op tijd aan.' },
-      { n:'03 · BEREID VOOR', h:'Krijg suggesties', p:'Voor elk gesprek krijg je vragen voorgesteld op basis van de cijfers.' },
-      { n:'04 · LEG VAST', h:'Houd de lijn vast', p:'Notities en afspraken blijven bewaard, zodat het volgende gesprek verder bouwt.' },
+      { n:'01 · RICHT IN', h:'Scorecard per functie', p:'Leg de vaste punten vast waarop je in elk gesprek kijkt. Eén per functie, en een voor jezelf.' },
+      { n:'02 · PLAN', h:'Een vast ritme', p:'Emma zet op een rij wie er aan de beurt is voor een gesprek, nu of binnen twee weken.' },
+      { n:'03 · BEREID VOOR', h:'Onderwerpen op de cijfers', p:'Voor elk gesprek stelt Emma onderwerpen voor op de laatste cijfers. Jij kiest waar je het over hebt.' },
+      { n:'04 · LEG VAST', h:'Houd de lijn vast', p:'Afspraken staan bij het volgende gesprek klaar, en je medewerker leest mee.' },
     ] },
     faq:[
-      { q:'Voor wie is EmmaCoacht?', a:'Voor ondernemers met personeel dat ze willen ontwikkelen, zoals salons en zorgpraktijken. Werk je alleen, dan heb je deze module niet nodig.' },
-      { q:'Waar komen de coachvragen vandaan?', a:'Uit de prestatiecijfers in EmmaWaakt. Loopt de productverkoop van iemand terug, dan stelt Emma voor daar het gesprek over te voeren. Jij bepaalt wat je ermee doet.' },
-      { q:'Werkt het samen met de andere modules?', a:'Ja. EmmaCoacht leunt op EmmaWaakt voor de cijfers en sluit aan op EmmaLoont voor je personeelsadministratie. Je kunt ook met alleen Coacht beginnen.' },
-      { q:'Wat kost het en kan ik het nu gebruiken?', a:'€9 per maand, exclusief btw, met 10% korting bij jaarbetaling. EmmaCoacht is nog in ontwikkeling. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
+      { q:'Voor wie is EmmaCoacht?', a:'Voor ondernemers met personeel dat ze willen laten groeien, zoals salons, horeca en installatiebedrijven. Werk je alleen, dan heb je deze module niet nodig.' },
+      { q:'Waar komen de onderwerpen vandaan?', a:'Uit de laatste cijfers van je bedrijf. Emma stelt onderwerpen voor; ze beoordeelt geen mensen. Wat je ermee doet, besluit jij.' },
+      { q:'Kan mijn medewerker zien wat ik vastleg?', a:'Ja. Wat je in een gesprek over iemand vastlegt, kan die persoon zelf lezen bij Mijn coaching. Er is niets wat alleen jij ziet.' },
+      { q:'Moet ik andere modules hebben?', a:'Nee. Je kunt met alleen EmmaCoacht beginnen en je team zelf toevoegen.' },
+      { q:'Wat kost het en kan ik het nu gebruiken?', a: LAUNCHED
+          ? '€9 per maand, exclusief btw. EmmaCoacht is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
+          : '€9 per maand, exclusief btw. EmmaCoacht draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
     ],
   },
   ziet:{
@@ -475,16 +482,16 @@ export const MODULES: Record<string, ModuleData> = {
           list:['Alle geselecteerde concurrenten op één kaart','Je eigen adres uitgesloten','Klik door naar wat Emma van ze weet'],
           vig:'ziet_concurrent' },
         { tag:'Prijsvergelijking', h:'Wat vragen ze verderop?',
-          p:'Zet je eigen diensten en prijzen erin. Emma haalt de prijzen van de websites van je concurrenten op en legt ze ernaast. Alleen bij diensten die jij hebt gekoppeld, want een verzonnen vergelijking is erger dan geen vergelijking. De vergelijking per dienst werkt vandaag voor kapsalons; in andere branches zegt het scherm dat eerlijk, en volgen ze later.',
+          p:'Zet je eigen diensten en prijzen erin. Emma haalt de prijzen van de websites van je concurrenten op en legt ze ernaast. Alleen bij diensten die jij hebt gekoppeld, want een verzonnen vergelijking is erger dan geen vergelijking. Elke maand haalt Emma de prijzen opnieuw op. Het werkt in elke branche waar concurrenten hun prijzen online zetten; doen ze dat niet, dan zegt Emma dat.',
           list:['Prijzen van concurrent-websites uitgelezen','Per dienst naast je eigen prijs gelegd','Niet gekoppeld is niet vergeleken, nooit gegokt'],
           vig:'ziet_prijs' },
         { tag:'Reviews & positie', h:'Hoe sta jij ervoor tegenover de buurt?',
-          p:'Emma haalt de Google-reviews van je concurrenten op, haalt de thema\'s eruit en houdt bij of het sentiment beter of slechter wordt. Daarboven staat het antwoord op de vraag waar het echt om gaat: waar sta jij.',
-          list:['Reviewscore en thema\'s per concurrent','Sentiment over tijd, verbetert of verslechtert het','Positie-update: waar sta jij in de buurt'],
+          p:'Emma haalt de Google-reviews van je concurrenten op, haalt de thema\'s eruit en houdt bij of het sentiment beter of slechter wordt. Google geeft per zaak maximaal vijf reviews mee, dus de thema\'s zijn een indruk, geen onderzoek. Daarboven staat het antwoord op de vraag waar het echt om gaat: waar sta jij.',
+          list:['Reviewscore en aantal, naast het gemiddelde in je buurt','Sentiment over tijd, verbetert of verslechtert het','Positie-update: waar sta jij in de buurt'],
           vig:'ziet_review' },
         { tag:'Wekelijkse monitoring', h:'Emma let op, ook als jij dat niet doet.',
-          p:'Elke week kijkt Emma of er iemand nieuw is in jouw gebied. Zo ja, dan zie je het bij de signalen op je overzicht. Geen wekelijkse mail, geen ruis, alleen een signaal als er echt iets verandert.',
-          list:['Wekelijkse controle op nieuwe inschrijvingen','Signaal alleen als er iets verandert','Komt binnen bij je andere signalen'],
+          p:'Elke week kijkt Emma of er iemand nieuw is in jouw gebied. Zo ja, dan zie je het bij de signalen op je overzicht en krijg je een mail. Die mail staat standaard aan en zet je uit als je hem niet wilt. Geen mail met "geen wijzigingen", alleen een bericht als er echt iets verandert.',
+          list:['Wekelijkse controle op nieuwe inschrijvingen','Mail bij een nieuwe concurrent, uit te zetten','Komt binnen bij je andere signalen'],
           vig:'ziet_concurrent' },
       ],
     },
@@ -496,11 +503,11 @@ export const MODULES: Record<string, ModuleData> = {
     ] },
     faq:[
       { q:'Hoe komt Emma aan deze gegevens?', a:'De concurrenten komen uit het openbare KvK-register, op basis van je SBI-code en een straal die je zelf instelt. Reviews komen van Google. Geen social media, geen LinkedIn. Alleen openbare bronnen.' },
-      { q:'Voor wie is het vooral nuttig?', a:'Voor lokale dienstverleners zoals salons en zorgpraktijken, die willen weten wie er in hun buurt actief is zonder daar zelf naar te hoeven zoeken.' },
+      { q:'Voor wie is het vooral nuttig?', a:'Voor lokale ondernemers zoals salons, horeca en installatiebedrijven, die willen weten wie er in hun buurt actief is zonder daar zelf naar te hoeven zoeken.' },
       { q:'Word ik er niet onrustig van?', a:'Nee. EmmaZiet stuurt geen doorlopende alarmen, alleen een signaal als er daadwerkelijk een nieuwe concurrent bijkomt.' },
       { q:'Hoe betrouwbaar is de prijsvergelijking?', a:'Emma leest de prijzen van de websites van je concurrenten. Staat er geen prijslijst op een site, dan is er niets te vergelijken en zegt Emma dat ook. Je koppelt zelf welke dienst van jou bij welke dienst van hen hoort. Zonder die koppeling toont Emma geen vergelijking, want een gegokte match is erger dan een lege plek.' },
-      { q:'Waar komen de reviews vandaan?', a:'Van Google. Emma haalt de reviews van je concurrenten op, haalt er de terugkerende thema\'s uit en houdt bij of het sentiment beter of slechter wordt. Je ziet ook je eigen positie ertegenover.' },
-      { q:'Wat kost EmmaZiet?', a:'€9 per maand, exclusief btw. Je probeert het eerst 14 dagen gratis en je kunt maandelijks opzeggen. Betaal je per jaar, dan krijg je 10% korting.' },
+      { q:'Waar komen de reviews vandaan?', a:'Van Google. Emma haalt de reviews van je concurrenten op, haalt er de terugkerende thema\'s uit en houdt bij of het sentiment beter of slechter wordt. Google geeft per zaak maximaal vijf reviews mee, dus zie de thema\'s als een indruk. Je ziet ook je eigen positie ertegenover.' },
+      { q:'Wat kost EmmaZiet?', a:'€9 per maand, exclusief btw. Je probeert het eerst 14 dagen gratis en je kunt maandelijks opzeggen.' },
       { q:'Kan ik EmmaZiet nu al gebruiken?', a: LAUNCHED
           ? 'Ja. EmmaZiet is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
           : 'EmmaZiet draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het op de dag dat je kunt starten.' },
@@ -536,7 +543,7 @@ export const MODULES: Record<string, ModuleData> = {
       { q:'Schrijft Emma alles voor me?', a:'Emma maakt concepten als startpunt, in de stem van je bedrijf. Jij houdt altijd de eindredactie, zodat het klopt en klinkt als jij. Het neemt het lege scherm weg, niet je stem.' },
       { q:'Met welke kanalen werkt het?', a:'EmmaSchrijft publiceert naar WordPress en Mailchimp, met SEO op basis van zoekwoorddata. Social zoals Instagram plan je in de planner en publiceer je zelf. Welke koppelingen bij de lancering klaarstaan, communiceren we vooraf.' },
       { q:'Voor wie is het handig?', a:'Voor elke ondernemer die regelmatig content maakt maar er weinig tijd voor heeft, in alle branches en pakketten.' },
-      { q:'Wat kost het en kan ik het nu gebruiken?', a:'€19 per maand, exclusief btw, met 10% korting bij jaarbetaling. EmmaSchrijft is nog in ontwikkeling. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
+      { q:'Wat kost het en kan ik het nu gebruiken?', a:'€19 per maand, exclusief btw. EmmaSchrijft is nog in ontwikkeling. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
     ],
   },
   promoot:{
@@ -569,7 +576,7 @@ export const MODULES: Record<string, ModuleData> = {
       { q:'Is EmmaPromoot ook bewezen bij Blondes Incognito?', a:'EmmaPromoot is de enige module die niet is meegegroeid in de praktijk bij Blondes Incognito. De aanpak is beproefd, maar deze module bouwen we nu opnieuw op.' },
       { q:'Met welke platforms werkt het?', a:'EmmaPromoot is opgezet voor Google Ads en Meta Ads, met attributie op basis van je webstatistieken. Welke koppelingen bij de lancering klaarstaan, communiceren we vooraf.' },
       { q:'Voor wie is het bedoeld?', a:'Voor ondernemers met een actief advertentiebudget. Heb je dat niet, dan is dit niet de juiste module.' },
-      { q:'Wat kost het en kan ik het nu gebruiken?', a:'€19 per maand, exclusief btw, met 10% korting bij jaarbetaling. Het advertentiebudget zelf betaal je rechtstreeks aan Google of Meta. EmmaPromoot is nog in ontwikkeling. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
+      { q:'Wat kost het en kan ik het nu gebruiken?', a:'€19 per maand, exclusief btw. Het advertentiebudget zelf betaal je rechtstreeks aan Google of Meta. EmmaPromoot is nog in ontwikkeling. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
     ],
   },
 };
@@ -593,7 +600,7 @@ export const VIGNETTES: Record<string, string> = {
   boekt_schil:`
     <div class="vig__row vig__row--head"><span class="vig__dot"></span> Gekoppeld</div>
     <div class="vig__li"><span class="vig__tick">✓</span><span>eBoekhouden.nl</span><b class="vig__pill">verbonden</b></div>
-    <div class="vig__li vig__li--soft"><span class="vig__scan"></span><span>SnelStart</span><b class="vig__pill vig__pill--w">binnenkort</b></div>
+    <div class="vig__li"><span class="vig__tick">✓</span><span>Moneybird</span><b class="vig__pill">kan ook</b></div>
     <div class="vig__insight"><span class="vig__spark">◆</span> Jij werkt in Emma. Je cijfers blijven <b>op hun plek</b></div>`,
   waakt_doel:`
     <div class="vig__row vig__row--head"><span class="vig__dot"></span> Omzet vs. doel</div>
@@ -630,7 +637,7 @@ export const VIGNETTES: Record<string, string> = {
     <div class="vig__row vig__row--head"><span class="vig__dot"></span> Pipeline</div>
     <div class="vig__li"><span class="vig__tick">✓</span><span>Kandidaat · in de buurt</span><b class="vig__pill">match</b></div>
     <div class="vig__li"><span class="vig__tick">✓</span><span>Lead · binnen 25 km</span><b class="vig__pill">gesprek</b></div>
-    <div class="vig__li vig__li--soft"><span class="vig__scan"></span><span>Nieuw profiel gevonden</span><b class="vig__pill vig__pill--w">scoren…</b></div>`,
+    <div class="vig__li vig__li--soft"><span class="vig__scan"></span><span>Nieuw profiel gevonden</span><b class="vig__pill vig__pill--w">nieuw</b></div>`,
   vindt_score:`
     <div class="vig__row vig__row--head"><span class="vig__dot"></span> Match-score</div>
     <div class="vig__scale"><span class="vig__band"></span><span class="vig__me" style="left:74%">deze</span><span class="vig__avg" style="left:50%"></span></div>
@@ -639,18 +646,18 @@ export const VIGNETTES: Record<string, string> = {
   /* vindt_klant is verwijderd samen met het sales-blok op /modules/vindt: het
      was de enige plek die deze vignette gebruikte. */
   coacht_scorecard:`
-    <div class="vig__row vig__row--head"><span class="vig__dot"></span> Scorecard · Eva</div>
-    <div class="vig__pay"><span>Klanttevredenheid</span><i style="width:82%"></i></div>
-    <div class="vig__pay"><span>Productverkoop</span><i style="width:54%"></i></div>
-    <div class="vig__pay"><span>Stiptheid</span><i style="width:90%"></i></div>`,
+    <div class="vig__row vig__row--head"><span class="vig__dot"></span> Scorecard · monteur</div>
+    <div class="vig__pay"><span>Vakkennis</span><i style="width:82%"></i></div>
+    <div class="vig__pay"><span>Veilig werken</span><i style="width:90%"></i></div>
+    <div class="vig__pay"><span>Samenwerken</span><i style="width:64%"></i></div>`,
   coacht_checkin:`
-    <div class="vig__row vig__row--head"><span class="vig__dot"></span> Check-ins</div>
-    <div class="vig__li"><span class="vig__tick">✓</span><span>Gesprek vorige maand</span><b class="vig__pill">vastgelegd</b></div>
-    <div class="vig__li vig__li--soft"><span class="vig__scan"></span><span>Volgende check-in</span><b class="vig__pill vig__pill--w">herinnering</b></div>`,
+    <div class="vig__row vig__row--head"><span class="vig__dot"></span> Gesprekken</div>
+    <div class="vig__li"><span class="vig__tick">✓</span><span>Vorig gesprek</span><b class="vig__pill">1 open afspraak</b></div>
+    <div class="vig__li vig__li--soft"><span class="vig__scan"></span><span>Volgend gesprek</span><b class="vig__pill vig__pill--w">aan de beurt</b></div>`,
   coacht_vraag:`
     <div class="vig__row vig__row--head"><span class="vig__dot"></span> Voorbereiding</div>
-    <div class="vig__insight"><span class="vig__spark">◆</span> Suggestie: <b>vraag naar productverkoop</b>, die liep terug</div>
-    <div class="vig__li" style="margin-top:8px"><span class="vig__tick">✓</span><span>Op basis van je eigen cijfers</span></div>`,
+    <div class="vig__insight"><span class="vig__spark">◆</span> Onderwerp: <b>de omzet van deze maand</b>, op de laatste cijfers</div>
+    <div class="vig__li" style="margin-top:8px"><span class="vig__tick">✓</span><span>Een voorstel, jij besluit</span></div>`,
   ziet_concurrent:`
     <div class="vig__row vig__row--head"><span class="vig__dot"></span> In de buurt</div>
     <div class="vig__li"><span class="vig__tick">✓</span><span>Concurrenten in kaart</span><b class="vig__pill">2 km</b></div>

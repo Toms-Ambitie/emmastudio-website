@@ -7,13 +7,13 @@ import StatusBadge from '@/components/StatusBadge';
 const SITE = 'https://www.emmastudio.nl';
 
 export const metadata: Metadata = {
-  title: 'Modules · Emma',
+  title: 'Modules · EmmaStudio',
   description: MODULES_SECTION.intro,
   alternates: { canonical: `${SITE}/modules` },
   openGraph: {
     type: 'website',
     url: `${SITE}/modules`,
-    title: 'Modules · Emma',
+    title: 'Modules · EmmaStudio',
     description: MODULES_SECTION.intro,
     images: [{ url: '/og-card.png', width: 1200, height: 630 }],
   },
@@ -80,7 +80,7 @@ export default function Modules() {
             })}
           </div>
           <p className="mt-8 text-sm text-emma-subtext">
-            Elke module is los te gebruiken. Voor salons is er ook een pakket; de andere pakketten volgen. <Link href="/pakketten" className="font-semibold text-emma-coral hover:underline">Bekijk de pakketten</Link>.
+            Elke module is los te gebruiken. Voor salons, horeca en installateurs is er ook een pakket. <Link href="/pakketten" className="font-semibold text-emma-coral hover:underline">Bekijk de pakketten</Link>.
           </p>
         </div>
       </section>

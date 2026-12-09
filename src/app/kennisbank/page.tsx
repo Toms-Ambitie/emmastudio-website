@@ -10,13 +10,13 @@ import { metBeeld } from '@/data/coverbeeld';
 export const revalidate = 21600;
 
 export const metadata: Metadata = {
-  title: 'Kennisbank · Emma',
+  title: 'Kennisbank · EmmaStudio',
   description: 'Eerlijke artikelen over ondernemen. Geen verzonnen cijfers, geen marketingpraatjes.',
   alternates: { canonical: 'https://www.emmastudio.nl/kennisbank' },
   openGraph: {
     type: 'website',
     url: 'https://www.emmastudio.nl/kennisbank',
-    title: 'Kennisbank · Emma',
+    title: 'Kennisbank · EmmaStudio',
     description: 'Eerlijke artikelen over ondernemen. Geen verzonnen cijfers, geen marketingpraatjes.',
   },
 };

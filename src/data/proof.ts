@@ -35,7 +35,7 @@ export const ILZE_QUOTE = {
     // de STATS-strip, die hetzelfde feit uit maandenPraktijk() halen.
     { value: `${maandenPraktijk()}+ mnd`, label: 'dagelijks in productie' },
     { value: '1 salon', label: 'waar de logica is bewezen' },
-    { value: '5 modules', label: 'nu beschikbaar op het platform' },
+    { value: '6 modules', label: 'nu beschikbaar in EmmaStudio' },
   ],
 };
 
@@ -54,7 +54,6 @@ export const STATS: StatItem[] = [
   { value: MAANDEN_PRAKTIJK, suffix: '+', label: 'Maanden dagelijks in gebruik bij Blondes Incognito' },
   { value: 1200, suffix: '+', label: 'Reviews geanalyseerd in de voorloper-tool' },
   { value: 6, label: 'Concurrenten gemonitord', display: '6' },
-  { value: 8, label: 'Uur per week bespaard', display: '6-8' },
 ];
 
 /** Hero-badge. Was (in de export): "Bewezen in productie sinds eind 2024".

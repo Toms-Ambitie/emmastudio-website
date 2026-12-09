@@ -222,20 +222,20 @@ Emma heeft 8 modules — elke module is een Nederlands werkwoord. CamelCase: `Em
 - Standaard-modules à **€9/mnd** — functioneel werk dat Emma overneemt
 - Premium-modules à **€19/mnd** — werk dat anders door medewerker of bureau gedaan wordt
 - Som van alle 8 losse: €102/mnd
-- Prijzen exclusief BTW · 14 dagen gratis proefperiode · maandelijks opzegbaar · 10% korting bij jaarbetaling
+- Prijzen exclusief BTW · 14 dagen gratis proefperiode · maandelijks opzegbaar · betalen gaat per maand (jaarbetaling bestaat op prod niet; niet beloven)
 
 **Geen module:** AI-chat (platform-feature, altijd beschikbaar) · Medewerker-view (rol/view)
 
 ---
 
-## 9b. Lanceerstatus (9 oktober 2026) — leidend voor alle site-teksten
+## 9b. Lanceerstatus (bijgewerkt 9 december 2026) — leidend voor alle site-teksten
 
 > **Bron van waarheid voor functies en status:** `emmastudio-app/docs/FUNCTIES.md`,
 > aangevuld met `.rATLAS-verslag.md` (Atlas-nameting 9 oktober) en `docs/branchestand.md`
 > in die repo. Die documenten zijn gemeten tegen de code, Supabase prod/dev en de
 > `plans`-tabel. Spreekt dit bestand ze tegen, dan winnen zij en wordt dit bijgewerkt.
 
-**`LAUNCHED = true`** sinds eind augustus: de signup staat open en de CTA's zeggen "Start 14 dagen gratis" richting **app.emmastudio.nl/signup**. `LAUNCHED` zegt alleen of de signup open staat, niet of een module technisch draait (dat regelt `MODULE_STATUS`) en niet of een module of pakket op dit moment koopbaar is (dat is `plans.purchasable` in Supabase). Draaien, koopbaar zijn en publiek gelanceerd zijn zijn drie onafhankelijke assen. Gemeten op prod, 9 oktober 2026: `purchasable = true` voor boekt, waakt, ziet, vindt, loont én het pakket **Emma voor Salons**; `false` voor coacht, schrijft, promoot en de overige pakketten.
+**`LAUNCHED = true`** sinds eind augustus: de signup staat open en de CTA's zeggen "Start 14 dagen gratis" richting **app.emmastudio.nl/signup**. `LAUNCHED` zegt alleen of de signup open staat, niet of een module technisch draait (dat regelt `MODULE_STATUS`) en niet of een module of pakket op dit moment koopbaar is (dat is `plans.purchasable` in Supabase). Draaien, koopbaar zijn en publiek gelanceerd zijn zijn drie onafhankelijke assen. Gemeten op prod, 9 december 2026: `purchasable = true` voor boekt, waakt, ziet, vindt, loont, **coacht** en de pakketten **Emma voor Salons, Emma voor Horeca en Emma voor Installateurs**; `false` voor schrijft, promoot en Emma Compleet. Betalen gaat alleen per maand.
 
 **Proefperiode (sinds september):** bij het starten vul je je betaalgegevens in (incasso of kaart); de eerste 14 dagen wordt er niets afgeschreven, opzeggen vóór dag 15 kost niets, en daarna loopt het abonnement door. Schrijf nergens meer "zonder creditcard".
 
@@ -245,18 +245,20 @@ Emma heeft 8 modules — elke module is een Nederlands werkwoord. CamelCase: `Em
 
 **AI-adviezen gaan langs een mens.** Elk advies van EmmaWaakt (en de positie-update en prijsduiding van EmmaZiet) wordt sinds eind september eerst door een platformbeheerder nagekeken voordat de klant het ziet. Dat mag op de site als kwaliteitsbelofte ("door een mens nagekeken"), nooit als beperking verzwegen of als realtime-advies gebracht.
 
-**De prijsvergelijking per dienst van EmmaZiet werkt vandaag voor kapsalons.** In andere branches zegt het scherm dat zelf eerlijk. Op de site staat die grens expliciet; beloof hem niet branchebreed.
+**De prijsvergelijking per dienst van EmmaZiet werkt waar concurrenten hun prijzen online zetten** (op prod ook bij horeca gezien, december 2026). Staat er geen prijslijst, dan zegt het scherm dat. Prijzen worden maandelijks opnieuw opgehaald. Bij een nieuwe concurrent gaat er een mail uit (standaard aan, uit te zetten). Google geeft per zaak maximaal vijf reviews mee: thema's zijn een indruk, geen onderzoek.
 
 **De app-navigatie groepeert op taken, niet op modulenamen** (nieuwe UX, augustus 2026): gebieden Werk, Cijfers, Financiën, Relaties, Markt, Werving en Personeel. Modulenamen leven op het abonnementsscherm en in de modulesignatuur boven de schermtitel. Verwijs in hulpteksten naar taken ("onder Personeel bij Loonrun"), niet naar moduleschermen die niet meer zo heten.
 
 **Naamgeving:** EmmaBoekt is een communicatietitel, geen productnaam. Het product is EmmaStudio met een boekhoudmodule. De losse Emma-domeinen in TransIP zijn communicatie-URL's, geen zelfstandige sites: elk moduledomein (emmaboekt.nl, emmawaakt.nl, emmaloont.nl, emmavindt.nl, emmavind.nl, emmacoacht.nl, emmaziet.nl, emmaschrijft.nl, emmapromoot.nl) verwijst naar zijn modulepagina op www.emmastudio.nl/modules/[id]; de merkdomeinen zonder module (emmastudio.eu, emmacorp.nl, emmaregelt.nl) naar de homepage. Geregeld in `next.config.ts` via host-redirects. Een redirect werkt pas als het domein óók aan het Vercel-project emmastudio-website hangt — staat het domein elders, dan doet de config niets.
 
-**Positionering EmmaBoekt:** de vriendelijke schil om **e-Boekhouden.nl**. e-Boekhouden.nl blijft de motor van de boekhouding; Emma maakt het dagelijkse werk makkelijker, sneller en leuker (bonnen slim inboeken, facturen en offertes maken, openstaande posten, Vraag Emma). SnelStart-koppeling volgt later. Kernbelofte: **Emma stelt voor, jij bevestigt — niets wordt automatisch geboekt.**
+**Positionering EmmaBoekt:** de vriendelijke schil om **e-Boekhouden.nl of Moneybird** (Moneybird koppelbaar op prod sinds 9 november 2026). Het boekhoudpakket blijft de motor van de boekhouding; Emma maakt het dagelijkse werk makkelijker, sneller en leuker (bonnen slim inboeken, facturen en offertes maken, openstaande posten, Vraag Emma). SnelStart-koppeling volgt later. Kernbelofte: **Emma stelt voor, jij bevestigt — niets wordt automatisch geboekt.**
 
-**Modulestatus** (bron van waarheid: `MODULE_STATUS` in `src/data/modules.ts`, gemeten tegen Supabase prod op 9 oktober 2026):
-- **Live én koopbaar** (`plans.purchasable = true`): EmmaBoekt, EmmaWaakt, EmmaZiet, EmmaVindt, **EmmaLoont**. Vijf van de acht.
-- **Niet gebouwd**: EmmaCoacht, EmmaSchrijft, EmmaPromoot. Geen scherm, geen tabel, geen edge function. Die tonen "Binnenkort", zonder maand: een gemiste datum doet meer schade dan geen datum.
-- **Pakketten**: Emma voor Salons staat op `purchasable = true` en is te koop; de overige pakketten op `false`. De rest volgt zodra alle acht modules live zijn.
+**Modulestatus** (bron van waarheid: `MODULE_STATUS` in `src/data/modules.ts`, gemeten tegen Supabase prod op 9 december 2026):
+- **Live én koopbaar** (`plans.purchasable = true`): EmmaBoekt, EmmaWaakt, EmmaZiet, EmmaVindt, EmmaLoont, **EmmaCoacht**. Zes van de acht.
+- **Niet gebouwd**: EmmaSchrijft, EmmaPromoot. Geen scherm, geen tabel, geen edge function. Die tonen "Binnenkort", zonder maand: een gemiste datum doet meer schade dan geen datum.
+- **Pakketten**: Salons, Horeca en Installateurs staan op `purchasable = true` en zijn te koop; Emma Compleet op `false` en krijgt pas een prijs als alle acht modules live zijn.
+- **EmmaVindt kent geen score meer** (sinds 9 oktober 2026). Kandidaten staan op een bord: nieuw, contact, in gesprek, match, afgewezen, plus slapend na drie weken zonder contact. Eerste bericht via WhatsApp of e-mail, met vaste afmeldregel.
+- **EmmaCoacht:** gesprekken op een vast ritme met de vorige afspraken erbij, scorecards per functie plus een eigen scorecard, onderwerpen op de laatste cijfers. Emma beoordeelt geen mensen; wat je vastlegt, leest de medewerker mee bij Mijn coaching.
 
 EmmaZiet is **niet langer gedeeltelijk**. Prijsvergelijking, reviews-analyse, sentiment over tijd en de positie-update zijn gebouwd en gedraaid. Het roadmap-blok bij Ziet is vervallen.
 
@@ -299,7 +301,7 @@ Format: `Emma voor [branche]` — geen sub-merken, geen aparte logo's.
 
 **Naamgeving:** `Emma voor [Branche]`, zoals een ondernemer zichzelf noemt — "Emma voor Salons" (dekt kappers, barbershops en schoonheidssalons), niet "Emma voor Haarverzorging" of "Emma voor Kapsalons".
 
-Pakketten zijn marketing-bundels, geen aparte producten. Zelfde software, andere module-configuratie. **Emma voor Salons is koopbaar** (`plans.purchasable = true` op prod, gemeten 9 oktober 2026) en krijgt op de site de "Start 14 dagen gratis"-CTA; de andere drie tonen "Binnenkort". De koopbaarheid staat als `purchasable` in `src/data/packages.ts` en volgt de `plans`-tabel; werk beide samen bij.
+Pakketten zijn marketing-bundels, geen aparte producten. Zelfde software, andere module-configuratie. **Salons, Horeca en Installateurs zijn koopbaar** (`plans.purchasable = true` op prod, gemeten 9 december 2026) en krijgen op de site de "Start 14 dagen gratis"-CTA; Emma Compleet toont "Binnenkort". De koopbaarheid staat als `purchasable` in `src/data/packages.ts` en volgt de `plans`-tabel; werk beide samen bij.
 
 ---
 

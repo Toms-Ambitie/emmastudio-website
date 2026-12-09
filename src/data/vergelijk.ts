@@ -50,7 +50,7 @@ export const MODULE_VERGELIJK: Record<string, ModuleVergelijk> = {
     kop: 'Premium boekhouden, zonder premium prijs',
     emma:
       'Jouw boekhoudpakket als motor plus EmmaBoekt à €9: samen vanaf ongeveer €23 per maand. ' +
-      'Vandaag werkt EmmaBoekt met e-Boekhouden.nl; koppelingen met Moneybird en SnelStart staan op de planning.',
+      'Vandaag werkt EmmaBoekt met e-Boekhouden.nl en Moneybird; een koppeling met SnelStart volgt later.',
     ankers: [
       { naam: 'Exact Online', prijs: '€48 tot €159 p/mnd', toelichting: 'Plus, het middelste pakket, kost €99' },
       { naam: 'Twinfield', prijs: '± €44 tot €114 p/mnd', toelichting: 'meestgekozen versie rond €61' },
@@ -94,7 +94,7 @@ export const MODULE_VERGELIJK: Record<string, ModuleVergelijk> = {
     kop: 'Personeel vinden zonder bureaufee',
     emma:
       'EmmaVindt à €9 per maand: kandidaten in jouw radius uit openbare bronnen zoals het KvK-register, ' +
-      'met een score met de reden erbij en een pipeline tot en met de match.',
+      'op één bord van nieuw tot match, met het eerste bericht via WhatsApp of e-mail.',
     ankers: [
       { naam: 'Indeed', prijs: '€120 p/mnd plus klikbudget', toelichting: 'standaard werkgeversabonnement' },
       { naam: 'Werving- en selectiebureau', prijs: '20 tot 35% van een jaarsalaris', toelichting: 'per aanname, al gauw duizenden euro\'s' },
@@ -117,7 +117,7 @@ export const MODULE_VERGELIJK: Record<string, ModuleVergelijk> = {
       'Niet weten. Zelf rondbellen, tabbladen bijhouden, of een eenmalige concurrentiescan van honderden euro\'s die meteen begint te verouderen.',
     grens:
       'Eerlijk: die grote tools doen ook SEO en advertenties, en dat doet Ziet niet. ' +
-      'En de prijsvergelijking per dienst werkt vandaag voor kapsalons; in andere branches zegt het scherm dat eerlijk. ' +
+      'En de prijsvergelijking per dienst werkt alleen waar concurrenten hun prijzen online zetten; doen ze dat niet, dan zegt het scherm dat eerlijk. ' +
       'Ziet doet wat een lokale ondernemer echt wil weten: wie er om je heen zit, wat ze vragen en wat hun klanten vinden.',
   },
 };

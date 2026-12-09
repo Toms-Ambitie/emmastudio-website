@@ -6,13 +6,13 @@ import { BEDRIJF } from '@/data/bedrijf';
 const SITE = 'https://www.emmastudio.nl';
 
 export const metadata: Metadata = {
-  title: 'Contact · Emma',
+  title: 'Contact · EmmaStudio',
   description: 'Neem contact op met het team achter Emma. We horen graag van je.',
   alternates: { canonical: `${SITE}/contact` },
   openGraph: {
     type: 'website',
     url: `${SITE}/contact`,
-    title: 'Contact · Emma',
+    title: 'Contact · EmmaStudio',
     description: 'Neem contact op met het team achter Emma. We horen graag van je.',
     images: [{ url: '/og-card.png', width: 1200, height: 630 }],
   },

@@ -105,7 +105,7 @@ export default function Nav() {
               <div className="absolute left-0 top-full pt-2">
                 <div className="w-[640px] rounded-2xl border border-emma-line bg-emma-paper p-5 shadow-emma-pop">
                   <div className="mb-3 flex items-center justify-between">
-                    <span className="em-label text-emma-subtext">Acht modules, een platform</span>
+                    <span className="em-label text-emma-subtext">Zes modules nu, twee volgen</span>
                     <Link
                       href="/modules"
                       onClick={() => setOpenMenu(null)}

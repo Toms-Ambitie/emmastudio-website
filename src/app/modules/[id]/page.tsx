@@ -200,7 +200,7 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
                 </span>
                 <span className="text-sm font-semibold text-emma-ink">Emma{mod.name}</span>
                 <span className="ml-auto rounded-emma-pill bg-emma-creme px-2.5 py-1 text-xs font-medium text-emma-subtext">
-                  {shot ? 'uit de app' : 'impressie'}
+                  {shot ? 'uit EmmaStudio' : 'impressie'}
                 </span>
               </div>
               {/* De verhouding hieronder volgt de aangeleverde screenshots (1568x707).
@@ -209,7 +209,7 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
                 <div className="relative aspect-[1568/707] w-full overflow-hidden rounded-emma-squircle border border-emma-line bg-emma-creme">
                   <Image
                     src={shot}
-                    alt={`Het scherm van Emma${mod.name} in de app`}
+                    alt={`Het scherm van Emma${mod.name} in EmmaStudio, met voorbeeldgegevens van een demobedrijf`}
                     fill
                     sizes="(max-width: 1024px) 92vw, 46vw"
                     priority

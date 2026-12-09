@@ -25,8 +25,8 @@ import { MODULE_ORDER, MODULE_PRICE } from './modules';
  *  "Emma voor Haarverzorging" of "Emma voor Kapsalons".
  *
  *  KOOPBAARHEID. `purchasable` volgt `plans.purchasable` op Supabase prod,
- *  gemeten 2 september 2026: Emma voor Salons staat daar op true (en active),
- *  de andere drie op false. Verandert dat, werk het dan HIER bij; de kaarten
+ *  gemeten 9 december 2026: Salons, Horeca en Installateurs staan daar op
+ *  true, Emma Compleet op false. Verandert dat, werk het dan HIER bij; de kaarten
  *  en de chatbot lezen dit veld. */
 export type Package = {
   name: string;
@@ -75,16 +75,16 @@ export const PACKAGES: Package[] = [
     price: 41.4,
     desc: 'Voor de zaak met een team in de keuken en de bediening.',
     modules: ['boekt', 'waakt', 'loont', 'ziet'],
-    status: 'Binnenkort',
-    purchasable: false,
+    status: 'Nu te koop',
+    purchasable: true,
   },
   {
     name: 'Emma voor Installateurs',
     price: 49.5,
     desc: 'Voor het installatiebedrijf: zonnepanelen, warmtepompen en thuisbatterijen.',
     modules: ['boekt', 'waakt', 'loont', 'vindt', 'ziet'],
-    status: 'Binnenkort',
-    purchasable: false,
+    status: 'Nu te koop',
+    purchasable: true,
   },
   {
     name: 'Emma Compleet',

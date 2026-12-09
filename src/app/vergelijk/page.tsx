@@ -18,7 +18,7 @@ const VERGELIJK_MODULES = MODULE_ORDER.filter(
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-const META_TITLE = 'Emma vergelijken · Wat zou je anders kopen, per module';
+const META_TITLE = 'EmmaStudio vergelijken · Wat zou je anders kopen, per module';
 const META_DESC = 'Per module: waar Emma echt mee concurreert, wat dat kost, en wat die ander wél kan. Eerlijk vergeleken, met peildatum. Vanaf €9 per module per maand.';
 
 export const metadata: Metadata = {
@@ -212,7 +212,7 @@ export default function Vergelijk() {
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 rounded-emma-card border border-emma-line bg-emma-paper p-8 text-center shadow-emma-card md:flex-row md:justify-between md:p-10 md:text-left">
           <div>
             <h2 className="font-display text-2xl font-bold tracking-tight text-emma-ink">Begin met één module.</h2>
-            <p className="mt-2 text-base leading-relaxed text-emma-ink-2">Los verkrijgbaar vanaf €9 per maand. Heb je een salon, dan is er ook Emma voor Salons voor €49,50 per maand. De andere pakketten volgen.</p>
+            <p className="mt-2 text-base leading-relaxed text-emma-ink-2">Los verkrijgbaar vanaf €9 per maand. Voor salons, horeca en installateurs zijn er ook pakketten, met 10% korting op de losse prijs.</p>
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
             <Link href="/modules" className="group inline-flex items-center justify-center gap-2 rounded-emma-btn bg-emma-coral-strong px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-emma-coral-deep active:translate-y-px">

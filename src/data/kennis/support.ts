@@ -37,7 +37,7 @@ je aanzet, niet voor een pakket waar de helft ongebruikt in blijft zitten.
 
 **"Zit ik ergens aan vast?"**
 Nee. Maandelijks opzegbaar, en je data blijft van jou. Bij EmmaBoekt staat je
-volledige boekhouding gewoon in e-Boekhouden.nl: stop je met Emma, dan verlies
+volledige boekhouding gewoon in e-Boekhouden.nl of Moneybird: stop je met Emma, dan verlies
 je niets, want de boekhouding stond daar toch al.
 
 **"Waarom is er geen gratis versie?"**
@@ -48,15 +48,15 @@ krijgt liever 14 dagen de échte module.
 **"Wat gebeurt er na de proefperiode?"**
 Bij het starten vul je je betaalgegevens in, met automatische incasso of een
 kaart. De eerste 14 dagen wordt er niets afgeschreven. Zeg je voor dag 15 op,
-dan betaal je niets; opzeggen regel je zelf in de app onder Abonnement. Zeg je
+dan betaal je niets; opzeggen regel je zelf in EmmaStudio onder Abonnement. Zeg je
 niet op, dan loopt het abonnement door en betaal je vanaf dag 15 per maand.
 
 **"Kan ik later een module bijnemen?"**
-Ja, dat regel je zelf in de app onder Abonnement. Ook een nieuwe module begint
+Ja, dat regel je zelf in EmmaStudio onder Abonnement. Ook een nieuwe module begint
 met 14 dagen gratis.
 
 **"Ik wil opzeggen."**
-Dat regel je zelf in de app onder Abonnement; het loopt af aan het eind van je
+Dat regel je zelf in EmmaStudio onder Abonnement; het loopt af aan het eind van je
 maand. Geen weerstand, geen kortingsaanbod. Vraag wel vriendelijk of hij wil
 vertellen wat er niet werkte -- niet om hem om te praten, maar om het beter te
 maken -- en zet dat antwoord door naar Tom.
@@ -68,10 +68,14 @@ Nee, juist niet. e-Boekhouden.nl blijft de motor van je boekhouding en alles
 blijft daar netjes staan. Emma is de schil eromheen die het dagelijkse werk
 sneller maakt. Je logt alleen bijna nooit meer rechtstreeks in.
 
-**"Ik gebruik SnelStart / Moneybird / Exact."**
-Dan kan EmmaBoekt op dit moment nog niets voor je doen; we werken alleen met
-e-Boekhouden.nl. De koppeling is zo gebouwd dat een tweede pakket erbij kan, en
-SnelStart en Moneybird staan op de lijst, maar er is geen datum. Exact is bewust
+**"Ik gebruik Moneybird."**
+Dan kun je EmmaBoekt gebruiken. Je koppelt Moneybird door in Moneybird zelf
+toestemming te geven; je boekhouding blijft daar staan.
+
+**"Ik gebruik SnelStart / Exact."**
+Dan kan EmmaBoekt op dit moment nog niets voor je doen; we werken met
+e-Boekhouden.nl en Moneybird. SnelStart staat op de lijst, maar er is geen
+datum. Exact is bewust
 geen doel: wie Exact gebruikt heeft meestal een eigen boekhouder, en dan voegt
 Emma weinig toe.
 
@@ -213,15 +217,24 @@ zien geen bedrijfscijfers en niets van collega's.
 
 **"Krijgt mijn medewerker zijn loonstrook per e-mail?"**
 Alleen met zijn toestemming; dat schrijft de wet voor. Zonder toestemming opent
-hij hem zelf in de app.
+hij hem zelf in EmmaStudio.
 
 **"Kan ik contracten in Emma laten ondertekenen?"**
-Ja. Werkgever en medewerker ondertekenen het contract allebei in de app, en
+Ja. Werkgever en medewerker ondertekenen het contract allebei in EmmaStudio, en
 Emma legt vast wie er wanneer heeft getekend. Op het contract staat dan
 "ondertekend in Emma". Het is geen gekwalificeerde elektronische handtekening
 met een certificaat; wie die specifiek nodig heeft, regelt dat buiten Emma om.
 
-## EmmaCoacht, EmmaSchrijft en EmmaPromoot
+## EmmaCoacht
+
+**"Wat doet EmmaCoacht?"**
+Gesprekken met je team op een vast ritme, met de vorige afspraken erbij. Je
+richt scorecards in per functie, met de vaste punten waarop je in elk gesprek
+kijkt, en een voor jezelf. Emma stelt onderwerpen voor op de laatste cijfers;
+ze beoordeelt geen mensen, en wat eruit volgt besluit de ondernemer. Wat je
+over iemand vastlegt, kan die persoon zelf lezen bij Mijn coaching.
+
+## EmmaSchrijft en EmmaPromoot
 
 **"Wanneer komen die?"**
 Daar is geen datum voor, en die geven we ook liever niet. Een datum die we

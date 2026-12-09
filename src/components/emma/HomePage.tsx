@@ -586,7 +586,7 @@ function ModulePrices() {
                 Bekijk {emmaName(id)}
                 <IconArrow size={16} className="transition-transform group-hover:translate-x-1" />
               </Link>
-              <p className="mt-2 text-center text-xs text-emma-subtext">Maandelijks opzegbaar, 10% korting bij jaarbetaling</p>
+              <p className="mt-2 text-center text-xs text-emma-subtext">Maandelijks opzegbaar, 14 dagen gratis proberen</p>
             </div>
 
             <div className="flex items-center justify-between border-t border-emma-line px-6 py-4">
@@ -711,7 +711,7 @@ function PackagesSection() {
         <h3 className="font-display text-2xl font-bold text-emma-ink">{PACKAGES_SECTION.waitlist.heading}</h3>
         <p className="mt-2 text-sm leading-relaxed text-emma-ink-2">{PACKAGES_SECTION.waitlist.sub}</p>
         <div className="mt-6">
-          <WaitlistForm submitLabel={PACKAGES_SECTION.waitlist.button} note="Geen spam. Je hoort het als de andere pakketten er zijn." />
+          <WaitlistForm submitLabel={PACKAGES_SECTION.waitlist.button} note="Geen spam. Je hoort het als Emma Compleet er is." />
         </div>
       </div>
     </Section>

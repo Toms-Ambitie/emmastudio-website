@@ -149,7 +149,7 @@ function prijsBlok(): string {
     '',
     '- 14 dagen gratis proberen.',
     '- Maandelijks opzegbaar.',
-    '- 10% korting bij jaarbetaling.',
+    '- Betalen gaat per maand.',
     '- Bij het starten vul je je betaalgegevens in, met automatische incasso of',
     '  een kaart. De eerste 14 dagen wordt er niets afgeschreven. Wie voor dag 15',
     '  opzegt, betaalt niets; wie niet opzegt, betaalt vanaf dag 15 per maand.',
@@ -223,8 +223,8 @@ function vergelijkBlok(): string {
     '',
     'Belangrijk bij EmmaBoekt: e-Boekhouden.nl, Moneybird en SnelStart zijn geen',
     'concurrenten maar boekhoudmotoren waar Emma bovenop werkt. Vandaag werkt de',
-    'koppeling met e-Boekhouden.nl; Moneybird en SnelStart staan op de planning,',
-    'zonder datum.',
+    'koppeling met e-Boekhouden.nl en Moneybird; SnelStart volgt later, zonder',
+    'datum.',
     '',
   ];
   for (const [id, v] of Object.entries(MODULE_VERGELIJK)) {
@@ -269,7 +269,7 @@ function beginnenBlok(): string {
         'achterlaten via het wachtlijstformulier op de homepage.',
     `Inloggen doen bestaande klanten op ${APP_URL}.`,
     '',
-    'Voor EmmaBoekt is een account bij e-Boekhouden.nl nodig; die koppel je',
+    'Voor EmmaBoekt is een account bij e-Boekhouden.nl of Moneybird nodig; die koppel je',
     'eenmalig. De andere modules werken zonder boekhoudkoppeling.',
     '',
   ].join('\n');
