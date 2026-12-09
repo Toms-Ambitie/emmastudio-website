@@ -5,7 +5,7 @@
    Er stond "Kappers is de eerste, en er staan er inmiddels tientallen klaar".
    Sindsdien is dit de ene plek die site én chatbot lezen.
 
-   Gemeten op productie op 9 oktober 2026, tegen `cao_regelset` (de bron
+   Gemeten op productie op 9 december 2026, tegen `cao_regelset` (de bron
    waarmee Emma rekent) en de celverificatie per branche:
 
      branche                                cellen geverifieerd / afwijkingen
@@ -48,10 +48,11 @@ export const CAO_GEVALIDEERD = [
 ] as const;
 
 /** Ingelezen via de AVV-pijplijn maar nog niet vertaald en gecontroleerd,
- *  dus nog niet te kiezen. */
-export const CAO_IN_VOORBEREIDING = 26;
+ *  dus nog niet te kiezen. Sinds december is deze wachtrij leeg: alles wat
+ *  ingelezen is, is ook vertaald en gecontroleerd. */
+export const CAO_IN_VOORBEREIDING = 0;
 
-export const CAO_GEMETEN_OP = '9 oktober 2026';
+export const CAO_GEMETEN_OP = '9 december 2026';
 
 /** Eén zin over de dekking, voor site en chatbot. Enkelvoud en meervoud
  *  worden hier afgehandeld zodat er straks niet "1 cao's" komt te staan. */

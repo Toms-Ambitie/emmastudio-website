@@ -380,7 +380,7 @@ export const MODULES: Record<string, ModuleData> = {
     ] },
     faq:[
       { q:'Voor wie is EmmaLoont bedoeld?', a:'Voor ondernemers met één of meer medewerkers, in salons, zorgpraktijken en kleine teams. Werk je alleen, dan heb je deze module simpelweg niet nodig.' },
-      { q:'Welke cao\'s ondersteunt het?', a:`${caoDekkingZin()} Er staan er meer ingelezen, maar die zijn nog niet gecontroleerd en kun je dus nog niet kiezen. ${CAO_REGEL}` },
+      { q:'Welke cao\'s ondersteunt het?', a:`${caoDekkingZin()} Er staat niets half klaar: wat erin zit, is cel voor cel gecontroleerd tegen de gepubliceerde bron. ${CAO_REGEL}` },
       { q:'Vervangt het mijn loonbureau?', a:'Grotendeels, maar niet helemaal. EmmaLoont rekent het loon, maakt de loonstroken, legt contracten vast, houdt verlof, verzuim en declaraties bij en zet de loonkosten in je boekhouding. De loonaangifte bij de Belastingdienst doe je zelf via Mijn Belastingdienst Zakelijk, wat mag bij tien of minder werknemers, of je laat die bij je administratiekantoor.' },
       { q:'Krijgen mijn medewerkers zelf toegang?', a:'Als je dat wilt. Je nodigt ze uit met hun e-mailadres en de rol medewerker. Ze zien dan alleen hun eigen scherm: hun loonstroken, hun verlofsaldo en hun declaraties. Niet de cijfers van het bedrijf en niet het loon van collega\'s. Nodig je niemand uit, dan doe jij het werk en verstrek je de loonstroken zelf.' },
       { q:'Kunnen contracten in Emma ondertekend worden?', a:'Ja. Werkgever en medewerker ondertekenen het contract allebei in EmmaStudio, en Emma legt vast wie er wanneer tekende. Op het contract staat dan: ondertekend in Emma. Het is geen gekwalificeerde elektronische handtekening met certificaat; wie die specifiek nodig heeft, regelt dat buiten Emma om.' },

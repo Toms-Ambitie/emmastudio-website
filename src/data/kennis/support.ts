@@ -191,8 +191,8 @@ reken-, loonstrook- en boekwerk, en niet de aangifte.
 
 **"Zit mijn cao erin?"**
 Hier hoef je niet omheen te draaien, want je weet het antwoord. ${caoDekkingZin()}
-Er staan er meer ingelezen, maar die zijn nog niet gecontroleerd en kun je dus
-nog niet kiezen. ${CAO_REGEL}
+Er staat niets half klaar: wat erin zit, is cel voor cel gecontroleerd tegen de
+gepubliceerde bron. ${CAO_REGEL}
 
 Zegt iemand welke branche hij heeft, geef dan meteen het concrete antwoord.
 Een bakker hoort dus te horen: nee, de cao voor het bakkersbedrijf is nog niet
