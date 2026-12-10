@@ -28,6 +28,14 @@
  * frame-src: toekomst.emmastudio.nl laadt na toestemming een iframe (de
  *   service-worker-helper van de servercontainer); gemeten in de preview.
  *
+ * Advertentieplatforms (10 dec 2026, voor de start van de campagnes): Google Ads,
+ *   Meta, Microsoft Advertising (UET), TikTok en LinkedIn laden hun script via GTM,
+ *   pas na toestemming voor advertenties (CookieYes + Consent Mode). Dat script
+ *   mag dankzij 'strict-dynamic'; hun pixels, beacons en iframes niet. Die hosts
+ *   staan in ADVERTENTIE_HOSTS en ADVERTENTIE_FRAMES. analytics.google.com zonder
+ *   subdomein en stats.g.doubleclick.net stonden er niet in: GA4 stuurt daar met
+ *   Google signals naartoe, en die verzoeken werden geblokkeerd (gemeten op prod).
+ *
  * Meldingen gaan naar de bestaande meldfunctie csp-melding van de app.
  * Nieuw domein nodig (bijv. een nieuwe tag in GTM die naar een andere host
  * meldt)? Hier toevoegen; zonder dat blokkeert de browser het verzoek.
@@ -65,6 +73,38 @@ const CONNECT_HOSTS = [
   'https://api.taggrs.io',
 ];
 
+// Pixels en beacons van GA4 (Google signals) en de advertentieplatforms. Alleen
+// actief na toestemming voor advertenties; zie de kop van dit bestand.
+const ADVERTENTIE_HOSTS = [
+  'https://analytics.google.com',
+  'https://stats.g.doubleclick.net',
+  'https://*.doubleclick.net',
+  'https://www.google.com',
+  'https://www.google.nl',
+  'https://www.googleadservices.com',
+  'https://pagead2.googlesyndication.com',
+  'https://www.facebook.com',
+  'https://connect.facebook.net',
+  'https://bat.bing.com',
+  'https://bat.bing.net',
+  'https://analytics.tiktok.com',
+  'https://analytics-ipv6.tiktokw.us',
+  'https://px.ads.linkedin.com',
+  'https://www.linkedin.com',
+];
+
+// Terugval voor browsers zonder 'strict-dynamic' (CSP2): de scripts zelf.
+const ADVERTENTIE_SCRIPTS_TERUGVAL = [
+  'https://connect.facebook.net',
+  'https://bat.bing.com',
+  'https://analytics.tiktok.com',
+  'https://snap.licdn.com',
+  'https://www.googleadservices.com',
+];
+
+// Iframes die Google Ads (remarketing/conversie) en Meta na toestemming plaatsen.
+const ADVERTENTIE_FRAMES = ['https://td.doubleclick.net', 'https://www.facebook.com'];
+
 // Alleen op Vercel-previews (VERCEL_ENV=preview): de Vercel-toolbar (commentaar,
 // deelknop) laadt een iframe en verbindingen van vercel.live. Productie krijgt
 // deze bronnen nooit; daar staat VERCEL_ENV op 'production'.
@@ -87,13 +127,14 @@ export function bouwCsp(nonce: string, isDev = false, isPreview = false): string
       "'self'",
       "'unsafe-inline'",
       ...SCRIPT_HOSTS_TERUGVAL,
+      ...ADVERTENTIE_SCRIPTS_TERUGVAL,
       ...(isDev ? ["'unsafe-eval'"] : []),
     ].join(' '),
     ['style-src', "'self'", "'unsafe-inline'", ...tb('style')].join(' '),
-    ['img-src', "'self'", 'data:', 'blob:', ...IMG_HOSTS, ...tb('img')].join(' '),
+    ['img-src', "'self'", 'data:', 'blob:', ...IMG_HOSTS, ...ADVERTENTIE_HOSTS, ...tb('img')].join(' '),
     ['font-src', "'self'", ...tb('font')].join(' '),
-    ['connect-src', "'self'", ...CONNECT_HOSTS, ...tb('connect')].join(' '),
-    ['frame-src', 'https://www.googletagmanager.com', 'https://toekomst.emmastudio.nl', ...tb('frame')].join(' '),
+    ['connect-src', "'self'", ...CONNECT_HOSTS, ...ADVERTENTIE_HOSTS, ...tb('connect')].join(' '),
+    ['frame-src', 'https://www.googletagmanager.com', 'https://toekomst.emmastudio.nl', ...ADVERTENTIE_FRAMES, ...tb('frame')].join(' '),
     "worker-src 'self' blob:",
     "manifest-src 'self'",
     "object-src 'none'",
