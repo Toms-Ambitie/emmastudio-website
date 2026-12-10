@@ -50,6 +50,7 @@ export const ARTICLE_SEO_TITLE: Record<string, string> = {
   'emmastudio-voor-metaalbewerking': 'Je eerste medewerker in de metaal, stap voor stap · Emma',
   'emmastudio-voor-isolatie': 'Loonadministratie voor het isolatiebedrijf · Emma',
   'emmastudio-voor-goud-en-zilvernijverheid': 'Loonadministratie voor goudsmeden en zilversmeden · Emma',
+  'emmacoacht-is-er': 'Coachingsgesprekken met je team vastleggen en volhouden · Emma',
 };
 
 /** Contextuele interne links van artikel naar modulepagina's: stuurt autoriteit
@@ -140,6 +141,11 @@ export const ARTICLE_RELATED: Record<string, { lead: string; links: { href: stri
     { href: '/modules/loont', anchor: 'EmmaLoont, je personeelsadministratie' },
     { href: '/modules/ziet', anchor: 'EmmaZiet, je markt en concurrenten in beeld' },
     { href: '/vergelijk', anchor: 'wat EmmaLoont kost naast een loonbureau' },
+  ] },
+  'emmacoacht-is-er': { lead: 'Meer hierover:', links: [
+    { href: '/modules/coacht', anchor: 'EmmaCoacht, coaching voor je team' },
+    { href: '/modules/waakt', anchor: 'EmmaWaakt, de cijfers achter de gespreksaanzetten' },
+    { href: '/modules/loont', anchor: 'EmmaLoont, waar je team al in staat' },
   ] },
 };
 
@@ -681,6 +687,32 @@ export const ARTICLES: Article[] = [
       { t: 'pull', v: 'Vakwerk verdient een administratie die zichzelf gedraagt.' },
       { t: 'p', v: 'Eerlijk over de grens: de loonaangifte bij de Belastingdienst doet Emma niet. Bij een atelier met een of twee mensen op de loonlijst mag je die zelf doen via Mijn Belastingdienst Zakelijk, of je laat dat stukje bij je kantoor.' },
       { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €19 per maand, exclusief btw. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
+    ],
+  },
+  {
+    slug: 'emmacoacht-is-er',
+    cat: 'Lancering',
+    accent: '#B05A74',
+    glyph: 'coacht',
+    section: 'blog',
+    title: 'EmmaCoacht is er: je team laten groeien zonder losse aantekeningen',
+    dek: 'De zesde module is live. Scorecards, gesprekken en afspraken per medewerker, met aanzetten uit je eigen cijfers.',
+    date: '14 december 2026',
+    read: '4 min',
+    image: '/kennisbank/emmacoacht-is-er.jpg',
+    author: 'Het team van Emma',
+    body: [
+      { t: 'p', v: 'Bijna elke ondernemer met personeel voert weleens een goed gesprek met een medewerker. Het probleem is wat er daarna gebeurt: de afspraken belanden in een notitieboekje, het volgende gesprek begint weer bij nul, en na een jaar weet niemand meer wat er toen is afgesproken. Daar is EmmaCoacht voor, en die is er nu echt: de zesde module van Emma, af en te koop.' },
+      { t: 'h2', v: 'Hoe het werkt' },
+      { t: 'p', v: 'Je zet per functie een scorecard op; er staan voorbeelden klaar, dus je hoeft niet met een leeg vel te beginnen. Je kiest een gespreksritme, en Emma zet op het coachingscherm klaar wie er aan de beurt is. In het gesprek leg je scores, een verslag en afspraken vast. De open afspraken staan bij het volgende gesprek vanzelf weer klaar, met de uitkomst erbij. Zo wordt elk gesprek een vervolg in plaats van een nieuw begin.' },
+      { t: 'h2', v: 'Aanzetten uit je eigen cijfers' },
+      { t: 'p', v: 'Gebruik je ook EmmaWaakt, dan geeft Emma gespreksaanzetten op de laatste cijfers en de open afspraken, zodat je niet met algemeenheden hoeft te openen. Die aanzetten worden eerst door een mens bij EmmaStudio nagekeken voordat ze bij je verschijnen. Van een getypt verslag maakt Emma desgewenst een lijstje afspraken; jij beslist zelf welke je overneemt.' },
+      { t: 'pull', v: 'Een goed gesprek is geen moment. Het is een lijn door het jaar heen.' },
+      { t: 'h2', v: 'Je medewerker kijkt mee, netjes afgeschermd' },
+      { t: 'p', v: 'Je medewerker ziet via de eigen inlog alleen de eigen scorecards, gesprekken en verslagen, niets van collega\'s. Een uitnodiging of verslag gaat pas per mail nadat jij op Versturen hebt geklikt. En ook aan jezelf is gedacht: je kunt je eigen voortgang als ondernemer bijhouden.' },
+      { t: 'h2', v: 'Eerlijk over wat het is' },
+      { t: 'p', v: 'EmmaCoacht is coaching-administratie met een slimme aanzet, geen HR-adviseur. Wat je bespreekt en afspreekt blijft van jou. De module werkt los van de rest, maar wordt beter met EmmaLoont (je team staat er dan al in) en EmmaWaakt (cijfers als gespreksstof) ernaast.' },
+      { t: 'note', v: '<b>Wat het kost:</b> EmmaCoacht kost €9 per maand, exclusief btw. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
     ],
   },
 ];
