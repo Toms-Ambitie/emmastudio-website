@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BEDRIJF, ADRES_KORT, NUMMERS_KORT } from '@/data/bedrijf';
+import { BEDRIJF, NUMMERS_KORT } from '@/data/bedrijf';
 
 export const metadata: Metadata = {
   title: 'Privacyverklaring · Emma',
@@ -20,16 +20,14 @@ export default function Privacy() {
             </div>
 
             <h1>Privacyverklaring</h1>
-            <p className="legal__meta">Toms Ambitie · Versie 1.4 · Ingangsdatum: 1 december 2026</p>
+            <p className="legal__meta">Toms Ambitie · Versie 1.5 · Ingangsdatum: 10 december 2026</p>
 
             <h2>1. Wie zijn wij?</h2>
             <p>
-              Toms Ambitie is de verwerkingsverantwoordelijke voor de persoonsgegevens die worden verwerkt via emmastudio.nl en het Emma-platform. Emma en EmmaStudio zijn handelsnamen van Toms Ambitie; er zit geen aparte onderneming achter.
+              Toms Ambitie biedt EmmaStudio aan en is de verwerkingsverantwoordelijke voor de persoonsgegevens die worden verwerkt via emmastudio.nl en het Emma-platform.
             </p>
             <p>
-              <b>{BEDRIJF.naam}</b> ({BEDRIJF.rechtsvorm})<br />
-              {BEDRIJF.straat}<br />
-              {BEDRIJF.postcode} {BEDRIJF.plaats}, {BEDRIJF.land}<br />
+              <b>{BEDRIJF.naam}</b> ({BEDRIJF.rechtsvorm}), {BEDRIJF.plaats}<br />
               KvK: {BEDRIJF.kvk}<br />
               Btw-identificatienummer: {BEDRIJF.btw}<br />
               Website: <Link href="/">{BEDRIJF.website}</Link><br />
@@ -129,7 +127,7 @@ export default function Privacy() {
             <p>Heb je vragen over deze privacyverklaring of over de verwerking van jouw persoonsgegevens? Neem dan contact op via <Link href="/contact">emmastudio.nl/contact</Link> of mail naar <a href="mailto:info@emmastudio.nl">info@emmastudio.nl</a>.</p>
 
             <p style={{ marginTop: '48px', paddingTop: '24px', borderTop: '1px solid var(--line)', fontSize: '13px', color: 'var(--ink-soft)' }}>
-              {BEDRIJF.naam} · {ADRES_KORT} · {NUMMERS_KORT} · <Link href="/algemene-voorwaarden">Algemene Voorwaarden</Link> · <Link href="/cookiebeleid">Cookiebeleid</Link>
+              {BEDRIJF.naam} · {NUMMERS_KORT} · <Link href="/algemene-voorwaarden">Algemene Voorwaarden</Link> · <Link href="/cookiebeleid">Cookiebeleid</Link>
             </p>
 
           </div>

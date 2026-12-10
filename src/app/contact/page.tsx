@@ -75,8 +75,9 @@ export default function Contact() {
                   <Link href="/#wachtlijst" className="text-emma-coral hover:underline">Zet je op de wachtlijst →</Link>
                 </div>
               </div>
-              {/* Identiteitsgegevens (art. 3:15d BW). Ook hier, niet alleen in de
-                  footer: /contact is de pagina waar iemand ze komt halen. */}
+              {/* Identiteitsgegevens (art. 3:15d BW). Dit is de enige plek op de
+                  site met het volledige adres; zie de toelichting in
+                  src/data/bedrijf.ts voordat je het ergens anders neerzet. */}
               <div className="flex items-start gap-3.5">
                 <PointIcon>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M4 20V9l8-5 8 5v11" /><path d="M9 20v-6h6v6" /></svg>

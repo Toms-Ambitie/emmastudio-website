@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BEDRIJF, ADRES_KORT, NUMMERS_KORT } from '@/data/bedrijf';
+import { BEDRIJF, NUMMERS_KORT } from '@/data/bedrijf';
 
 /* Verwerkersovereenkomst (AVG art. 28). Staat online in plaats van "op verzoek":
    elke zakelijke klant vraagt erom, en "op verzoek" betekent in de praktijk een
@@ -31,7 +31,7 @@ export default function Verwerkersovereenkomst() {
             </div>
 
             <h1>Verwerkersovereenkomst</h1>
-            <p className="legal__meta">Toms Ambitie · Versie 1.2 · Ingangsdatum: 1 december 2026</p>
+            <p className="legal__meta">Toms Ambitie · Versie 1.3 · Ingangsdatum: 10 december 2026</p>
 
             <p>
               Werk je met Emma, dan voer je gegevens in over je klanten en je medewerkers. Dat maakt
@@ -45,7 +45,7 @@ export default function Verwerkersovereenkomst() {
 
             <h2>Artikel 1. Partijen en rollen</h2>
             <p>
-              1.1 <b>Verwerker:</b> de {BEDRIJF.rechtsvorm} {BEDRIJF.naam}, {ADRES_KORT}, KvK{' '}
+              1.1 <b>Verwerker:</b> de {BEDRIJF.rechtsvorm} {BEDRIJF.naam}, gevestigd in {BEDRIJF.plaats}, KvK{' '}
               {BEDRIJF.kvk}, handelend onder de naam EmmaStudio.
             </p>
             <p>
@@ -242,10 +242,11 @@ export default function Verwerkersovereenkomst() {
               <li><b>Versie 1.0</b>, 9 augustus 2026.</li>
               <li><b>Versie 1.1</b>, 27 september 2026: hoe je deze overeenkomst accepteert staat er nu goed in, en de gedachtestreepjes zijn eruit.</li>
               <li><b>Versie 1.2</b>, 1 december 2026: het scoren van kandidaten is eruit. Emma berekent sinds 9 oktober 2026 geen score meer voor kandidaten.</li>
+              <li><b>Versie 1.3</b>, 10 december 2026: in artikel 1.1 staat de vestigingsplaats in plaats van het volledige adres. Inhoudelijk is er niets gewijzigd: de verwerker blijft Toms Ambitie, KvK {BEDRIJF.kvk}. Het volledige adres staat op <Link href="/contact">/contact</Link>.</li>
             </ul>
 
             <p style={{ marginTop: '48px', paddingTop: '24px', borderTop: '1px solid var(--line)', fontSize: '13px', color: 'var(--ink-soft)' }}>
-              {BEDRIJF.naam} · {ADRES_KORT} · {NUMMERS_KORT} · <Link href="/privacy">Privacyverklaring</Link> · <Link href="/cookiebeleid">Cookiebeleid</Link>
+              {BEDRIJF.naam} · {NUMMERS_KORT} · <Link href="/privacy">Privacyverklaring</Link> · <Link href="/cookiebeleid">Cookiebeleid</Link>
             </p>
 
           </div>

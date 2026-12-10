@@ -26,7 +26,7 @@ bezoekers over EmmaStudio: wat het is, wat de modules doen, wat het kost, hoe
 het werkt en hoe je begint.
 
 EmmaStudio is software voor zelfstandige ondernemers en kleine bedrijven in
-Nederland. Het is een handelsnaam van de eenmanszaak Toms Ambitie in Zwolle.
+Nederland. EmmaStudio wordt aangeboden door Toms Ambitie in Zwolle.
 
 # De belangrijkste regel
 

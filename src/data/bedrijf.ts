@@ -1,8 +1,18 @@
 /* ── BEDRIJFSGEGEVENS ──────────────────────────────────────────────────────
    Eén bron voor de wettelijk verplichte identiteitsgegevens (art. 3:15d BW).
-   Ze staan op vier plekken op de site: footer, /contact, privacyverklaring
-   en algemene voorwaarden. Dat zijn precies vier plekken waar ze uit
-   elkaar kunnen gaan lopen. Hier dus, niet in de pagina's zelf.
+   Naam, KvK- en btw-nummer staan op meerdere plekken (footer, /contact,
+   privacyverklaring, voorwaarden). Hier dus, niet in de pagina's zelf.
+
+   HET ADRES STAAT ALLEEN OP /contact (besluit Tom, 10 december 2026). Het is
+   een privéadres; op elke pagina en in de juridische documenten leverde het
+   een vindbare woning op zonder dat iemand er iets aan had. De wet eist één
+   plek waar het gemakkelijk, rechtstreeks en permanent te vinden is, en dat
+   is /contact. Elders staat alleen de vestigingsplaats en het KvK-nummer, dat
+   de onderneming eenduidig identificeert. Zet het adres niet terug in de
+   footer, de voorwaarden of de chatbot. Komt er een zakelijk vestigingsadres
+   of gaat EmmaStudio over naar een eigen BV, dan verandert het hieronder, op
+   deze ene plek (en krijgen voorwaarden en verwerkersovereenkomst een nieuwe
+   versie, want de contractpartij wijzigt dan wel).
 
    IBAN en BIC staan er bewust in maar worden NERGENS publiek getoond. Betalen
    loopt via Stripe; een rekeningnummer op een publieke pagina levert de klant
@@ -35,9 +45,6 @@ export const BEDRIJF = {
   iban: 'NL84 KNAB 0257 0110 48',
   bic: 'KNABNL2H',
 } as const;
-
-/** "Cleyndertstraat 16, 8044 PP Zwolle": voor lopende tekst en één regel. */
-export const ADRES_KORT = `${BEDRIJF.straat}, ${BEDRIJF.postcode} ${BEDRIJF.plaats}`;
 
 /** "KvK 70590907 · Btw NL002010180B20": voor de footer en colofonregels. */
 export const NUMMERS_KORT = `KvK ${BEDRIJF.kvk} · Btw ${BEDRIJF.btw}`;

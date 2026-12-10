@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BEDRIJF, ADRES_KORT, NUMMERS_KORT } from '@/data/bedrijf';
+import { BEDRIJF, NUMMERS_KORT } from '@/data/bedrijf';
 
 /* Cookiebeleid. Beschrijft wat er FEITELIJK laadt op deze site:
    CookieYes (CMP), Google Tag Manager (pas ná toestemming, zie Analytics.tsx)
@@ -184,7 +184,7 @@ export default function Cookiebeleid() {
             </p>
 
             <p style={{ marginTop: '48px', paddingTop: '24px', borderTop: '1px solid var(--line)', fontSize: '13px', color: 'var(--ink-soft)' }}>
-              {BEDRIJF.naam} · {ADRES_KORT} · {NUMMERS_KORT} · <Link href="/privacy">Privacyverklaring</Link> · <Link href="/algemene-voorwaarden">Algemene Voorwaarden</Link>
+              {BEDRIJF.naam} · {NUMMERS_KORT} · <Link href="/privacy">Privacyverklaring</Link> · <Link href="/algemene-voorwaarden">Algemene Voorwaarden</Link>
             </p>
 
           </div>

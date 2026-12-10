@@ -40,10 +40,7 @@ export default function Footer() {
         <div className="foot__grid">
           <div className="foot__brand">
             <Image src="/logo-light.svg" alt="emma." width={88} height={26} />
-            {/* "Handelsnaam van" staat er bewust bij: op de factuur en op je
-                bankafschrift verschijnt Toms Ambitie, niet Emma. Wie dat pas
-                achteraf ontdekt, denkt aan een incassofout. */}
-            <p>De vriendelijke schil om je boekhouding, en straks om de rest van je onderneming. Voor zelfstandige ondernemers en kleine bedrijven in Nederland. EmmaStudio is een handelsnaam van Toms Ambitie in Zwolle.</p>
+            <p>De vriendelijke schil om je boekhouding, en straks om de rest van je onderneming. Voor zelfstandige ondernemers en kleine bedrijven in Nederland.</p>
             <ul className="foot__social">
               {SOCIAL.map(s => (
                 <li key={s.id}>
@@ -78,21 +75,18 @@ export default function Footer() {
             <a href={APP_URL}>Inloggen</a>
             {LAUNCHED ? <a href={SIGNUP_URL}>Start 14 dagen gratis</a> : <Link href="/#wachtlijst">Houd me op de hoogte</Link>}
             <Link href="/contact">Contact</Link>
-            <Link href="/over">Over Toms Ambitie</Link>
+            <Link href="/over">Over EmmaStudio</Link>
             <Link href="/algemene-voorwaarden">Algemene voorwaarden</Link>
             <Link href="/privacy">Privacyverklaring</Link>
             <Link href="/cookiebeleid">Cookiebeleid</Link>
             <Link href="/verwerkersovereenkomst">Verwerkersovereenkomst</Link>
           </div>
         </div>
-        {/* Identiteitsgegevens (art. 3:15d BW): naam, bezoekadres, KvK- en
-            btw-nummer horen voor een betaalde online dienst vindbaar te zijn.
-            De footer is de plek waar bezoekers ze verwachten. Uit één bron,
-            zie src/data/bedrijf.ts. Bankgegevens staan er bewust NIET bij. */}
+        {/* KvK- en btw-nummer staan hier, het adres bewust niet: dat is een
+            privéadres en staat alleen op /contact (art. 3:15d BW eist één
+            vindbare plek, niet elke pagina). Zie src/data/bedrijf.ts.
+            Bankgegevens staan er ook bewust NIET bij. */}
         <div className="foot__bot">
-          <span className="mono">
-            {BEDRIJF.naam.toUpperCase()} · {BEDRIJF.straat.toUpperCase()} · {BEDRIJF.postcode} {BEDRIJF.plaats.toUpperCase()}
-          </span>
           <span className="mono">KVK {BEDRIJF.kvk} · BTW {BEDRIJF.btw}</span>
         </div>
         <div className="foot__bot">

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BEDRIJF, ADRES_KORT, NUMMERS_KORT } from '@/data/bedrijf';
+import { BEDRIJF, NUMMERS_KORT } from '@/data/bedrijf';
 
 export const metadata: Metadata = {
   title: 'Algemene Voorwaarden · Emma',
@@ -20,13 +20,13 @@ export default function AlgemeneVoorwaarden() {
             </div>
 
             <h1>Algemene Voorwaarden</h1>
-            <p className="legal__meta">Toms Ambitie · Versie 1.3 · Ingangsdatum: 28 september 2026</p>
+            <p className="legal__meta">Toms Ambitie · Versie 1.4 · Ingangsdatum: 10 december 2026</p>
 
             <h2>Artikel 1. Definities</h2>
             <p>In deze voorwaarden wordt verstaan onder:</p>
             <ul>
-              <li><b>Emma:</b> het softwareplatform dat door Toms Ambitie wordt aangeboden via emmastudio.nl, inclusief alle bijbehorende modules en diensten. Emma en EmmaStudio zijn handelsnamen van Toms Ambitie en geen zelfstandige ondernemingen.</li>
-              <li><b>Toms Ambitie:</b> de {BEDRIJF.rechtsvorm} Toms Ambitie, gevestigd aan de {BEDRIJF.straat}, {BEDRIJF.postcode} {BEDRIJF.plaats}, ingeschreven in het handelsregister van de Kamer van Koophandel onder nummer {BEDRIJF.kvk}, btw-identificatienummer {BEDRIJF.btw}.</li>
+              <li><b>Emma:</b> het softwareplatform dat door Toms Ambitie wordt aangeboden via emmastudio.nl, inclusief alle bijbehorende modules en diensten.</li>
+              <li><b>Toms Ambitie:</b> de {BEDRIJF.rechtsvorm} Toms Ambitie, gevestigd in {BEDRIJF.plaats}, ingeschreven in het handelsregister van de Kamer van Koophandel onder nummer {BEDRIJF.kvk}, btw-identificatienummer {BEDRIJF.btw}.</li>
               <li><b>Klant:</b> de natuurlijke persoon die handelt in de uitoefening van een beroep of bedrijf, of de rechtspersoon, die een abonnement afsluit op Emma.</li>
               <li><b>Module:</b> een afzonderlijk onderdeel van Emma, zoals EmmaBoekt, EmmaWaakt, EmmaLoont, EmmaVindt, EmmaCoacht, EmmaZiet, EmmaSchrijft of EmmaPromoot.</li>
               <li><b>Overeenkomst:</b> de abonnementsovereenkomst tussen Toms Ambitie en de Klant.</li>
@@ -109,9 +109,7 @@ export default function AlgemeneVoorwaarden() {
             <h2>Artikel 15. Contact</h2>
             <p>Vragen over deze algemene voorwaarden? Neem contact op via <Link href="/contact">emmastudio.nl/contact</Link> of mail naar <a href="mailto:info@emmastudio.nl">info@emmastudio.nl</a>.</p>
             <p>
-              <b>{BEDRIJF.naam}</b> ({BEDRIJF.rechtsvorm}), handelend onder de naam EmmaStudio<br />
-              {BEDRIJF.straat}<br />
-              {BEDRIJF.postcode} {BEDRIJF.plaats}, {BEDRIJF.land}<br />
+              <b>{BEDRIJF.naam}</b> ({BEDRIJF.rechtsvorm}), handelend onder de naam EmmaStudio, {BEDRIJF.plaats}<br />
               KvK: {BEDRIJF.kvk}<br />
               Btw-identificatienummer: {BEDRIJF.btw}<br />
               E-mail: <a href={`mailto:${BEDRIJF.email}`}>{BEDRIJF.email}</a>
@@ -122,9 +120,10 @@ export default function AlgemeneVoorwaarden() {
               <li><b>Versie 1.1</b>, 9 augustus 2026.</li>
               <li><b>Versie 1.2</b>, 27 september 2026: het accepteren van deze voorwaarden en de verwerkersovereenkomst bij het aanmaken van het account staat nu in artikel 3.5 en 10.3, en de gedachtestreepjes zijn eruit.</li>
               <li><b>Versie 1.3</b>, 28 september 2026: artikel 5 is aangepast omdat bij het starten van de proefperiode wel een betaalmiddel wordt gevraagd en de proefperiode automatisch overgaat in een betaald abonnement.</li>
+              <li><b>Versie 1.4</b>, 10 december 2026: in artikel 1 en 15 staat de vestigingsplaats in plaats van het volledige adres, en de zin over handelsnamen in artikel 1 is eruit. Inhoudelijk is er niets gewijzigd: je contractpartij blijft Toms Ambitie, KvK {BEDRIJF.kvk}. Het volledige adres staat op <Link href="/contact">/contact</Link>.</li>
             </ul>
             <p style={{ marginTop: '48px', paddingTop: '24px', borderTop: '1px solid var(--line)', fontSize: '13px', color: 'var(--ink-soft)' }}>
-              {BEDRIJF.naam} · {ADRES_KORT} · {NUMMERS_KORT} · <Link href="/privacy">Privacyverklaring</Link> · <Link href="/cookiebeleid">Cookiebeleid</Link>
+              {BEDRIJF.naam} · {NUMMERS_KORT} · <Link href="/privacy">Privacyverklaring</Link> · <Link href="/cookiebeleid">Cookiebeleid</Link>
             </p>
 
           </div>

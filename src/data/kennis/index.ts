@@ -2,7 +2,7 @@ import { MODULES, MODULE_ORDER, MODULE_STATUS, MODULE_PRICE, LAUNCHED, APP_URL, 
 import { PACKAGES, packageListPrice, packageDiscount, formatPrice } from '@/data/packages';
 import { FAQ, SECURITY } from '@/data/home';
 import { ARTICLES, gepubliceerd } from '@/data/articles';
-import { BEDRIJF, ADRES_KORT } from '@/data/bedrijf';
+import { BEDRIJF } from '@/data/bedrijf';
 import { MODULE_VERGELIJK, PEILDATUM } from '@/data/vergelijk';
 import { MAANDEN_PRAKTIJK } from '@/data/proof';
 import { GEDRAG } from './gedrag';
@@ -166,7 +166,8 @@ function bedrijfBlok(): string {
   return [
     '# Het bedrijf',
     '',
-    `EmmaStudio is een handelsnaam van de eenmanszaak ${BEDRIJF.naam}, ${ADRES_KORT}.`,
+    `EmmaStudio wordt aangeboden door ${BEDRIJF.naam}, gevestigd in ${BEDRIJF.plaats}. Dat is de partij waarmee je het abonnement afsluit en de naam op je factuur.`,
+    'Het volledige adres staat op /contact. Noem het niet zelf: verwijs naar die pagina.',
     `KvK ${BEDRIJF.kvk}, btw-identificatienummer ${BEDRIJF.btw}. E-mail: ${BEDRIJF.email}.`,
     '',
     `Emma begon bij kapsalon Blondes Incognito in Heeten, waar de bedrijfslogica`,
