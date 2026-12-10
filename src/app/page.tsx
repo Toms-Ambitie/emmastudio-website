@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import HomePage from '@/components/emma/HomePage';
 import { FAQ } from '@/data/home';
+import { SOCIAL } from '@/data/bedrijf';
 import { ARTICLES, nieuwsteEerst, gepubliceerd } from '@/data/articles';
 import { metBeeld } from '@/data/coverbeeld';
 
@@ -34,6 +35,7 @@ const jsonLd = {
       url: SITE,
       logo: `${SITE}/logo-dark.svg`,
       address: { '@type': 'PostalAddress', addressLocality: 'Zwolle', addressCountry: 'NL' },
+      sameAs: SOCIAL.map((s) => s.url),
     },
     {
       '@type': 'WebSite',

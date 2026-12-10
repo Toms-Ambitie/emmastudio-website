@@ -1,9 +1,37 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { MODULE_ORDER, MODULE_STATUS, APP_URL, SIGNUP_URL, LAUNCHED } from '@/data/modules';
-import { BEDRIJF } from '@/data/bedrijf';
+import { BEDRIJF, SOCIAL } from '@/data/bedrijf';
 
 function cap(s: string) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+/* Iconen van de sociale kanalen, inline zodat er geen externe icon-CDN nodig
+   is. Getekend volgens de huisstijl (CLAUDE.md §7): lijn van 1.5px, ronde
+   uiteinden, geen vulling, één kleur via currentColor. */
+const SOCIAL_ICOON: Record<(typeof SOCIAL)[number]['id'], ReactNode> = {
+  instagram: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M17.5 6.5h.01" />
+    </>
+  ),
+  facebook: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />,
+  linkedin: (
+    <>
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect x="2" y="9" width="4" height="12" />
+      <circle cx="4" cy="4" r="2" />
+    </>
+  ),
+  tiktok: (
+    <>
+      <path d="M15 2v13.5a5 5 0 1 1-5-5" />
+      <path d="M15 2a6 6 0 0 0 6 6" />
+    </>
+  ),
+};
 
 export default function Footer() {
   return (
@@ -16,6 +44,17 @@ export default function Footer() {
                 bankafschrift verschijnt Toms Ambitie, niet Emma. Wie dat pas
                 achteraf ontdekt, denkt aan een incassofout. */}
             <p>De vriendelijke schil om je boekhouding, en straks om de rest van je onderneming. Voor zelfstandige ondernemers en kleine bedrijven in Nederland. EmmaStudio is een handelsnaam van Toms Ambitie in Zwolle.</p>
+            <ul className="foot__social">
+              {SOCIAL.map(s => (
+                <li key={s.id}>
+                  <a href={s.url} target="_blank" rel="noopener" aria-label={`EmmaStudio op ${s.naam} (opent in een nieuw venster)`}>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                      {SOCIAL_ICOON[s.id]}
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="foot__col">
             <h2>Modules</h2>

@@ -41,3 +41,13 @@ export const ADRES_KORT = `${BEDRIJF.straat}, ${BEDRIJF.postcode} ${BEDRIJF.plaa
 
 /** "KvK 70590907 · Btw NL002010180B20": voor de footer en colofonregels. */
 export const NUMMERS_KORT = `KvK ${BEDRIJF.kvk} · Btw ${BEDRIJF.btw}`;
+
+/** De sociale kanalen van EmmaStudio. Eén bron voor de iconen in de footer
+ *  en voor `sameAs` in de Organization-JSON-LD op de homepage, zodat die
+ *  twee niet uit elkaar kunnen lopen. */
+export const SOCIAL = [
+  { id: 'instagram', naam: 'Instagram', url: 'https://www.instagram.com/emmastudio_nl' },
+  { id: 'facebook', naam: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61597366233270' },
+  { id: 'linkedin', naam: 'LinkedIn', url: 'https://www.linkedin.com/company/emmastudio' },
+  { id: 'tiktok', naam: 'TikTok', url: 'https://www.tiktok.com/@emmastudio_nl' },
+] as const;
