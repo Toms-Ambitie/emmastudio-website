@@ -9,6 +9,8 @@ import { BEDRIJF, NUMMERS_KORT } from '@/data/bedrijf';
    met een browser die alles accepteerde.
    Sinds 1.2 (11-12-2026) staan ook de advertentietags erin die GTM na toestemming
    voor advertenties laadt: Google Ads, Meta, Microsoft Advertising, LinkedIn en TikTok.
+   Sinds 1.3 (11-12-2026) staat ook de bezoekpixel van Metricool erin (na toestemming
+   voor statistiek, zonder cookies; gemeten: c3po.jpg zet geen Set-Cookie).
 
    Google Fonts staat hier bewust NIET meer bij: de lettertypen worden sinds
    augustus 2026 self-hosted via next/font, dus er gaat geen verzoek en geen
@@ -39,7 +41,7 @@ export default function Cookiebeleid() {
             </div>
 
             <h1>Cookiebeleid</h1>
-            <p className="legal__meta">Toms Ambitie · Versie 1.2 · Ingangsdatum: 11 december 2026</p>
+            <p className="legal__meta">Toms Ambitie · Versie 1.3 · Ingangsdatum: 11 december 2026</p>
 
             <p>
               Dit cookiebeleid legt uit welke cookies en vergelijkbare technieken wij gebruiken op
@@ -111,6 +113,14 @@ export default function Cookiebeleid() {
               Clarity plaatst daarvoor cookies op emmastudio.nl (<code>_clck</code>, een jaar;{" "}
               <code>_clsk</code>, een dag) en cookies van Microsoft zelf (onder meer <code>CLID</code>{" "}
               en <code>MUID</code>, tot ruim een jaar). Geef je geen toestemming, dan laadt Clarity niet.
+            </p>
+
+            <p>
+              <b>Metricool.</b> Geef je toestemming voor statistiek, dan meldt Google Tag Manager elk
+              paginabezoek ook aan Metricool, waarmee wij de website naast onze sociale kanalen volgen.
+              Metricool krijgt het adres van de pagina, de pagina waar je vandaan kwam en de afmeting
+              van je scherm. Metricool plaatst geen cookies. Geef je geen toestemming, dan gaat er
+              niets naar Metricool.
             </p>
 
             <p>

@@ -36,6 +36,10 @@
  *   subdomein en stats.g.doubleclick.net stonden er niet in: GA4 stuurt daar met
  *   Google signals naartoe, en die verzoeken werden geblokkeerd (gemeten op prod).
  *
+ * Metricool (11 dec 2026): GTM stuurt na toestemming voor statistiek een bezoek naar
+ *   Metricool als afbeelding (tracker.metricool.com/c3po.jpg), zonder extern script en
+ *   zonder cookies. Daarom staat alleen die host in IMG_HOSTS.
+ *
  * Meldingen gaan naar de bestaande meldfunctie csp-melding van de app.
  * Nieuw domein nodig (bijv. een nieuwe tag in GTM die naar een andere host
  * meldt)? Hier toevoegen; zonder dat blokkeert de browser het verzoek.
@@ -59,6 +63,8 @@ const IMG_HOSTS = [
   'https://*.clarity.ms',
   'https://c.bing.com',
   'https://api.taggrs.io',
+  // Metricool (11 dec 2026): bezoekpixel c3po.jpg, via GTM na toestemming voor statistiek.
+  'https://tracker.metricool.com',
 ];
 
 const CONNECT_HOSTS = [
