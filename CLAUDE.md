@@ -215,10 +215,10 @@ Emma heeft 8 modules — elke module is een Nederlands werkwoord. CamelCase: `Em
 | 4 | EmmaVindt    | `#EB5C43` | €12/mnd| Personeel vinden dat past, in je eigen radius             |
 | 5 | EmmaCoacht   | `#FF7FA3` | €12/mnd| Voortgang van je mensen op één plek                       |
 | 6 | EmmaZiet     | `#9B6BE0` | €19/mnd| Markt en concurrenten in beeld zonder zoekwerk            |
-| 7 | EmmaSchrijft | `#1FA4E0` | €19/mnd| Content schrijven en plannen met jouw stem                |
-| 8 | EmmaPromoot  | `#FF4D2E` | €19/mnd| Advertenties die echt iets opleveren                      |
+| 7 | EmmaSchrijft | `#1FA4E0` | in ontwikkeling | Content schrijven en plannen met jouw stem                |
+| 8 | EmmaPromoot  | `#FF4D2E` | in ontwikkeling | Advertenties die echt iets opleveren                      |
 
-**Prijzen (besluit eigenaar 11 december 2026):** Boekt, Vindt en Coacht €12, Waakt en Ziet €19, Loont €24 (was 9, 9, 9, 9, 9, 19). Schrijft en Promoot zijn in ontwikkeling en niet te koop; hun bedrag is bij dat besluit niet aangeraakt. De twee categorieën "standaard €9" en "premium €19" bestaan niet meer. Bron in de code: `MODULE_PRICE` in `src/data/modules.ts`; teksten halen het bedrag daar op (`MODULE_PRIJS_VANAF` voor "vanaf", `modulePrijzenZin()` voor de hele reeks).
+**Prijzen (besluit eigenaar 11 december 2026):** Boekt, Vindt en Coacht €12, Waakt en Ziet €19, Loont €24 (was 9, 9, 9, 9, 9, 19). Schrijft en Promoot zijn in ontwikkeling en niet te koop, en hebben daarom geen prijs: in `MODULE_PRICE` staan ze op `null` en de site toont "In ontwikkeling" (ronde OGPRIJS, 11-12-2026). De build faalt als een module in ontwikkeling een bedrag krijgt. De twee categorieën "standaard €9" en "premium €19" bestaan niet meer. Bron in de code: `MODULE_PRICE` in `src/data/modules.ts`; teksten halen het bedrag daar op (`MODULE_PRIJS_VANAF` voor "vanaf", `modulePrijzenZin()` voor de hele reeks).
 - Los samen kosten de zes modules die te koop zijn €98/mnd
 - Prijzen exclusief BTW · 14 dagen gratis proefperiode · maandelijks opzegbaar · betalen gaat per maand (jaarbetaling bestaat op prod niet; niet beloven)
 
