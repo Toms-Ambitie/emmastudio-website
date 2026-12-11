@@ -209,19 +209,17 @@ Emma heeft 8 modules — elke module is een Nederlands werkwoord. CamelCase: `Em
 
 | # | Module       | Accent    | Prijs  | Omschrijving (uit brandbook)                              |
 |---|--------------|-----------|--------|-----------------------------------------------------------|
-| 1 | EmmaBoekt    | `#16B79C` | €9/mnd | Boekhouden zonder boekhoudsoftware aan te raken           |
-| 2 | EmmaWaakt    | `#FFB23E` | €9/mnd | Continu zicht op hoe je bedrijf ervoor staat              |
-| 3 | EmmaLoont    | `#4D6BF5` | €19/mnd| Salaris, contracten en verlof zonder gedoe                |
-| 4 | EmmaVindt    | `#EB5C43` | €9/mnd | Personeel vinden dat past, in je eigen radius             |
-| 5 | EmmaCoacht   | `#FF7FA3` | €9/mnd | Voortgang van je mensen op één plek                       |
-| 6 | EmmaZiet     | `#9B6BE0` | €9/mnd | Markt en concurrenten in beeld zonder zoekwerk            |
+| 1 | EmmaBoekt    | `#16B79C` | €12/mnd| Boekhouden zonder boekhoudsoftware aan te raken           |
+| 2 | EmmaWaakt    | `#FFB23E` | €19/mnd| Continu zicht op hoe je bedrijf ervoor staat              |
+| 3 | EmmaLoont    | `#4D6BF5` | €24/mnd| Salaris, contracten en verlof zonder gedoe                |
+| 4 | EmmaVindt    | `#EB5C43` | €12/mnd| Personeel vinden dat past, in je eigen radius             |
+| 5 | EmmaCoacht   | `#FF7FA3` | €12/mnd| Voortgang van je mensen op één plek                       |
+| 6 | EmmaZiet     | `#9B6BE0` | €19/mnd| Markt en concurrenten in beeld zonder zoekwerk            |
 | 7 | EmmaSchrijft | `#1FA4E0` | €19/mnd| Content schrijven en plannen met jouw stem                |
 | 8 | EmmaPromoot  | `#FF4D2E` | €19/mnd| Advertenties die echt iets opleveren                      |
 
-**Twee prijscategorieën:**
-- Standaard-modules à **€9/mnd** — functioneel werk dat Emma overneemt
-- Premium-modules à **€19/mnd** — werk dat anders door medewerker of bureau gedaan wordt
-- Som van alle 8 losse: €102/mnd
+**Prijzen (besluit eigenaar 11 december 2026):** Boekt, Vindt en Coacht €12, Waakt en Ziet €19, Loont €24 (was 9, 9, 9, 9, 9, 19). Schrijft en Promoot zijn in ontwikkeling en niet te koop; hun bedrag is bij dat besluit niet aangeraakt. De twee categorieën "standaard €9" en "premium €19" bestaan niet meer. Bron in de code: `MODULE_PRICE` in `src/data/modules.ts`; teksten halen het bedrag daar op (`MODULE_PRIJS_VANAF` voor "vanaf", `modulePrijzenZin()` voor de hele reeks).
+- Los samen kosten de zes modules die te koop zijn €98/mnd
 - Prijzen exclusief BTW · 14 dagen gratis proefperiode · maandelijks opzegbaar · betalen gaat per maand (jaarbetaling bestaat op prod niet; niet beloven)
 
 **Geen module:** AI-chat (platform-feature, altijd beschikbaar) · Medewerker-view (rol/view)
@@ -284,20 +282,20 @@ EmmaLoont stond tot 8 augustus ten onrechte op "Binnenkort" terwijl hij op prod 
 
 Format: `Emma voor [branche]` — geen sub-merken, geen aparte logo's.
 
-| Pakket                  | Modules                                    | À la carte | Pakketprijs   | Korting |
-|-------------------------|--------------------------------------------|------------|---------------|---------|
-| Emma voor Salons        | 5 — Boekt + Waakt + Loont + Vindt + Ziet   | €55/mnd    | €49,50/mnd    | 10%     |
-| Emma voor Horeca        | 4 — Boekt + Waakt + Loont + Ziet           | €46/mnd    | €41,40/mnd    | 10%     |
-| Emma voor Installateurs | 5 — Boekt + Waakt + Loont + Vindt + Ziet   | €55/mnd    | €49,50/mnd    | 10%     |
-| Emma Compleet           | Alle 8 modules                             | €102/mnd   | nog geen prijs| —       |
+| Pakket                  | Modules                                              | Los samen | Pakketprijs    |
+|-------------------------|------------------------------------------------------|-----------|----------------|
+| Emma voor Salons        | 6: Boekt + Waakt + Loont + Vindt + Ziet + Coacht     | €98/mnd   | €69/mnd        |
+| Emma voor Horeca        | 6: Boekt + Waakt + Loont + Vindt + Ziet + Coacht     | €98/mnd   | €69/mnd        |
+| Emma voor Installateurs | 6: Boekt + Waakt + Loont + Vindt + Ziet + Coacht     | €98/mnd   | €69/mnd        |
+| Emma Compleet           | Alle 8 modules                                       | (niet tonen) | prijs volgt |
 
-**Prijslogica:** som van de losse modules × 0,9. Deze prijzen staan zo in `src/data/packages.ts` én in Stripe (prod, live); Stripe is leidend, want dat is wat er wordt afgerekend. In de code staat de prijs daarom hard en wordt alleen het kortingspercentage afgeleid — een formule zou een bedrag kunnen tonen dat Stripe niet in rekening brengt.
+**Prijslogica (besluit eigenaar 11 december 2026):** elk branchepakket bevat alle zes modules die te koop zijn en kost €69/mnd. De regel "som min 10%" is vervallen: nergens "10% korting" of "je bespaart". "Los samen €98" mag als vergelijking getoond worden, want die losse prijzen zijn echt. Geen doorgestreepte prijs. In de code: `BRANCHEPAKKET_PRIJS` en `BRANCHEPAKKET_LOS_SAMEN` in `src/data/packages.ts`. Stripe is leidend, want dat is wat er wordt afgerekend; de prijs staat daarom hard in de code.
 
-**Emma Compleet heeft bewust geen prijs** tot alle acht modules gebouwd zijn. Zet er geen indicatie bij.
+**Emma Compleet heeft bewust geen prijs** tot alle acht modules gebouwd zijn. Zet er geen indicatie bij, ook geen som van de losse modules.
 
 **Herzien augustus 2026.** Vervallen: *Emma voor ZZP'ers* (focus verschoven van zzp naar MKB) en *Emma voor Zorg* (cao- en pensioenfondsstructuur voorlopig te complex voor EmmaLoont, en geen actieve focusbranche). De reeksen 29/39/59/69 en 37/44/66/77 zijn beide achterhaald.
 
-**Waarom deze samenstelling:** Salons en Installateurs krijgen EmmaVindt omdat personeel daar op concurrentwebsites te vinden is (de scraping leunt daarop); horecazaken hebben zelden een medewerkerspagina, dus daar zit Vindt niet in. Bij installateurs is het sterkste argument dat omzet (CRM voor intekening) en kosten (boekhouding voor inkoop) vrijwel nooit in hetzelfde systeem zitten.
+**Samenstelling:** sinds 11 december 2026 bevatten alle drie de branchepakketten alle zes modules, ook Horeca (EmmaVindt) en alle drie EmmaCoacht. Bij installateurs is het sterkste argument dat omzet (CRM voor intekening) en kosten (boekhouding voor inkoop) vrijwel nooit in hetzelfde systeem zitten.
 
 **Naamgeving:** `Emma voor [Branche]`, zoals een ondernemer zichzelf noemt — "Emma voor Salons" (dekt kappers, barbershops en schoonheidssalons), niet "Emma voor Haarverzorging" of "Emma voor Kapsalons".
 
