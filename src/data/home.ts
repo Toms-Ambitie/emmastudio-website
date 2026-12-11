@@ -174,6 +174,9 @@ export const MODULE_PRICES = {
   benefits: [
     'Elke module kost €9 of €19 per maand',
     'Maandelijks opzegbaar, geen jaarcontract',
+    // Gecontroleerd 11-12-2026: geen gebruikerslimiet in app, database (constraints, triggers,
+    // RLS op prod) of billing (Stripe rekent quantity 1 per module of pakket).
+    'Per onderneming, ongeacht het aantal gebruikers',
     'Kies je een branchepakket, dan betaal je 10% minder dan los',
   ],
 };
