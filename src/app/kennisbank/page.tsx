@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { ICONS } from '@/data/modules';
 import { ARTICLES, nieuwsteEerst, gepubliceerd } from '@/data/articles';
 import { metBeeld } from '@/data/coverbeeld';
+import { OG_IMAGES } from '@/lib/og';
 
 // Geplande artikelen verschijnen vanzelf: de pagina wordt elke zes uur opnieuw
 // opgebouwd, dus een publicatiedatum wordt zonder deploy gehaald.
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: 'https://www.emmastudio.nl/kennisbank',
+    images: OG_IMAGES,
     title: 'Kennisbank · EmmaStudio',
     description: 'Eerlijke artikelen over ondernemen. Geen verzonnen cijfers, geen marketingpraatjes.',
   },

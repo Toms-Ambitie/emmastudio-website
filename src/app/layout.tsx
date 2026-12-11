@@ -10,6 +10,7 @@ import ScrollReset from '@/components/ScrollReset';
 import ChatKnop from '@/components/ChatKnop';
 import AppLinkAttributie from '@/components/AppLinkAttributie';
 import DomeincookiesOpruimen from '@/components/DomeincookiesOpruimen';
+import { OG_IMAGES, TWITTER_IMAGES } from '@/lib/og';
 
 /* Fonts self-hosted via next/font (was: een render-blokkerende @import naar
    fonts.googleapis.com boven in globals.css). next/font haalt de fonts bij de
@@ -32,11 +33,11 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.emmastudio.nl'),
   openGraph: {
     type: 'website',
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    images: OG_IMAGES,
   },
   twitter: {
     card: 'summary_large_image',
-    images: ['/og-card.png'],
+    images: TWITTER_IMAGES,
   },
   icons: {
     icon: [{ url: '/beeldmerk-coral.svg', type: 'image/svg+xml' }],

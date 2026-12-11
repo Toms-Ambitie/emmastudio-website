@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SECURITY } from '@/data/home';
 import { IconShield, IconArrow } from '@/components/emma/icons';
+import { OG_IMAGES } from '@/lib/og';
 
 const SITE = 'https://www.emmastudio.nl';
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     url: `${SITE}/veiligheid`,
     title: META_TITLE,
     description: META_DESC,
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    images: OG_IMAGES,
   },
 };
 

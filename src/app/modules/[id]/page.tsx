@@ -11,6 +11,7 @@ import { metBeeld } from '@/data/coverbeeld';
 import WaitlistForm from '@/components/WaitlistForm';
 import ModuleFaq from '@/components/ModuleFaq';
 import { ORGANISATIE } from '@/lib/schema';
+import { OG_IMAGES } from '@/lib/og';
 
 const SITE = 'https://www.emmastudio.nl';
 
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       url,
       title: seo.title,
       description: seo.desc,
-      images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+      images: OG_IMAGES,
     },
   };
 }

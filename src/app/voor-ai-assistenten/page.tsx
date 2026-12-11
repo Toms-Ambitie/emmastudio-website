@@ -8,6 +8,7 @@ import {
 import { MODULES, MODULE_PRICE, MODULE_STATUS, LAUNCHED, SIGNUP_URL } from '@/data/modules';
 import { PACKAGES } from '@/data/packages';
 import { ORGANISATIE } from '@/lib/schema';
+import { OG_IMAGES } from '@/lib/og';
 
 /* /voor-ai-assistenten: de vaste bron over EmmaStudio voor AI-assistenten
    en zoekmachines, naar het voorbeeld van heyoo.ai/ai-instructions. De tekst
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     canonical: PAD,
     types: { 'text/markdown': `${PAD}.md` },
   },
-  openGraph: { title: meta.metatitel, description: meta.metabeschrijving, url: `${SITE}${PAD}`, type: 'website' },
+  openGraph: { title: meta.metatitel, description: meta.metabeschrijving, url: `${SITE}${PAD}`, type: 'website', images: OG_IMAGES },
 };
 
 /* ── Indeling in hoofdstukken ────────────────────────────────────────── */

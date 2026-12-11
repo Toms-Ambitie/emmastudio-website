@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { MODULES, ICONS, MODULE_TAGS, modulePrijsLabel, MODULE_ORDER } from '@/data/modules';
 import { MODULES_SECTION } from '@/data/home';
 import StatusBadge from '@/components/StatusBadge';
+import { OG_IMAGES } from '@/lib/og';
 
 const SITE = 'https://www.emmastudio.nl';
 
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
     url: `${SITE}/modules`,
     title: 'Modules · EmmaStudio',
     description: MODULES_SECTION.intro,
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    images: OG_IMAGES,
   },
 };
 

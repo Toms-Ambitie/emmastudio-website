@@ -71,7 +71,7 @@ export const ARTICLE_RELATED: Record<string, { lead: string; links: { href: stri
     { href: '/vergelijk', anchor: 'de vergelijking met een eigen spreadsheet' },
   ] },
   'bonnen-en-facturen-inboeken': { lead: 'Zo werkt dit in', links: [
-    { href: '/modules/boekt', anchor: 'EmmaBoekt, de schil om e-Boekhouden.nl' },
+    { href: '/modules/boekt', anchor: 'EmmaBoekt, de schil om e-Boekhouden.nl of Moneybird' },
     { href: '/modules/waakt', anchor: 'EmmaWaakt, dat op die boekingen meeleest' },
     { href: '/veiligheid', anchor: 'hoe we met je gegevens omgaan' },
   ] },
@@ -235,7 +235,7 @@ export const ARTICLES: Article[] = [
       { t: 'p', v: 'Voor de ondernemer die de randzaken er zelf bij doet en er niet vrolijk van wordt. Zzp\'ers, en kleine bedrijven tot ongeveer tien medewerkers: salons, zorgpraktijken, dienstverleners. Mensen die geen controller in dienst hebben en geen bureau willen inhuren, maar wel willen weten waar ze staan.' },
       { t: 'p', v: 'Niet voor grote organisaties met een eigen financiële afdeling. Wie met Exact werkt en een boekhouder in dienst heeft, heeft Emma niet nodig. Dat is geen bescheidenheid, het is afbakening: software die voor iedereen bedoeld is, past uiteindelijk niemand.' },
       { t: 'h2', v: 'Een schil, geen kooi' },
-      { t: 'p', v: 'Een principe waar we niet vanaf wijken: waar Emma bovenop een bestaand systeem werkt, blijft dat systeem de baas. Je boekhouding leeft in e-Boekhouden.nl, niet in Emma. Alles wat je bij ons doet, landt daar. Stop je met Emma, dan ben je niets kwijt.' },
+      { t: 'p', v: 'Een principe waar we niet vanaf wijken: waar Emma bovenop een bestaand systeem werkt, blijft dat systeem de baas. Je boekhouding leeft in e-Boekhouden.nl of Moneybird, niet in Emma. Alles wat je bij ons doet, landt daar. Stop je met Emma, dan ben je niets kwijt.' },
       { t: 'p', v: 'Dat maakt de keuze om te beginnen kleiner, en dat is precies de bedoeling. Je hoeft niet te migreren, niets over te zetten en je accountant houdt gewoon toegang.' },
       { t: 'h2', v: 'Waar het vandaag staat' },
       { t: 'p', v: 'Zes van de acht modules zijn er en zijn te gebruiken: de boekhoudschil, het financiële overzicht, de marktverkenner, de personeelszoeker, de loonadministratie en de coaching van je team. Twee zijn er nog niet: content en adverteren. Die staan op de planning, zonder datum, want een gemiste datum kost meer vertrouwen dan geen datum.' },

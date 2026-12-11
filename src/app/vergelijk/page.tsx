@@ -6,6 +6,7 @@ import { BRANCHEPAKKET_PRIJS } from '@/data/packages';
 import { MODULE_VERGELIJK, VERGELIJK_VOETNOOT } from '@/data/vergelijk';
 import { IconArrow } from '@/components/emma/icons';
 import { EmmaKolom } from '@/components/emma/EmmaKolom';
+import { OG_IMAGES } from '@/lib/og';
 
 const SITE = 'https://www.emmastudio.nl';
 const { rows, foot } = PRICE_COMPARISON;
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     url: `${SITE}/vergelijk`,
     title: META_TITLE,
     description: META_DESC,
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    images: OG_IMAGES,
   },
 };
 

@@ -4,6 +4,7 @@ import { PACKAGES, formatPrice, packageListPrice, BRANCHEPAKKET_PRIJS, BRANCHEPA
 import { PACKAGES_SECTION, MODULE_PRICES } from '@/data/home';
 import { IconCheck } from '@/components/emma/icons';
 import WaitlistForm from '@/components/WaitlistForm';
+import { OG_IMAGES } from '@/lib/og';
 
 const SITE = 'https://www.emmastudio.nl';
 const emmaName = (id: string) => `Emma${MODULES[id]?.name ?? id.charAt(0).toUpperCase() + id.slice(1)}`;
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     url: `${SITE}/pakketten`,
     title: META_TITLE,
     description: META_DESC,
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    images: OG_IMAGES,
   },
 };
 

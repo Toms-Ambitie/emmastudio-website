@@ -320,10 +320,11 @@ export const PROVEN_IN_PRACTICE = ['boekt', 'waakt', 'ziet'];
 
 /** FAQ-antwoord op "wat kost het" voor een module in ontwikkeling. Eén tekst
  *  voor zichtbare FAQ én JSON-LD (die lezen allebei `faq`). Verwijst naar de
- *  bestaande wachtlijst: het formulier "Houd me op de hoogte" onderaan de
- *  modulepagina (#melden, WaitlistForm). Geen bedrag: zie MODULE_PRICE. */
+ *  bestaande wachtlijst: het formulier onderaan de modulepagina (#melden,
+ *  WaitlistForm, knop "Zet me op de wachtlijst"; de herobutton "Houd me op de
+ *  hoogte" springt ernaartoe). Geen bedrag: zie MODULE_PRICE. */
 const WACHTLIJST_ANTWOORD = (naam: string) =>
-  `${naam} is nog in ontwikkeling en nog niet te koop. De prijs maken we bekend zodra de module live gaat. Wil je het als eerste horen? Zet je op de wachtlijst onderaan deze pagina, bij "Houd me op de hoogte".`;
+  `${naam} is nog in ontwikkeling en nog niet te koop. De prijs maken we bekend zodra de module live gaat. Wil je het als eerste horen? Zet je dan op de wachtlijst onderaan deze pagina.`;
 
 export const MODULES: Record<string, ModuleData> = {
   boekt:{

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SIGNUP_URL, LAUNCHED, MODULE_STATUS, MODULE_PRIJS_VANAF } from '@/data/modules';
 import { ILZE_QUOTE, MAANDEN_PRAKTIJK } from '@/data/proof';
+import { OG_IMAGES } from '@/lib/og';
 
 /* Afgeleid, niet met de hand geteld: zodra MODULE_STATUS wijzigt klopt deze
    pagina mee. Handmatige tellingen zijn precies wat hier eerder misging. */
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     url: `${SITE}/over`,
     title: META_TITLE,
     description: META_DESC,
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    images: OG_IMAGES,
   },
 };
 

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import ContactForm from '@/components/ContactForm';
 import { BEDRIJF } from '@/data/bedrijf';
+import { OG_IMAGES } from '@/lib/og';
 
 const SITE = 'https://www.emmastudio.nl';
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     url: `${SITE}/contact`,
     title: 'Contact · EmmaStudio',
     description: 'Neem contact op met het team achter Emma. We horen graag van je.',
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    images: OG_IMAGES,
   },
 };
 
