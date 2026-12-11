@@ -30,7 +30,8 @@ export type ModuleData = {
   id: string;
   name: string;
   num: string;
-  price: number;
+  /** `null` = in ontwikkeling, geen prijs tonen (zie MODULE_PRICE). */
+  price: number | null;
   accentVar: string;
   chip: string;
   head: string;
@@ -73,14 +74,39 @@ export const MODULE_TAGS: Record<string, string> = {
  *  bedrag hier op in plaats van het zelf te noemen.
  *
  *  Prijsbesluit 11 december 2026: Boekt, Vindt en Coacht 12, Waakt en Ziet 19,
- *  Loont 24 (was 9, 9, 9, 9, 9, 19). Schrijft en Promoot zijn in ontwikkeling
- *  en niet te koop; hun bedrag is bij dat besluit bewust niet aangeraakt. */
-export const MODULE_PRICE: Record<string, number> = {
-  boekt:12, waakt:19, loont:24, vindt:12, coacht:12, ziet:19, schrijft:19, promoot:19,
+ *  Loont 24 (was 9, 9, 9, 9, 9, 19).
+ *
+ *  `null` = in ontwikkeling, niet te koop, GEEN prijs. Brandbook v2.1:
+ *  "Verkoop niets wat 'in ontwikkeling' is." Dat geldt voor Schrijft en
+ *  Promoot: geen enkel scherm, geen JSON-LD en geen tekst mag voor die twee een
+ *  bedrag tonen. Toon in plaats van een prijs `IN_ONTWIKKELING` (gebruik
+ *  `modulePrijsLabel`). Krijgt zo'n module een prijs, zet die dan hier en
+ *  zet tegelijk MODULE_STATUS[id].live op true. */
+export const MODULE_PRICE: Record<string, number | null> = {
+  boekt:12, waakt:19, loont:24, vindt:12, coacht:12, ziet:19, schrijft:null, promoot:null,
 };
 
-/** Laagste moduleprijs, voor teksten als "vanaf €12 per maand". */
-export const MODULE_PRIJS_VANAF = Math.min(...Object.values(MODULE_PRICE));
+/** Wat er staat waar bij een module zonder prijs een bedrag zou staan. */
+export const IN_ONTWIKKELING = 'In ontwikkeling';
+
+/** Bedrag per maand voor een module die te koop is, of `null` als hij in
+ *  ontwikkeling is. Gooit niets; elke plek moet het `null`-geval afhandelen. */
+export function modulePrijs(id: string): number | null {
+  return MODULE_PRICE[id] ?? null;
+}
+
+/** De prijs als korte tekst voor kaarten en regels: "€12/mnd", of
+ *  "In ontwikkeling" voor een module zonder prijs. `fmt` bepaalt de notatie. */
+export function modulePrijsLabel(id: string, fmt: (n: number) => string = n => `€${n}/mnd`): string {
+  const p = modulePrijs(id);
+  return p === null ? IN_ONTWIKKELING : fmt(p);
+}
+
+/** Laagste moduleprijs, voor teksten als "vanaf €12 per maand". Alleen
+ *  modules met een prijs tellen mee. */
+export const MODULE_PRIJS_VANAF = Math.min(
+  ...Object.values(MODULE_PRICE).filter((p): p is number => p !== null),
+);
 
 /** SEO-metadata per modulepagina (doc 08 / SEO-plan). Los van `head`/`intro`
  *  zodat de <title> en meta-description zoekwoorden dragen zonder de merk-H1
@@ -258,16 +284,26 @@ export const MODULE_ORDER = [...MODULE_BASE_ORDER].sort(
  *  Zonder slotpunt, zodat de zin in een langere tekst past. `euro` bepaalt de
  *  notatie ("€12" of "€ 12"). Zo hoeft geen tekst de indeling zelf te kennen. */
 export function modulePrijzenZin(euro: (n: number) => string = n => `€${n}`): string {
-  const live = MODULE_ORDER.filter(id => MODULE_STATUS[id].live);
+  const live = MODULE_ORDER.filter(id => MODULE_STATUS[id].live && MODULE_PRICE[id] !== null);
   const naam = (id: string) => `Emma${id.charAt(0).toUpperCase()}${id.slice(1)}`;
   const lijst = (xs: string[]) =>
     xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} en ${xs[xs.length - 1]}`;
-  const bedragen = [...new Set(live.map(id => MODULE_PRICE[id]))].sort((a, b) => a - b);
+  const bedragen = [...new Set(live.map(id => MODULE_PRICE[id] as number))].sort((a, b) => a - b);
   return lijst(bedragen.map((bedrag, i) => {
     const ids = live.filter(id => MODULE_PRICE[id] === bedrag);
     const kop = i === 0 ? `${ids.length > 1 ? ' kosten' : ' kost'} ` : ' ';
     return `${lijst(ids.map(naam))}${kop}${euro(bedrag)}${i === 0 ? ' per maand' : ''}`;
   }));
+}
+
+/* Bewaking bij de build: een module in ontwikkeling mag geen prijs hebben
+   (brandbook v2.1: verkoop niets wat in ontwikkeling is), en een module die
+   live is moet er wel een hebben. Klopt dat niet, dan faalt de build. */
+for (const id of MODULE_BASE_ORDER) {
+  const heeftPrijs = MODULE_PRICE[id] !== null && MODULE_PRICE[id] !== undefined;
+  if (MODULE_STATUS[id].live !== heeftPrijs) {
+    throw new Error(`MODULE_PRICE/MODULE_STATUS: Emma${id} is ${MODULE_STATUS[id].live ? 'live maar heeft geen prijs' : 'in ontwikkeling maar heeft een prijs'}`);
+  }
 }
 
 export const APP_URL = 'https://app.emmastudio.nl';
@@ -281,6 +317,13 @@ export const SIGNUP_URL = 'https://app.emmastudio.nl/signup';
  *  die mogen de badge "Draait dagelijks in de praktijk" tonen. Overige live
  *  modules (bv. EmmaVindt) tonen het neutrale, ware "Nu beschikbaar". */
 export const PROVEN_IN_PRACTICE = ['boekt', 'waakt', 'ziet'];
+
+/** FAQ-antwoord op "wat kost het" voor een module in ontwikkeling. Eén tekst
+ *  voor zichtbare FAQ én JSON-LD (die lezen allebei `faq`). Verwijst naar de
+ *  bestaande wachtlijst: het formulier "Houd me op de hoogte" onderaan de
+ *  modulepagina (#melden, WaitlistForm). Geen bedrag: zie MODULE_PRICE. */
+const WACHTLIJST_ANTWOORD = (naam: string) =>
+  `${naam} is nog in ontwikkeling en nog niet te koop. De prijs maken we bekend zodra de module live gaat. Wil je het als eerste horen? Zet je op de wachtlijst onderaan deze pagina, bij "Houd me op de hoogte".`;
 
 export const MODULES: Record<string, ModuleData> = {
   boekt:{
@@ -571,7 +614,7 @@ export const MODULES: Record<string, ModuleData> = {
       { q:'Schrijft Emma alles voor me?', a:'Emma maakt concepten als startpunt, in de stem van je bedrijf. Jij houdt altijd de eindredactie, zodat het klopt en klinkt als jij. Het neemt het lege scherm weg, niet je stem.' },
       { q:'Met welke kanalen werkt het?', a:'EmmaSchrijft publiceert naar WordPress en Mailchimp, met SEO op basis van zoekwoorddata. Social zoals Instagram plan je in de planner en publiceer je zelf. Welke koppelingen bij de lancering klaarstaan, communiceren we vooraf.' },
       { q:'Voor wie is het handig?', a:'Voor elke ondernemer die regelmatig content maakt maar er weinig tijd voor heeft, in alle branches en pakketten.' },
-      { q:'Wat kost het en kan ik het nu gebruiken?', a:'€19 per maand, exclusief btw. EmmaSchrijft is nog in ontwikkeling. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
+      { q:'Wat kost het en kan ik het nu gebruiken?', a:WACHTLIJST_ANTWOORD('EmmaSchrijft') },
     ],
   },
   promoot:{
@@ -604,7 +647,7 @@ export const MODULES: Record<string, ModuleData> = {
       { q:'Is EmmaPromoot ook bewezen bij Blondes Incognito?', a:'EmmaPromoot is de enige module die niet is meegegroeid in de praktijk bij Blondes Incognito. De aanpak is beproefd, maar deze module bouwen we nu opnieuw op.' },
       { q:'Met welke platforms werkt het?', a:'EmmaPromoot is opgezet voor Google Ads en Meta Ads, met attributie op basis van je webstatistieken. Welke koppelingen bij de lancering klaarstaan, communiceren we vooraf.' },
       { q:'Voor wie is het bedoeld?', a:'Voor ondernemers met een actief advertentiebudget. Heb je dat niet, dan is dit niet de juiste module.' },
-      { q:'Wat kost het en kan ik het nu gebruiken?', a:'€19 per maand, exclusief btw. Het advertentiebudget zelf betaal je rechtstreeks aan Google of Meta. EmmaPromoot is nog in ontwikkeling. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
+      { q:'Wat kost het en kan ik het nu gebruiken?', a:`${WACHTLIJST_ANTWOORD('EmmaPromoot')} Het advertentiebudget zelf betaal je straks rechtstreeks aan Google of Meta.` },
     ],
   },
 };

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import {
-  MODULES, ICONS, MODULE_TAGS, MODULE_PRICE, MODULE_ORDER, MODULE_STATUS,
+  MODULES, ICONS, MODULE_TAGS, MODULE_ORDER, MODULE_STATUS, modulePrijsLabel, IN_ONTWIKKELING,
   MODULE_SEO, MODULE_RELATED, SIGNUP_URL, PROVEN_IN_PRACTICE, LAUNCHED, VIGNETTES,
   MODULE_SHOT,
 } from '@/data/modules';
@@ -97,13 +97,17 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
         inLanguage: 'nl-NL',
         description: seo.desc,
         url: `${SITE}/modules/${id}`,
-        offers: {
-          '@type': 'Offer',
-          price: mod.price,
-          priceCurrency: 'EUR',
-          availability: canSignup ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
-          url: canSignup ? SIGNUP_URL : `${SITE}/modules/${id}`,
-        },
+        // Geen Offer voor een module zonder prijs (in ontwikkeling): wat niet
+        // te koop is, krijgt ook machineleesbaar geen aanbod.
+        ...(mod.price !== null && {
+          offers: {
+            '@type': 'Offer',
+            price: mod.price,
+            priceCurrency: 'EUR',
+            availability: canSignup ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
+            url: canSignup ? SIGNUP_URL : `${SITE}/modules/${id}`,
+          },
+        }),
         publisher: ORGANISATIE,
       },
       {
@@ -172,8 +176,17 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
             </div>
 
             <div className="mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="font-display text-2xl font-bold text-emma-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>€{mod.price}/mnd</span>
-              <span className="text-sm text-emma-subtext">excl. btw · maandelijks opzegbaar</span>
+              {mod.price === null ? (
+                <>
+                  <span className="font-display text-2xl font-bold text-emma-ink">{IN_ONTWIKKELING}</span>
+                  <span className="text-sm text-emma-subtext">nog niet te koop · de prijs volgt bij de lancering</span>
+                </>
+              ) : (
+                <>
+                  <span className="font-display text-2xl font-bold text-emma-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>€{mod.price}/mnd</span>
+                  <span className="text-sm text-emma-subtext">excl. btw · maandelijks opzegbaar</span>
+                </>
+              )}
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
               <span className="flex items-center gap-2 text-sm text-emma-subtext">
@@ -373,7 +386,7 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
                   : `Emma${mod.name} staat op de roadmap. Laat je e-mail achter en je hoort het als eerste zodra de module live gaat.`}
               </p>
               <div className="mx-auto mt-7 max-w-md">
-                <WaitlistForm dark={false} note={`Emma${mod.name} · €${mod.price}/mnd${status.live ? '' : ' · op de roadmap'}`} />
+                <WaitlistForm dark={false} note={`Emma${mod.name} · ${modulePrijsLabel(id)}`} />
               </div>
             </>
           )}
@@ -414,11 +427,15 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-emma-ink-2">{MODULE_TAGS[k]}</p>
                   <div className="mt-4 flex items-center justify-between">
                     <span className="text-xs text-emma-subtext">
-                      {kstatus.live
-                        ? <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emma-success" aria-hidden="true" />Live</span>
-                        : 'In ontwikkeling'}
-                      <span className="mx-1.5">·</span>
-                      <b className="text-emma-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>€{MODULE_PRICE[k]}/mnd</b>
+                      {kstatus.live ? (
+                        <>
+                          <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emma-success" aria-hidden="true" />Live</span>
+                          <span className="mx-1.5">·</span>
+                          <b className="text-emma-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>{modulePrijsLabel(k)}</b>
+                        </>
+                      ) : (
+                        <b className="text-emma-ink">{IN_ONTWIKKELING}</b>
+                      )}
                     </span>
                     <span className="text-sm font-semibold text-emma-coral transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
                   </div>

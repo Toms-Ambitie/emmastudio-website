@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PRICE_COMPARISON } from '@/data/home';
-import { MODULES, MODULE_ORDER, MODULE_PRICE, MODULE_PRIJS_VANAF, MODULE_STATUS } from '@/data/modules';
+import { MODULES, MODULE_ORDER, modulePrijsLabel, MODULE_PRIJS_VANAF, MODULE_STATUS } from '@/data/modules';
 import { BRANCHEPAKKET_PRIJS } from '@/data/packages';
 import { MODULE_VERGELIJK, VERGELIJK_VOETNOOT } from '@/data/vergelijk';
 import { IconArrow } from '@/components/emma/icons';
@@ -153,7 +153,7 @@ export default function Vergelijk() {
                     <div className="flex items-center gap-2">
                       <span className="flex h-2 w-2 rounded-full" style={{ backgroundColor: accent }} aria-hidden="true" />
                       <span className="em-label text-emma-subtext">
-                        Emma{cap(MODULES[id].name)} · €{MODULE_PRICE[id]} p/mnd
+                        Emma{cap(MODULES[id].name)} · {modulePrijsLabel(id, n => `€${n} p/mnd`)}
                       </span>
                     </div>
                     <h3 className="mt-2 font-display text-xl font-bold tracking-tight text-emma-ink md:text-2xl">

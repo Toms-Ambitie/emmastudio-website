@@ -36,7 +36,7 @@ import StatusBadge from '@/components/StatusBadge';
 import { EmmaKolom } from './EmmaKolom';
 
 import {
-  MODULE_ORDER, MODULE_TAGS, MODULE_PRICE, MODULE_PRIJS_VANAF, MODULES, ICONS, MODULE_STATUS, SIGNUP_URL, LAUNCHED,
+  MODULE_ORDER, MODULE_TAGS, MODULE_PRICE, MODULE_PRIJS_VANAF, modulePrijsLabel, IN_ONTWIKKELING, MODULES, ICONS, MODULE_STATUS, SIGNUP_URL, LAUNCHED,
 } from '@/data/modules';
 import { PACKAGES, formatPrice, packageListPrice } from '@/data/packages';
 import { ILZE_QUOTE, STATS, HERO_BADGE, PROOF_INTRO } from '@/data/proof';
@@ -338,7 +338,7 @@ function ModulesSection() {
               <h3 className="mt-5 font-display text-xl font-bold text-emma-ink">{emmaName(id)}</h3>
               <p className="mt-2 text-sm leading-relaxed text-emma-ink-2">{MODULE_TAGS[id]}</p>
               <div className="mt-auto flex items-center justify-between pt-5">
-                <span className="em-label text-emma-subtext">€ {MODULE_PRICE[id]} / mnd</span>
+                <span className="em-label text-emma-subtext">{modulePrijsLabel(id, n => `€ ${n} / mnd`)}</span>
                 <IconArrow size={16} className="text-emma-subtext transition-all group-hover:text-emma-coral group-hover:translate-x-1" />
               </div>
             </Link>
@@ -550,14 +550,25 @@ function ModulePrices() {
             </div>
 
             <div className="px-6 pb-4">
-              <div className="flex items-baseline gap-2">
-                <span className="font-display text-4xl font-bold text-emma-ink em-num">€ {MODULE_PRICE[id]}</span>
-                <span className="text-sm text-emma-subtext">per maand, excl. BTW</span>
-              </div>
-              {MODULE_STATUS[id].live && LAUNCHED ? (
-                <p className="mt-2 text-sm font-medium text-emma-success">14 dagen gratis, pas op dag 15 betalen</p>
+              {MODULE_PRICE[id] === null ? (
+                <>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-display text-4xl font-bold text-emma-ink">{IN_ONTWIKKELING}</span>
+                  </div>
+                  <p className="mt-2 text-sm font-medium text-emma-subtext">Nog niet te koop</p>
+                </>
               ) : (
-                <p className="mt-2 text-sm font-medium text-emma-subtext">In ontwikkeling</p>
+                <>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-display text-4xl font-bold text-emma-ink em-num">€ {MODULE_PRICE[id]}</span>
+                    <span className="text-sm text-emma-subtext">per maand, excl. BTW</span>
+                  </div>
+                  {MODULE_STATUS[id].live && LAUNCHED ? (
+                    <p className="mt-2 text-sm font-medium text-emma-success">14 dagen gratis, pas op dag 15 betalen</p>
+                  ) : (
+                    <p className="mt-2 text-sm font-medium text-emma-subtext">{IN_ONTWIKKELING}</p>
+                  )}
+                </>
               )}
             </div>
 

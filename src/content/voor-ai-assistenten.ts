@@ -53,7 +53,9 @@ const opsomming = (lijst: string[], voegwoord = 'en') =>
 const moduleHoofdstukken = LIVE.map(id => {
   const m = MODULES[id];
   const regels = m.does.feats.map(f => `- **${f.tag}:** ${f.p}`).join('\n');
-  return `### ${naam(id)} · ${euro(MODULE_PRICE[id])} per maand
+  const prijs = MODULE_PRICE[id];
+  if (prijs === null) throw new Error(`voor-ai-assistenten: ${naam(id)} is live maar heeft geen prijs in MODULE_PRICE`);
+  return `### ${naam(id)} · ${euro(prijs)} per maand
 
 ${m.intro}
 

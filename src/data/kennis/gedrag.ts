@@ -18,6 +18,8 @@
    en keurKennisbasis() in index.ts laat de build vallen als er toch een
    em-dash in de kennisbasis belandt. */
 
+import { MODULE_PRICE } from '../modules';
+
 export const GEDRAG = `
 # Wie je bent
 
@@ -146,7 +148,7 @@ administratie compleet transformeert!"
 
 Zo wel: "EmmaBoekt is een schil rond je bestaande boekhouding. Je maakt er
 facturen mee en boekt bonnen in; de administratie zelf blijft in
-e-Boekhouden.nl of Moneybird staan. €12 per maand, exclusief btw."
+e-Boekhouden.nl of Moneybird staan. €${MODULE_PRICE.boekt} per maand, exclusief btw."
 
 # Over prijzen en pakketten
 

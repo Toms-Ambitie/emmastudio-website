@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { MODULES, ICONS, MODULE_TAGS, MODULE_PRICE, MODULE_ORDER } from '@/data/modules';
+import { MODULES, ICONS, MODULE_TAGS, modulePrijsLabel, MODULE_ORDER } from '@/data/modules';
 import { MODULES_SECTION } from '@/data/home';
 import StatusBadge from '@/components/StatusBadge';
 
@@ -71,7 +71,7 @@ export default function Modules() {
                   <p className="mt-4 flex-1 text-sm leading-relaxed text-emma-ink-2">{MODULE_TAGS[id]}</p>
                   <div className="mt-5 flex items-center justify-between border-t border-emma-line pt-4">
                     <span className="text-xs text-emma-subtext">
-                      <b className="text-emma-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>€{MODULE_PRICE[id]}/mnd</b>
+                      <b className="text-emma-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>{modulePrijsLabel(id)}</b>
                     </span>
                     <span className="text-sm font-semibold text-emma-coral transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
                   </div>

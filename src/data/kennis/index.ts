@@ -67,7 +67,11 @@ function modulesBlok(): string {
     if (!m) continue;
     const st = MODULE_STATUS[id];
 
-    regels.push(`## Emma${m.name} (€${m.price} per maand, exclusief btw)`);
+    // Module in ontwikkeling: geen bedrag (MODULE_PRICE is null). De chatbot
+    // noemt dan geen prijs; die volgt bij de lancering.
+    regels.push(m.price === null
+      ? `## Emma${m.name} (in ontwikkeling, nog niet te koop, nog geen prijs)`
+      : `## Emma${m.name} (€${m.price} per maand, exclusief btw)`);
     regels.push(`Pagina: /modules/${id}`);
     regels.push(st.live ? 'Status: nu te gebruiken.' : `Status: ${st.when}. Bestaat nog niet, niet af te nemen, geen datum.`);
     regels.push('');
