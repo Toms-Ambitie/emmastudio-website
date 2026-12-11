@@ -20,7 +20,7 @@ export default function AlgemeneVoorwaarden() {
             </div>
 
             <h1>Algemene Voorwaarden</h1>
-            <p className="legal__meta">Toms Ambitie · Versie 1.4 · Ingangsdatum: 10 december 2026</p>
+            <p className="legal__meta">Toms Ambitie · Versie 1.5 · Ingangsdatum: 12 december 2026</p>
 
             <h2>Artikel 1. Definities</h2>
             <p>In deze voorwaarden wordt verstaan onder:</p>
@@ -46,9 +46,9 @@ export default function AlgemeneVoorwaarden() {
             <p>3.5 Bij het aanmaken van het account accepteert de Klant deze voorwaarden en de <Link href="/verwerkersovereenkomst">verwerkersovereenkomst</Link>. Toms Ambitie legt vast welke versie de Klant heeft geaccepteerd en op welk moment.</p>
 
             <h2>Artikel 4. Abonnement en betaling</h2>
-            <p>4.1 Het abonnement bestaat uit de door de Klant geselecteerde modules. De actuele prijzen per module staan vermeld op emmastudio.nl/modules.</p>
-            <p>4.2 Betaling vindt maandelijks of jaarlijks vooruit plaats, afhankelijk van de door de Klant gekozen betalingstermijn.</p>
-            <p>4.3 Bij jaarlijkse betaling ontvangt de Klant een korting van 10% ten opzichte van de maandelijkse prijs.</p>
+            <p>4.1 Het abonnement bestaat uit de door de Klant geselecteerde modules. De actuele prijzen per module staan vermeld op emmastudio.nl/modules en emmastudio.nl/pakketten.</p>
+            <p>4.2 Betaling vindt maandelijks vooruit plaats.</p>
+            <p>4.3 (vervallen)</p>
             <p>4.4 Alle prijzen zijn exclusief omzetbelasting (btw).</p>
             <p>4.5 Betaling geschiedt via de door Toms Ambitie aangeboden betaalmethoden. Bij niet-tijdige betaling is de Klant van rechtswege in verzuim en is Toms Ambitie gerechtigd de toegang tot Emma op te schorten totdat de volledige betaling is ontvangen.</p>
             <p>4.6 Toms Ambitie behoudt zich het recht voor de prijzen aan te passen. Prijswijzigingen worden minimaal 30 dagen van tevoren per e-mail aan de Klant medegedeeld.</p>
@@ -62,7 +62,7 @@ export default function AlgemeneVoorwaarden() {
             <p>5.6 Kan een betaling niet worden uitgevoerd, dan geldt artikel 4.5. De opgeslagen gegevens van de Klant blijven bewaard conform de bewaartermijnen in de <Link href="/privacy">Privacyverklaring</Link>, zodat de Klant later kan hervatten zonder gegevensverlies.</p>
 
             <h2>Artikel 6. Duur en opzegging</h2>
-            <p>6.1 Het abonnement wordt aangegaan voor de gekozen betalingstermijn (maandelijks of jaarlijks) en wordt na afloop automatisch verlengd.</p>
+            <p>6.1 Het abonnement wordt aangegaan per maand en wordt na afloop automatisch verlengd.</p>
             <p>6.2 De Klant kan het abonnement op elk moment opzeggen via de accountinstellingen. De opzegging gaat in aan het einde van de lopende betaalperiode.</p>
             <p>6.3 Toms Ambitie kan het abonnement opzeggen met inachtneming van een opzegtermijn van 30 dagen, tenzij sprake is van een zwaarwegende reden zoals schending van deze voorwaarden of niet-betaling.</p>
             <p>6.4 Bij opzegging worden de gegevens van de Klant conform de Privacyverklaring bewaard en na de bewaartermijn verwijderd.</p>
@@ -121,6 +121,7 @@ export default function AlgemeneVoorwaarden() {
               <li><b>Versie 1.2</b>, 27 september 2026: het accepteren van deze voorwaarden en de verwerkersovereenkomst bij het aanmaken van het account staat nu in artikel 3.5 en 10.3, en de gedachtestreepjes zijn eruit.</li>
               <li><b>Versie 1.3</b>, 28 september 2026: artikel 5 is aangepast omdat bij het starten van de proefperiode wel een betaalmiddel wordt gevraagd en de proefperiode automatisch overgaat in een betaald abonnement.</li>
               <li><b>Versie 1.4</b>, 10 december 2026: in artikel 1 en 15 staat de vestigingsplaats in plaats van het volledige adres, en de zin over handelsnamen in artikel 1 is eruit. Inhoudelijk is er niets gewijzigd: je contractpartij blijft Toms Ambitie, KvK {BEDRIJF.kvk}. Het volledige adres staat op <Link href="/contact">/contact</Link>.</li>
+              <li><b>Versie 1.5</b>, 12 december 2026: betalen gaat per maand. Jaarlijkse betaling en de korting daarbij zijn vervallen (artikel 4.2, 4.3 en 6.1), en artikel 4.1 noemt ook emmastudio.nl/pakketten.</li>
             </ul>
             <p style={{ marginTop: '48px', paddingTop: '24px', borderTop: '1px solid var(--line)', fontSize: '13px', color: 'var(--ink-soft)' }}>
               {BEDRIJF.naam} · {NUMMERS_KORT} · <Link href="/privacy">Privacyverklaring</Link> · <Link href="/cookiebeleid">Cookiebeleid</Link>
