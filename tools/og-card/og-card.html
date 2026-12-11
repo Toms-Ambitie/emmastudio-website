@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  Deelbeeld (og:image / twitter:image) van www.emmastudio.nl, 1200x630.
+  Gerenderd door tools/og-card/render.mjs naar public/og-card.png.
+
+  Brandbook v2.1: Crème plat (geen verloop), tekst Inkt, Coral alleen voor
+  het tweede deel van de payoff. Logo uit public/logo-dark.svg (nooit
+  nagetekend). Fonts: dezelfde als de site; render.mjs leest de @font-face-
+  regels en de --ff-*-families uit de gebouwde site (.next) en zet ze hier in.
+
+  Bewust NIET op dit beeld: een prijs, een datum, de naam van een
+  boekhoudpakket, een Emma-personage. Het beeld hangt aan elke pagina en
+  ververst niet mee met de prijsbron; een bedrag zou vroeg of laat verouderen.
+-->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{
+    --creme:#FBF4EA; --inkt:#1C1715; --coral:#EB5C43;
+    /* Overschreven door render.mjs met de waarden uit de build. */
+    --ff-display: system-ui; --ff-body: system-ui; --ff-mono: ui-monospace;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ width:1200px; height:630px; overflow:hidden; }
+  html{ font-stretch:semi-condensed; } /* zoals globals.css: raakt alleen Bricolage */
+  body{
+    background:var(--creme); color:var(--inkt);
+    font-family:var(--ff-body);
+    -webkit-font-smoothing:antialiased;
+  }
+  .kaart{
+    position:relative; width:1200px; height:630px;
+    padding:72px 88px 64px;
+    display:flex; flex-direction:column;
+  }
+  .logo{ display:block; align-self:flex-start; height:52px; width:auto; }
+  .payoff{
+    margin-top:auto;
+    font-family:var(--ff-display); font-weight:800;
+    font-size:112px; line-height:.95; letter-spacing:-.03em;
+  }
+  .payoff .rest{ color:var(--coral); }
+  .regel{
+    margin-top:36px;
+    font-family:var(--ff-body); font-weight:500;
+    font-size:32px; line-height:1.25; letter-spacing:-.005em;
+  }
+  .voet{
+    margin-top:28px;
+    font-family:var(--ff-mono); font-weight:500;
+    font-size:22px; letter-spacing:.06em;
+  }
+</style>
+</head>
+<body>
+  <main class="kaart">
+    <img class="logo" src="../../public/logo-dark.svg" alt="emma.">
+    <h1 class="payoff">Jij doet je werk.<br><span class="rest">Emma de rest.</span></h1>
+    <p class="regel">Online bedrijfssoftware voor salons, horeca en installateurs</p>
+    <p class="voet">www.emmastudio.nl · 14 dagen gratis</p>
+  </main>
+</body>
+</html>
