@@ -602,6 +602,8 @@ h1,h2,h3{ font-family:var(--display); font-weight:800; line-height:1.0; letter-s
 .foot__bot{ display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;
   margin-top:60px; padding-top:26px; border-top:1px solid rgba(251,244,234,.12); font-size:13.5px; }
 .foot__bot .mono{ font-family:var(--mono); letter-spacing:.04em; color:rgba(251,244,234,.5); }
+.foot__klein{ transition:color .2s; }
+.foot__klein:hover{ color:var(--creme); }
 
 /* ============================================================
    SCROLL REVEAL
@@ -1155,6 +1157,8 @@ h1,h2,h3{ font-family:var(--display); font-weight:800; line-height:1.0; letter-s
 .legal li{ font-size:clamp(15px,1.7vw,17px); line-height:1.75; color:var(--ink-2,#4A423B); margin-bottom:6px; }
 .legal a{ color:var(--coral); text-decoration:none; }
 .legal a:hover{ text-decoration:underline; }
+.legal__tabel{ overflow-x:auto; margin:16px 0 24px; }
+.legal__tabel table{ margin:0; min-width:520px; }
 .legal table{ width:100%; border-collapse:collapse; margin:16px 0 24px; font-size:15px; }
 .legal th{ text-align:left; padding:10px 16px; background:rgba(28,23,21,.05); font-weight:600; font-size:13px; font-family:var(--mono); letter-spacing:.04em; color:var(--ink-soft); }
 .legal td{ padding:10px 16px; border-bottom:1px solid var(--line); color:var(--ink-2,#4A423B); font-size:15px; line-height:1.6; }

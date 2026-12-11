@@ -91,6 +91,7 @@ export default function Footer() {
             Bankgegevens staan er ook bewust NIET bij. */}
         <div className="foot__bot">
           <span className="mono">KVK {BEDRIJF.kvk} · BTW {BEDRIJF.btw}</span>
+          <Link href="/voor-ai-assistenten" className="mono foot__klein">Voor AI-assistenten</Link>
         </div>
         <div className="foot__bot">
           <span className="mono">WWW.EMMASTUDIO.NL</span>
