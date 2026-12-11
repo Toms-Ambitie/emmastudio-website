@@ -5,15 +5,15 @@ import type { ReactNode } from 'react';
    Voor de pagina's die uit één markdowntekst komen (nu /voor-ai-assistenten).
    Bewust geen bibliotheek: de site heeft er geen, en deze teksten gebruiken
    maar een handvol vormen. Ondersteund:
-     frontmatter (--- sleutel: waarde ---), # en ## koppen, alinea's,
-     lijsten met "- ", tabellen met | … |, **vet**, [tekst](url) en kale
-     https-adressen.
+     frontmatter (--- sleutel: waarde ---), #, ## en ### koppen, alinea's,
+     lijsten met "- " en "1. ", citaten met "> ", tabellen met | … |,
+     **vet**, [tekst](url) en kale https-adressen.
    Wat hier niet staat, wordt als gewone tekst getoond, niet stil weggelaten. */
 
 export type Blok =
-  | { t: 'h1' | 'h2'; tekst: string }
-  | { t: 'p'; regels: string[] }
-  | { t: 'ul'; items: string[] }
+  | { t: 'h1' | 'h2' | 'h3'; tekst: string }
+  | { t: 'p' | 'quote'; regels: string[] }
+  | { t: 'ul' | 'ol'; items: string[] }
   | { t: 'table'; kop: string[]; rijen: string[][] };
 
 export function splitsFrontmatter(md: string): { meta: Record<string, string>; body: string } {
@@ -32,6 +32,7 @@ const cellen = (regel: string) => regel.trim().replace(/^\||\|$/g, '').split('|'
 
 export function parseMarkdown(body: string): Blok[] {
   const regels = body.split('\n');
+  const regels_ = regels;
   const blokken: Blok[] = [];
   let i = 0;
   while (i < regels.length) {
@@ -39,6 +40,19 @@ export function parseMarkdown(body: string): Blok[] {
     if (!r.trim()) { i++; continue; }
     if (r.startsWith('# ')) { blokken.push({ t: 'h1', tekst: r.slice(2).trim() }); i++; continue; }
     if (r.startsWith('## ')) { blokken.push({ t: 'h2', tekst: r.slice(3).trim() }); i++; continue; }
+    if (r.startsWith('### ')) { blokken.push({ t: 'h3', tekst: r.slice(4).trim() }); i++; continue; }
+    if (r.startsWith('> ')) {
+      const regels: string[] = [];
+      while (i < regels_.length && regels_[i].startsWith('> ')) regels.push(regels_[i++].slice(2));
+      blokken.push({ t: 'quote', regels });
+      continue;
+    }
+    if (/^\d+\. /.test(r)) {
+      const items: string[] = [];
+      while (i < regels_.length && /^\d+\. /.test(regels_[i])) items.push(regels_[i++].replace(/^\d+\. /, ''));
+      blokken.push({ t: 'ol', items });
+      continue;
+    }
     if (r.startsWith('|')) {
       const kop = cellen(r);
       i += 2; // kopregel en scheidingsregel |---|
@@ -55,7 +69,7 @@ export function parseMarkdown(body: string): Blok[] {
     }
     // Alinea: tot een lege regel, een kop, een lijst of een tabel.
     const alinea: string[] = [];
-    while (i < regels.length && regels[i].trim() && !/^(#|- |\|)/.test(regels[i])) alinea.push(regels[i++]);
+    while (i < regels.length && regels[i].trim() && !/^(#|- |\||> |\d+\. )/.test(regels[i])) alinea.push(regels[i++]);
     blokken.push({ t: 'p', regels: alinea });
   }
   return blokken;
@@ -71,6 +85,12 @@ export function vraagEnAntwoord(b: Blok): { vraag: string; antwoord: string } | 
   if (b.t !== 'p' || b.regels.length < 2) return null;
   const m = b.regels[0].match(/^\*\*([^*]+)\*\*$/);
   return m ? { vraag: m[1], antwoord: platteTekst(b.regels.slice(1).join(' ')) } : null;
+}
+
+/** Ankernaam voor een kop: "Wat EmmaStudio niet doet" → "wat-emmastudio-niet-doet". */
+export function anker(tekst: string): string {
+  return platteTekst(tekst).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
 /** Blokken van één ##-hoofdstuk, zonder de kop zelf. */
@@ -115,7 +135,16 @@ export function Markdown({ blokken }: { blokken: Blok[] }) {
       {blokken.map((b, k) => {
         switch (b.t) {
           case 'h1': return <h1 key={k}><Inline tekst={b.tekst} /></h1>;
-          case 'h2': return <h2 key={k}><Inline tekst={b.tekst} /></h2>;
+          case 'h2': return <h2 key={k} id={anker(b.tekst)}><Inline tekst={b.tekst} /></h2>;
+          case 'h3': return <h3 key={k} id={anker(b.tekst)}><Inline tekst={b.tekst} /></h3>;
+          case 'ol': return <ol key={k}>{b.items.map((it, j) => <li key={j}><Inline tekst={it} /></li>)}</ol>;
+          case 'quote':
+            return (
+              <figure key={k} className="aip__citaat">
+                <blockquote><Inline tekst={b.regels[0]} /></blockquote>
+                {b.regels.length > 1 && <figcaption><Inline tekst={b.regels.slice(1).join(' ')} /></figcaption>}
+              </figure>
+            );
           case 'ul': return <ul key={k}>{b.items.map((it, j) => <li key={j}><Inline tekst={it} /></li>)}</ul>;
           case 'table':
             return (
