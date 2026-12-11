@@ -7,8 +7,8 @@ import { MODULE_STATUS } from '@/data/modules';
      - Modules: de zes live modules (MODULE_STATUS), met de omschrijvingen
        uit de aangeleverde tekst. Bij de build gecontroleerd tegen de code.
      - Blog en Kennisbank: elk gepubliceerd artikel uit ARTICLES, gesplitst op
-       `section`, nieuwste bovenaan, met titel, URL en de eerste zin van de dek
-       (besluit Tom, 11 december 2026: "één zin uitleg"). Niets met de hand:
+       `section`, nieuwste bovenaan, met titel, URL en de hele dek als uitleg
+       (besluit Tom, 11 december 2026). Niets met de hand:
        een nieuw artikel staat er vanzelf in, een ingepland artikel op zijn
        datum, omdat dit bestand periodiek opnieuw wordt gemaakt.
      - Privacyverklaring: /privacy. */
@@ -32,15 +32,9 @@ const MODULES = [
   if (live !== genoemd) throw new Error(`llms.txt: genoemde modules (${genoemd}) ≠ live modules (${live})`);
 }
 
-/** De eerste zin van een tekst: tot en met de eerste punt, vraag- of
- *  uitroepteken dat gevolgd wordt door een spatie en een hoofdletter of cijfer. */
-function eersteZin(tekst: string): string {
-  return tekst.trim().split(/(?<=[.?!])\s+(?=[A-ZÀ-Ý0-9"'])/)[0];
-}
-
 function artikelen(sectie: 'blog' | 'kennisbank'): string {
   return nieuwsteEerst(gepubliceerd(ARTICLES.filter(a => a.section === sectie)))
-    .map(a => `- [${a.title}](${SITE}/kennisbank/${a.slug}): ${eersteZin(a.dek)}`)
+    .map(a => `- [${a.title}](${SITE}/kennisbank/${a.slug}): ${a.dek.trim()}`)
     .join('\n');
 }
 
