@@ -10,6 +10,7 @@ import {
 import { metBeeld } from '@/data/coverbeeld';
 import WaitlistForm from '@/components/WaitlistForm';
 import ModuleFaq from '@/components/ModuleFaq';
+import { ORGANISATIE } from '@/lib/schema';
 
 const SITE = 'https://www.emmastudio.nl';
 
@@ -103,7 +104,7 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
           availability: canSignup ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
           url: canSignup ? SIGNUP_URL : `${SITE}/modules/${id}`,
         },
-        publisher: { '@type': 'Organization', name: 'Emma', legalName: 'Toms Ambitie', url: SITE },
+        publisher: ORGANISATIE,
       },
       {
         '@type': 'FAQPage',

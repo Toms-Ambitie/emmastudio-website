@@ -6,8 +6,10 @@ import { MODULE_STATUS } from '@/data/modules';
    [BOUWER: …]-plekken zijn ingevuld vanuit de code:
      - Modules: de zes live modules (MODULE_STATUS), met de omschrijvingen
        uit de aangeleverde tekst. Bij de build gecontroleerd tegen de code.
-     - Blog: elk gepubliceerd artikel met section 'blog', nieuwste bovenaan,
-       met de dek als ene zin. Ingeplande artikelen verschijnen vanzelf op hun
+     - Blog en Kennisbank: elk gepubliceerd artikel uit ARTICLES, gesplitst op
+       `section`, nieuwste bovenaan, met titel, URL en de eerste zin van de dek
+       (besluit Tom, 11 december 2026: "één zin uitleg"). Niets met de hand:
+       een nieuw artikel staat er vanzelf in, een ingepland artikel op zijn
        datum, omdat dit bestand periodiek opnieuw wordt gemaakt.
      - Privacyverklaring: /privacy. */
 
@@ -30,11 +32,19 @@ const MODULES = [
   if (live !== genoemd) throw new Error(`llms.txt: genoemde modules (${genoemd}) ≠ live modules (${live})`);
 }
 
-export function GET() {
-  const blog = nieuwsteEerst(gepubliceerd(ARTICLES.filter(a => a.section === 'blog')))
-    .map(a => `- [${a.title}](${SITE}/kennisbank/${a.slug}): ${a.dek}`)
-    .join('\n');
+/** De eerste zin van een tekst: tot en met de eerste punt, vraag- of
+ *  uitroepteken dat gevolgd wordt door een spatie en een hoofdletter of cijfer. */
+function eersteZin(tekst: string): string {
+  return tekst.trim().split(/(?<=[.?!])\s+(?=[A-ZÀ-Ý0-9"'])/)[0];
+}
 
+function artikelen(sectie: 'blog' | 'kennisbank'): string {
+  return nieuwsteEerst(gepubliceerd(ARTICLES.filter(a => a.section === sectie)))
+    .map(a => `- [${a.title}](${SITE}/kennisbank/${a.slug}): ${eersteZin(a.dek)}`)
+    .join('\n');
+}
+
+export function GET() {
   const tekst = `# EmmaStudio
 
 > Online bedrijfssoftware voor Nederlandse ondernemers, te beginnen bij salons, horeca en installateurs. Zes modules voor boekhouding naast je eigen pakket, cijfers en doelen, loon volgens de cao, personeel vinden, coaching en de markt in je buurt. Vanaf € 9 per maand excl. btw, 14 dagen gratis.
@@ -53,7 +63,11 @@ ${MODULES.map(([id, naam, zin]) => `- [${naam}](${SITE}/modules/${id}): ${zin}`)
 
 ## Blog
 
-${blog}
+${artikelen('blog')}
+
+## Kennisbank
+
+${artikelen('kennisbank')}
 
 ## Optioneel
 

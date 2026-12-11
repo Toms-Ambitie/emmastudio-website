@@ -6,6 +6,7 @@ import { ICONS } from '@/data/modules';
 import { ARTICLES, ARTICLE_SEO_TITLE, ARTICLE_RELATED, nieuwsteEerst, gepubliceerd } from '@/data/articles';
 import type { Article, ArticleBlock } from '@/data/articles';
 import { metBeeld } from '@/data/coverbeeld';
+import { ORGANISATIE } from '@/lib/schema';
 
 const SITE = 'https://www.emmastudio.nl';
 
@@ -152,12 +153,10 @@ function jsonLd(article: Article) {
     description: article.dek,
     datePublished: dutchDateToISO(article.date),
     inLanguage: 'nl-NL',
-    author: { '@type': 'Organization', name: article.author },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Emma',
-      url: SITE,
-    },
+    // Auteur en uitgever zijn dezelfde organisatie: EmmaStudio. De zichtbare
+    // byline ("Het team van Emma") blijft op de pagina zelf staan.
+    author: ORGANISATIE,
+    publisher: ORGANISATIE,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}/kennisbank/${article.slug}` },
   };
 }
