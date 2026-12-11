@@ -7,7 +7,7 @@ import {
 } from '@/lib/markdown';
 import { MODULES, MODULE_PRICE, MODULE_STATUS, LAUNCHED, SIGNUP_URL } from '@/data/modules';
 import { PACKAGES } from '@/data/packages';
-import { BEDRIJF, SOCIAL } from '@/data/bedrijf';
+import { ORGANISATIE } from '@/lib/schema';
 
 /* /voor-ai-assistenten: de vaste bron over EmmaStudio voor AI-assistenten
    en zoekmachines, naar het voorbeeld van heyoo.ai/ai-instructions. De tekst
@@ -133,18 +133,7 @@ const inEenZin = hoofdstuk(blokken, 'In één zin').find(b => b.t === 'p');
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${SITE}/#organization`,
-      name: 'EmmaStudio',
-      alternateName: 'Emma',
-      legalName: BEDRIJF.naam,
-      url: SITE,
-      logo: `${SITE}/logo-dark.svg`,
-      email: BEDRIJF.email,
-      address: { '@type': 'PostalAddress', addressLocality: BEDRIJF.plaats, addressCountry: 'NL' },
-      sameAs: SOCIAL.map(s => s.url),
-    },
+    ORGANISATIE,
     {
       '@type': 'SoftwareApplication',
       '@id': `${SITE}/#software`,

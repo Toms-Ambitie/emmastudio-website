@@ -368,7 +368,7 @@ export const MODULES: Record<string, ModuleData> = {
           list:['Eigen loonstroken openen en bewaren','Verlof aanvragen, met het saldo erbij','Declaratie indienen met bon of factuur'], vig:'loont_verlof' },
         { tag:'Boekhouding', h:'De loonkosten in je boekhouding.', p:'Na de loonronde zet Emma de loonjournaalpost klaar. Heb je EmmaBoekt, dan boekt hij door naar je boekhouding. Heb je die niet, dan krijg je een CSV voor je eigen pakket of je kantoor.',
           list:['Loonjournaalpost automatisch klaargezet','Grootboekrekeningen eenmalig gekoppeld','Zonder EmmaBoekt: export als CSV'], vig:'loont_strook' },
-        { tag:'Wel en niet', h:'Wat EmmaLoont wel en niet doet.', p:'EmmaLoont rekent het loon, maakt de loonstroken, legt contracten vast en laat ze in EmmaStudio ondertekenen, houdt verlof, verzuim en declaraties bij, en zet de loonkosten in je boekhouding. De loonaangifte bij de Belastingdienst doe je zelf via Mijn Belastingdienst Zakelijk, of via je administratiekantoor.',
+        { tag:'Wel en niet', h:'Wat EmmaLoont wel en niet doet.', p:'EmmaLoont rekent het loon, maakt de loonstroken, legt contracten vast en laat ze in EmmaStudio ondertekenen, houdt verlof, verzuim en declaraties bij, en zet de loonkosten in je boekhouding. Toeslagen die uit de cao en de leeftijd volgen rekent Emma mee. Toeslagen per dag of tijdstip, zoals overwerk, zondag, feestdagen en ploegendienst, voer je zelf in. De loonaangifte bij de Belastingdienst doe je zelf via Mijn Belastingdienst Zakelijk, of via je administratiekantoor.',
           list:['Loon, loonstroken, contracten en verlof: ja','Loonkosten in je boekhouding: ja','Loonaangifte bij de Belastingdienst: nee, die blijft bij jou'], vig:'loont_strook' },
       ],
     },
@@ -379,7 +379,7 @@ export const MODULES: Record<string, ModuleData> = {
       { n:'04 · BOEK', h:'Loonkosten in je boekhouding', p:'De loonjournaalpost staat klaar. Met EmmaBoekt boekt hij door, anders krijg je een CSV.' },
     ] },
     faq:[
-      { q:'Voor wie is EmmaLoont bedoeld?', a:'Voor ondernemers met één of meer medewerkers, in salons, zorgpraktijken en kleine teams. Werk je alleen, dan heb je deze module simpelweg niet nodig.' },
+      { q:'Voor wie is EmmaLoont bedoeld?', a:'Voor ondernemers met één of meer medewerkers, in salons, horeca, installatiebedrijven en andere kleine teams. Werk je alleen, dan heb je deze module simpelweg niet nodig.' },
       { q:'Welke cao\'s ondersteunt het?', a:`${caoDekkingZin()} Er staat niets half klaar: wat erin zit, is cel voor cel gecontroleerd tegen de gepubliceerde bron. ${CAO_REGEL}` },
       { q:'Vervangt het mijn loonbureau?', a:'Grotendeels, maar niet helemaal. EmmaLoont rekent het loon, maakt de loonstroken, legt contracten vast, houdt verlof, verzuim en declaraties bij en zet de loonkosten in je boekhouding. De loonaangifte bij de Belastingdienst doe je zelf via Mijn Belastingdienst Zakelijk, wat mag bij tien of minder werknemers, of je laat die bij je administratiekantoor.' },
       { q:'Krijgen mijn medewerkers zelf toegang?', a:'Als je dat wilt. Je nodigt ze uit met hun e-mailadres en de rol medewerker. Ze zien dan alleen hun eigen scherm: hun loonstroken, hun verlofsaldo en hun declaraties. Niet de cijfers van het bedrijf en niet het loon van collega\'s. Nodig je niemand uit, dan doe jij het werk en verstrek je de loonstroken zelf.' },

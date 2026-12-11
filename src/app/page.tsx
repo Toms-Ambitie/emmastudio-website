@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import HomePage from '@/components/emma/HomePage';
 import { FAQ } from '@/data/home';
-import { SOCIAL } from '@/data/bedrijf';
+import { ORGANISATIE } from '@/lib/schema';
 import { ARTICLES, nieuwsteEerst, gepubliceerd } from '@/data/articles';
 import { metBeeld } from '@/data/coverbeeld';
 
@@ -27,20 +27,11 @@ export const metadata: Metadata = {
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${SITE}/#organization`,
-      name: 'Emma',
-      legalName: 'Toms Ambitie',
-      url: SITE,
-      logo: `${SITE}/logo-dark.svg`,
-      address: { '@type': 'PostalAddress', addressLocality: 'Zwolle', addressCountry: 'NL' },
-      sameAs: SOCIAL.map((s) => s.url),
-    },
+    ORGANISATIE,
     {
       '@type': 'WebSite',
       '@id': `${SITE}/#website`,
-      name: 'Emma',
+      name: 'EmmaStudio',
       url: SITE,
       inLanguage: 'nl-NL',
       publisher: { '@id': `${SITE}/#organization` },

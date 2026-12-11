@@ -134,7 +134,7 @@ ${HOW_IT_WORKS.steps.map((s, i) => `${i + 1}. **${s.title}.** ${s.desc}`).join('
 | EmmaWaakt | Je cijfers op één scherm: omzet, kosten en marge per maand, tegenover je eigen doelen, met een prognose. | € 9 |
 | EmmaZiet | Wat de zaken in je buurt vragen. Emma haalt elke maand hun prijzen op en legt ze naast die van jou, en mailt je als er een nieuwe zaak bijkomt. | € 9 |
 | EmmaVindt | Personeel vinden dat past, in je eigen regio, met hulp bij een eerste bericht. | € 9 |
-| EmmaLoont | Loon berekenen volgens je cao, loonstroken, contracten met digitale ondertekening, verlof en verzuim. | € 19 |
+| EmmaLoont | Loon berekenen volgens je cao, loonstroken, contracten die je in Emma ondertekent, verlof en verzuim. | € 19 |
 | EmmaCoacht | Coaching en voortgang voor jou en je team: scorecards, vastgelegde gesprekken en gespreksaanzetten. | € 9 |
 
 ${moduleHoofdstukken}
