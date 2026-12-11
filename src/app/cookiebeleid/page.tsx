@@ -7,6 +7,8 @@ import { BEDRIJF, NUMMERS_KORT } from '@/data/bedrijf';
    en Vercel als host. Microsoft Clarity wordt bij naam genoemd (sinds 1.1, 1-12-2026): Tom gebruikt
    het bewust (29-11) en de cookiebanner noemde het niet. Cookienamen en duren gemeten op 29-11
    met een browser die alles accepteerde.
+   Sinds 1.2 (11-12-2026) staan ook de advertentietags erin die GTM na toestemming
+   voor advertenties laadt: Google Ads, Meta, Microsoft Advertising, LinkedIn en TikTok.
 
    Google Fonts staat hier bewust NIET meer bij: de lettertypen worden sinds
    augustus 2026 self-hosted via next/font, dus er gaat geen verzoek en geen
@@ -37,7 +39,7 @@ export default function Cookiebeleid() {
             </div>
 
             <h1>Cookiebeleid</h1>
-            <p className="legal__meta">Toms Ambitie · Versie 1.1 · Ingangsdatum: 1 december 2026</p>
+            <p className="legal__meta">Toms Ambitie · Versie 1.2 · Ingangsdatum: 11 december 2026</p>
 
             <p>
               Dit cookiebeleid legt uit welke cookies en vergelijkbare technieken wij gebruiken op
@@ -112,6 +114,18 @@ export default function Cookiebeleid() {
             </p>
 
             <p>
+              <b>Advertentiemetingen.</b> Geef je toestemming voor advertenties, dan laadt Google Tag
+              Manager ook de meettags van Google Ads, Meta, Microsoft Advertising, LinkedIn en TikTok.
+              Die meten welke advertenties tot een bezoek of een aanmelding leiden. Ze plaatsen daarvoor
+              cookies, onder meer <code>_gcl_aw</code> (Google), <code>_fbp</code> en{" "}
+              <code>_fbc</code> (Meta), <code>_uetsid</code>, <code>_uetvid</code> en{" "}
+              <code>_uetmsclkid</code> (Microsoft), <code>li_fat_id</code>, <code>bcookie</code> en{" "}
+              <code>lidc</code> (LinkedIn) en <code>_ttp</code> en <code>ttcsid</code> (TikTok), met
+              een bewaartermijn van een dag tot ruim een jaar. Geef je geen toestemming voor
+              advertenties, dan laadt geen van deze tags.
+            </p>
+
+            <p>
               <b>Over de lettertypen.</b> Die staan op onze eigen server. Er gaat daarvoor geen
               enkel verzoek naar Google en dus ook geen IP-adres. Hier stond eerder dat we daar
               nog mee bezig waren; dat is sinds augustus 2026 geregeld.
@@ -142,9 +156,10 @@ export default function Cookiebeleid() {
 
             <h2>6. Doorgifte buiten de Europese Unie</h2>
             <p>
-              Google is gevestigd in Ierland en kan gegevens doorgeven aan de Verenigde Staten. Die
-              doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard
-              Contractual Clauses. Ook Vercel is een Amerikaanse partij; ook daar geldt de doorgifte
+              Google, Meta, Microsoft, LinkedIn en TikTok kunnen gegevens doorgeven buiten de
+              Europese Unie; per partij staat de grondslag in onze{" "}
+              <Link href="/privacy">Privacyverklaring</Link>. Voor Google vindt die doorgifte plaats
+              op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses. Ook Vercel is een Amerikaanse partij; ook daar geldt de doorgifte
               op basis van Standard Contractual Clauses. CookieYes Limited is gevestigd in het
               Verenigd Koninkrijk (3 Warren Yard, Warren Park, Wolverton Mill, Milton Keynes
               MK12 5NW); die doorgifte vindt plaats op basis van het adequaatheidsbesluit van de
