@@ -145,7 +145,7 @@ export const PRICE_COMPARISON = {
   eyebrow: 'Vergelijking',
   title: 'Emma vs. losse tools vs. bureau',
   intro: 'Zes losse abonnementen of een bureau dat niet alles doet. Emma brengt het samen, voor een stuk minder.',
-  /* `modules` bepaalt of de Emma-kolom een vinkje krijgt of "Binnenkort".
+  /* `modules` bepaalt of de Emma-kolom een vinkje krijgt of "In ontwikkeling".
 
      Waarom dat er nu staat: de Emma-kolom zette onvoorwaardelijk een vinkje
      bij élke rij, hard in de renderer. Bij "Marketing & ads" beloofde dat
@@ -180,7 +180,7 @@ export const MODULE_PRICES = {
 
 /* ── PAKKETTEN ── kop verbatim; data uit packages.ts. Voettekst verbatim.
    Emma voor Salons is koopbaar en krijgt de CTA, de andere kaarten tonen
-   "Binnenkort" (zie packages.ts). Eén wachtlijstformulier onder de kaarten,
+   "In ontwikkeling" (zie packages.ts). Eén wachtlijstformulier onder de kaarten,
    voor wie wil horen wanneer Emma Compleet er is. */
 export const PACKAGES_SECTION = {
   title: 'Of kies een pakket.',

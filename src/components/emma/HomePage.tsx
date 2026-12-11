@@ -557,7 +557,7 @@ function ModulePrices() {
               {MODULE_STATUS[id].live && LAUNCHED ? (
                 <p className="mt-2 text-sm font-medium text-emma-success">14 dagen gratis, pas op dag 15 betalen</p>
               ) : (
-                <p className="mt-2 text-sm font-medium text-emma-subtext">Binnenkort beschikbaar</p>
+                <p className="mt-2 text-sm font-medium text-emma-subtext">In ontwikkeling</p>
               )}
             </div>
 

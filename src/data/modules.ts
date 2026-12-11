@@ -183,7 +183,7 @@ export const LAUNCHED = true;
  *  sentiment-over-tijd draaien ook, dus het roadmap-blok is vervallen.
  *  EmmaCoacht draait sinds december 2026 en is te koop (plans en entitlements
  *  op prod, gemeten 9 december 2026). Schrijft en Promoot bestaan niet: geen
- *  scherm, geen tabel, geen edge function. Die blijven "Binnenkort" zonder datum (briefing: "Geen
+ *  scherm, geen tabel, geen edge function. Die blijven "In ontwikkeling" zonder datum (briefing: "Geen
  *  datums. [...] Een gemiste datum doet meer schade dan geen datum.").
  *
  *  `live` staat hier bewust LOS van `LAUNCHED`. `live` beschrijft of de
@@ -228,13 +228,13 @@ export const MODULE_STATUS: Record<string, ModuleStatus> = {
   vindt:    { live: true, when: '' },
   coacht:   { live: true, when: '' },
   ziet:     { live: true, when: '' },
-  schrijft: { live: false, when: 'Binnenkort' },
-  promoot:  { live: false, when: 'Binnenkort' },
+  schrijft: { live: false, when: 'In ontwikkeling' },
+  promoot:  { live: false, when: 'In ontwikkeling' },
 };
 
 /** DE weergavevolgorde overal op de site (homepage-grid + slider, /modules-
  *  grid, nav, footer, "meer van Emma"). Regel: LIVE modules altijd vóór de
- *  "binnenkort"-modules, met binnen elke groep de canonieke volgorde. Dit is
+ *  "in ontwikkeling"-modules, met binnen elke groep de canonieke volgorde. Dit is
  *  een STABIELE sortering op MODULE_BASE_ORDER, dus zodra een module live gaat
  *  (MODULE_STATUS[...].live = true) schuift die vanzelf naar voren. Nu:
  *  Boekt · Waakt · Vindt · Ziet · Loont · Coacht · Schrijft · Promoot. */

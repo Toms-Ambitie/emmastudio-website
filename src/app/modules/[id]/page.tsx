@@ -75,7 +75,7 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
      - signup open        = LAUNCHED      (publieke schakelaar; nu true)
      canSignup = beide → de echte signup-CTA naar SIGNUP_URL. Anders wachtlijst,
      nooit een dode funnel. Nu aanmeldbaar: boekt/waakt/ziet/vindt; de overige
-     vier hebben live:false en tonen "Binnenkort" + wachtlijst. */
+     vier hebben live:false en tonen "In ontwikkeling" + wachtlijst. */
   const canSignup = status.live && LAUNCHED;
 
   /* JSON-LD (doc 08 / SEO-plan): SoftwareApplication met een eerlijke offer +
@@ -135,7 +135,7 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
                   <span className="h-1.5 w-1.5 rounded-full bg-emma-success" aria-hidden="true" />Live
                 </span>
               ) : (
-                <span className="text-sm font-medium text-emma-subtext">Binnenkort</span>
+                <span className="text-sm font-medium text-emma-subtext">In ontwikkeling</span>
               )}
             </div>
 
@@ -289,7 +289,7 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
               <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {mod.roadmap.items.map((item, i) => (
                   <li key={i} className="flex items-center gap-3 rounded-emma-squircle border border-emma-line bg-emma-paper px-4 py-3">
-                    <span className="rounded-emma-pill bg-emma-creme px-2 py-0.5 text-xs font-medium text-emma-subtext">Binnenkort</span>
+                    <span className="rounded-emma-pill bg-emma-creme px-2 py-0.5 text-xs font-medium text-emma-subtext">In ontwikkeling</span>
                     <span className="text-sm font-medium text-emma-ink">{item}</span>
                   </li>
                 ))}
@@ -364,7 +364,7 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
           ) : (
             <>
               <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-emma-ink md:text-4xl">
-                {status.live ? <>Draait al. De aanmelding volgt<span style={{ color: mc }}>.</span></> : <>Binnenkort beschikbaar<span style={{ color: mc }}>.</span></>}
+                {status.live ? <>Draait al. De aanmelding volgt<span style={{ color: mc }}>.</span></> : <>In ontwikkeling<span style={{ color: mc }}>.</span></>}
               </h2>
               <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-emma-ink-2">
                 {status.live
@@ -415,7 +415,7 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
                     <span className="text-xs text-emma-subtext">
                       {kstatus.live
                         ? <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emma-success" aria-hidden="true" />Live</span>
-                        : 'Binnenkort'}
+                        : 'In ontwikkeling'}
                       <span className="mx-1.5">·</span>
                       <b className="text-emma-ink" style={{ fontVariantNumeric: 'tabular-nums' }}>€{MODULE_PRICE[k]}/mnd</b>
                     </span>

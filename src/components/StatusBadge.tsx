@@ -3,7 +3,7 @@ import { MODULE_STATUS } from '@/data/modules';
 /**
  * Prominente statusbadge rechtsboven op een module-kaart. Puur een tweede
  * weergave van dezelfde bron als elders: MODULE_STATUS[id].live. Geen eigen
- * status-logica. Groen "Live" (beschikbaar), neutraal grijs "Binnenkort".
+ * status-logica. Groen "Live" (beschikbaar), neutraal grijs "In ontwikkeling".
  *
  * Beide varianten delen exact dezelfde box (padding, line-height, stip) zodat
  * ze even hoog zijn; alleen de kleuren verschillen.
@@ -18,7 +18,7 @@ export default function StatusBadge({ id, className = '' }: { id: string; classN
         className={`h-1.5 w-1.5 rounded-full ${live ? 'bg-white/90' : 'bg-emma-subtext'}`}
         aria-hidden="true"
       />
-      {live ? 'Live' : 'Binnenkort'}
+      {live ? 'Live' : 'In ontwikkeling'}
     </span>
   );
 }

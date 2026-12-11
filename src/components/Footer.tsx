@@ -55,9 +55,12 @@ export default function Footer() {
           </div>
           <div className="foot__col">
             <h2>Modules</h2>
+            {/* Vaste spaties in het statuslabel: "In ontwikkeling" past op mobiel
+                niet meer achter de modulenaam en brak dan na "In". Zo breekt de
+                regel vóór het label en blijft het label heel. */}
             {MODULE_ORDER.map(id => (
               <Link key={id} href={`/modules/${id}`}>
-                Emma{cap(id)}{MODULE_STATUS[id].live ? '' : ` · ${MODULE_STATUS[id].when}`}
+                Emma{cap(id)}{MODULE_STATUS[id].live ? '' : ` · ${MODULE_STATUS[id].when.replace(/ /g, ' ')}`}
               </Link>
             ))}
           </div>

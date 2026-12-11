@@ -255,7 +255,7 @@ Emma heeft 8 modules — elke module is een Nederlands werkwoord. CamelCase: `Em
 
 **Modulestatus** (bron van waarheid: `MODULE_STATUS` in `src/data/modules.ts`, gemeten tegen Supabase prod op 9 december 2026):
 - **Live én koopbaar** (`plans.purchasable = true`): EmmaBoekt, EmmaWaakt, EmmaZiet, EmmaVindt, EmmaLoont, **EmmaCoacht**. Zes van de acht.
-- **Niet gebouwd**: EmmaSchrijft, EmmaPromoot. Geen scherm, geen tabel, geen edge function. Die tonen "Binnenkort", zonder maand: een gemiste datum doet meer schade dan geen datum.
+- **Niet gebouwd**: EmmaSchrijft, EmmaPromoot. Geen scherm, geen tabel, geen edge function. Die tonen "In ontwikkeling" (Brandbook v2.1, december 2026: wat nog niet te koop is heet zo en heeft geen route om het af te nemen), zonder maand: een gemiste datum doet meer schade dan geen datum.
 - **Pakketten**: Salons, Horeca en Installateurs staan op `purchasable = true` en zijn te koop; Emma Compleet op `false` en krijgt pas een prijs als alle acht modules live zijn.
 - **EmmaVindt kent geen score meer** (sinds 9 oktober 2026). Kandidaten staan op een bord: nieuw, contact, in gesprek, match, afgewezen, plus slapend na drie weken zonder contact. Eerste bericht via WhatsApp of e-mail, met vaste afmeldregel.
 - **EmmaCoacht:** gesprekken op een vast ritme met de vorige afspraken erbij, scorecards per functie plus een eigen scorecard, onderwerpen op de laatste cijfers. Emma beoordeelt geen mensen; wat je vastlegt, leest de medewerker mee bij Mijn coaching.
@@ -301,7 +301,7 @@ Format: `Emma voor [branche]` — geen sub-merken, geen aparte logo's.
 
 **Naamgeving:** `Emma voor [Branche]`, zoals een ondernemer zichzelf noemt — "Emma voor Salons" (dekt kappers, barbershops en schoonheidssalons), niet "Emma voor Haarverzorging" of "Emma voor Kapsalons".
 
-Pakketten zijn marketing-bundels, geen aparte producten. Zelfde software, andere module-configuratie. **Salons, Horeca en Installateurs zijn koopbaar** (`plans.purchasable = true` op prod, gemeten 9 december 2026) en krijgen op de site de "Start 14 dagen gratis"-CTA; Emma Compleet toont "Binnenkort". De koopbaarheid staat als `purchasable` in `src/data/packages.ts` en volgt de `plans`-tabel; werk beide samen bij.
+Pakketten zijn marketing-bundels, geen aparte producten. Zelfde software, andere module-configuratie. **Salons, Horeca en Installateurs zijn koopbaar** (`plans.purchasable = true` op prod, gemeten 9 december 2026) en krijgen op de site de "Start 14 dagen gratis"-CTA; Emma Compleet toont "In ontwikkeling". De koopbaarheid staat als `purchasable` in `src/data/packages.ts` en volgt de `plans`-tabel; werk beide samen bij.
 
 ---
 

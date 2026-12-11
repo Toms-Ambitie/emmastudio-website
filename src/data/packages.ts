@@ -91,7 +91,7 @@ export const PACKAGES: Package[] = [
     price: null,
     desc: 'Voor wie niets meer wil missen. De prijs volgt zodra alle acht modules er zijn.',
     modules: MODULE_ORDER,
-    status: 'Binnenkort',
+    status: 'In ontwikkeling',
     purchasable: false,
   },
 ];

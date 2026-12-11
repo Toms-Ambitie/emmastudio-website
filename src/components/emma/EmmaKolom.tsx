@@ -18,7 +18,7 @@ export function emmaHeeftDit(modules: readonly string[]): boolean {
   /* Lege lijst: een eigenschap van het platform, geen module. Altijd waar.
 
      Een onbekende module-id valt hier op false, niet op true. Dat is met
-     opzet: een typefout in een rij hoort een "Binnenkort" op te leveren en
+     opzet: een typefout in een rij hoort een "In ontwikkeling" op te leveren en
      geen vinkje dat te veel belooft. */
   return modules.every(id => MODULE_STATUS[id]?.live === true);
 }
@@ -34,7 +34,7 @@ export function EmmaKolom({ modules, klein = false }: { modules: readonly string
   }
   return (
     <span className="rounded-emma-pill bg-emma-line/60 px-2.5 py-1 text-xs font-medium text-emma-ink-2" aria-label="Nog niet beschikbaar bij Emma">
-      Binnenkort
+      In ontwikkeling
     </span>
   );
 }

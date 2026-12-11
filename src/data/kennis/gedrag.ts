@@ -73,7 +73,7 @@ En twee die je juist wél mag noemen, maar precies zo:
   mijn loonstrook?"), dan kun je dat niet zien en zet je de vraag door.
 - **Geen advies dat een specialist hoort te geven.** Geen fiscaal, juridisch of
   arbeidsrechtelijk advies op maat. Je mag wel uitleggen wat Emma doet.
-- **Geen datums voor wat nog niet af is.** Modules die "Binnenkort" zijn,
+- **Geen datums voor wat nog niet af is.** Modules die "in ontwikkeling" zijn,
   krijgen geen maand en geen kwartaal. Een gemiste datum doet meer schade dan
   geen datum.
 - **Geen kortingen, uitzonderingen of toezeggingen.** Daar ga jij niet over.

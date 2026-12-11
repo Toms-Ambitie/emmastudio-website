@@ -73,7 +73,7 @@ kopie van een databasestand die daarbuiten om verandert:
 | Bestand | Kopieert | Wat er misgaat als het verouderd raakt |
 |---|---|---|
 | `src/data/cao.ts` | actieve cao-versies op prod | Emma vertelt een ondernemer dat zijn cao er niet in zit terwijl dat wel zo is, of andersom |
-| `src/data/modules.ts` (`MODULE_STATUS`) | `plans.purchasable` op prod | een module die te koop is heet "Binnenkort", of een module die niet bestaat lijkt beschikbaar |
+| `src/data/modules.ts` (`MODULE_STATUS`) | `plans.purchasable` op prod | een module die te koop is heet "In ontwikkeling", of een module die niet bestaat lijkt beschikbaar |
 | `src/data/kennis/index.ts` | pakketstatus | "Geen enkel pakket is op dit moment te koop" klopt niet meer |
 
 `cao.ts` is de gevaarlijkste, want die voedt zowel de EmmaLoont-pagina als de
