@@ -9,16 +9,17 @@ import { MODULE_ORDER, MODULE_PRICE } from './modules';
  *  is voor EmmaLoont, en het geen actieve focusbranche is.
  *
  *  PRIJS. `price` is de prijs zoals die in Stripe staat en is dus leidend: dat
- *  is wat er daadwerkelijk wordt afgerekend. De prijslogica is de som van de
- *  losse modules maal 0,9, maar die som wordt hier bewust NIET als formule
- *  uitgerekend. Wijzigt iemand later een moduleprijs, dan zou de site een
- *  bedrag tonen dat Stripe niet in rekening brengt. Het kortingsPERCENTAGE
- *  wordt wel afgeleid (zie `packageDiscount`), zodat die claim nooit los kan
- *  lopen van de getallen die ernaast staan.
+ *  is wat er daadwerkelijk wordt afgerekend. Prijsbesluit 11 december 2026:
+ *  Emma voor Salons, Emma voor Horeca en Emma voor Installateurs bevatten alle
+ *  zes modules die te koop zijn en kosten elk 69 per maand (`BRANCHEPAKKET_PRIJS`).
+ *  De oude regel "pakket = som van de losse modules min 10%" is vervallen:
+ *  nergens meer een kortingspercentage. De som van de losse modules
+ *  (`packageListPrice`) mag wel als vergelijking naast de pakketprijs staan,
+ *  want die losse prijzen zijn echt. Geen doorgestreepte prijs.
  *
  *  `price: null` betekent: nog niet verkoopbaar, toon geen bedrag. Dat geldt
  *  voor Emma Compleet, dat pas een prijs krijgt als alle acht modules gebouwd
- *  zijn.
+ *  zijn. Leid voor Compleet ook geen bedrag af uit de losse modules.
  *
  *  NAAMGEVING. "Emma voor [Branche]", zoals een ondernemer zichzelf noemt:
  *  "Emma voor Salons" (dekt kappers, barbershops en schoonheidssalons), niet
@@ -45,44 +46,45 @@ export function packageListPrice(modules: string[]): number {
   return modules.reduce((sum, id) => sum + (MODULE_PRICE[id] ?? 0), 0);
 }
 
-/** Kortingspercentage, afgeleid uit de losse modules en de pakketprijs, zodat
- *  het nooit een los onderhouden getal is. Null als er geen prijs is. */
-export function packageDiscount(pkg: Package): number | null {
-  if (pkg.price === null) return null;
-  const list = packageListPrice(pkg.modules);
-  if (!list) return null;
-  return Math.round((1 - pkg.price / list) * 100);
+/** Bedrag in Nederlandse notatie: 69 -> "69", 49.5 -> "49,50". Hele bedragen
+ *  zonder decimalen, anders twee decimalen, zodat er nooit "€ 49,5" staat. */
+export function formatPrice(amount: number): string {
+  return Number.isInteger(amount) ? String(amount) : amount.toFixed(2).replace('.', ',');
 }
 
-/** Bedrag in Nederlandse notatie: 49.5 -> "49,50", 41.4 -> "41,40". Pakket-
- *  prijzen zijn sinds de herziening niet meer rond, dus altijd twee decimalen;
- *  anders zou er "€ 49,5" op de kaart staan. */
-export function formatPrice(amount: number): string {
-  return amount.toFixed(2).replace('.', ',');
-}
+/** Prijs per maand van elk branchepakket, excl. btw (prijsbesluit 11-12-2026). */
+export const BRANCHEPAKKET_PRIJS = 69;
+
+/** De zes modules die te koop zijn, in de volgorde van het prijsbesluit. Elk
+ *  branchepakket bevat ze alle zes. */
+const ZES_MODULES = ['boekt', 'waakt', 'loont', 'vindt', 'ziet', 'coacht'];
+
+/** Wat de zes modules van een branchepakket los samen kosten, per maand. Mag
+ *  als vergelijking naast de pakketprijs; het is geen doorgestreepte prijs. */
+export const BRANCHEPAKKET_LOS_SAMEN = packageListPrice(ZES_MODULES);
 
 export const PACKAGES: Package[] = [
   {
     name: 'Emma voor Salons',
-    price: 49.5,
+    price: BRANCHEPAKKET_PRIJS,
     desc: 'Voor de salon met personeel: kappers, barbershops en schoonheidssalons.',
-    modules: ['boekt', 'waakt', 'loont', 'vindt', 'ziet'],
+    modules: ZES_MODULES,
     status: 'Nu te koop',
     purchasable: true,
   },
   {
     name: 'Emma voor Horeca',
-    price: 41.4,
+    price: BRANCHEPAKKET_PRIJS,
     desc: 'Voor de zaak met een team in de keuken en de bediening.',
-    modules: ['boekt', 'waakt', 'loont', 'ziet'],
+    modules: ZES_MODULES,
     status: 'Nu te koop',
     purchasable: true,
   },
   {
     name: 'Emma voor Installateurs',
-    price: 49.5,
+    price: BRANCHEPAKKET_PRIJS,
     desc: 'Voor het installatiebedrijf: zonnepanelen, warmtepompen en thuisbatterijen.',
-    modules: ['boekt', 'waakt', 'loont', 'vindt', 'ziet'],
+    modules: ZES_MODULES,
     status: 'Nu te koop',
     purchasable: true,
   },

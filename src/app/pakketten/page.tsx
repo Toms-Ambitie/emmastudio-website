@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { MODULES, MODULE_PRICE, SIGNUP_URL } from '@/data/modules';
-import { PACKAGES, formatPrice, packageListPrice, packageDiscount } from '@/data/packages';
+import { MODULES, SIGNUP_URL } from '@/data/modules';
+import { PACKAGES, formatPrice, packageListPrice, BRANCHEPAKKET_PRIJS, BRANCHEPAKKET_LOS_SAMEN } from '@/data/packages';
 import { PACKAGES_SECTION, MODULE_PRICES } from '@/data/home';
 import { IconCheck } from '@/components/emma/icons';
 import WaitlistForm from '@/components/WaitlistForm';
@@ -9,7 +9,7 @@ const SITE = 'https://www.emmastudio.nl';
 const emmaName = (id: string) => `Emma${MODULES[id]?.name ?? id.charAt(0).toUpperCase() + id.slice(1)}`;
 
 const META_TITLE = 'EmmaStudio-pakketten · Voor salons, horeca en installateurs';
-const META_DESC = 'EmmaStudio bundelt modules per branche, met 10% korting op de losse prijs. Emma voor Salons en Emma voor Installateurs €49,50, Emma voor Horeca €41,40 per maand.';
+const META_DESC = `EmmaStudio bundelt alle zes modules per branche. Emma voor Salons, Emma voor Horeca en Emma voor Installateurs kosten elk €${formatPrice(BRANCHEPAKKET_PRIJS)} per maand, los samen €${BRANCHEPAKKET_LOS_SAMEN}.`;
 
 export const metadata: Metadata = {
   title: META_TITLE,
@@ -55,10 +55,10 @@ export default function Pakketten() {
                     <span className="text-sm text-emma-subtext">/mnd</span>
                   </div>
                 )}
-                {/* Los-bedrag en korting worden afgeleid, nooit los onderhouden. */}
+                {/* Het los-bedrag wordt afgeleid, nooit los onderhouden. Geen korting en geen doorgestreepte prijs (prijsbesluit 11-12-2026). */}
                 {pkg.price !== null && (
                   <p className="mt-1 text-xs text-emma-subtext">
-                    Los € {packageListPrice(pkg.modules)}/mnd · je bespaart {packageDiscount(pkg)}%
+                    Los samen € {packageListPrice(pkg.modules)}/mnd
                   </p>
                 )}
                 <p className="mt-1 text-xs font-medium text-emma-subtext">{pkg.modules.length} MODULES</p>
@@ -110,7 +110,7 @@ export default function Pakketten() {
             ))}
           </ul>
           <p className="mt-6 text-xs text-emma-subtext">
-            Som van alle acht losse modules: € {['boekt','waakt','loont','vindt','coacht','ziet','schrijft','promoot'].reduce((s, k) => s + MODULE_PRICE[k], 0)}/mnd. Emma Compleet bundelt ze straks; die prijs volgt zodra alle acht modules er zijn.
+            Emma Compleet bundelt straks alle acht modules. Die prijs volgt zodra alle acht modules er zijn.
           </p>
         </div>
       </section>

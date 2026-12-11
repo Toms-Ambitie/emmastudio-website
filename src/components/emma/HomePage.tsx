@@ -36,9 +36,9 @@ import StatusBadge from '@/components/StatusBadge';
 import { EmmaKolom } from './EmmaKolom';
 
 import {
-  MODULE_ORDER, MODULE_TAGS, MODULE_PRICE, MODULES, ICONS, MODULE_STATUS, SIGNUP_URL, LAUNCHED,
+  MODULE_ORDER, MODULE_TAGS, MODULE_PRICE, MODULE_PRIJS_VANAF, MODULES, ICONS, MODULE_STATUS, SIGNUP_URL, LAUNCHED,
 } from '@/data/modules';
-import { PACKAGES, formatPrice, packageListPrice, packageDiscount } from '@/data/packages';
+import { PACKAGES, formatPrice, packageListPrice } from '@/data/packages';
 import { ILZE_QUOTE, STATS, HERO_BADGE, PROOF_INTRO } from '@/data/proof';
 import type { Article } from '@/data/articles';
 import {
@@ -423,7 +423,7 @@ function PriceComparison() {
             <div className="relative px-6 py-5 bg-emma-coral-soft/40">
               <div className="absolute left-0 right-0 top-0 h-1 bg-emma-coral" aria-hidden="true" />
               <div className="font-display text-lg font-bold text-emma-ink">Emma</div>
-              <div className="text-xs text-emma-subtext">vanaf €9/mnd</div>
+              <div className="text-xs text-emma-subtext">vanaf €{MODULE_PRIJS_VANAF}/mnd</div>
             </div>
             <div className="px-6 py-5">
               <div className="font-display text-lg font-bold text-emma-ink">Losse tools</div>
@@ -666,10 +666,10 @@ function PackagesSection() {
                   <span className="text-sm text-emma-subtext">/mnd</span>
                 </div>
               )}
-              {/* Los-bedrag en korting worden afgeleid, nooit los onderhouden. */}
+              {/* Het los-bedrag wordt afgeleid, nooit los onderhouden. Geen korting en geen doorgestreepte prijs (prijsbesluit 11-12-2026). */}
               {pkg.price !== null && (
                 <p className="mt-1 text-xs text-emma-subtext">
-                  Los € {packageListPrice(pkg.modules)}/mnd · je bespaart {packageDiscount(pkg)}%
+                  Los samen € {packageListPrice(pkg.modules)}/mnd
                 </p>
               )}
               <p className="mt-1 text-xs font-medium text-emma-subtext">{pkg.modules.length} MODULES</p>

@@ -68,9 +68,19 @@ export const MODULE_TAGS: Record<string, string> = {
   promoot:  'Zie welke euro écht omzet oplevert.',
 };
 
+/** Maandprijs per module, exclusief btw. DE bron voor elk modulebedrag op de
+ *  site, in de chatbot en in de gestructureerde gegevens; teksten halen het
+ *  bedrag hier op in plaats van het zelf te noemen.
+ *
+ *  Prijsbesluit 11 december 2026: Boekt, Vindt en Coacht 12, Waakt en Ziet 19,
+ *  Loont 24 (was 9, 9, 9, 9, 9, 19). Schrijft en Promoot zijn in ontwikkeling
+ *  en niet te koop; hun bedrag is bij dat besluit bewust niet aangeraakt. */
 export const MODULE_PRICE: Record<string, number> = {
-  boekt:9, waakt:9, loont:19, vindt:9, coacht:9, ziet:9, schrijft:19, promoot:19,
+  boekt:12, waakt:19, loont:24, vindt:12, coacht:12, ziet:19, schrijft:19, promoot:19,
 };
+
+/** Laagste moduleprijs, voor teksten als "vanaf €12 per maand". */
+export const MODULE_PRIJS_VANAF = Math.min(...Object.values(MODULE_PRICE));
 
 /** SEO-metadata per modulepagina (doc 08 / SEO-plan). Los van `head`/`intro`
  *  zodat de <title> en meta-description zoekwoorden dragen zonder de merk-H1
@@ -84,10 +94,10 @@ export const MODULE_SEO: Record<string, { title: string; desc: string }> = {
   },
   waakt: {
     title: 'EmmaWaakt · Financieel dashboard en advies op je cijfers',
-    desc: 'EmmaWaakt is je financiële dashboard: doelen, prognoses en wekelijks advies op je eigen cijfers. Zie hoe je bedrijf ervoor staat, zonder Excel. Vanaf €9.',
+    desc: `EmmaWaakt is je financiële dashboard: doelen, prognoses en wekelijks advies op je eigen cijfers. Zie hoe je bedrijf ervoor staat, zonder Excel. €${MODULE_PRICE.waakt} per maand.`,
   },
   loont: {
-    title: 'EmmaLoont · Loonadministratie zonder loonbureau, vanaf €19',
+    title: `EmmaLoont · Loonadministratie zonder loonbureau, vanaf €${MODULE_PRICE.loont}`,
     desc: 'EmmaLoont doet je loonadministratie: loon berekenen conform cao, loonstroken, contracten en verlof. De loonkosten belanden direct in je boekhouding.',
   },
   vindt: {
@@ -96,11 +106,11 @@ export const MODULE_SEO: Record<string, { title: string; desc: string }> = {
   },
   coacht: {
     title: 'EmmaCoacht · Medewerkers coachen met structuur en cijfers',
-    desc: 'EmmaCoacht: gesprekken met je team op een vast ritme, scorecards per functie en onderwerpen op je laatste cijfers. Jij voert het gesprek, Emma denkt mee. €9 per maand.',
+    desc: `EmmaCoacht: gesprekken met je team op een vast ritme, scorecards per functie en onderwerpen op je laatste cijfers. Jij voert het gesprek, Emma denkt mee. €${MODULE_PRICE.coacht} per maand.`,
   },
   ziet: {
     title: 'EmmaZiet · Concurrenten in de buurt in beeld, automatisch',
-    desc: 'EmmaZiet vindt je concurrenten in de buurt via het KvK-register, zet ze op de kaart en meldt het als er een bijkomt. Weet wat er om je heen gebeurt. Vanaf €9.',
+    desc: `EmmaZiet vindt je concurrenten in de buurt via het KvK-register, zet ze op de kaart en meldt het als er een bijkomt. Weet wat er om je heen gebeurt. €${MODULE_PRICE.ziet} per maand.`,
   },
   schrijft: {
     title: 'EmmaSchrijft · Content en blogs schrijven in je eigen stem',
@@ -242,6 +252,24 @@ export const MODULE_ORDER = [...MODULE_BASE_ORDER].sort(
   (a, b) => Number(MODULE_STATUS[b].live) - Number(MODULE_STATUS[a].live)
 );
 
+/** De prijzen van de modules die te koop zijn, als één zin, gegroepeerd per
+ *  bedrag en uit MODULE_PRICE gelezen: "EmmaBoekt, EmmaVindt en EmmaCoacht
+ *  kosten €12 per maand, EmmaWaakt en EmmaZiet €19 en EmmaLoont €24".
+ *  Zonder slotpunt, zodat de zin in een langere tekst past. `euro` bepaalt de
+ *  notatie ("€12" of "€ 12"). Zo hoeft geen tekst de indeling zelf te kennen. */
+export function modulePrijzenZin(euro: (n: number) => string = n => `€${n}`): string {
+  const live = MODULE_ORDER.filter(id => MODULE_STATUS[id].live);
+  const naam = (id: string) => `Emma${id.charAt(0).toUpperCase()}${id.slice(1)}`;
+  const lijst = (xs: string[]) =>
+    xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} en ${xs[xs.length - 1]}`;
+  const bedragen = [...new Set(live.map(id => MODULE_PRICE[id]))].sort((a, b) => a - b);
+  return lijst(bedragen.map((bedrag, i) => {
+    const ids = live.filter(id => MODULE_PRICE[id] === bedrag);
+    const kop = i === 0 ? `${ids.length > 1 ? ' kosten' : ' kost'} ` : ' ';
+    return `${lijst(ids.map(naam))}${kop}${euro(bedrag)}${i === 0 ? ' per maand' : ''}`;
+  }));
+}
+
 export const APP_URL = 'https://app.emmastudio.nl';
 
 /** De publieke aanmeldpagina. Eén generieke URL voor álle "Start 14 dagen
@@ -256,7 +284,7 @@ export const PROVEN_IN_PRACTICE = ['boekt', 'waakt', 'ziet'];
 
 export const MODULES: Record<string, ModuleData> = {
   boekt:{
-    id:'boekt', name:'Boekt', num:'01', price:9, accentVar:'--m-boekt',
+    id:'boekt', name:'Boekt', num:'01', price:MODULE_PRICE.boekt, accentVar:'--m-boekt',
     chip:'Werkt bovenop e-Boekhouden.nl of Moneybird',
     head:'Boekhouden zonder je boekhoud­software aan te raken.',
     intro:'EmmaBoekt is de schil om e-Boekhouden.nl of Moneybird. Je boekhouding blijft daar staan, maar het werk doe je in Emma: bonnetjes doorsturen, facturen maken, offertes versturen. Je logt bijna nooit meer rechtstreeks in.',
@@ -298,14 +326,14 @@ export const MODULES: Record<string, ModuleData> = {
       { q:'Boekt Emma dingen automatisch?', a:'Nee. Emma leest je bonnen en facturen, herkent de bedragen en stelt de juiste boeking voor, met de reden erbij. Jij controleert en bevestigt. Niets verdwijnt vanzelf in je administratie.' },
       { q:'Werkt het samen met mijn accountant?', a:'Ja. Je accountant houdt gewoon toegang tot je boekhoudpakket en blijft eindverantwoordelijk. Emma neemt het voorbereidende werk over, zodat er minder uren overblijven om te factureren.' },
       { q:'Ik gebruik SnelStart. Kan ik ook meedoen?', a:'Nog niet. EmmaBoekt werkt met e-Boekhouden.nl en Moneybird. De koppeling met SnelStart volgt later, nog zonder datum. Laat je e-mail achter, dan hoor je het als ze er zijn.' },
-      { q:'Wat kost EmmaBoekt?', a:'€9 per maand, exclusief btw. Je probeert Emma eerst 14 dagen gratis en je kunt maandelijks opzeggen.' },
-      { q:'Kan ik de boekhoudmodule nu al gebruiken?', a: LAUNCHED
+      { q:'Wat kost EmmaBoekt?', a:`€${MODULE_PRICE.boekt} per maand, exclusief btw. Je probeert Emma eerst 14 dagen gratis en je kunt maandelijks opzeggen.` },
+      { q:'Kan ` },e boekhoudmodule nu al gebruiken?', a: LAUNCHED
           ? 'Ja. De boekhoudmodule is de eerste module van Emma en is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup en je bent binnen een paar minuten gekoppeld.'
           : 'EmmaBoekt draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het op de dag dat je kunt starten.' },
     ],
   },
   waakt:{
-    id:'waakt', name:'Waakt', num:'02', price:9, accentVar:'--m-waakt',
+    id:'waakt', name:'Waakt', num:'02', price:MODULE_PRICE.waakt, accentVar:'--m-waakt',
     chip:'Werkt op je eigen cijfers',
     head:'Het financiële brein van je zaak.',
     intro:'EmmaWaakt is je financiële dashboard: doelen, prognoses en een wekelijks advies op je eigen cijfers. Emma kijkt mee en zegt het op tijd als iets afwijkt, zodat je stuurt in plaats van het achteraf te ontdekken bij de boekhouder.',
@@ -337,15 +365,15 @@ export const MODULES: Record<string, ModuleData> = {
     faq:[
       { q:'Heb ik verstand van cijfers nodig?', a:'Nee. EmmaWaakt is juist bedoeld voor ondernemers die geen analist willen worden. Je krijgt de paar inzichten die ertoe doen in gewone taal, met een concrete suggestie erbij.' },
       { q:'Werkt EmmaWaakt samen met EmmaBoekt?', a:'Ja. Heb je EmmaBoekt, dan leest Waakt die cijfers direct mee. Heb je Boekt niet, dan upload je je omzet en kosten zelf. Waakt werkt allebei de manieren.' },
-      { q:'Wat kost EmmaWaakt?', a:'€9 per maand, exclusief btw. Je probeert Emma eerst 14 dagen gratis en je kunt maandelijks opzeggen.' },
-      { q:'Kan ik het nu al gebruiken?', a: LAUNCHED
+      { q:'Wat kost EmmaWaakt?', a:`€${MODULE_PRICE.waakt} per maand, exclusief btw. Je probeert Emma eerst 14 dagen gratis en je kunt maandelijks opzeggen.` },
+      { q:'Kan ` },et nu al gebruiken?', a: LAUNCHED
           ? 'Ja. EmmaWaakt is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
           : 'EmmaWaakt draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het op de dag dat je kunt starten.' },
       { q:'Verzint Emma cijfers als er geen data is?', a:'Nee. Als er geen gegevens zijn, zie je dat. Geen nul waar niets staat, geen schatting die eruitziet als een meting. Emma rekent niet zelf: de database rekent, Emma vertelt wat eruit komt.' },
     ],
   },
   loont:{
-    id:'loont', name:'Loont', num:'03', price:19, accentVar:'--m-loont',
+    id:'loont', name:'Loont', num:'03', price:MODULE_PRICE.loont, accentVar:'--m-loont',
     chip:'loon, contracten en verlof op één plek',
     head:'Loon en contracten, zonder gedoe.',
     intro:'De personeelsadministratie op één plek. Loonstroken, contracten, verlof, verzuim en declaraties, met je cao ernaast als die is ingelezen. De loonkosten landen daarna in je boekhouding.',
@@ -386,12 +414,12 @@ export const MODULES: Record<string, ModuleData> = {
       { q:'Kunnen contracten in Emma ondertekend worden?', a:'Ja. Werkgever en medewerker ondertekenen het contract allebei in EmmaStudio, en Emma legt vast wie er wanneer tekende. Op het contract staat dan: ondertekend in Emma. Het is geen gekwalificeerde elektronische handtekening met certificaat; wie die specifiek nodig heeft, regelt dat buiten Emma om.' },
       { q:'Wat als ik onder de cao-schaal wil betalen?', a:'Dat mag, en Emma houdt je niet tegen. Er zijn legitieme redenen voor, bijvoorbeeld een andere urenbasis of functie. Wat Emma wel doet: de schaal ernaast zetten en waarschuwen als je eronder gaat zitten, zodat je het bewust doet.' },
       { q:'Wat kost EmmaLoont en kan ik het nu gebruiken?', a: LAUNCHED
-          ? 'Ja, EmmaLoont is nu te gebruiken. €19 per maand, exclusief btw. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
-          : '€19 per maand, exclusief btw. EmmaLoont draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
+          ? `Ja, EmmaLoont is nu te gebruiken. €${MODULE_PRICE.loont} per maand, exclusief btw. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.`
+          : `€${MODULE_PRICE.loont} per maand, exclusief btw. EmmaLoont draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het zodra je kunt starten.` },
     ],
   },
   vindt:{
-    id:'vindt', name:'Vindt', num:'04', price:9, accentVar:'--m-vindt',
+    id:'vindt', name:'Vindt', num:'04', price:MODULE_PRICE.vindt, accentVar:'--m-vindt',
     chip:'werving in je eigen regio',
     head:'Vind personeel dat past.',
     intro:'Een zoeker voor personeelswerving: vakmensen in je regio vinden, op één bord zetten en opvolgen, tot aan het eerste contact.',
@@ -423,12 +451,12 @@ export const MODULES: Record<string, ModuleData> = {
       { q:'Verstuurt Emma zelf berichten?', a:'Nee. Emma schrijft een concept, jij leest het na en verstuurt het. Geeft iemand aan geen berichten te willen, dan legt Emma dat vast en houdt ze die persoon buiten je berichten.' },
       { q:'Vindt Emma ook mensen die niet op zoek zijn?', a:'Het uitgangspunt is het openbare KvK-register, dus je vindt vooral ondernemers en zelfstandigen in jouw vak. Dat is precies de groep die niet op vacaturebanken kijkt. Of iemand openstaat voor een gesprek, weet je pas als je het vraagt.' },
       { q:'Wat kost het en kan ik het nu gebruiken?', a: LAUNCHED
-          ? '€9 per maand, exclusief btw. EmmaVindt is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
-          : '€9 per maand, exclusief btw. EmmaVindt draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
+          ? `€${MODULE_PRICE.vindt} per maand, exclusief btw. EmmaVindt is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.`
+          : `€${MODULE_PRICE.vindt} per maand, exclusief btw. EmmaVindt draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het zodra je kunt starten.` },
     ],
   },
   coacht:{
-    id:'coacht', name:'Coacht', num:'05', price:9, accentVar:'--m-coacht',
+    id:'coacht', name:'Coacht', num:'05', price:MODULE_PRICE.coacht, accentVar:'--m-coacht',
     chip:'gesprekken met je team',
     head:'Je team laten groeien, rustig.',
     intro:'Gesprekken met je team op een vast ritme, met de vorige afspraken erbij. Emma geeft onderwerpen op de laatste cijfers; wat eruit volgt, besluit jij.',
@@ -459,12 +487,12 @@ export const MODULES: Record<string, ModuleData> = {
       { q:'Kan mijn medewerker zien wat ik vastleg?', a:'Ja. Wat je in een gesprek over iemand vastlegt, kan die persoon zelf lezen bij Mijn coaching. Er is niets wat alleen jij ziet.' },
       { q:'Moet ik andere modules hebben?', a:'Nee. Je kunt met alleen EmmaCoacht beginnen en je team zelf toevoegen.' },
       { q:'Wat kost het en kan ik het nu gebruiken?', a: LAUNCHED
-          ? '€9 per maand, exclusief btw. EmmaCoacht is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
-          : '€9 per maand, exclusief btw. EmmaCoacht draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
+          ? `€${MODULE_PRICE.coacht} per maand, exclusief btw. EmmaCoacht is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.`
+          : `€${MODULE_PRICE.coacht} per maand, exclusief btw. EmmaCoacht draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het zodra je kunt starten.` },
     ],
   },
   ziet:{
-    id:'ziet', name:'Ziet', num:'06', price:9, accentVar:'--m-ziet',
+    id:'ziet', name:'Ziet', num:'06', price:MODULE_PRICE.ziet, accentVar:'--m-ziet',
     chip:'Op basis van het KvK-register',
     head:'Weet wat je concurrenten in de buurt doen.',
     intro:'Emma zoekt in het KvK-register wie er in jouw vak binnen een straal om je heen zit, zet ze op de kaart, en zegt het als er iemand bijkomt. Jij bepaalt wie er op je lijst staat.',
@@ -507,14 +535,14 @@ export const MODULES: Record<string, ModuleData> = {
       { q:'Word ik er niet onrustig van?', a:'Nee. EmmaZiet stuurt geen doorlopende alarmen, alleen een signaal als er daadwerkelijk een nieuwe concurrent bijkomt.' },
       { q:'Hoe betrouwbaar is de prijsvergelijking?', a:'Emma leest de prijzen van de websites van je concurrenten. Staat er geen prijslijst op een site, dan is er niets te vergelijken en zegt Emma dat ook. Je koppelt zelf welke dienst van jou bij welke dienst van hen hoort. Zonder die koppeling toont Emma geen vergelijking, want een gegokte match is erger dan een lege plek.' },
       { q:'Waar komen de reviews vandaan?', a:'Van Google. Emma haalt de reviews van je concurrenten op, haalt er de terugkerende thema\'s uit en houdt bij of het sentiment beter of slechter wordt. Google geeft per zaak maximaal vijf reviews mee, dus zie de thema\'s als een indruk. Je ziet ook je eigen positie ertegenover.' },
-      { q:'Wat kost EmmaZiet?', a:'€9 per maand, exclusief btw. Je probeert het eerst 14 dagen gratis en je kunt maandelijks opzeggen.' },
-      { q:'Kan ik EmmaZiet nu al gebruiken?', a: LAUNCHED
+      { q:'Wat kost EmmaZiet?', a:`€${MODULE_PRICE.ziet} per maand, exclusief btw. Je probeert het eerst 14 dagen gratis en je kunt maandelijks opzeggen.` },
+      { q:'Kan` },EmmaZiet nu al gebruiken?', a: LAUNCHED
           ? 'Ja. EmmaZiet is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
           : 'EmmaZiet draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het op de dag dat je kunt starten.' },
     ],
   },
   schrijft:{
-    id:'schrijft', name:'Schrijft', num:'07', price:19, accentVar:'--m-schrijft',
+    id:'schrijft', name:'Schrijft', num:'07', price:MODULE_PRICE.schrijft, accentVar:'--m-schrijft',
     chip:'in jouw eigen stem',
     head:'Teksten die klinken als jij.',
     intro:'Alles rond schrijven en plannen op één plek. Blogs, social, e-mail en SEO vanuit één planner, in de toon van je bedrijf, met jou aan het roer van de eindredactie.',
@@ -547,7 +575,7 @@ export const MODULES: Record<string, ModuleData> = {
     ],
   },
   promoot:{
-    id:'promoot', name:'Promoot', num:'08', price:19, accentVar:'--m-promoot',
+    id:'promoot', name:'Promoot', num:'08', price:MODULE_PRICE.promoot, accentVar:'--m-promoot',
     chip:'gekoppeld aan je echte omzet',
     head:'Zie welke euro écht werkt.',
     intro:'Alles rond geld in marketing. Google en Meta Ads in één overzicht, gekoppeld aan je cijfers, zodat je ziet welke advertentie echt omzet oplevert en welke niet.',

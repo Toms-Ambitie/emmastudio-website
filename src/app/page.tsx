@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import HomePage from '@/components/emma/HomePage';
 import { FAQ } from '@/data/home';
+import { MODULE_PRIJS_VANAF } from '@/data/modules';
 import { ORGANISATIE } from '@/lib/schema';
 import { ARTICLES, nieuwsteEerst, gepubliceerd } from '@/data/articles';
 import { metBeeld } from '@/data/coverbeeld';
@@ -16,8 +17,8 @@ const SITE = 'https://www.emmastudio.nl';
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: 'EmmaStudio · Online bedrijfssoftware voor ondernemers, vanaf €9',
-  description: 'EmmaStudio neemt het saaie werk van ondernemen over: boekhouden, cijfers, personeel en je markt op één plek. Vanaf €9 per maand. Bekijk de modules.',
+  title: `EmmaStudio · Online bedrijfssoftware voor ondernemers, vanaf €${MODULE_PRIJS_VANAF}`,
+  description: `EmmaStudio neemt het saaie werk van ondernemen over: boekhouden, cijfers, personeel en je markt op één plek. Vanaf €${MODULE_PRIJS_VANAF} per maand. Bekijk de modules.`,
   alternates: { canonical: 'https://www.emmastudio.nl' },
 };
 

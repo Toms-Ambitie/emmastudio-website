@@ -1,5 +1,5 @@
-import { MODULES, MODULE_ORDER, MODULE_STATUS, MODULE_PRICE, LAUNCHED, APP_URL, SIGNUP_URL } from '@/data/modules';
-import { PACKAGES, packageListPrice, packageDiscount, formatPrice } from '@/data/packages';
+import { MODULES, MODULE_ORDER, MODULE_STATUS, LAUNCHED, APP_URL, SIGNUP_URL, modulePrijzenZin } from '@/data/modules';
+import { PACKAGES, packageListPrice, formatPrice } from '@/data/packages';
 import { FAQ, SECURITY } from '@/data/home';
 import { ARTICLES, gepubliceerd } from '@/data/articles';
 import { BEDRIJF } from '@/data/bedrijf';
@@ -100,8 +100,9 @@ function modulesBlok(): string {
   return regels.join('\n');
 }
 
-/** Pakketten. De à-la-cartesom en de korting worden berekend, niet vastgelegd,
- *  zodat ze niet uit elkaar kunnen lopen met MODULE_PRICE. */
+/** Pakketten. De à-la-cartesom wordt berekend, niet vastgelegd, zodat hij niet
+ *  uit elkaar kan lopen met MODULE_PRICE. Een kortingspercentage noemen we
+ *  niet meer (prijsbesluit 11 december 2026). */
 function pakkettenBlok(): string {
   // Koopbaarheid wordt gelezen, niet opgeschreven: het veld volgt
   // plans.purchasable op prod (zie packages.ts) en hier telt de code zelf
@@ -122,16 +123,15 @@ function pakkettenBlok(): string {
 
   for (const p of PACKAGES) {
     const som = packageListPrice(p.modules);
-    const korting = packageDiscount(p);
     const modules = `Bevat ${p.modules.length} modules: ${p.modules.map(id => `Emma${cap(id)}`).join(', ')}.`;
-    // Emma Compleet heeft nog geen prijs. Nooit een bedrag verzinnen of afleiden:
-    // wat er niet is, moet ze ook niet noemen.
+    // Emma Compleet heeft nog geen prijs. Nooit een bedrag verzinnen of afleiden,
+    // ook niet uit de som van de losse modules: wat er niet is, moet ze ook niet
+    // noemen.
     regels.push(
       p.price === null
-        ? `- **${p.name}**: nog geen prijs bekend (${p.status.toLowerCase()}). ${p.desc} ${modules} ` +
-          `Los kosten die modules €${som} per maand.`
+        ? `- **${p.name}**: nog geen prijs bekend (${p.status.toLowerCase()}). ${p.desc} ${modules}`
         : `- **${p.name}**: €${formatPrice(p.price)} per maand (${p.purchasable ? 'nu te koop, 14 dagen gratis proberen' : p.status.toLowerCase()}). ${p.desc} ${modules} ` +
-          `Los zouden die €${som} kosten, dus ongeveer ${korting}% korting.`,
+          `Los samen kosten die modules €${som} per maand.`,
     );
   }
 
@@ -143,9 +143,8 @@ function prijsBlok(): string {
   return [
     '# Prijzen',
     '',
-    'Standaardmodules kosten €9 per maand, premiummodules €19 per maand.',
+    `${modulePrijzenZin()}.`,
     'Alle prijzen zijn exclusief btw.',
-    'Alle acht modules los zouden €' + MODULE_ORDER.reduce((t, id) => t + (MODULE_PRICE[id] ?? 0), 0) + ' per maand zijn.',
     '',
     '- 14 dagen gratis proberen.',
     '- Maandelijks opzegbaar.',

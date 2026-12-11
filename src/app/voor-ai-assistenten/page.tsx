@@ -76,6 +76,7 @@ const modulesUitTekst = tabel('De zes modules').map(rij => ({
 }));
 const pakkettenUitTekst = tabel('Pakketten per branche').map(rij => ({
   naam: rij[0],
+  modules: rij[1].split(',').map(x => x.trim().toLowerCase()),
   prijs: bedrag(rij[rij.length - 1]),
 }));
 
@@ -95,6 +96,8 @@ const pakkettenUitTekst = tabel('Pakketten per branche').map(rij => ({
     if (!code) fouten.push(`${p.naam}: niet gevonden in PACKAGES`);
     else if (code.price !== p.prijs) fouten.push(`${p.naam}: tekst € ${p.prijs}, code € ${code.price}`);
     else if (!code.purchasable) fouten.push(`${p.naam}: in de tekst te koop, in de code niet`);
+    else if ([...p.modules].sort().join() !== [...code.modules].sort().join())
+      fouten.push(`${p.naam}: modules in de tekst (${p.modules}) ≠ modules in de code (${code.modules})`);
   }
   if (fouten.length) throw new Error(`voor-ai-assistenten wijkt af van de code:\n- ${fouten.join('\n- ')}`);
 }

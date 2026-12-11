@@ -1,3 +1,5 @@
+import { MODULE_PRICE } from './modules';
+
 /* ── VERGELIJKING PER MODULE ────────────────────────────────────────────────
    De inhoud van /vergelijk, en via de kennisbasis ook wat de chatbot over
    concurrenten mag zeggen. Eén bron, zodat site en chat nooit twee verhalen
@@ -49,7 +51,7 @@ export const MODULE_VERGELIJK: Record<string, ModuleVergelijk> = {
   boekt: {
     kop: 'Premium boekhouden, zonder premium prijs',
     emma:
-      'Jouw boekhoudpakket als motor plus EmmaBoekt à €9: samen vanaf ongeveer €23 per maand. ' +
+      `Jouw boekhoudpakket als motor plus EmmaBoekt à €${MODULE_PRICE.boekt} per maand. ` +
       'Vandaag werkt EmmaBoekt met e-Boekhouden.nl en Moneybird; een koppeling met SnelStart volgt later.',
     ankers: [
       { naam: 'Exact Online', prijs: '€48 tot €159 p/mnd', toelichting: 'Plus, het middelste pakket, kost €99' },
@@ -64,7 +66,7 @@ export const MODULE_VERGELIJK: Record<string, ModuleVergelijk> = {
   },
   waakt: {
     kop: 'Elke week weten hoe je ervoor staat',
-    emma: 'EmmaWaakt à €9 per maand: doelen, prognoses, kostensignalen en een advies op je eigen cijfers, op het ritme dat jij instelt en door een mens nagekeken voordat jij het ziet.',
+    emma: `EmmaWaakt à €${MODULE_PRICE.waakt} per maand: doelen, prognoses, kostensignalen en een advies op je eigen cijfers, op het ritme dat jij instelt en door een mens nagekeken voordat jij het ziet.`,
     ankers: [
       { naam: 'SnelStart inZicht', prijs: '€54 p/mnd', toelichting: 'boekhouding met inzicht-laag' },
       { naam: 'Visionplanner', prijs: 'prijs op aanvraag', toelichting: 'rapportagetool, meestal via je accountant' },
@@ -77,7 +79,7 @@ export const MODULE_VERGELIJK: Record<string, ModuleVergelijk> = {
   },
   loont: {
     kop: 'Waarom betaal je per medewerker om je eigen mensen uit te betalen?',
-    emma: 'EmmaLoont à €19 per maand, vast. Of je nu twee of twaalf mensen hebt.',
+    emma: `EmmaLoont à €${MODULE_PRICE.loont} per maand, vast. Of je nu twee of twaalf mensen hebt.`,
     ankers: [
       { naam: 'Employes', prijs: '€29,95 p/mnd + €7 per loonstrook', toelichting: 'bij vijf medewerkers ± €65 p/mnd' },
       { naam: 'Loket.nl', prijs: '€4,95 per medewerker p/mnd', toelichting: 'met een minimum van €49,50' },
@@ -93,7 +95,7 @@ export const MODULE_VERGELIJK: Record<string, ModuleVergelijk> = {
   vindt: {
     kop: 'Personeel vinden zonder bureaufee',
     emma:
-      'EmmaVindt à €9 per maand: kandidaten in jouw radius uit openbare bronnen zoals het KvK-register, ' +
+      `EmmaVindt à €${MODULE_PRICE.vindt} per maand: kandidaten in jouw radius uit openbare bronnen zoals het KvK-register, ` +
       'op één bord van nieuw tot match, met het eerste bericht via WhatsApp of e-mail.',
     ankers: [
       { naam: 'Indeed', prijs: '€120 p/mnd plus klikbudget', toelichting: 'standaard werkgeversabonnement' },
@@ -108,7 +110,7 @@ export const MODULE_VERGELIJK: Record<string, ModuleVergelijk> = {
   },
   ziet: {
     kop: 'Weten wat er om je heen gebeurt, zonder groot-bedrijf-budget',
-    emma: 'EmmaZiet à €9 per maand: concurrenten in je buurt, hun prijzen naast de jouwe, reviews-sentiment en een melding als er iemand bijkomt.',
+    emma: `EmmaZiet à €${MODULE_PRICE.ziet} per maand: concurrenten in je buurt, hun prijzen naast de jouwe, reviews-sentiment en een melding als er iemand bijkomt.`,
     ankers: [
       { naam: 'Birdeye', prijs: 'vanaf ± $299 p/mnd per vestiging', toelichting: 'reputatiebeheer, gericht op grote ketens' },
       { naam: 'Semrush', prijs: 'vanaf ± $140 p/mnd', toelichting: 'online marketing intelligence' },

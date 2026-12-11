@@ -1,3 +1,6 @@
+import { MODULE_PRICE, MODULE_PRIJS_VANAF, modulePrijzenZin } from './modules';
+import { BRANCHEPAKKET_PRIJS, BRANCHEPAKKET_LOS_SAMEN } from './packages';
+
 /* ============================================================
    Homepage-inhoud die niet in modules.ts / packages.ts / proof.ts /
    articles.ts zit. Eén plek zodat elke claim auditbaar is (afgesproken
@@ -29,7 +32,7 @@ export const HERO = {
   titleLine2: 'Emma de rest.',
   intro: 'Zes modules die het saaie werk overnemen: boekhouden, cijfers, personeel en je markt. Online bedrijfssoftware voor zelfstandige ondernemers en kleine bedrijven in Nederland.',
   // assurances: eerste komt uit HERO_BADGE (proof.ts), rest verbatim
-  assurances: ['Vanaf €9 per maand', 'Je data blijft van jou'],
+  assurances: [`Vanaf €${MODULE_PRIJS_VANAF} per maand`, 'Je data blijft van jou'],
 };
 
 /* ── HET PROBLEEM ──
@@ -125,7 +128,7 @@ export const MODULES_SECTION = {
   eyebrow: 'Zes modules',
   title1: 'Zes modules.',
   title2: 'Eén platform.',
-  intro: 'Elke module werkt op zichzelf. Neem er één, neem ze alle zes. Vanaf €9 per maand, per module. EmmaSchrijft en EmmaPromoot volgen.',
+  intro: `Elke module werkt op zichzelf. Neem er één, neem ze alle zes. Vanaf €${MODULE_PRIJS_VANAF} per maand, per module. EmmaSchrijft en EmmaPromoot volgen.`,
 };
 
 /* ── HOE HET WERKT ── inline copy, verbatim. */
@@ -163,7 +166,7 @@ export const PRICE_COMPARISON = {
     { need: 'Zicht op je cijfers', modules: ['waakt'], loose: null, bureau: null },
     { need: 'Alles onder een dak', modules: [], loose: null, bureau: null },
   ],
-  foot: 'Gebaseerd op marktprijzen 2026. Losse modules zijn er vanaf €9 per maand, en er zijn pakketten voor salons, horeca en installateurs.',
+  foot: `Gebaseerd op marktprijzen 2026. Losse modules zijn er vanaf €${MODULE_PRIJS_VANAF} per maand, en er zijn pakketten voor salons, horeca en installateurs.`,
 };
 
 /* ── MODULE-PRIJZEN ── benefits verbatim uit de export. */
@@ -172,12 +175,12 @@ export const MODULE_PRICES = {
   title: 'Eén module, één eerlijke prijs.',
   intro: 'Je begint met één module en betaalt alleen daarvoor. Wil je er later een bij, dan zet je die los aan. Geen pakket verplicht.',
   benefits: [
-    'Elke module kost €9 of €19 per maand',
+    `Elke module kost vanaf €${MODULE_PRIJS_VANAF} per maand`,
     'Maandelijks opzegbaar, geen jaarcontract',
     // Gecontroleerd 11-12-2026: geen gebruikerslimiet in app, database (constraints, triggers,
     // RLS op prod) of billing (Stripe rekent quantity 1 per module of pakket).
     'Per onderneming, ongeacht het aantal gebruikers',
-    'Kies je een branchepakket, dan betaal je 10% minder dan los',
+    `Een branchepakket bevat alle zes modules voor €${BRANCHEPAKKET_PRIJS} per maand, los samen €${BRANCHEPAKKET_LOS_SAMEN}`,
   ],
 };
 
@@ -187,8 +190,8 @@ export const MODULE_PRICES = {
    voor wie wil horen wanneer Emma Compleet er is. */
 export const PACKAGES_SECTION = {
   title: 'Of kies een pakket.',
-  intro: 'We bundelen de modules per branche, met 10% korting op de losse prijs. De pakketten voor salons, horeca en installateurs zijn er nu.',
-  foot: 'Elke module blijft ook los te gebruiken: standaard €9/mnd, premium €19/mnd, excl. BTW en maandelijks opzegbaar.',
+  intro: `We bundelen alle zes modules per branche, voor €${BRANCHEPAKKET_PRIJS} per maand. Los samen kosten ze €${BRANCHEPAKKET_LOS_SAMEN}. De pakketten voor salons, horeca en installateurs zijn er nu.`,
+  foot: `Elke module blijft ook los te gebruiken: vanaf €${MODULE_PRIJS_VANAF}/mnd, excl. BTW en maandelijks opzegbaar.`,
   waitlist: {
     heading: 'Wil je weten wanneer Emma Compleet er is?',
     sub: 'Laat je e-mailadres achter. Je hoort het als eerste.',
@@ -227,10 +230,10 @@ export const FAQ = {
   title: 'Goede vragen.',
   items: [
     { q: 'Moet ik mijn boekhoudsoftware vervangen?', a: 'Nee. EmmaBoekt is een schil rond je bestaande boekhoudpakket. De koppeling werkt met e-Boekhouden.nl en Moneybird. SnelStart volgt later, nog zonder datum. Het onderliggende pakket blijft de bron van waarheid. Stop je met Emma? Dan staat je volledige administratie gewoon in je eigen pakket.' },
-    { q: 'Kan ik met een module beginnen en later uitbreiden?', a: 'Ja. Elke module is zelfstandig levensvatbaar. Begin met EmmaBoekt voor €9 per maand. Voeg er later andere modules aan toe.' },
+    { q: 'Kan ik met een module beginnen en later uitbreiden?', a: `Ja. Elke module is zelfstandig levensvatbaar. Begin met EmmaBoekt voor €${MODULE_PRICE.boekt} per maand. Voeg er later andere modules aan toe.` },
     { q: 'Wat als ik stop met Emma?', a: 'Je verliest geen data. Alles wat je via Emma doet, landt ook in je onderliggende pakket. Emma is een schil, geen kooi. Je data blijft van jou.' },
-    { q: 'Wat kost Emma?', a: 'Standaard-modules kosten €9 per maand, premium-modules €19 per maand, exclusief btw. Je begint met 14 dagen gratis en je kunt maandelijks opzeggen.' },
-    { q: 'Welke modules kan ik nu gebruiken?', a: 'Zes. EmmaBoekt voor je boekhouding, EmmaWaakt voor je cijfers, EmmaZiet voor je markt, EmmaVindt voor personeel werven en EmmaCoacht voor gesprekken met je team kosten elk €9 per maand. EmmaLoont voor loon, contracten en verlof kost €19. Je begint met 14 dagen gratis en betaalt pas vanaf dag 15. EmmaSchrijft en EmmaPromoot zijn in ontwikkeling. Op elke modulepagina zie je waar een module staat.' },
+    { q: 'Wat kost Emma?', a: `${modulePrijzenZin()}, exclusief btw. Een branchepakket met alle zes modules kost €${BRANCHEPAKKET_PRIJS} per maand. Je begint met 14 dagen gratis en je kunt maandelijks opzeggen.` },
+    { q: 'Welke modules kan ik nu gebruiken?', a: `Zes. EmmaBoekt voor je boekhouding, EmmaWaakt voor je cijfers, EmmaZiet voor je markt, EmmaVindt voor personeel werven, EmmaCoacht voor gesprekken met je team en EmmaLoont voor loon, contracten en verlof. ${modulePrijzenZin()}. Je begint met 14 dagen gratis en betaalt pas vanaf dag 15. EmmaSchrijft en EmmaPromoot zijn in ontwikkeling. Op elke modulepagina zie je waar een module staat.` },
     { q: 'Kan ik Emma gewoon een vraag stellen over mijn cijfers?', a: 'Ja. In EmmaStudio zit Vraag Emma: je typt een vraag over je eigen administratie, bijvoorbeeld wie er nog niet heeft betaald, en het antwoord komt uit je eigen gegevens. Emma zegt er altijd bij waarop het antwoord is gebaseerd en linkt naar het scherm waar je het zelf kunt nakijken.' },
     { q: 'Wat gebeurt er na die 14 dagen?', a: 'Bij het starten vul je je betaalgegevens in, met automatische incasso of een kaart. De eerste 14 dagen wordt er niets afgeschreven. Zeg je voor dag 15 op, dan betaal je niets. Opzeggen doe je zelf in EmmaStudio, onder Abonnement. Zeg je niet op, dan loopt je abonnement door en betaal je vanaf dag 15 per maand.' },
     { q: 'Hoe zit het met privacy en beveiliging?', a: 'Je bedrijfsdata staat binnen de Europese Unie, op servers in Frankfurt. Onze website en e-mailverzending lopen via Amerikaanse dienstverleners onder Europese standaardcontractbepalingen. Je gegevens worden alleen verwerkt om Emma te laten werken. Je bedrijfsgegevens, zoals je boekhouding en loon, worden nooit verkocht of gedeeld. De website meet bezoek met je toestemming via de cookiemelding. De koppeling met je boekhouding is versleuteld en voldoet aan de AVG.' },

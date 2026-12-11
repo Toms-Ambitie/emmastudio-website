@@ -15,6 +15,7 @@
    Emma mag ze in eigen woorden geven. */
 
 import { CAO_REGEL, caoDekkingZin } from '../cao';
+import { MODULE_PRIJS_VANAF } from '../modules';
 
 export const SUPPORT = `
 # Veelgestelde vragen, met het antwoord
@@ -41,7 +42,7 @@ volledige boekhouding gewoon in e-Boekhouden.nl of Moneybird: stop je met Emma, 
 je niets, want de boekhouding stond daar toch al.
 
 **"Waarom is er geen gratis versie?"**
-Omdat €9 per maand die rol al vervult. Een gratis versie betekent meestal een
+Omdat een module vanaf €${MODULE_PRIJS_VANAF} per maand die rol al vervult. Een gratis versie betekent meestal een
 uitgeklede versie, en dan weet je nog steeds niet of het voor jou werkt. Je
 krijgt liever 14 dagen de échte module.
 
