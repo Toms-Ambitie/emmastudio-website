@@ -109,7 +109,7 @@ export const ARTICLE_RELATED: Record<string, { lead: string; links: { href: stri
   ] },
   'emmastudio-voor-technisch-installatiebedrijf': { lead: 'Meer hierover:', links: [
     { href: '/modules/loont', anchor: 'EmmaLoont, je personeelsadministratie' },
-    { href: '/pakketten', anchor: 'Emma voor Installateurs, het pakket in opbouw' },
+    { href: '/pakketten', anchor: 'Emma voor Installateurs, met alle zes modules' },
     { href: '/vergelijk', anchor: 'wat EmmaLoont kost naast een loonbureau' },
   ] },
   'emmastudio-voor-schilders': { lead: 'Meer hierover:', links: [
@@ -237,7 +237,7 @@ export const ARTICLES: Article[] = [
       { t: 'h2', v: 'Waar het vandaag staat' },
       { t: 'p', v: 'Zes van de acht modules zijn er en zijn te gebruiken: de boekhoudschil, het financiële overzicht, de marktverkenner, de personeelszoeker, de loonadministratie en de coaching van je team. Twee zijn er nog niet: content en adverteren. Die staan op de planning, zonder datum, want een gemiste datum kost meer vertrouwen dan geen datum.' },
       { t: 'p', v: 'En omdat eerlijkheid twee kanten op werkt, ook de grenzen: Emma bereidt je btw-aangifte niet voor, en de loonaangifte bij de Belastingdienst blijft bij jou of je kantoor. Als je die twee dingen zoekt, weet je het nu voordat je begint in plaats van erna.' },
-      { t: 'note', v: '<b>Wat het kost:</b> je betaalt per module, vanaf €9 per maand exclusief btw. Elke module begint met 14 dagen gratis en je kunt maandelijks opzeggen. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven. Je neemt alleen wat je gebruikt.' },
+      { t: 'note', v: '<b>Wat het kost:</b> een pakket voor je branche met alle zes modules kost €69 per maand exclusief btw. Wil je maar één ding regelen, dan neem je een losse module, vanaf €12 per maand. Je begint met 14 dagen gratis en je kunt maandelijks opzeggen. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven.' },
       { t: 'p', v: 'Het blijft een raar startpunt voor software: één kapsalon in Overijssel. Maar het is wel de reden dat de vragen die Emma stelt de vragen zijn die een ondernemer herkent, en niet de vragen die een boekhoudpakket handig vindt.' },
     ],
   },
@@ -303,7 +303,7 @@ export const ARTICLES: Article[] = [
       { t: 'p', v: 'Het is een omweg, en we vertellen hem liever dan dat je er zelf achter komt.' },
       { t: 'h2', v: 'Facturen in een andere valuta' },
       { t: 'p', v: 'Krijg je een factuur in dollars of ponden, dan rekent Emma die om naar euro tegen de koers van de factuurdatum. De originele valuta en de gebruikte koers blijven in de omschrijving staan, zodat je later kunt zien hoe het bedrag tot stand kwam. Dat moet ook zo: de Belastingdienst wil je boekhouding in euro\'s, en boekhoudpakketten accepteren niets anders.' },
-      { t: 'note', v: '<b>Waar de grens ligt:</b> EmmaBoekt werkt met e-Boekhouden.nl en Moneybird. SnelStart volgt later, zonder datum. En Emma bereidt je btw-aangifte niet voor: die doe je in je eigen pakket of via je boekhouder, zoals je gewend bent.' },
+      { t: 'note', v: '<b>Waar de grens ligt:</b> EmmaBoekt werkt met e-Boekhouden.nl en Moneybird. Werk je met SnelStart? Laat je e-mail achter, dan hoor je het als we het ondersteunen. En Emma bereidt je btw-aangifte niet voor: die doe je in je eigen pakket of via je boekhouder, zoals je gewend bent.' },
       { t: 'p', v: 'Wat je wint is niet dat de boekhouding verdwijnt. Wat je wint is dat je er niet meer voor hoeft in te loggen, na te denken over de juiste rekening, of te zoeken waar je die bon ook alweer gelaten hebt.' },
     ],
   },
@@ -410,7 +410,7 @@ export const ARTICLES: Article[] = [
       { t: 'h2', v: 'Wat deze drie gemeen hebben' },
       { t: 'p', v: 'Geen van drieën vraagt software om te beginnen. Ze vragen aandacht, en dat is precies waarom ze het vaakst blijven liggen: er is nooit een moment waarop ze urgent worden.' },
       { t: 'p', v: 'Zodra je ze te pakken hebt, is het wel prettig als iets ze voor je bijhoudt. Dat je niet elke maand opnieuw hoeft uit te rekenen wat een dienst oplevert, en dat het je opvalt als het verschuift. Daar is Emma voor, maar begin gerust zonder.' },
-      { t: 'note', v: '<b>Zelf doorrekenen?</b> De uitkomst van stap één zet je om in doelen: EmmaWaakt volgt je omzet, marge en kosten tegen die doelen en geeft een signaal als er iets afwijkt. Vanaf €9 per maand, 14 dagen gratis te proberen.' },
+      { t: 'note', v: '<b>Zelf doorrekenen?</b> De uitkomst van stap één zet je om in doelen: EmmaWaakt volgt je omzet, marge en kosten tegen die doelen en geeft een signaal als er iets afwijkt. €19 per maand, of in een branchepakket met alle zes modules voor €69. 14 dagen gratis te proberen.' },
     ],
   },
   {
@@ -439,7 +439,7 @@ export const ARTICLES: Article[] = [
       { t: 'h2', v: 'En als je iets wilt weten, vraag je het gewoon' },
       { t: 'p', v: 'In EmmaStudio zit Vraag Emma. Je typt een vraag over je eigen administratie, bijvoorbeeld wie er nog verlof heeft staan, en het antwoord komt uit je eigen gegevens, met de bron erbij en een link naar het scherm waar je het zelf kunt nakijken.' },
       { t: 'p', v: 'Eén ding doet Emma bewust niet: de loonaangifte bij de Belastingdienst. Die blijft bij jou of je kantoor. Het rekenwerk, de stroken en de journaalpost krijg je aangeleverd, dus dat laatste stukje is klein.' },
-      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €19 per maand, exclusief btw. Je probeert het 14 dagen gratis en je kunt maandelijks opzeggen. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven.' },
+      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €24 per maand, exclusief btw, voor teams tot 10 medewerkers. Hij zit ook in elk branchepakket, dat met alle zes modules €69 per maand kost. Je probeert het 14 dagen gratis en je kunt maandelijks opzeggen. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven.' },
     ],
   },
   {
@@ -467,7 +467,7 @@ export const ARTICLES: Article[] = [
       { t: 'pull', v: 'Liever een avond in de zaak dan een avond in de administratie.' },
       { t: 'h2', v: 'Eerlijk over de grens' },
       { t: 'p', v: 'De loonaangifte bij de Belastingdienst doet Emma niet. Die doe je zelf via Mijn Belastingdienst Zakelijk, wat mag bij tien of minder werknemers, of je laat dat stukje bij je kantoor. Het rekenwerk en de stroken heb je dan al, dus dat laatste stukje is klein.' },
-      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €19 per maand, exclusief btw. Je probeert het 14 dagen gratis en je kunt maandelijks opzeggen. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven.' },
+      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €24 per maand, exclusief btw, voor teams tot 10 medewerkers. Hij zit ook in elk branchepakket, dat met alle zes modules €69 per maand kost. Je probeert het 14 dagen gratis en je kunt maandelijks opzeggen. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven.' },
     ],
   },
   {
@@ -491,9 +491,9 @@ export const ARTICLES: Article[] = [
       { t: 'p', v: 'Je medewerkers krijgen een eigen inlog. Daar staan hun loonstroken, daar vragen ze verlof aan en dienen ze een declaratie in met de bon erbij. Jij keurt goed, en het staat meteen goed in de administratie. Niemand ziet iets van collega\'s of van de zaak.' },
       { t: 'pull', v: 'Liever een vol boek met afspraken dan een avond vol administratie.' },
       { t: 'h2', v: 'Het hele pakket voor salons' },
-      { t: 'p', v: 'Voor salons is er ook een compleet pakket: Emma voor Salons bundelt de boekhoudschil, het cijferoverzicht, de loonadministratie, personeelswerving en de buurtscan voor €49,50 per maand, 10% korting op de losse prijs. Dat pakket is er niet toevallig als eerste: alles in Emma is begonnen bij wat een salon nodig heeft, van de prijsvergelijking met de salon verderop tot het vinden van een nieuwe kapper in de buurt.' },
+      { t: 'p', v: 'Voor salons is er ook een compleet pakket: Emma voor Salons bundelt alle zes modules, van de boekhoudschil en het cijferoverzicht tot de loonadministratie, personeelswerving, coaching en de buurtscan, voor €69 per maand. Los kosten die samen €98. Dat pakket is er niet toevallig als eerste: alles in Emma is begonnen bij wat een salon nodig heeft, van de prijsvergelijking met de salon verderop tot het vinden van een nieuwe kapper in de buurt.' },
       { t: 'p', v: 'Eerlijk over de grens: de loonaangifte bij de Belastingdienst doet Emma niet. Die doe je zelf via Mijn Belastingdienst Zakelijk, wat mag bij tien of minder werknemers, of je laat dat stukje bij je kantoor.' },
-      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €19 per maand en Emma voor Salons €49,50 per maand, exclusief btw. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
+      { t: 'note', v: '<b>Wat het kost:</b> Emma voor Salons kost €69 per maand, met alle zes modules. Los kost EmmaLoont €24 per maand, voor teams tot 10 medewerkers. Alles exclusief btw. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
     ],
   },
   {
@@ -520,7 +520,7 @@ export const ARTICLES: Article[] = [
       { t: 'pull', v: 'Werven is geen campagne. Het is weten wie er in je buurt werkt en netjes vragen of iemand koffie wil doen.' },
       { t: 'h2', v: 'Netjes volgens de regels' },
       { t: 'p', v: 'Een audit-log houdt bij wie je hebt opgezocht en benaderd, zodat je je werving kunt verantwoorden. Geeft iemand aan geen berichten te willen, dan legt Emma dat vast en blijft die persoon buiten je berichten. En eerlijk over de grens: Vindt levert namen om zelf te benaderen. Het is geen vacaturebank en voert het gesprek niet voor je.' },
-      { t: 'note', v: '<b>Wat het kost:</b> EmmaVindt kost €9 per maand, exclusief btw. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
+      { t: 'note', v: '<b>Wat het kost:</b> EmmaVindt kost €12 per maand, exclusief btw. Hij zit ook in elk branchepakket, dat met alle zes modules €69 per maand kost. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
     ],
   },
   {
@@ -545,7 +545,7 @@ export const ARTICLES: Article[] = [
       { t: 'h2', v: 'Onderweg geregeld' },
       { t: 'p', v: 'Je monteurs hebben een eigen inlog. Verlof aanvragen, een ziekmelding, een bon declareren van de bouwmarkt: het gebeurt vanaf de telefoon, en jij keurt goed als het uitkomt. Geen briefjes in de bus van de zaak.' },
       { t: 'p', v: 'Eerlijk over de grens: de loonaangifte bij de Belastingdienst doet Emma niet. Die blijft bij jou of je administratiekantoor; het rekenwerk, de stroken en de journaalpost liggen er dan al.' },
-      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €19 per maand, exclusief btw, hoeveel monteurs je ook hebt. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
+      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €24 per maand, exclusief btw, voor teams tot 10 medewerkers. Hij zit ook in elk branchepakket, dat met alle zes modules €69 per maand kost. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
     ],
   },
   {
@@ -569,7 +569,7 @@ export const ARTICLES: Article[] = [
       { t: 'p', v: 'Emma bereidt de loonronde voor op de uren die je doorgeeft, jij controleert per medewerker, en de stroken gaan als PDF naar je mensen. Je ploeg heeft een eigen inlog voor loonstroken, verlof en declaraties, dus de vraag om een vrije vrijdag komt binnen in EmmaStudio in plaats van halverwege een klus.' },
       { t: 'pull', v: 'Jij doet je werk. Emma de rest.' },
       { t: 'p', v: 'Eerlijk over de grens: de loonaangifte bij de Belastingdienst doet Emma niet. Die doe je zelf via Mijn Belastingdienst Zakelijk, wat mag bij tien of minder werknemers, of je laat dat stukje bij je kantoor.' },
-      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €19 per maand, exclusief btw. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
+      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €24 per maand, exclusief btw, voor teams tot 10 medewerkers. Hij zit ook in elk branchepakket, dat met alle zes modules €69 per maand kost. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
     ],
   },
   {
@@ -593,7 +593,7 @@ export const ARTICLES: Article[] = [
       { t: 'p', v: 'De loonronde is voorbereiden, controleren en versturen. Vooraf doorrekenen wat een extra ondersteuner kost, doe je met de proforma: netto voor de kandidaat, bruto en werkgeverslasten voor de praktijk.' },
       { t: 'h2', v: 'Wat Emma bewust niet doet' },
       { t: 'p', v: 'De loonaangifte bij de Belastingdienst blijft bij jou of je kantoor; het rekenwerk, de stroken en de loonjournaalpost liggen er dan al. En Emma geeft geen fiscaal of arbeidsrechtelijk advies: ze zet de cao ernaast en rekent, de keuzes blijven van jou.' },
-      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €19 per maand, exclusief btw, ongeacht de grootte van je team. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
+      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €24 per maand, exclusief btw, voor teams tot 10 medewerkers. Hij zit ook in elk branchepakket, dat met alle zes modules €69 per maand kost. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
     ],
   },
   {
@@ -617,7 +617,7 @@ export const ARTICLES: Article[] = [
       { t: 'p', v: 'Je monteurs en plaatwerkers hebben een eigen inlog voor loonstroken, verlof, ziekmeldingen en declaraties. Jij keurt goed wanneer het uitkomt, tussen twee offertes door.' },
       { t: 'pull', v: 'De brug is voor de auto\'s. De administratie mag in EmmaStudio.' },
       { t: 'p', v: 'Eerlijk over de grens: de loonaangifte bij de Belastingdienst doet Emma niet. Die blijft bij jou of je administratiekantoor; het rekenwerk ligt er dan al.' },
-      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €19 per maand, exclusief btw. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
+      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €24 per maand, exclusief btw, voor teams tot 10 medewerkers. Hij zit ook in elk branchepakket, dat met alle zes modules €69 per maand kost. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
     ],
   },
   {
@@ -642,7 +642,7 @@ export const ARTICLES: Article[] = [
       { t: 'p', v: 'Emma bereidt de ronde voor, jij controleert, en de strook gaat als PDF naar je medewerker. De loonjournaalpost staat klaar voor je boekhouding, of komt eruit als net bestand voor je kantoor. Vanaf dan is het elke maand een kwartier in plaats van een avond.' },
       { t: 'h2', v: 'Stap vier: laat het team het zelf doen' },
       { t: 'p', v: 'Je medewerker krijgt een eigen inlog voor loonstroken, verlof en declaraties. De vraag om een snipperdag komt binnen in EmmaStudio, jij keurt goed, klaar. Eerlijk over de grens: de loonaangifte bij de Belastingdienst doet Emma niet; die blijft bij jou of je kantoor.' },
-      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €19 per maand, exclusief btw, of je nu één of tien mensen hebt. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
+      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €24 per maand, exclusief btw, voor teams tot 10 medewerkers. Hij zit ook in elk branchepakket, dat met alle zes modules €69 per maand kost. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
     ],
   },
   {
@@ -664,7 +664,7 @@ export const ARTICLES: Article[] = [
       { t: 'h2', v: 'Contracten en loonrondes zonder gedoe' },
       { t: 'p', v: 'Een nieuwe kracht leg je vast met de cao-schaal ernaast, en jullie ondertekenen allebei in EmmaStudio. Vooraf doorrekenen wat iemand kost, doe je met de proforma. De loonronde is daarna voorbereiden, controleren en versturen; de stroken gaan als PDF naar je mensen en de loonjournaalpost staat klaar voor je boekhouding of je kantoor.' },
       { t: 'p', v: 'Eerlijk over de grens: de loonaangifte bij de Belastingdienst doet Emma niet. Die doe je zelf via Mijn Belastingdienst Zakelijk, wat mag bij tien of minder werknemers, of je laat dat stukje bij je kantoor.' },
-      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €19 per maand, exclusief btw. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
+      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €24 per maand, exclusief btw, voor teams tot 10 medewerkers. Hij zit ook in elk branchepakket, dat met alle zes modules €69 per maand kost. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
     ],
   },
   {
@@ -686,7 +686,7 @@ export const ARTICLES: Article[] = [
       { t: 'p', v: 'De loonronde is elke maand hetzelfde rustige ritueel: Emma bereidt voor, jij controleert, de strook gaat als PDF de deur uit. De loonjournaalpost staat klaar voor je boekhouding of je kantoor, en je medewerker heeft een eigen inlog voor stroken, verlof en declaraties.' },
       { t: 'pull', v: 'Vakwerk verdient een administratie die zichzelf gedraagt.' },
       { t: 'p', v: 'Eerlijk over de grens: de loonaangifte bij de Belastingdienst doet Emma niet. Bij een atelier met een of twee mensen op de loonlijst mag je die zelf doen via Mijn Belastingdienst Zakelijk, of je laat dat stukje bij je kantoor.' },
-      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €19 per maand, exclusief btw. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
+      { t: 'note', v: '<b>Wat het kost:</b> EmmaLoont kost €24 per maand, exclusief btw, voor teams tot 10 medewerkers. Hij zit ook in elk branchepakket, dat met alle zes modules €69 per maand kost. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
     ],
   },
   {
@@ -712,7 +712,7 @@ export const ARTICLES: Article[] = [
       { t: 'p', v: 'Je medewerker ziet via de eigen inlog alleen de eigen scorecards, gesprekken en verslagen, niets van collega\'s. Een uitnodiging of verslag gaat pas per mail nadat jij op Versturen hebt geklikt. En ook aan jezelf is gedacht: je kunt je eigen voortgang als ondernemer bijhouden.' },
       { t: 'h2', v: 'Eerlijk over wat het is' },
       { t: 'p', v: 'EmmaCoacht is coaching-administratie met een slimme aanzet, geen HR-adviseur. Wat je bespreekt en afspreekt blijft van jou. De module werkt los van de rest, maar wordt beter met EmmaLoont (je team staat er dan al in) en EmmaWaakt (cijfers als gespreksstof) ernaast.' },
-      { t: 'note', v: '<b>Wat het kost:</b> EmmaCoacht kost €9 per maand, exclusief btw. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
+      { t: 'note', v: '<b>Wat het kost:</b> EmmaCoacht kost €12 per maand, exclusief btw. Hij zit ook in elk branchepakket, dat met alle zes modules €69 per maand kost. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.' },
     ],
   },
 ];

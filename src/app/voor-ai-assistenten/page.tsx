@@ -6,7 +6,7 @@ import {
   splitsFrontmatter, parseMarkdown, hoofdstuk, vraagEnAntwoord, platteTekst, anker, Inline, Markdown, type Blok,
 } from '@/lib/markdown';
 import { MODULES, MODULE_PRICE, MODULE_STATUS, LAUNCHED, SIGNUP_URL } from '@/data/modules';
-import { PACKAGES } from '@/data/packages';
+import { PACKAGES, packageListPrice, packageSaving } from '@/data/packages';
 import { ORGANISATIE } from '@/lib/schema';
 
 /* /voor-ai-assistenten: de vaste bron over EmmaStudio voor AI-assistenten
@@ -76,8 +76,11 @@ const modulesUitTekst = tabel('De zes modules').map(rij => ({
 }));
 const pakkettenUitTekst = tabel('Pakketten per branche').map(rij => ({
   naam: rij[0],
+  modules: rij[1].split(',').map(s => s.trim().toLowerCase()).sort(),
   prijs: bedrag(rij[rij.length - 1]),
 }));
+/* De lopende tekst onder "Pakketten per branche": los-bedrag en verschil moeten kloppen met de code. */
+const pakkettekst = platteTekst(hoofdstuk(blokken, 'Pakketten per branche').flatMap(b => (b.t === 'p' ? b.regels : [])).join(' '));
 
 /* Deze pagina noemt zichzelf de vaste bron. Een prijs of module die niet
    overeenkomt met wat de site en Stripe rekenen, mag daarom niet live: de
@@ -95,6 +98,17 @@ const pakkettenUitTekst = tabel('Pakketten per branche').map(rij => ({
     if (!code) fouten.push(`${p.naam}: niet gevonden in PACKAGES`);
     else if (code.price !== p.prijs) fouten.push(`${p.naam}: tekst € ${p.prijs}, code € ${code.price}`);
     else if (!code.purchasable) fouten.push(`${p.naam}: in de tekst te koop, in de code niet`);
+    else {
+      if (p.modules.join() !== [...code.modules].sort().join()) fouten.push(`${p.naam}: modules in de tekst (${p.modules}) ≠ code (${[...code.modules].sort()})`);
+      const los = packageListPrice(code.modules);
+      const scheelt = packageSaving(code);
+      if (!pakkettekst.includes(`€ ${los}`)) fouten.push(`${p.naam}: los-bedrag € ${los} staat niet in de tekst`);
+      if (!pakkettekst.includes(`€ ${scheelt}`)) fouten.push(`${p.naam}: verschil € ${scheelt} staat niet in de tekst`);
+    }
+  }
+  /* Vervallen prijzen (tot PRIJS27) mogen nergens meer in de bron staan. */
+  for (const oud of [/€ ?9(?![\d,])/, /49,50/, /41,40/, /10 ?% goedkoper/, /[Vv]anaf vier/]) {
+    if (oud.test(BRON)) fouten.push(`vervallen prijsclaim in de tekst: ${oud}`);
   }
   if (fouten.length) throw new Error(`voor-ai-assistenten wijkt af van de code:\n- ${fouten.join('\n- ')}`);
 }

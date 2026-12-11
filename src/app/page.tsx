@@ -16,8 +16,8 @@ const SITE = 'https://www.emmastudio.nl';
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: 'EmmaStudio · Online bedrijfssoftware voor ondernemers, vanaf €9',
-  description: 'EmmaStudio neemt het saaie werk van ondernemen over: boekhouden, cijfers, personeel en je markt op één plek. Vanaf €9 per maand. Bekijk de modules.',
+  title: 'EmmaStudio · Online bedrijfssoftware voor ondernemers, vanaf €12',
+  description: 'EmmaStudio neemt het saaie werk van ondernemen over: boekhouden, cijfers, personeel en je markt op één plek. Alle zes modules voor €69 per maand, los vanaf €12. Bekijk de pakketten.',
   alternates: { canonical: 'https://www.emmastudio.nl' },
 };
 

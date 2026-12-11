@@ -38,7 +38,7 @@ import { EmmaKolom } from './EmmaKolom';
 import {
   MODULE_ORDER, MODULE_TAGS, MODULE_PRICE, MODULES, ICONS, MODULE_STATUS, SIGNUP_URL, LAUNCHED,
 } from '@/data/modules';
-import { PACKAGES, formatPrice, packageListPrice, packageDiscount } from '@/data/packages';
+import { PACKAGES, formatPrice, packageListPrice, packageSaving } from '@/data/packages';
 import { ILZE_QUOTE, STATS, HERO_BADGE, PROOF_INTRO } from '@/data/proof';
 import type { Article } from '@/data/articles';
 import {
@@ -423,7 +423,7 @@ function PriceComparison() {
             <div className="relative px-6 py-5 bg-emma-coral-soft/40">
               <div className="absolute left-0 right-0 top-0 h-1 bg-emma-coral" aria-hidden="true" />
               <div className="font-display text-lg font-bold text-emma-ink">Emma</div>
-              <div className="text-xs text-emma-subtext">vanaf €9/mnd</div>
+              <div className="text-xs text-emma-subtext">vanaf €12/mnd</div>
             </div>
             <div className="px-6 py-5">
               <div className="font-display text-lg font-bold text-emma-ink">Losse tools</div>
@@ -666,10 +666,10 @@ function PackagesSection() {
                   <span className="text-sm text-emma-subtext">/mnd</span>
                 </div>
               )}
-              {/* Los-bedrag en korting worden afgeleid, nooit los onderhouden. */}
+              {/* Los-bedrag en verschil worden afgeleid, nooit los onderhouden. Geen doorgestreepte prijs. */}
               {pkg.price !== null && (
                 <p className="mt-1 text-xs text-emma-subtext">
-                  Los € {packageListPrice(pkg.modules)}/mnd · je bespaart {packageDiscount(pkg)}%
+                  Los € {packageListPrice(pkg.modules)}/mnd · je bespaart € {packageSaving(pkg)} per maand
                 </p>
               )}
               <p className="mt-1 text-xs font-medium text-emma-subtext">{pkg.modules.length} MODULES</p>

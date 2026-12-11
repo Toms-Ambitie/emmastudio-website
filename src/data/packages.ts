@@ -1,20 +1,23 @@
 import { MODULE_ORDER, MODULE_PRICE } from './modules';
 
-/** Pakketten. Herzien augustus 2026, gelijk met de app en Stripe (prod, live):
- *  de oude indeling (ZZP, Zorg, Salons, Compleet) is vervangen door drie
- *  branchepakketten plus Compleet.
- *
- *  ZZP is vervallen omdat de focus van zzp'ers naar MKB is verschoven. Zorg is
- *  vervallen omdat de cao- en pensioenfondsstructuur daar voorlopig te complex
- *  is voor EmmaLoont, en het geen actieve focusbranche is.
+/** Pakketten. Herzien 11 december 2026 (besluit Tom, ronde PRIJS27): de drie
+ *  branchepakketten bevatten elk alle zes live modules (Boekt, Waakt, Loont,
+ *  Vindt, Ziet, Coacht) en kosten elk €69 per maand. Los kosten die zes samen
+ *  €98; het pakket scheelt €29. Het pakket is het hoofdproduct, losse modules
+ *  zijn de instap.
  *
  *  PRIJS. `price` is de prijs zoals die in Stripe staat en is dus leidend: dat
- *  is wat er daadwerkelijk wordt afgerekend. De prijslogica is de som van de
- *  losse modules maal 0,9, maar die som wordt hier bewust NIET als formule
- *  uitgerekend. Wijzigt iemand later een moduleprijs, dan zou de site een
- *  bedrag tonen dat Stripe niet in rekening brengt. Het kortingsPERCENTAGE
- *  wordt wel afgeleid (zie `packageDiscount`), zodat die claim nooit los kan
- *  lopen van de getallen die ernaast staan.
+ *  is wat er daadwerkelijk wordt afgerekend. Hij wordt bewust NIET als formule
+ *  uit de losse prijzen uitgerekend. Wijzigt iemand later een moduleprijs, dan
+ *  zou de site een bedrag tonen dat Stripe niet in rekening brengt. Het
+ *  verschil met los wordt wel afgeleid (zie `packageSaving`), in euro's, zodat
+ *  die claim nooit los kan lopen van de getallen die ernaast staan. Er komt
+ *  geen percentage en geen doorgestreepte prijs op de site: "los €98, in het
+ *  pakket €69" mag, omdat die losse prijzen echt gevraagd worden.
+ *
+ *  CLAIM OVER WANNEER HET PAKKET GOEDKOPER IS. Vijf of zes modules los kosten
+ *  altijd meer dan €69 (de goedkoopste vijf samen €74). Vier modules los kosten
+ *  €55 tot €74, dus "vanaf vier modules" klopt niet altijd en staat nergens.
  *
  *  `price: null` betekent: nog niet verkoopbaar, toon geen bedrag. Dat geldt
  *  voor Emma Compleet, dat pas een prijs krijgt als alle acht modules gebouwd
@@ -45,44 +48,46 @@ export function packageListPrice(modules: string[]): number {
   return modules.reduce((sum, id) => sum + (MODULE_PRICE[id] ?? 0), 0);
 }
 
-/** Kortingspercentage, afgeleid uit de losse modules en de pakketprijs, zodat
- *  het nooit een los onderhouden getal is. Null als er geen prijs is. */
-export function packageDiscount(pkg: Package): number | null {
+/** Wat het pakket per maand scheelt tegenover dezelfde modules los, in euro's.
+ *  Afgeleid, nooit los onderhouden. Null als er geen prijs is. */
+export function packageSaving(pkg: Package): number | null {
   if (pkg.price === null) return null;
   const list = packageListPrice(pkg.modules);
   if (!list) return null;
-  return Math.round((1 - pkg.price / list) * 100);
+  return list - pkg.price;
 }
 
-/** Bedrag in Nederlandse notatie: 49.5 -> "49,50", 41.4 -> "41,40". Pakket-
- *  prijzen zijn sinds de herziening niet meer rond, dus altijd twee decimalen;
- *  anders zou er "€ 49,5" op de kaart staan. */
+/** Bedrag in Nederlandse notatie: hele bedragen zonder decimalen (69 -> "69"),
+ *  andere met twee (12.5 -> "12,50"), zodat er nooit "€ 12,5" staat. */
 export function formatPrice(amount: number): string {
-  return amount.toFixed(2).replace('.', ',');
+  return Number.isInteger(amount) ? String(amount) : amount.toFixed(2).replace('.', ',');
 }
+
+/** De zes modules die vandaag live zijn en in elk branchepakket zitten. */
+const ZES = ['boekt', 'waakt', 'loont', 'vindt', 'ziet', 'coacht'];
 
 export const PACKAGES: Package[] = [
   {
     name: 'Emma voor Salons',
-    price: 49.5,
+    price: 69,
     desc: 'Voor de salon met personeel: kappers, barbershops en schoonheidssalons.',
-    modules: ['boekt', 'waakt', 'loont', 'vindt', 'ziet'],
+    modules: ZES,
     status: 'Nu te koop',
     purchasable: true,
   },
   {
     name: 'Emma voor Horeca',
-    price: 41.4,
+    price: 69,
     desc: 'Voor de zaak met een team in de keuken en de bediening.',
-    modules: ['boekt', 'waakt', 'loont', 'ziet'],
+    modules: ZES,
     status: 'Nu te koop',
     purchasable: true,
   },
   {
     name: 'Emma voor Installateurs',
-    price: 49.5,
+    price: 69,
     desc: 'Voor het installatiebedrijf: zonnepanelen, warmtepompen en thuisbatterijen.',
-    modules: ['boekt', 'waakt', 'loont', 'vindt', 'ziet'],
+    modules: ZES,
     status: 'Nu te koop',
     purchasable: true,
   },

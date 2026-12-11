@@ -19,7 +19,7 @@ const VERGELIJK_MODULES = MODULE_ORDER.filter(
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const META_TITLE = 'EmmaStudio vergelijken · Wat zou je anders kopen, per module';
-const META_DESC = 'Per module: waar Emma echt mee concurreert, wat dat kost, en wat die ander wél kan. Eerlijk vergeleken, met peildatum. Vanaf €9 per module per maand.';
+const META_DESC = 'Per module: waar Emma echt mee concurreert, wat dat kost, en wat die ander wél kan. Eerlijk vergeleken, met peildatum. Vanaf €12 per module per maand, alle zes voor €69.';
 
 export const metadata: Metadata = {
   title: META_TITLE,
@@ -59,7 +59,7 @@ export default function Vergelijk() {
               <div className="relative px-6 py-5 bg-emma-coral-soft/40">
                 <div className="absolute left-0 right-0 top-0 h-1 bg-emma-coral" aria-hidden="true" />
                 <div className="font-display text-lg font-bold text-emma-ink">Emma</div>
-                <div className="text-xs text-emma-subtext">vanaf €9/mnd</div>
+                <div className="text-xs text-emma-subtext">vanaf €12/mnd</div>
               </div>
               <div className="px-6 py-5">
                 <div className="font-display text-lg font-bold text-emma-ink">Losse tools</div>
@@ -212,7 +212,7 @@ export default function Vergelijk() {
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 rounded-emma-card border border-emma-line bg-emma-paper p-8 text-center shadow-emma-card md:flex-row md:justify-between md:p-10 md:text-left">
           <div>
             <h2 className="font-display text-2xl font-bold tracking-tight text-emma-ink">Begin met één module.</h2>
-            <p className="mt-2 text-base leading-relaxed text-emma-ink-2">Los verkrijgbaar vanaf €9 per maand. Voor salons, horeca en installateurs zijn er ook pakketten, met 10% korting op de losse prijs.</p>
+            <p className="mt-2 text-base leading-relaxed text-emma-ink-2">Los verkrijgbaar vanaf €12 per maand. Voor salons, horeca en installateurs is er een pakket met alle zes modules voor €69 per maand; los kosten die samen €98.</p>
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
             <Link href="/modules" className="group inline-flex items-center justify-center gap-2 rounded-emma-btn bg-emma-coral-strong px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-emma-coral-deep active:translate-y-px">

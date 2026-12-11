@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { MODULES, MODULE_PRICE, SIGNUP_URL } from '@/data/modules';
-import { PACKAGES, formatPrice, packageListPrice, packageDiscount } from '@/data/packages';
+import { PACKAGES, formatPrice, packageListPrice, packageSaving } from '@/data/packages';
 import { PACKAGES_SECTION, MODULE_PRICES } from '@/data/home';
 import { IconCheck } from '@/components/emma/icons';
 import WaitlistForm from '@/components/WaitlistForm';
@@ -9,7 +9,7 @@ const SITE = 'https://www.emmastudio.nl';
 const emmaName = (id: string) => `Emma${MODULES[id]?.name ?? id.charAt(0).toUpperCase() + id.slice(1)}`;
 
 const META_TITLE = 'EmmaStudio-pakketten · Voor salons, horeca en installateurs';
-const META_DESC = 'EmmaStudio bundelt modules per branche, met 10% korting op de losse prijs. Emma voor Salons en Emma voor Installateurs €49,50, Emma voor Horeca €41,40 per maand.';
+const META_DESC = 'Emma voor Salons, Horeca en Installateurs: alle zes modules voor €69 per maand, excl. btw. Los kosten die zes samen €98. Per onderneming, 14 dagen gratis.';
 
 export const metadata: Metadata = {
   title: META_TITLE,
@@ -55,10 +55,10 @@ export default function Pakketten() {
                     <span className="text-sm text-emma-subtext">/mnd</span>
                   </div>
                 )}
-                {/* Los-bedrag en korting worden afgeleid, nooit los onderhouden. */}
+                {/* Los-bedrag en verschil worden afgeleid, nooit los onderhouden. Geen doorgestreepte prijs. */}
                 {pkg.price !== null && (
                   <p className="mt-1 text-xs text-emma-subtext">
-                    Los € {packageListPrice(pkg.modules)}/mnd · je bespaart {packageDiscount(pkg)}%
+                    Los € {packageListPrice(pkg.modules)}/mnd · je bespaart € {packageSaving(pkg)} per maand
                   </p>
                 )}
                 <p className="mt-1 text-xs font-medium text-emma-subtext">{pkg.modules.length} MODULES</p>
@@ -90,7 +90,7 @@ export default function Pakketten() {
         </div>
       </section>
 
-      {/* Losse modules — hoe de prijs werkt tot de pakketten er zijn */}
+      {/* Losse modules: de instap naast het pakket */}
       <section className="px-5 py-20 md:px-8 md:py-28 lg:px-10">
         <div className="mx-auto max-w-3xl rounded-emma-card border border-emma-line bg-emma-paper p-8 md:p-10">
           <div className="flex items-center gap-2">

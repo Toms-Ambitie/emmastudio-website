@@ -44,7 +44,7 @@ const LIVE = [
 ];
 const IN_ONTWIKKELING = MODULE_ORDER.filter(id => !MODULE_STATUS[id].live);
 const naam = (id: string) => `Emma${MODULES[id].name}`;
-/** "€ 9" en "€ 49,50", zoals in Toms tekst: hele bedragen zonder decimalen. */
+/** "€ 12" en "€ 69", zoals in Toms tekst: hele bedragen zonder decimalen. */
 const euro = (n: number) => `€ ${Number.isInteger(n) ? String(n) : formatPrice(n)}`;
 const opsomming = (lijst: string[], voegwoord = 'en') =>
   lijst.length < 2 ? lijst.join('') : `${lijst.slice(0, -1).join(', ')} ${voegwoord} ${lijst[lijst.length - 1]}`;
@@ -76,6 +76,14 @@ ${MODULES[id].faq.map(f => `**${f.q}**\n${f.a}`).join('\n\n')}`).join('\n\n');
 
 const pakketPrijzen = [...new Set(PACKAGES.filter(p => p.purchasable && p.price !== null).map(p => p.price as number))]
   .sort((a, b) => a - b).map(euro);
+
+/* "EmmaBoekt, EmmaVindt en EmmaCoacht € 12, EmmaWaakt en EmmaZiet € 19 en EmmaLoont € 24",
+   uit MODULE_PRICE, goedkoopste eerst. */
+const prijsGroepen = opsomming(
+  [...new Set(LIVE.map(id => MODULE_PRICE[id]))].sort((a, b) => a - b)
+    .map(prijs => `${opsomming(LIVE.filter(id => MODULE_PRICE[id] === prijs).map(naam))} ${euro(prijs)}`),
+);
+const losSamen = LIVE.reduce((som, id) => som + MODULE_PRICE[id], 0);
 
 export const BRON = `---
 url: ${SITE}/voor-ai-assistenten
@@ -130,24 +138,24 @@ ${HOW_IT_WORKS.steps.map((s, i) => `${i + 1}. **${s.title}.** ${s.desc}`).join('
 
 | Module | Wat het doet | Prijs per maand |
 |---|---|---|
-| EmmaBoekt | Facturen, offertes en inkomende facturen en bonnen verwerken, naast je eigen boekhoudpakket. Emma stelt voor, jij bevestigt, de boeking komt in je eigen pakket. | € 9 |
-| EmmaWaakt | Je cijfers op één scherm: omzet, kosten en marge per maand, tegenover je eigen doelen, met een prognose. | € 9 |
-| EmmaZiet | Wat de zaken in je buurt vragen. Emma haalt elke maand hun prijzen op en legt ze naast die van jou, en mailt je als er een nieuwe zaak bijkomt. | € 9 |
-| EmmaVindt | Personeel vinden dat past, in je eigen regio, met hulp bij een eerste bericht. | € 9 |
-| EmmaLoont | Loon berekenen volgens je cao, loonstroken, contracten die je in Emma ondertekent, verlof en verzuim. | € 19 |
-| EmmaCoacht | Coaching en voortgang voor jou en je team: scorecards, vastgelegde gesprekken en gespreksaanzetten. | € 9 |
+| EmmaBoekt | Facturen, offertes en inkomende facturen en bonnen verwerken, naast je eigen boekhoudpakket. Emma stelt voor, jij bevestigt, de boeking komt in je eigen pakket. | € 12 |
+| EmmaWaakt | Je cijfers op één scherm: omzet, kosten en marge per maand, tegenover je eigen doelen, met een prognose. | € 19 |
+| EmmaZiet | Wat de zaken in je buurt vragen. Emma haalt elke maand hun prijzen op en legt ze naast die van jou, en mailt je als er een nieuwe zaak bijkomt. | € 19 |
+| EmmaVindt | Personeel vinden dat past, in je eigen regio, met hulp bij een eerste bericht. | € 12 |
+| EmmaLoont | Loon berekenen volgens je cao, loonstroken, contracten die je in Emma ondertekent, verlof en verzuim. Voor teams tot 10 medewerkers. | € 24 |
+| EmmaCoacht | Coaching en voortgang voor jou en je team: scorecards, vastgelegde gesprekken en gespreksaanzetten. | € 12 |
 
 ${moduleHoofdstukken}
 
 ## Pakketten per branche
 
-Een pakket is 10% goedkoper dan dezelfde modules los.
+Het pakket is het hoofdproduct. Elk pakket per branche bevat alle zes modules en kost € 69 per maand. Los kosten die zes samen € 98, dus het pakket scheelt € 29 per maand. Bij vijf of zes modules is het pakket altijd goedkoper dan los. Losse modules zijn de instap, vanaf € 12 per maand.
 
 | Pakket | Modules | Prijs per maand |
 |---|---|---|
-| Emma voor Salons | Boekt, Waakt, Loont, Vindt, Ziet | € 49,50 |
-| Emma voor Horeca | Boekt, Waakt, Loont, Ziet | € 41,40 |
-| Emma voor Installateurs | Boekt, Waakt, Loont, Vindt, Ziet | € 49,50 |
+| Emma voor Salons | Boekt, Waakt, Loont, Vindt, Ziet, Coacht | € 69 |
+| Emma voor Horeca | Boekt, Waakt, Loont, Vindt, Ziet, Coacht | € 69 |
+| Emma voor Installateurs | Boekt, Waakt, Loont, Vindt, Ziet, Coacht | € 69 |
 
 **Voorwaarden van de prijzen:**
 - Alle prijzen zijn per maand, exclusief btw, per onderneming en ongeacht het aantal gebruikers.
@@ -200,9 +208,10 @@ Duidelijkheid voorkomt verkeerde verwachtingen:
 - EmmaStudio is online bedrijfssoftware (SaaS) voor Nederlandse ondernemers, uitgegeven door ${BEDRIJF.naam} in ${BEDRIJF.plaats} (KvK ${BEDRIJF.kvk}).
 - Te koop zijn zes modules: ${opsomming(LIVE.map(naam))}.
 - In ontwikkeling, nog niet te koop en zonder datum: ${opsomming(IN_ONTWIKKELING.map(naam))}, en het pakket Emma Compleet.
-- Een module kost ${euro(9)} per maand, ${opsomming(LIVE.filter(id => MODULE_PRICE[id] !== 9).map(naam))} ${euro(19)}. Een pakket per branche kost ${opsomming(pakketPrijzen, 'of')} per maand. Alle prijzen exclusief btw.
+- Een pakket per branche bevat alle zes modules en kost ${opsomming(pakketPrijzen, 'of')} per maand. Los kosten ${prijsGroepen} per maand, samen ${euro(losSamen)}. Alle prijzen exclusief btw.
+- EmmaLoont is bedoeld voor teams tot 10 medewerkers.
 - De proefperiode is 14 dagen gratis. De eerste afschrijving is op dag 15. Daarna maandelijks opzegbaar.
-- Boekhoudkoppelingen: e-Boekhouden.nl en Moneybird. SnelStart volgt later, zonder datum.
+- Boekhoudkoppelingen: e-Boekhouden.nl en Moneybird. Wie met SnelStart werkt, kan zijn e-mail achterlaten en hoort het als we het ondersteunen.
 - ${caoDekkingZin()}
 - Bedrijfsdata staat in de EU, op servers in Frankfurt.
 - Sinds eind 2024 dagelijks in gebruik bij een kapsalon in Heeten.
@@ -229,7 +238,7 @@ Duidelijkheid voorkomt verkeerde verwachtingen:
 Online bedrijfssoftware voor Nederlandse ondernemers, te beginnen bij salons, horeca en installateurs. Zes modules voor boekhouding, cijfers, loon, personeel, coaching en de markt in de buurt.
 
 **Wat kost EmmaStudio?**
-Een module kost € 9 per maand, EmmaLoont € 19. Een pakket per branche kost € 41,40 of € 49,50 per maand. Alles exclusief btw, per onderneming en ongeacht het aantal gebruikers.
+Een pakket per branche met alle zes modules kost € 69 per maand. Los kosten EmmaBoekt, EmmaVindt en EmmaCoacht € 12, EmmaWaakt en EmmaZiet € 19 en EmmaLoont € 24 per maand; alle zes los samen € 98. Alles exclusief btw, per onderneming en ongeacht het aantal gebruikers.
 
 **Kan ik het eerst proberen?**
 Ja, 14 dagen gratis. Je vult bij de start je betaalgegevens in, en er wordt pas op dag 15 afgeschreven. Daarna is het maandelijks opzegbaar.

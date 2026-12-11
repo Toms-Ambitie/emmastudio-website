@@ -68,8 +68,11 @@ export const MODULE_TAGS: Record<string, string> = {
   promoot:  'Zie welke euro écht omzet oplevert.',
 };
 
+/** Maandprijs per module, excl. btw, per onderneming. Besluit Tom 11-12-2026 (ronde PRIJS27),
+ *  gelijk aan de nieuwe Stripe-prijzen in emmastudio-app docs/PRIJS27-STRIPE-LIVE.md. EmmaSchrijft
+ *  en EmmaPromoot zijn in ontwikkeling en vallen buiten dat besluit. */
 export const MODULE_PRICE: Record<string, number> = {
-  boekt:9, waakt:9, loont:19, vindt:9, coacht:9, ziet:9, schrijft:19, promoot:19,
+  boekt:12, waakt:19, loont:24, vindt:12, coacht:12, ziet:19, schrijft:19, promoot:19,
 };
 
 /** SEO-metadata per modulepagina (doc 08 / SEO-plan). Los van `head`/`intro`
@@ -84,11 +87,11 @@ export const MODULE_SEO: Record<string, { title: string; desc: string }> = {
   },
   waakt: {
     title: 'EmmaWaakt · Financieel dashboard en advies op je cijfers',
-    desc: 'EmmaWaakt is je financiële dashboard: doelen, prognoses en wekelijks advies op je eigen cijfers. Zie hoe je bedrijf ervoor staat, zonder Excel. Vanaf €9.',
+    desc: 'EmmaWaakt is je financiële dashboard: doelen, prognoses en wekelijks advies op je eigen cijfers. Zie hoe je bedrijf ervoor staat, zonder Excel. €19 per maand.',
   },
   loont: {
-    title: 'EmmaLoont · Loonadministratie zonder loonbureau, vanaf €19',
-    desc: 'EmmaLoont doet je loonadministratie: loon berekenen conform cao, loonstroken, contracten en verlof. De loonkosten belanden direct in je boekhouding.',
+    title: 'EmmaLoont · Loonadministratie voor teams tot 10 medewerkers',
+    desc: 'EmmaLoont doet de loonadministratie voor teams tot 10 medewerkers: loon conform cao, loonstroken, contracten en verlof. De loonkosten landen in je boekhouding.',
   },
   vindt: {
     title: 'EmmaVindt · Personeel werven in je eigen regio',
@@ -96,11 +99,11 @@ export const MODULE_SEO: Record<string, { title: string; desc: string }> = {
   },
   coacht: {
     title: 'EmmaCoacht · Medewerkers coachen met structuur en cijfers',
-    desc: 'EmmaCoacht: gesprekken met je team op een vast ritme, scorecards per functie en onderwerpen op je laatste cijfers. Jij voert het gesprek, Emma denkt mee. €9 per maand.',
+    desc: 'EmmaCoacht: gesprekken met je team op een vast ritme, scorecards per functie en onderwerpen op je laatste cijfers. Jij voert het gesprek, Emma denkt mee. €12 per maand.',
   },
   ziet: {
     title: 'EmmaZiet · Concurrenten in de buurt in beeld, automatisch',
-    desc: 'EmmaZiet vindt je concurrenten in de buurt via het KvK-register, zet ze op de kaart en meldt het als er een bijkomt. Weet wat er om je heen gebeurt. Vanaf €9.',
+    desc: 'EmmaZiet vindt je concurrenten in de buurt via het KvK-register, zet ze op de kaart en meldt het als er een bijkomt. Weet wat er om je heen gebeurt. €19 per maand.',
   },
   schrijft: {
     title: 'EmmaSchrijft · Content en blogs schrijven in je eigen stem',
@@ -256,7 +259,7 @@ export const PROVEN_IN_PRACTICE = ['boekt', 'waakt', 'ziet'];
 
 export const MODULES: Record<string, ModuleData> = {
   boekt:{
-    id:'boekt', name:'Boekt', num:'01', price:9, accentVar:'--m-boekt',
+    id:'boekt', name:'Boekt', num:'01', price:12, accentVar:'--m-boekt',
     chip:'Werkt bovenop e-Boekhouden.nl of Moneybird',
     head:'Boekhouden zonder je boekhoud­software aan te raken.',
     intro:'EmmaBoekt is de schil om e-Boekhouden.nl of Moneybird. Je boekhouding blijft daar staan, maar het werk doe je in Emma: bonnetjes doorsturen, facturen maken, offertes versturen. Je logt bijna nooit meer rechtstreeks in.',
@@ -282,7 +285,7 @@ export const MODULES: Record<string, ModuleData> = {
           list:['Debiteuren en crediteuren live uit je boekhouding','Openstaand bedrag en betaalgedrag per klant','Herinnering en laatste aanmaning vanuit Emma'],
           vig:'boekt_openstaand' },
         { tag:'Je pakket blijft', h:'De motor blijft waar hij is.',
-          p:'EmmaBoekt werkt bovenop e-Boekhouden.nl of Moneybird. Alles wat je in Emma doet, staat gewoon in je boekhouding. Geen migratie, geen dubbel werk, en je accountant houdt toegang zoals altijd. SnelStart volgt later, nog zonder datum.',
+          p:'EmmaBoekt werkt bovenop e-Boekhouden.nl of Moneybird. Alles wat je in Emma doet, staat gewoon in je boekhouding. Geen migratie, geen dubbel werk, en je accountant houdt toegang zoals altijd. Werk je met SnelStart? Laat je e-mail achter, dan hoor je het als we het ondersteunen.',
           list:['Koppeling in een paar minuten, toegang versleuteld','Geen migratie, geen dubbel werk','Je accountant houdt gewoon toegang'],
           vig:'boekt_schil' },
       ],
@@ -297,15 +300,15 @@ export const MODULES: Record<string, ModuleData> = {
       { q:'Vervangt EmmaBoekt mijn boekhoudpakket?', a:'Nee, juist niet. e-Boekhouden.nl of Moneybird blijft de motor van je boekhouding en alles blijft daar netjes staan. Emma is de schil eromheen die het dagelijkse werk makkelijker, sneller en leuker maakt. Je logt alleen bijna nooit meer rechtstreeks in.' },
       { q:'Boekt Emma dingen automatisch?', a:'Nee. Emma leest je bonnen en facturen, herkent de bedragen en stelt de juiste boeking voor, met de reden erbij. Jij controleert en bevestigt. Niets verdwijnt vanzelf in je administratie.' },
       { q:'Werkt het samen met mijn accountant?', a:'Ja. Je accountant houdt gewoon toegang tot je boekhoudpakket en blijft eindverantwoordelijk. Emma neemt het voorbereidende werk over, zodat er minder uren overblijven om te factureren.' },
-      { q:'Ik gebruik SnelStart. Kan ik ook meedoen?', a:'Nog niet. EmmaBoekt werkt met e-Boekhouden.nl en Moneybird. De koppeling met SnelStart volgt later, nog zonder datum. Laat je e-mail achter, dan hoor je het als ze er zijn.' },
-      { q:'Wat kost EmmaBoekt?', a:'€9 per maand, exclusief btw. Je probeert Emma eerst 14 dagen gratis en je kunt maandelijks opzeggen.' },
+      { q:'Ik gebruik SnelStart. Kan ik ook meedoen?', a:'Nog niet. EmmaBoekt werkt met e-Boekhouden.nl en Moneybird. Werk je met SnelStart? Laat je e-mail achter, dan hoor je het als we het ondersteunen.' },
+      { q:'Wat kost EmmaBoekt?', a:'€12 per maand, exclusief btw. Hij zit ook in elk branchepakket, dat met alle zes modules €69 per maand kost. Je probeert Emma eerst 14 dagen gratis en je kunt maandelijks opzeggen.' },
       { q:'Kan ik de boekhoudmodule nu al gebruiken?', a: LAUNCHED
           ? 'Ja. De boekhoudmodule is de eerste module van Emma en is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup en je bent binnen een paar minuten gekoppeld.'
           : 'EmmaBoekt draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het op de dag dat je kunt starten.' },
     ],
   },
   waakt:{
-    id:'waakt', name:'Waakt', num:'02', price:9, accentVar:'--m-waakt',
+    id:'waakt', name:'Waakt', num:'02', price:19, accentVar:'--m-waakt',
     chip:'Werkt op je eigen cijfers',
     head:'Het financiële brein van je zaak.',
     intro:'EmmaWaakt is je financiële dashboard: doelen, prognoses en een wekelijks advies op je eigen cijfers. Emma kijkt mee en zegt het op tijd als iets afwijkt, zodat je stuurt in plaats van het achteraf te ontdekken bij de boekhouder.',
@@ -337,18 +340,22 @@ export const MODULES: Record<string, ModuleData> = {
     faq:[
       { q:'Heb ik verstand van cijfers nodig?', a:'Nee. EmmaWaakt is juist bedoeld voor ondernemers die geen analist willen worden. Je krijgt de paar inzichten die ertoe doen in gewone taal, met een concrete suggestie erbij.' },
       { q:'Werkt EmmaWaakt samen met EmmaBoekt?', a:'Ja. Heb je EmmaBoekt, dan leest Waakt die cijfers direct mee. Heb je Boekt niet, dan upload je je omzet en kosten zelf. Waakt werkt allebei de manieren.' },
-      { q:'Wat kost EmmaWaakt?', a:'€9 per maand, exclusief btw. Je probeert Emma eerst 14 dagen gratis en je kunt maandelijks opzeggen.' },
+      { q:'Wat kost EmmaWaakt?', a:'€19 per maand, exclusief btw. Hij zit ook in elk branchepakket, dat met alle zes modules €69 per maand kost. Je probeert Emma eerst 14 dagen gratis en je kunt maandelijks opzeggen.' },
       { q:'Kan ik het nu al gebruiken?', a: LAUNCHED
           ? 'Ja. EmmaWaakt is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
           : 'EmmaWaakt draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het op de dag dat je kunt starten.' },
       { q:'Verzint Emma cijfers als er geen data is?', a:'Nee. Als er geen gegevens zijn, zie je dat. Geen nul waar niets staat, geen schatting die eruitziet als een meting. Emma rekent niet zelf: de database rekent, Emma vertelt wat eruit komt.' },
     ],
   },
+  /* "Voor teams tot 10 medewerkers": besluit Tom 11-12-2026 (PRIJS27). Bron voor de grens: de
+     Belastingdienst, https://www.belastingdienst.nl/wps/wcm/connect/nl/personeel-en-loon/content/loonaangifte-aangifte-loonheffingen
+     ("Als u 10 of minder werknemers hebt, kunt u aangifte doen met onze aangiftesoftware via Mijn
+     Belastingdienst Zakelijk."). De loonaangifte zelf zit niet in EmmaLoont; die regel blijft staan. */
   loont:{
-    id:'loont', name:'Loont', num:'03', price:19, accentVar:'--m-loont',
+    id:'loont', name:'Loont', num:'03', price:24, accentVar:'--m-loont',
     chip:'loon, contracten en verlof op één plek',
     head:'Loon en contracten, zonder gedoe.',
-    intro:'De personeelsadministratie op één plek. Loonstroken, contracten, verlof, verzuim en declaraties, met je cao ernaast als die is ingelezen. De loonkosten landen daarna in je boekhouding.',
+    intro:'De personeelsadministratie op één plek, voor teams tot 10 medewerkers. Loonstroken, contracten, verlof, verzuim en declaraties, met je cao ernaast als die is ingelezen. De loonkosten landen daarna in je boekhouding.',
     heroVig:'loont_strook',
     does:{
       title:'Wat EmmaLoont voor je doet.',
@@ -379,19 +386,19 @@ export const MODULES: Record<string, ModuleData> = {
       { n:'04 · BOEK', h:'Loonkosten in je boekhouding', p:'De loonjournaalpost staat klaar. Met EmmaBoekt boekt hij door, anders krijg je een CSV.' },
     ] },
     faq:[
-      { q:'Voor wie is EmmaLoont bedoeld?', a:'Voor ondernemers met één of meer medewerkers, in salons, horeca, installatiebedrijven en andere kleine teams. Werk je alleen, dan heb je deze module simpelweg niet nodig.' },
+      { q:'Voor wie is EmmaLoont bedoeld?', a:'Voor teams tot 10 medewerkers, in salons, horeca, installatiebedrijven en andere kleine bedrijven. Tot en met 10 werknemers mag je de loonaangifte zelf doen via Mijn Belastingdienst Zakelijk. Werk je alleen, dan heb je deze module simpelweg niet nodig.' },
       { q:'Welke cao\'s ondersteunt het?', a:`${caoDekkingZin()} Er staat niets half klaar: wat erin zit, is cel voor cel gecontroleerd tegen de gepubliceerde bron. ${CAO_REGEL}` },
       { q:'Vervangt het mijn loonbureau?', a:'Grotendeels, maar niet helemaal. EmmaLoont rekent het loon, maakt de loonstroken, legt contracten vast, houdt verlof, verzuim en declaraties bij en zet de loonkosten in je boekhouding. De loonaangifte bij de Belastingdienst doe je zelf via Mijn Belastingdienst Zakelijk, wat mag bij tien of minder werknemers, of je laat die bij je administratiekantoor.' },
       { q:'Krijgen mijn medewerkers zelf toegang?', a:'Als je dat wilt. Je nodigt ze uit met hun e-mailadres en de rol medewerker. Ze zien dan alleen hun eigen scherm: hun loonstroken, hun verlofsaldo en hun declaraties. Niet de cijfers van het bedrijf en niet het loon van collega\'s. Nodig je niemand uit, dan doe jij het werk en verstrek je de loonstroken zelf.' },
       { q:'Kunnen contracten in Emma ondertekend worden?', a:'Ja. Werkgever en medewerker ondertekenen het contract allebei in EmmaStudio, en Emma legt vast wie er wanneer tekende. Op het contract staat dan: ondertekend in Emma. Het is geen gekwalificeerde elektronische handtekening met certificaat; wie die specifiek nodig heeft, regelt dat buiten Emma om.' },
       { q:'Wat als ik onder de cao-schaal wil betalen?', a:'Dat mag, en Emma houdt je niet tegen. Er zijn legitieme redenen voor, bijvoorbeeld een andere urenbasis of functie. Wat Emma wel doet: de schaal ernaast zetten en waarschuwen als je eronder gaat zitten, zodat je het bewust doet.' },
       { q:'Wat kost EmmaLoont en kan ik het nu gebruiken?', a: LAUNCHED
-          ? 'Ja, EmmaLoont is nu te gebruiken. €19 per maand, exclusief btw. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
-          : '€19 per maand, exclusief btw. EmmaLoont draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
+          ? 'Ja, EmmaLoont is nu te gebruiken, voor teams tot 10 medewerkers. €24 per maand, exclusief btw. Hij zit ook in elk branchepakket, dat met alle zes modules €69 per maand kost. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
+          : '€24 per maand, exclusief btw, voor teams tot 10 medewerkers. EmmaLoont draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
     ],
   },
   vindt:{
-    id:'vindt', name:'Vindt', num:'04', price:9, accentVar:'--m-vindt',
+    id:'vindt', name:'Vindt', num:'04', price:12, accentVar:'--m-vindt',
     chip:'werving in je eigen regio',
     head:'Vind personeel dat past.',
     intro:'Een zoeker voor personeelswerving: vakmensen in je regio vinden, op één bord zetten en opvolgen, tot aan het eerste contact.',
@@ -423,12 +430,12 @@ export const MODULES: Record<string, ModuleData> = {
       { q:'Verstuurt Emma zelf berichten?', a:'Nee. Emma schrijft een concept, jij leest het na en verstuurt het. Geeft iemand aan geen berichten te willen, dan legt Emma dat vast en houdt ze die persoon buiten je berichten.' },
       { q:'Vindt Emma ook mensen die niet op zoek zijn?', a:'Het uitgangspunt is het openbare KvK-register, dus je vindt vooral ondernemers en zelfstandigen in jouw vak. Dat is precies de groep die niet op vacaturebanken kijkt. Of iemand openstaat voor een gesprek, weet je pas als je het vraagt.' },
       { q:'Wat kost het en kan ik het nu gebruiken?', a: LAUNCHED
-          ? '€9 per maand, exclusief btw. EmmaVindt is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
-          : '€9 per maand, exclusief btw. EmmaVindt draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
+          ? '€12 per maand, exclusief btw. Hij zit ook in elk branchepakket, dat met alle zes modules €69 per maand kost. EmmaVindt is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
+          : '€12 per maand, exclusief btw. EmmaVindt draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
     ],
   },
   coacht:{
-    id:'coacht', name:'Coacht', num:'05', price:9, accentVar:'--m-coacht',
+    id:'coacht', name:'Coacht', num:'05', price:12, accentVar:'--m-coacht',
     chip:'gesprekken met je team',
     head:'Je team laten groeien, rustig.',
     intro:'Gesprekken met je team op een vast ritme, met de vorige afspraken erbij. Emma geeft onderwerpen op de laatste cijfers; wat eruit volgt, besluit jij.',
@@ -459,12 +466,12 @@ export const MODULES: Record<string, ModuleData> = {
       { q:'Kan mijn medewerker zien wat ik vastleg?', a:'Ja. Wat je in een gesprek over iemand vastlegt, kan die persoon zelf lezen bij Mijn coaching. Er is niets wat alleen jij ziet.' },
       { q:'Moet ik andere modules hebben?', a:'Nee. Je kunt met alleen EmmaCoacht beginnen en je team zelf toevoegen.' },
       { q:'Wat kost het en kan ik het nu gebruiken?', a: LAUNCHED
-          ? '€9 per maand, exclusief btw. EmmaCoacht is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
-          : '€9 per maand, exclusief btw. EmmaCoacht draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
+          ? '€12 per maand, exclusief btw. Hij zit ook in elk branchepakket, dat met alle zes modules €69 per maand kost. EmmaCoacht is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
+          : '€12 per maand, exclusief btw. EmmaCoacht draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het zodra je kunt starten.' },
     ],
   },
   ziet:{
-    id:'ziet', name:'Ziet', num:'06', price:9, accentVar:'--m-ziet',
+    id:'ziet', name:'Ziet', num:'06', price:19, accentVar:'--m-ziet',
     chip:'Op basis van het KvK-register',
     head:'Weet wat je concurrenten in de buurt doen.',
     intro:'Emma zoekt in het KvK-register wie er in jouw vak binnen een straal om je heen zit, zet ze op de kaart, en zegt het als er iemand bijkomt. Jij bepaalt wie er op je lijst staat.',
@@ -507,7 +514,7 @@ export const MODULES: Record<string, ModuleData> = {
       { q:'Word ik er niet onrustig van?', a:'Nee. EmmaZiet stuurt geen doorlopende alarmen, alleen een signaal als er daadwerkelijk een nieuwe concurrent bijkomt.' },
       { q:'Hoe betrouwbaar is de prijsvergelijking?', a:'Emma leest de prijzen van de websites van je concurrenten. Staat er geen prijslijst op een site, dan is er niets te vergelijken en zegt Emma dat ook. Je koppelt zelf welke dienst van jou bij welke dienst van hen hoort. Zonder die koppeling toont Emma geen vergelijking, want een gegokte match is erger dan een lege plek.' },
       { q:'Waar komen de reviews vandaan?', a:'Van Google. Emma haalt de reviews van je concurrenten op, haalt er de terugkerende thema\'s uit en houdt bij of het sentiment beter of slechter wordt. Google geeft per zaak maximaal vijf reviews mee, dus zie de thema\'s als een indruk. Je ziet ook je eigen positie ertegenover.' },
-      { q:'Wat kost EmmaZiet?', a:'€9 per maand, exclusief btw. Je probeert het eerst 14 dagen gratis en je kunt maandelijks opzeggen.' },
+      { q:'Wat kost EmmaZiet?', a:'€19 per maand, exclusief btw. Hij zit ook in elk branchepakket, dat met alle zes modules €69 per maand kost. Je probeert het eerst 14 dagen gratis en je kunt maandelijks opzeggen.' },
       { q:'Kan ik EmmaZiet nu al gebruiken?', a: LAUNCHED
           ? 'Ja. EmmaZiet is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup.'
           : 'EmmaZiet draait al, maar de aanmelding staat nog niet open. Laat je e-mail achter, dan hoor je het op de dag dat je kunt starten.' },

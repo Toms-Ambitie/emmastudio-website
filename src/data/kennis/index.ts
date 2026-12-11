@@ -1,5 +1,5 @@
 import { MODULES, MODULE_ORDER, MODULE_STATUS, MODULE_PRICE, LAUNCHED, APP_URL, SIGNUP_URL } from '@/data/modules';
-import { PACKAGES, packageListPrice, packageDiscount, formatPrice } from '@/data/packages';
+import { PACKAGES, packageListPrice, packageSaving, formatPrice } from '@/data/packages';
 import { FAQ, SECURITY } from '@/data/home';
 import { ARTICLES, gepubliceerd } from '@/data/articles';
 import { BEDRIJF } from '@/data/bedrijf';
@@ -57,8 +57,9 @@ function modulesBlok(): string {
     `${komt.length} bestaan nog niet: ${komt.map(id => `Emma${cap(id)}`).join(', ')}. ` +
     `Die kun je niet afnemen en er is geen datum voor.`,
     '',
-    'Je neemt de modules los af. Je kunt er één nemen of meerdere; je betaalt alleen',
-    'voor wat je aanzet. Elke module begint met 14 dagen gratis.',
+    'Het hoofdproduct is een branchepakket met alle zes modules (zie Pakketten). Je kunt',
+    'de modules ook los afnemen, als instap: je betaalt dan alleen voor wat je aanzet.',
+    'Elke module begint met 14 dagen gratis.',
     '',
   );
 
@@ -100,7 +101,7 @@ function modulesBlok(): string {
   return regels.join('\n');
 }
 
-/** Pakketten. De à-la-cartesom en de korting worden berekend, niet vastgelegd,
+/** Pakketten. De à-la-cartesom en het verschil worden berekend, niet vastgelegd,
  *  zodat ze niet uit elkaar kunnen lopen met MODULE_PRICE. */
 function pakkettenBlok(): string {
   // Koopbaarheid wordt gelezen, niet opgeschreven: het veld volgt
@@ -122,7 +123,7 @@ function pakkettenBlok(): string {
 
   for (const p of PACKAGES) {
     const som = packageListPrice(p.modules);
-    const korting = packageDiscount(p);
+    const scheelt = packageSaving(p);
     const modules = `Bevat ${p.modules.length} modules: ${p.modules.map(id => `Emma${cap(id)}`).join(', ')}.`;
     // Emma Compleet heeft nog geen prijs. Nooit een bedrag verzinnen of afleiden:
     // wat er niet is, moet ze ook niet noemen.
@@ -131,7 +132,7 @@ function pakkettenBlok(): string {
         ? `- **${p.name}**: nog geen prijs bekend (${p.status.toLowerCase()}). ${p.desc} ${modules} ` +
           `Los kosten die modules €${som} per maand.`
         : `- **${p.name}**: €${formatPrice(p.price)} per maand (${p.purchasable ? 'nu te koop, 14 dagen gratis proberen' : p.status.toLowerCase()}). ${p.desc} ${modules} ` +
-          `Los zouden die €${som} kosten, dus ongeveer ${korting}% korting.`,
+          `Los kosten die modules samen €${som} per maand; het pakket scheelt €${scheelt}.`,
     );
   }
 
@@ -143,7 +144,13 @@ function prijsBlok(): string {
   return [
     '# Prijzen',
     '',
-    'Standaardmodules kosten €9 per maand, premiummodules €19 per maand.',
+    ...[...new Set(MODULE_ORDER.filter(id => MODULE_STATUS[id].live).map(id => MODULE_PRICE[id]))]
+      .sort((a, b) => a - b)
+      .map(prijs => `- €${prijs} per maand: ${MODULE_ORDER.filter(id => MODULE_STATUS[id].live && MODULE_PRICE[id] === prijs).map(id => `Emma${cap(id)}`).join(', ')}.`),
+    'Een branchepakket met alle zes modules is altijd goedkoper dan vijf of zes modules',
+    'los. Bij vier modules hangt het af van welke; zeg dus nooit dat het pakket vanaf',
+    'vier modules goedkoper is. Noem geen kortingspercentage en geen doorgestreepte prijs.',
+    'Prijzen gelden per onderneming, ongeacht het aantal gebruikers.',
     'Alle prijzen zijn exclusief btw.',
     'Alle acht modules los zouden €' + MODULE_ORDER.reduce((t, id) => t + (MODULE_PRICE[id] ?? 0), 0) + ' per maand zijn.',
     '',
@@ -157,8 +164,8 @@ function prijsBlok(): string {
     /* PRICE_COMPARISON.foot hoort hier bewust NIET bij. Die voetnoot ("gebaseerd
        op marktprijzen 2026") gaat over de vergelijkingstabel met losse apps en
        bureaus, niet over Emma's eigen prijzen, hier zou hij lezen alsof Emma zijn
-       tarief op een marktonderzoek is gebaseerd. Bovendien staat er "EUR 9" in
-       plaats van "€9", wat de chatbot zou overnemen. */
+       tarief op een marktonderzoek is gebaseerd. Bovendien schrijft die
+       voetnoot bedragen anders dan de rest, en dat zou de chatbot overnemen. */
   ].join('\n');
 }
 
@@ -224,8 +231,9 @@ function vergelijkBlok(): string {
     '',
     'Belangrijk bij EmmaBoekt: e-Boekhouden.nl, Moneybird en SnelStart zijn geen',
     'concurrenten maar boekhoudmotoren waar Emma bovenop werkt. Vandaag werkt de',
-    'koppeling met e-Boekhouden.nl en Moneybird; SnelStart volgt later, zonder',
-    'datum.',
+    'koppeling met e-Boekhouden.nl en Moneybird. Werkt iemand met SnelStart, dan',
+    'kan hij zijn e-mail achterlaten en hoort hij het als we het ondersteunen. Beloof',
+    'geen datum en noem Exact Online nooit als koppeling.',
     '',
   ];
   for (const [id, v] of Object.entries(MODULE_VERGELIJK)) {
@@ -295,6 +303,9 @@ const MAG_NIET: { naam: string; patroon: RegExp }[] = [
      of een FAQ-antwoord en de chatbot neemt het patroon over in elk antwoord.
      Vandaar hier en niet alleen in gedrag.ts. */
   { naam: 'een em-dash of en-dash', patroon: /[—–]/ },
+  /* Prijzen van vóór 11-12-2026 (ronde PRIJS27). "49,50" staat hier bewust niet bij: dat is ook
+     het minimum van Loket.nl in de concurrentenvergelijking, en dat is een echte peiling. */
+  { naam: 'een vervallen prijs (vóór PRIJS27)', patroon: /€ ?9(?![\d,.])|41,40|10 ?% (goedkoper|korting)|vanaf vier modules|SnelStart volgt/i },
 ];
 
 /** Dingen die er juist wél in moeten. Verdwijnt er een bron, dan valt dit op. */

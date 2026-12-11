@@ -28,10 +28,11 @@ en dat is precies wat de software hoort te zijn: niet één trucje, maar hulp bi
 alle randzaken van het ondernemen. Vandaar ook acht modules in plaats van één
 programma. Jij doet je werk, Emma de rest.
 
-**"Waarom acht modules en niet één pakket?"**
-Omdat de randzaken van een onderneming los van elkaar spelen. De een wil alleen
-zijn boekhouding rustiger hebben, de ander heeft personeel. Je betaalt voor wat
-je aanzet, niet voor een pakket waar de helft ongebruikt in blijft zitten.
+**"Waarom een pakket, en waarom ook losse modules?"**
+Wie personeel heeft en zijn hele zaak rustiger wil hebben, heeft meestal alle
+zes modules nodig. Daarom is er per branche een pakket met alle zes, voor €69
+per maand; los kosten die samen €98. Wil je maar één ding regelen, bijvoorbeeld
+alleen je boekhouding, dan begin je met één module, vanaf €12 per maand.
 
 ## Abonnement en prijs
 
@@ -41,7 +42,7 @@ volledige boekhouding gewoon in e-Boekhouden.nl of Moneybird: stop je met Emma, 
 je niets, want de boekhouding stond daar toch al.
 
 **"Waarom is er geen gratis versie?"**
-Omdat €9 per maand die rol al vervult. Een gratis versie betekent meestal een
+Omdat een losse module vanaf €12 per maand die rol al vervult. Een gratis versie betekent meestal een
 uitgeklede versie, en dan weet je nog steeds niet of het voor jou werkt. Je
 krijgt liever 14 dagen de échte module.
 
@@ -74,8 +75,8 @@ toestemming te geven; je boekhouding blijft daar staan.
 
 **"Ik gebruik SnelStart / Exact."**
 Dan kan EmmaBoekt op dit moment nog niets voor je doen; we werken met
-e-Boekhouden.nl en Moneybird. SnelStart staat op de lijst, maar er is geen
-datum. Exact is bewust
+e-Boekhouden.nl en Moneybird. Werk je met SnelStart? Laat je e-mail achter, dan
+hoor je het als we het ondersteunen. Exact is bewust
 geen doel: wie Exact gebruikt heeft meestal een eigen boekhouder, en dan voegt
 Emma weinig toe.
 
