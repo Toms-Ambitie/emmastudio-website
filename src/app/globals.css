@@ -1163,6 +1163,63 @@ h1,h2,h3{ font-family:var(--display); font-weight:800; line-height:1.0; letter-s
 .legal th{ text-align:left; padding:10px 16px; background:rgba(28,23,21,.05); font-weight:600; font-size:13px; font-family:var(--mono); letter-spacing:.04em; color:var(--ink-soft); }
 .legal td{ padding:10px 16px; border-bottom:1px solid var(--line); color:var(--ink-2,#4A423B); font-size:15px; line-height:1.6; }
 
+/* ── /voor-ai-assistenten ───────────────────────────────────────────────
+   Een lange naslagpagina, naar het voorbeeld van heyoo.ai/ai-instructions:
+   hero met knoppen, vaste inhoudsopgave op desktop, kaarten per module in
+   de eigen accentkleur, uitklapbare FAQ en een afsluitend blok. Tekst en
+   tabellen gebruiken de .legal-typografie. */
+.aip__hero{ padding-block:clamp(96px,11vw,136px) clamp(32px,4vw,48px); border-bottom:1px solid var(--line); }
+.aip__kruimel{ font-family:var(--mono); font-size:13px; letter-spacing:.04em; color:var(--subtext); margin-bottom:28px; }
+.aip__kruimel a{ color:var(--subtext); text-decoration:none; }
+.aip__kruimel a:hover{ color:var(--coral); }
+.aip__eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--coral); margin-bottom:12px; }
+.aip__hero h1{ font-family:var(--display); font-weight:800; font-size:clamp(32px,5vw,56px); letter-spacing:-.03em; line-height:1.05; max-width:18ch; color:var(--ink); }
+.aip__intro{ font-size:clamp(16px,1.9vw,19px); line-height:1.65; color:var(--ink-soft); max-width:62ch; margin-top:20px; }
+.aip__intro a, .aip__meta a{ color:var(--coral); text-decoration:none; }
+.aip__intro a:hover, .aip__meta a:hover{ text-decoration:underline; }
+.aip__knoppen{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.aip__meta{ margin-top:24px; font-family:var(--mono); font-size:13px; letter-spacing:.04em; color:var(--subtext); }
+.aip__raster{ display:grid; grid-template-columns:220px minmax(0,720px); gap:56px; padding-block:clamp(40px,5vw,64px) clamp(64px,8vw,120px); padding-inline:var(--gut); }
+.aip__inhoud{ position:sticky; top:96px; align-self:start; max-height:calc(100vh - 120px); overflow:auto; }
+.aip__inhoud-kop{ font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--subtext); margin-bottom:12px; }
+.legal .aip__inhoud ol, .legal .aip__inhoud-mobiel ol{ list-style:none; padding:0; margin:0; }
+.legal .aip__inhoud li, .legal .aip__inhoud-mobiel li{ margin:0; font-size:14px; line-height:1.4; }
+.legal .aip__inhoud a, .legal .aip__inhoud-mobiel a{ display:block; padding:5px 0; color:var(--ink-soft); }
+.legal .aip__inhoud a:hover, .legal .aip__inhoud-mobiel a:hover{ color:var(--coral); text-decoration:none; }
+.aip__inhoud-mobiel{ display:none; }
+.aip__hoofdstuk, .aip__hoofdstuk h2, .aip__hoofdstuk h3{ scroll-margin-top:96px; }
+.aip__hoofdstuk:first-of-type h2{ margin-top:0; }
+.aip h3{ font-family:var(--display); font-size:clamp(16px,1.8vw,18px); font-weight:700; letter-spacing:-.01em; color:var(--ink); margin:0 0 8px; }
+.aip__kaarten{ display:grid; gap:16px; margin-top:24px; }
+.aip__kaart{ border:1px solid var(--line); border-top:3px solid var(--mc); border-radius:16px; background:#fff; padding:20px 24px; }
+.legal .aip__kaart p, .legal .aip__kaart li{ font-size:15px; }
+.aip__citaat{ margin:24px 0; padding:20px 24px; border-left:3px solid var(--coral); background:#fff; border-radius:0 16px 16px 0; }
+.aip__citaat blockquote{ font-family:var(--display); font-size:clamp(17px,2vw,20px); font-weight:600; line-height:1.45; color:var(--ink); margin:0; }
+.aip__citaat figcaption{ margin-top:10px; font-family:var(--mono); font-size:13px; letter-spacing:.04em; color:var(--subtext); }
+.aip__faqgroep{ margin-top:28px; }
+.aip__faq{ border-bottom:1px solid var(--line); }
+.aip__faq summary{ cursor:pointer; padding:14px 0; font-weight:600; font-size:clamp(15px,1.7vw,17px); color:var(--ink); list-style:none; display:flex; justify-content:space-between; align-items:baseline; gap:16px; }
+.aip__faq summary::-webkit-details-marker{ display:none; }
+.aip__faq summary::after{ content:'+'; color:var(--coral); font-weight:600; flex-shrink:0; }
+.aip__faq[open] summary::after{ content:'\2212'; }
+.aip__faq summary:focus-visible{ outline:2px solid var(--coral); outline-offset:2px; }
+.legal .aip__faq p{ padding-bottom:14px; margin:0; }
+.aip__cta{ margin-top:16px; padding:clamp(24px,4vw,40px); border-radius:16px; background:var(--petrol); }
+.legal .aip__cta p{ color:rgba(251,244,234,.85); }
+.legal .aip__cta a:not(.btn){ color:var(--creme); text-decoration:underline; }
+.legal a.btn, .legal a.btn:hover{ text-decoration:none; }
+.legal a.btn-coral{ color:#fff; }
+.legal a.btn-creme{ color:var(--ink); }
+.aip__cta .aip__knoppen{ margin-top:20px; }
+.legal .aip__cta-klein{ margin-top:20px; font-size:14px; }
+@media (max-width:1023px){
+  .aip__raster{ grid-template-columns:minmax(0,1fr); gap:0; }
+  .aip__inhoud{ display:none; }
+  .aip__inhoud-mobiel{ display:block; border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-bottom:36px; background:#fff; }
+  .aip__inhoud-mobiel summary{ cursor:pointer; font-family:var(--mono); font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--subtext); }
+  .aip__inhoud-mobiel[open] summary{ margin-bottom:8px; }
+}
+
 /* ============================================================
    LANDING 2.0 — lancering EmmaBoekt (mobile-first)
    ============================================================ */
