@@ -26,7 +26,7 @@ Elke sessie: lees dit eerst. Wijk niet af zonder expliciete toestemming.
 - Schreeuwerig of pushy (geen Salesforce-energie)
 - Vrouwelijk-roze of stereotyperend
 - AI-aankondigend (geen sparkles, geen robots, geen "AI" als ophef)
-- Kinderlijk (geen mascottes of karakters)
+- Kinderlijk (geen mascotte die overal opduikt; de getekende Emma in uitlegcontent valt daar niet onder, zie §8)
 - Luxe-prijzig (geen goud of marble)
 
 ---
@@ -158,7 +158,7 @@ een body- of mono-font mét `wdth`-as toe, zet die dan expliciet op `normal`.
 - Korte zinnen, geen jargon
 - **Geen uitroeptekens**
 - Collegiaal, nooit onderdanig of pedant
-- Payoff staat vast: **"Jij doet je werk. Emma de rest."** — geen varianten
+- Payoff staat vast: **"Jij doet je werk. Emma de rest."** — geen varianten, ook niet in een blog waarin Emma zelf spreekt
 
 ### Voorbeeld
 | ✕ Niet zo | ✓ Maar zo |
@@ -200,6 +200,14 @@ een body- of mono-font mét `wdth`-as toe, zet die dan expliciet op `normal`.
   (besluit Tom, 2 september 2026; echte klantfoto's komen er niet). Eisen: zelfde
   beeldtaal als hierboven, natuurlijk licht, rustige compositie, nooit tekst of
   logo's in beeld, 1920 breed als geoptimaliseerde JPG in `/public/kennisbank/`.
+- **Emma als getekende vrouw (brandbook v2.1, goedgekeurd door Tom op 11 december 2026).**
+  Emma mag verschijnen als getekende vrouw in één vaste aquarelstijl, alleen in
+  uitlegcontent: "Emma legt uit" en blogs van Emma. Ze verschijnt niet in
+  productschermen en niet als mascotte die overal opduikt (geen hoekje op elke
+  pagina, geen icoon, geen chatavatar). Beelden komen uit "04 Beeld/Emma personage"
+  in Drive, nooit uit de archiefmap daarin. Een staand beeld als kennisbank-cover
+  krijgt in `src/data/articles.ts` een `imagePosition`, zodat het gezicht in het
+  liggende kader valt (eerste keer: /kennisbank/doelen-2027-elke-maand-bijhouden).
 
 ---
 
@@ -324,7 +332,7 @@ Pakketten zijn marketing-bundels, geen aparte producten. Zelfde software, andere
 7. Respecteer de clearspace — minimaal de hoogte van de `e` rondom het logo.
 8. Tutoyeren, altijd — je/jij, warm en helder, zonder jargon.
 9. Ruimte boven volheid — liever wit dan een vol scherm. Rust is het merk.
-10. Geen mascotte, geen sparkle — Emma is een rustige aanwezigheid, geen AI-cliché.
+10. Geen mascotte, geen sparkle — Emma is een rustige aanwezigheid, geen AI-cliché. Ze mag als getekende vrouw in één vaste aquarelstijl verschijnen, alleen in uitlegcontent (brandbook v2.1, zie §8); niet in productschermen en niet overal.
 
 ---
 
