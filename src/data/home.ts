@@ -160,7 +160,7 @@ export const PRICE_COMPARISON = {
      module, en krijgt altijd een vinkje. */
   rows: [
     { need: 'Boekhouding', modules: ['boekt'], loose: 'Losse app €9-15/mnd', bureau: 'Inbegrepen, maar traag' },
-    { need: 'Loonadministratie', modules: ['loont'], loose: 'Loonbureau €100-300/mnd', bureau: 'Meerprijs' },
+    { need: 'Loonadministratie', modules: ['loont'], loose: 'Loonbureau €75-125/mnd bij vijf medewerkers', bureau: 'Meerprijs' },
     { need: 'Marketing & ads', modules: ['promoot', 'schrijft'], loose: 'Marketingbureau €500-2.000/mnd', bureau: 'Niet inbegrepen' },
     { need: 'Personeel werven', modules: ['vindt'], loose: 'Vacaturebank of recruiter', bureau: 'Niet inbegrepen' },
     { need: 'Zicht op je cijfers', modules: ['waakt'], loose: null, bureau: null },
