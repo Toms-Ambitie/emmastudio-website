@@ -50,18 +50,27 @@ export type ModuleVergelijk = {
 };
 
 export const MODULE_VERGELIJK: Record<string, ModuleVergelijk> = {
+  /* EmmaBoekt komt bovenop je boekhoudpakket. Exact Online, Twinfield, AFAS en
+     de andere pakketten zijn de motor eronder, niet het alternatief (Tom,
+     12-12-2026). De alternatieven zijn wat de ondernemer nu doet: zelf boeken in
+     zijn eigen pakket, of de bonnen door de boekhouder laten inboeken.
+     Bron voor het uurtarief: Qonto, "Kosten boekhouder zzp: wat betaal je in
+     2026?", 18 juni 2026: "Uurtarief traditionele boekhouder: €50 – €125 per uur
+     exclusief btw" en "Boekhouders rekenen per uur — ook voor het uitpluizen van
+     rommelige bonnetjes". https://qonto.com/nl/blog/bedrijfsbeheer/boekhouding/kosten-boekhouder-zzp
+     Een maandbedrag voor "alles bij de boekhouder" staat er niet meer: daar is
+     geen openbare bron voor gevonden. */
   boekt: {
-    kop: 'Premium boekhouden, zonder premium prijs',
+    kop: 'Je eigen pakket, zonder het overtypen',
     emma:
       `Jouw boekhoudpakket als motor plus EmmaBoekt à €${MODULE_PRICE.boekt} per maand. ` +
       'Vandaag werkt EmmaBoekt met e-Boekhouden.nl en Moneybird; SnelStart en Exact Online volgen later, zonder datum.',
     ankers: [
-      { naam: 'Exact Online', prijs: '€48 tot €159 p/mnd', toelichting: 'Plus, het middelste pakket, kost €99' },
-      { naam: 'Twinfield', prijs: '± €44 tot €114 p/mnd', toelichting: 'meestgekozen versie rond €61' },
-      { naam: 'AFAS SB', prijs: '€59 p/mnd vast', toelichting: 'alleen boekhouden' },
+      { naam: 'Zelf boeken in je eigen pakket', prijs: 'geen extra kosten', toelichting: 'wel je eigen tijd: elke bon en factuur typ je zelf over' },
+      { naam: 'Je bonnen laten inboeken door je boekhouder', prijs: '€50 tot €125 per uur', toelichting: 'uurtarief van een boekhouder, excl. btw (Qonto, juni 2026)' },
     ],
     statusQuo:
-      'Alles bij de boekhouder laten: reken op €100 tot €250 per maand, en je wacht op je cijfers in plaats van dat je ze ziet. ' +
+      'Alles bij de boekhouder laten: die rekent per uur, ook voor het uitzoeken van losse bonnen, en je wacht op je cijfers in plaats van dat je ze ziet. ' +
       'Met Emma houd je je boekhouder voor het jaarwerk en doe je het dagelijkse werk zelf, in minuten.',
     grens:
       'Eerlijk: de btw-aangifte dien je in via je boekhoudpakket of je boekhouder, niet via Emma.',
