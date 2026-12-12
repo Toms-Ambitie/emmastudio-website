@@ -15,16 +15,21 @@ import { MODULE_PRICE } from './modules';
    Die is verplicht: vergelijkende reclame moet juist en actueel zijn
    (art. 6:194a BW), en een boekhouder die de tabel leest moet hem heel laten.
 
-   PRIJZEN VAN ANDEREN: openbare prijsinformatie, gepeild augustus 2026, per
-   aanbieder gecheckt bij minstens twee bronnen (zie docs/CONCURRENTIE-
-   ANALYSE.md voor bron en verificatiestatus). Bewust afgerond en met "±" waar
+   PRIJZEN VAN ANDEREN: openbare prijsinformatie, op 12 december 2026 elk
+   bedrag opnieuw op de bron zelf nagelezen (bron per regel hieronder en in
+   docs/CONCURRENTIE-ANALYSE.md). Wat daar niet te vinden was, is weggehaald.
+   Bronnen: SnelStart inZicht snelstart.nl/pakketten; Employes
+   employes.nl/tarieven; uitbesteden loket.nl/kennisbank/salarisadministratie-
+   uitbesteden; werving en selectie youngcapital.nl/recruitment-guide/
+   recruitment-kosten/kosten-werving-selectie; Semrush semrush.com/prices;
+   Birdeye en Visionplanner tonen geen prijs (formulier of demo). Bewust afgerond en met "±" waar
    bronnen uiteenliepen. Verander een bedrag hier nooit zonder de peildatum
    bij te werken. e-Boekhouden.nl, Moneybird en SnelStart horen hier NIET als
    concurrent in: dat zijn motoren waar EmmaBoekt bovenop werkt. SnelStart is
    een boekhoudmotor; SnelStart inZicht is een rapportageproduct en wel een
    vergelijking voor EmmaWaakt. */
 
-export const PEILDATUM = 'augustus 2026';
+export const PEILDATUM = 'december 2026';
 
 export const VERGELIJK_VOETNOOT =
   `Prijzen van andere aanbieders zijn openbare prijsinformatie, gepeild in ${PEILDATUM}, ` +
@@ -84,17 +89,16 @@ export const MODULE_VERGELIJK: Record<string, ModuleVergelijk> = {
     ],
     statusQuo:
       'Een spreadsheet op zondagavond, of de accountant die één keer per kwartaal belt als het al gebeurd is. ' +
-      'Tussentijdse cijfers via je kantoor kosten al gauw €50 tot €150 per maand.',
+      'Tussentijdse cijfers via je kantoor betaal je apart.',
     grens:
       'Eerlijk: Waakt is dag-tot-dag zicht, geen jaarrekening. Dat blijft werk voor je boekhouder.',
   },
   loont: {
     kop: 'Waarom betaal je per medewerker om je eigen mensen uit te betalen?',
-    emma: `EmmaLoont à €${MODULE_PRICE.loont} per maand, vast. Of je nu twee of twaalf mensen hebt.`,
+    emma: `EmmaLoont à €${MODULE_PRICE.loont} per maand, vast, voor teams tot 10 medewerkers. Of je nu twee of tien mensen hebt.`,
     ankers: [
       { naam: 'Employes', prijs: '€29,95 p/mnd + €7 per loonstrook', toelichting: 'bij vijf medewerkers ± €65 p/mnd' },
-      { naam: 'Loket.nl', prijs: '€4,95 per medewerker p/mnd', toelichting: 'met een minimum van €49,50' },
-      { naam: 'Salarisbureau', prijs: '€15 tot €25 per medewerker p/mnd', toelichting: 'bij vijf medewerkers €75 tot €125' },
+      { naam: 'Salarisadministratie uitbesteden', prijs: 'vanaf €5 per medewerker p/mnd', toelichting: 'tarief van het accountants- of administratiekantoor (Loket.nl)' },
     ],
     statusQuo:
       'Uitbesteden en elke maand betalen, ook in de maanden dat er niets verandert. ' +
@@ -109,8 +113,7 @@ export const MODULE_VERGELIJK: Record<string, ModuleVergelijk> = {
       `EmmaVindt à €${MODULE_PRICE.vindt} per maand: kandidaten in jouw radius uit openbare bronnen zoals het KvK-register, ` +
       'op één bord van nieuw tot match, met het eerste bericht via WhatsApp of e-mail.',
     ankers: [
-      { naam: 'Indeed', prijs: '€120 p/mnd plus klikbudget', toelichting: 'standaard werkgeversabonnement' },
-      { naam: 'Werving- en selectiebureau', prijs: '20 tot 35% van een jaarsalaris', toelichting: 'per aanname, al gauw duizenden euro\'s' },
+      { naam: 'Werving- en selectiebureau', prijs: '20 tot 35% van het brutojaarloon', toelichting: 'per aanname, al gauw duizenden euro\'s (YoungCapital)' },
     ],
     statusQuo:
       'Een vacature plaatsen en hopen dat de juiste persoon toevallig zoekt. ' +
@@ -123,11 +126,11 @@ export const MODULE_VERGELIJK: Record<string, ModuleVergelijk> = {
     kop: 'Weten wat er om je heen gebeurt, zonder groot-bedrijf-budget',
     emma: `EmmaZiet à €${MODULE_PRICE.ziet} per maand: concurrenten in je buurt, hun prijzen naast de jouwe, reviews-sentiment en een melding als er iemand bijkomt.`,
     ankers: [
-      { naam: 'Birdeye', prijs: 'vanaf ± $299 p/mnd per vestiging', toelichting: 'reputatiebeheer, gericht op grote ketens' },
-      { naam: 'Semrush', prijs: 'vanaf ± $140 p/mnd', toelichting: 'online marketing intelligence' },
+      { naam: 'Birdeye', prijs: 'prijs op aanvraag', toelichting: 'reputatiebeheer, gericht op grote ketens' },
+      { naam: 'Semrush', prijs: 'vanaf $139 p/mnd', toelichting: 'online marketing intelligence' },
     ],
     statusQuo:
-      'Niet weten. Zelf rondbellen, tabbladen bijhouden, of een eenmalige concurrentiescan van honderden euro\'s die meteen begint te verouderen.',
+      'Niet weten. Zelf rondbellen, tabbladen bijhouden, of een eenmalige concurrentiescan die meteen begint te verouderen.',
     grens:
       'Eerlijk: die grote tools doen ook SEO en advertenties, en dat doet Ziet niet. ' +
       'En de prijsvergelijking per dienst werkt alleen waar concurrenten hun prijzen online zetten; doen ze dat niet, dan zegt het scherm dat eerlijk. ' +

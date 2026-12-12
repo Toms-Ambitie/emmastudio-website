@@ -427,11 +427,11 @@ function PriceComparison() {
             </div>
             <div className="px-6 py-5">
               <div className="font-display text-lg font-bold text-emma-ink">Losse tools</div>
-              <div className="text-xs text-emma-subtext">€60-300+/mnd</div>
+              <div className="text-xs text-emma-subtext">per tool een abonnement</div>
             </div>
             <div className="px-6 py-5">
               <div className="font-display text-lg font-bold text-emma-ink">Bureau</div>
-              <div className="text-xs text-emma-subtext">€200-2.000+/mnd</div>
+              <div className="text-xs text-emma-subtext">per uur of per maand</div>
             </div>
           </div>
 

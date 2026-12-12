@@ -336,7 +336,7 @@ export const ARTICLES: Article[] = [
     image: '/kennisbank/loon-zonder-loonbureau.jpg',
     author: 'Het team van Emma',
     body: [
-      { t: 'p', v: 'Zodra je één medewerker in dienst neemt, verandert je administratie. Loon berekenen, premies afdragen, een loonstrook maken, verlof bijhouden, en dat elke maand opnieuw. De meeste kleine ondernemers besteden dat uit, en betalen daar per medewerker voor: bij vijf medewerkers al gauw €75 tot €125 per maand.' },
+      { t: 'p', v: 'Zodra je één medewerker in dienst neemt, verandert je administratie. Loon berekenen, premies afdragen, een loonstrook maken, verlof bijhouden, en dat elke maand opnieuw. De meeste kleine ondernemers besteden dat uit, en betalen daar per medewerker voor, elke maand.' },
       { t: 'p', v: 'Een deel van dat werk is rekenwerk dat software prima kan. Een ander deel niet. Het verschil kennen scheelt je geld, en voorkomt dat je halverwege ontdekt dat je iets zelf moet doen.' },
       { t: 'h2', v: 'Drie handelingen die vaak op één hoop gaan' },
       { t: 'p', v: 'Als mensen zeggen "mijn loonadministratie", bedoelen ze eigenlijk drie dingen die technisch los van elkaar staan.' },

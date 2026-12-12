@@ -230,6 +230,11 @@ Emma heeft 8 modules — elke module is een Nederlands werkwoord. CamelCase: `Em
 - Los samen kosten de zes modules die te koop zijn €98/mnd
 - Prijzen exclusief BTW · 14 dagen gratis proefperiode · maandelijks opzegbaar · betalen gaat per maand (jaarbetaling bestaat op prod niet; niet beloven)
 
+**Feitenregels voor alle teksten (besluit Tom, 12 december 2026):**
+- **EmmaLoont is voor teams tot 10 medewerkers.** De loonaangifte zit er niet in; die doet de ondernemer zelf via Mijn Belastingdienst Zakelijk (mag tot en met 10 werknemers) of zijn kantoor.
+- **Doelgroep:** ondernemers met een team tot ongeveer 10 medewerkers, te beginnen bij salons, horeca en installateurs. Niet zzp'ers of zorgpraktijken als focus.
+- **Cijfers:** geen bedrag of percentage zonder openbare bron die zelf is nagelezen. Kan dat niet, dan blijft de zin staan zonder bedrag. Bronnen van concurrentprijzen staan in `docs/CONCURRENTIE-ANALYSE.md`.
+
 **Geen module:** AI-chat (platform-feature, altijd beschikbaar) · Medewerker-view (rol/view)
 
 ---

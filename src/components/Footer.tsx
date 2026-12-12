@@ -40,7 +40,7 @@ export default function Footer() {
         <div className="foot__grid">
           <div className="foot__brand">
             <Image src="/logo-light.svg" alt="emma." width={88} height={26} />
-            <p>De vriendelijke schil om je boekhouding, en straks om de rest van je onderneming. Voor zelfstandige ondernemers en kleine bedrijven in Nederland.</p>
+            <p>De vriendelijke schil om je boekhouding, en straks om de rest van je onderneming. Voor ondernemers met een klein team in Nederland.</p>
             <ul className="foot__social">
               {SOCIAL.map(s => (
                 <li key={s.id}>

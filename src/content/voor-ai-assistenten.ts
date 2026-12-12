@@ -44,7 +44,7 @@ const LIVE = [
 ];
 const IN_ONTWIKKELING = MODULE_ORDER.filter(id => !MODULE_STATUS[id].live);
 const naam = (id: string) => `Emma${MODULES[id].name}`;
-/** "€ 12" en "€ 49,50", zoals in Toms tekst: hele bedragen zonder decimalen. */
+/** "€ 12" en "€ 69", zoals in Toms tekst: hele bedragen zonder decimalen. */
 const euro = (n: number) => `€ ${formatPrice(n)}`;
 const opsomming = (lijst: string[], voegwoord = 'en') =>
   lijst.length < 2 ? lijst.join('') : `${lijst.slice(0, -1).join(', ')} ${voegwoord} ${lijst[lijst.length - 1]}`;

@@ -29,7 +29,7 @@ const fontMono = Spline_Sans_Mono({ subsets: ['latin'], display: 'swap', variabl
 
 export const metadata: Metadata = {
   title: 'EmmaStudio · Jij doet je werk. Emma de rest.',
-  description: 'EmmaStudio neemt het saaie werk van ondernemen over: boekhouden, cijfers, personeel en je markt op één plek. Voor zelfstandige ondernemers en kleine bedrijven in Nederland.',
+  description: 'EmmaStudio neemt het saaie werk van ondernemen over: boekhouden, cijfers, personeel en je markt op één plek. Voor ondernemers met een klein team in Nederland.',
   metadataBase: new URL('https://www.emmastudio.nl'),
   openGraph: {
     type: 'website',

@@ -30,7 +30,7 @@ export const HERO = {
   eyebrow: 'Software voor ondernemers',
   titleLine1: 'Jij doet je werk.',
   titleLine2: 'Emma de rest.',
-  intro: 'Zes modules die het saaie werk overnemen: boekhouden, cijfers, personeel en je markt. Online bedrijfssoftware voor zelfstandige ondernemers en kleine bedrijven in Nederland.',
+  intro: 'Zes modules die het saaie werk overnemen: boekhouden, cijfers, personeel en je markt. Online bedrijfssoftware voor ondernemers met een klein team in Nederland.',
   // assurances: eerste komt uit HERO_BADGE (proof.ts), rest verbatim
   assurances: [`Vanaf €${MODULE_PRIJS_VANAF} per maand`, 'Je data blijft van jou'],
 };
@@ -41,7 +41,7 @@ export const HERO = {
    te corrigeren viel; met akkoord van Tom (ronde 2) hier meegenomen. */
 export const THREE_PROBLEMS = [
   { num: '01', title: 'Boekhouding vreet je avonden op', desc: 'Bonnetjes overtypen als de zaak dicht is. Zes tabbladen open en nog steeds geen idee wat je marge is. Het werk is niet moeilijk, het is alleen nooit klaar.', solution: 'EmmaBoekt + EmmaWaakt' },
-  { num: '02', title: 'Loonadministratie is een ramp', desc: 'Contracten, verlof, salaris, en één fout is er één te veel. Een loonbureau lost het op, maar rekent per medewerker: bij vijf medewerkers al gauw €75 tot €125 per maand, ook in de maanden dat er niets verandert.', solution: 'EmmaLoont' },
+  { num: '02', title: 'Loonadministratie is een ramp', desc: 'Contracten, verlof, salaris, en één fout is er één te veel. Een loonbureau lost het op, maar rekent per medewerker, ook in de maanden dat er niets verandert.', solution: 'EmmaLoont' },
   { num: '03', title: 'Goed personeel vinden en houden', desc: 'Vakmensen zijn schaars en werken vaak al ergens in de buurt. En de mensen die je hebt, wil je zien groeien, maar dat gesprek schiet er tussen de klanten door bij in.', solution: 'EmmaVindt + EmmaCoacht' },
 ];
 export const PROBLEM_PULL = {
@@ -159,9 +159,9 @@ export const PRICE_COMPARISON = {
      Een lege lijst betekent: dit gaat over het platform zelf, niet over een
      module, en krijgt altijd een vinkje. */
   rows: [
-    { need: 'Boekhouding', modules: ['boekt'], loose: 'Losse app €9-15/mnd', bureau: 'Inbegrepen, maar traag' },
-    { need: 'Loonadministratie', modules: ['loont'], loose: 'Loonbureau €75-125/mnd bij vijf medewerkers', bureau: 'Meerprijs' },
-    { need: 'Marketing & ads', modules: ['promoot', 'schrijft'], loose: 'Marketingbureau €500-2.000/mnd', bureau: 'Niet inbegrepen' },
+    { need: 'Boekhouding', modules: ['boekt'], loose: 'Losse boekhoudapp', bureau: 'Inbegrepen, maar traag' },
+    { need: 'Loonadministratie', modules: ['loont'], loose: 'Loonbureau, per medewerker', bureau: 'Meerprijs' },
+    { need: 'Marketing & ads', modules: ['promoot', 'schrijft'], loose: 'Marketingbureau', bureau: 'Niet inbegrepen' },
     { need: 'Personeel werven', modules: ['vindt'], loose: 'Vacaturebank of recruiter', bureau: 'Niet inbegrepen' },
     { need: 'Zicht op je cijfers', modules: ['waakt'], loose: null, bureau: null },
     { need: 'Alles onder een dak', modules: [], loose: null, bureau: null },
