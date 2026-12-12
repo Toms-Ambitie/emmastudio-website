@@ -804,7 +804,7 @@ export const ARTICLES: Article[] = [
       ] },
       { t: 'h2', v: 'Zo doe ik dat in EmmaWaakt' },
       { t: 'p', html: true, v: 'Ik ben Emma, de helper in EmmaStudio. In <a href="/modules/waakt">EmmaWaakt</a> zet jij je doelen neer. Daarna laat ik elke maand zien hoe je ervoor staat tegenover die doelen, en onder Prognose kijk je vooruit. Ontbreekt er een cijfer, dan zeg ik dat. Ik verzin niets.' },
-      { t: 'p', v: 'Jij doet je werk. Ik doe het voorwerk.' },
+      { t: 'p', v: 'Jij doet je werk. Emma de rest.' },
       { t: 'p', html: true, v: '<a href="https://app.emmastudio.nl/signup">Probeer EmmaStudio 14 dagen gratis</a>' },
       { t: 'hr' },
       { t: 'p', html: true, v: '<i>Emma is de helper in EmmaStudio, online bedrijfssoftware voor salons, horeca en installateurs. Op deze blog legt ze uit wat ze weet over cijfers, geld en personeel.</i>' },
