@@ -20,7 +20,9 @@ import { MODULE_PRICE } from './modules';
    ANALYSE.md voor bron en verificatiestatus). Bewust afgerond en met "±" waar
    bronnen uiteenliepen. Verander een bedrag hier nooit zonder de peildatum
    bij te werken. e-Boekhouden.nl, Moneybird en SnelStart horen hier NIET als
-   concurrent in: dat zijn motoren waar EmmaBoekt bovenop werkt. */
+   concurrent in: dat zijn motoren waar EmmaBoekt bovenop werkt. SnelStart is
+   een boekhoudmotor; SnelStart inZicht is een rapportageproduct en wel een
+   vergelijking voor EmmaWaakt. */
 
 export const PEILDATUM = 'augustus 2026';
 

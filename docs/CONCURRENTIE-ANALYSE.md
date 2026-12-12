@@ -27,6 +27,13 @@ nodig hebt. De vergelijking hoort daarom niet tegen die motoren te gaan (dat
 zijn partners in de stack) maar tegen de **premium pakketten**: Exact Online,
 Twinfield en AFAS SB.
 
+**Bijgewerkt 12 december 2026.** Moneybird is sinds 9 november 2026 te
+koppelen. SnelStart en Exact Online staan op de planning, zonder datum
+(besluit Tom 12 december 2026). De site zegt: "Vandaag koppelt EmmaBoekt met
+e-Boekhouden.nl en Moneybird. SnelStart en Exact Online volgen later, zonder
+datum." De meting hieronder is de stand van 10 augustus en blijft staan als
+geschiedenis.
+
 **Wat er vandaag echt is, gemeten in de app-code op 10 augustus 2026:**
 alleen de e-Boekhouden-adapter bestaat (`boekt/adapter/index.ts`). SnelStart
 is een uitgecommentarieerde placeholder in dezelfde adapter, dus de
@@ -56,9 +63,10 @@ zijn de verdedigbare derde en vierde naam naast Exact.
 ### De middenklasse (context, geen hoofdvergelijking)
 
 Moneybird €15/€28/€39, SnelStart €15,50-54, Visma eAccounting €17,50-36.
-Zodra de Moneybird- en SnelStart-adapters bestaan, zijn dit motoren in onze
-stack in plaats van concurrenten, en dat is precies het verhaal: wij vechten
-niet tegen de middenklasse, wij bouwen erop.
+Moneybird is sinds 9 november 2026 een motor in onze stack; SnelStart en Exact
+Online staan op de planning, zonder datum. Het zijn motoren in plaats van
+concurrenten, en dat is precies het verhaal: wij vechten niet tegen de
+middenklasse, wij bouwen erop.
 
 | Opstelling | Prijs p/mnd (excl. btw) | Peildatum |
 |---|---|---|
@@ -97,9 +105,8 @@ gratis; dan is de hele stack €9.
   boekingsvoorstel klaargezet met de reden erbij; niets gaat automatisch de
   administratie in. Scan-herken bestaat elders ook, maar zonder de
   voorstel-en-bevestig-laag in gewone taal.
-- **Geen migratie.** De boekhouding blijft in e-Boekhouden staan; stoppen met
-  Emma kost je niets. Bij overstap naar Moneybird/SnelStart/Exact migreer je
-  je administratie.
+- **Geen migratie.** De boekhouding blijft in je eigen pakket staan; stoppen
+  met Emma kost je niets.
 - **Samenspel met de andere modules** (Waakt leest live mee, Loont boekt de
   loonjournaalpost door): dat heeft geen van de losse boekhoudpakketten op
   deze prijs.
@@ -111,7 +118,8 @@ gratis; dan is de hele stack €9.
 "Jouw vertrouwde boekhoudpakket als motor, Emma als cockpit erop: samen
 €23-33 waar Exact €99 en Twinfield €61 vragen." Kán, mits de
 btw-aangifte-grens er eerlijk naast staat en de motorenlijst niet breder
-wordt opgeschreven dan wat er draait (nu alleen e-Boekhouden).
+wordt opgeschreven dan wat er draait (sinds 9 november 2026: e-Boekhouden.nl
+en Moneybird).
 
 ---
 

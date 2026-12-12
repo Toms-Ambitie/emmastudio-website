@@ -225,10 +225,9 @@ function vergelijkBlok(): string {
     'maand is en dat de actuele prijs bij de aanbieder zelf staat. Noem nooit een',
     'concurrentprijs die hieronder niet staat.',
     '',
-    'Belangrijk bij EmmaBoekt: e-Boekhouden.nl, Moneybird en SnelStart zijn geen',
-    'concurrenten maar boekhoudmotoren waar Emma bovenop werkt. Vandaag werkt de',
-    'koppeling met e-Boekhouden.nl en Moneybird; SnelStart en Exact Online volgen',
-    'later, zonder datum.',
+    'Belangrijk bij EmmaBoekt: boekhoudpakketten zijn geen concurrenten maar de',
+    'motor waar Emma bovenop werkt. Vandaag koppelt EmmaBoekt met e-Boekhouden.nl en',
+    'Moneybird. SnelStart en Exact Online volgen later, zonder datum.',
     '',
   ];
   for (const [id, v] of Object.entries(MODULE_VERGELIJK)) {
