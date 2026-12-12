@@ -17,7 +17,7 @@ peildatum, en de wekelijkse routine is de plek om die jaarlijks te verversen.
 
 ---
 
-## EmmaBoekt (€9 p/mnd) — boekhouden en factureren
+## EmmaBoekt (€12 p/mnd) — boekhouden en factureren
 
 ### Het kader (aangescherpt door Tom, 10 augustus)
 
@@ -45,20 +45,12 @@ sterkers, tot de adapters er zijn.** De motorkeuze staat overigens al wel zo
 in de koppelscherm-opzet van de app (InstellingenKoppeling.tsx kiest eerst
 het pakket), dus dit is roadmap met fundament, geen luchtkasteel.
 
-### De premium vergelijking
-
-| Opstelling | Prijs p/mnd (excl. btw) | Peildatum |
-|---|---|---|
-| Motor (e-Boekhouden ZZP/Standaard) + EmmaBoekt | **± €23 tot ± €33** | aug 2026, VERIFIEER |
-| Exact Online Essentials / Plus / Professional | €48 / €99 / €159 | aug 2026 |
-| Twinfield | €44-114,50; meestgekozen ± €61 | aug 2026 |
-| AFAS SB (alleen boekhouden, vast) | €59 | aug 2026, afas-sb.nl |
-
-**Let op met Visma eAccounting.** Tom noemde die als derde premium pakket,
-maar eAccounting kost €17,50 (Starter), €25 (Standaard) tot €36 (Pro) per
-maand en speelt daarmee in de Moneybird-klasse, niet in de premium-klasse.
-In de premium kolom zetten maakt de tabel aanvechtbaar; Twinfield en AFAS SB
-zijn de verdedigbare derde en vierde naam naast Exact.
+**Vervallen 12 december 2026: de premium vergelijking.** Exact Online,
+Twinfield en AFAS SB staan niet meer als prijsanker op /vergelijk: het zijn
+pakketten waar EmmaBoekt bovenop komt, niet het alternatief (Tom, 12-12).
+/vergelijk vergelijkt EmmaBoekt nu met zelf boeken in je eigen pakket en met
+je bonnen laten inboeken door je boekhouder (€50 tot €125 per uur excl. btw,
+Qonto, 18 juni 2026). Zie `src/data/vergelijk.ts`.
 
 ### De middenklasse (context, geen hoofdvergelijking)
 
