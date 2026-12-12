@@ -74,11 +74,10 @@ Dan kun je EmmaBoekt gebruiken. Je koppelt Moneybird door in Moneybird zelf
 toestemming te geven; je boekhouding blijft daar staan.
 
 **"Ik gebruik SnelStart / Exact."**
-Dan kan EmmaBoekt op dit moment nog niets voor je doen; we werken met
-e-Boekhouden.nl en Moneybird. SnelStart staat op de lijst, maar er is geen
-datum. Exact is bewust
-geen doel: wie Exact gebruikt heeft meestal een eigen boekhouder, en dan voegt
-Emma weinig toe.
+Vandaag koppelt EmmaBoekt met e-Boekhouden.nl en Moneybird.
+SnelStart en Exact Online volgen later, zonder datum. Tot die er zijn, kun je
+EmmaWaakt al gebruiken: je uploadt dan een omzet- en kostenoverzicht uit je
+eigen pakket.
 
 **"Boekt Emma dingen automatisch?"**
 Nee, en dat is expres. Emma leest je bon of factuur, herkent de leverancier, het

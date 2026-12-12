@@ -227,8 +227,8 @@ function vergelijkBlok(): string {
     '',
     'Belangrijk bij EmmaBoekt: e-Boekhouden.nl, Moneybird en SnelStart zijn geen',
     'concurrenten maar boekhoudmotoren waar Emma bovenop werkt. Vandaag werkt de',
-    'koppeling met e-Boekhouden.nl en Moneybird; SnelStart volgt later, zonder',
-    'datum.',
+    'koppeling met e-Boekhouden.nl en Moneybird; SnelStart en Exact Online volgen',
+    'later, zonder datum.',
     '',
   ];
   for (const [id, v] of Object.entries(MODULE_VERGELIJK)) {

@@ -354,7 +354,7 @@ export const MODULES: Record<string, ModuleData> = {
           list:['Debiteuren en crediteuren live uit je boekhouding','Openstaand bedrag en betaalgedrag per klant','Herinnering en laatste aanmaning vanuit Emma'],
           vig:'boekt_openstaand' },
         { tag:'Je pakket blijft', h:'De motor blijft waar hij is.',
-          p:'EmmaBoekt werkt bovenop e-Boekhouden.nl of Moneybird. Alles wat je in Emma doet, staat gewoon in je boekhouding. Geen migratie, geen dubbel werk, en je accountant houdt toegang zoals altijd. SnelStart volgt later, nog zonder datum.',
+          p:'EmmaBoekt werkt bovenop e-Boekhouden.nl of Moneybird. Alles wat je in Emma doet, staat gewoon in je boekhouding. Geen migratie, geen dubbel werk, en je accountant houdt toegang zoals altijd. SnelStart en Exact Online volgen later, zonder datum.',
           list:['Koppeling in een paar minuten, toegang versleuteld','Geen migratie, geen dubbel werk','Je accountant houdt gewoon toegang'],
           vig:'boekt_schil' },
       ],
@@ -369,7 +369,7 @@ export const MODULES: Record<string, ModuleData> = {
       { q:'Vervangt EmmaBoekt mijn boekhoudpakket?', a:'Nee, juist niet. e-Boekhouden.nl of Moneybird blijft de motor van je boekhouding en alles blijft daar netjes staan. Emma is de schil eromheen die het dagelijkse werk makkelijker, sneller en leuker maakt. Je logt alleen bijna nooit meer rechtstreeks in.' },
       { q:'Boekt Emma dingen automatisch?', a:'Nee. Emma leest je bonnen en facturen, herkent de bedragen en stelt de juiste boeking voor, met de reden erbij. Jij controleert en bevestigt. Niets verdwijnt vanzelf in je administratie.' },
       { q:'Werkt het samen met mijn accountant?', a:'Ja. Je accountant houdt gewoon toegang tot je boekhoudpakket en blijft eindverantwoordelijk. Emma neemt het voorbereidende werk over, zodat er minder uren overblijven om te factureren.' },
-      { q:'Ik gebruik SnelStart. Kan ik ook meedoen?', a:'Nog niet. EmmaBoekt werkt met e-Boekhouden.nl en Moneybird. De koppeling met SnelStart volgt later, nog zonder datum. Laat je e-mail achter, dan hoor je het als ze er zijn.' },
+      { q:'Ik gebruik SnelStart. Kan ik ook meedoen?', a:'Nog niet. EmmaBoekt werkt met e-Boekhouden.nl en Moneybird. SnelStart en Exact Online volgen later, zonder datum. Laat je e-mail achter, dan hoor je het als ze er zijn.' },
       { q:'Wat kost EmmaBoekt?', a:`€${MODULE_PRICE.boekt} per maand, exclusief btw. Je probeert Emma eerst 14 dagen gratis en je kunt maandelijks opzeggen.` },
       { q:'Kan ` },e boekhoudmodule nu al gebruiken?', a: LAUNCHED
           ? 'Ja. De boekhoudmodule is de eerste module van Emma en is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup en je bent binnen een paar minuten gekoppeld.'

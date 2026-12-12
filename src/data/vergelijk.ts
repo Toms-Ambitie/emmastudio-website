@@ -52,7 +52,7 @@ export const MODULE_VERGELIJK: Record<string, ModuleVergelijk> = {
     kop: 'Premium boekhouden, zonder premium prijs',
     emma:
       `Jouw boekhoudpakket als motor plus EmmaBoekt à €${MODULE_PRICE.boekt} per maand. ` +
-      'Vandaag werkt EmmaBoekt met e-Boekhouden.nl en Moneybird; een koppeling met SnelStart volgt later.',
+      'Vandaag werkt EmmaBoekt met e-Boekhouden.nl en Moneybird; SnelStart en Exact Online volgen later, zonder datum.',
     ankers: [
       { naam: 'Exact Online', prijs: '€48 tot €159 p/mnd', toelichting: 'Plus, het middelste pakket, kost €99' },
       { naam: 'Twinfield', prijs: '± €44 tot €114 p/mnd', toelichting: 'meestgekozen versie rond €61' },

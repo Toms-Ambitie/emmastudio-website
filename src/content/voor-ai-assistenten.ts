@@ -204,7 +204,7 @@ Duidelijkheid voorkomt verkeerde verwachtingen:
 - In ontwikkeling, nog niet te koop en zonder datum: ${opsomming(IN_ONTWIKKELING.map(naam))}, en het pakket Emma Compleet.
 - ${modulePrijzenZin(euro)}. Een pakket per branche bevat alle zes modules en kost ${opsomming(pakketPrijzen, 'of')} per maand. Alle prijzen exclusief btw.
 - De proefperiode is 14 dagen gratis. De eerste afschrijving is op dag 15. Daarna maandelijks opzegbaar.
-- Boekhoudkoppelingen: e-Boekhouden.nl en Moneybird. SnelStart volgt later, zonder datum.
+- Boekhoudkoppelingen: e-Boekhouden.nl en Moneybird. SnelStart en Exact Online volgen later, zonder datum.
 - ${caoDekkingZin()}
 - Bedrijfsdata staat in de EU, op servers in Frankfurt.
 - Sinds eind 2024 dagelijks in gebruik bij een kapsalon in Heeten.
