@@ -1,13 +1,20 @@
 import { MODULE_PRICE, MODULE_PRIJS_VANAF } from './modules';
 import { BRANCHEPAKKET_PRIJS, BRANCHEPAKKET_LOS_SAMEN } from './packages';
 
+/** `html: true` = de tekst bevat inline <b>, <i> of <a href> en wordt als HTML
+ *  gerenderd, in dezelfde opmaak als de notitie en de gerelateerde links. Alleen
+ *  voor tekst uit onze eigen bron, nooit voor iets van buiten. Toegevoegd voor
+ *  het eerste artikel dat letterlijk uit een markdownbron komt (12-12-2026),
+ *  zodat vet, de link naar EmmaWaakt en de genummerde lijst erin blijven. */
 export type ArticleBlock =
-  | { t: 'p'; v: string }
+  | { t: 'p'; v: string; html?: true }
   | { t: 'h2'; v: string }
   | { t: 'h3'; v: string }
   | { t: 'pull'; v: string }
   | { t: 'note'; v: string }
-  | { t: 'ul'; v: string[] };
+  | { t: 'ul'; v: string[]; html?: true }
+  | { t: 'ol'; v: string[]; html?: true }
+  | { t: 'hr' };
 
 export type Article = {
   slug: string;
@@ -22,6 +29,10 @@ export type Article = {
   /** Coverbeeld in /public/kennisbank/. Ontbreekt het bestand, dan valt de kaart
    *  terug op het gekleurde vlak met glyph-watermerk. */
   image?: string;
+  /** CSS object-position voor het coverbeeld. Alleen nodig als het beeld niet
+   *  liggend is: een staand portret zou bij de standaard (center) op borsthoogte
+   *  worden bijgesneden. */
+  imagePosition?: string;
   author: string;
   featured?: boolean;
   /** Voorbereiding op de latere blog/kennisbank-splitsing. Nu nog geen filter
@@ -54,6 +65,8 @@ export const ARTICLE_SEO_TITLE: Record<string, string> = {
   'emmastudio-voor-isolatie': 'Loonadministratie voor het isolatiebedrijf · Emma',
   'emmastudio-voor-goud-en-zilvernijverheid': 'Loonadministratie voor goudsmeden en zilversmeden · Emma',
   'emmacoacht-is-er': 'Coachingsgesprekken met je team vastleggen en volhouden · Emma',
+  // Metatitel letterlijk uit de bron (blog1_doelen_2027.md).
+  'doelen-2027-elke-maand-bijhouden': 'Doelen stellen voor 2027 als ondernemer | EmmaStudio',
 };
 
 /** Contextuele interne links van artikel naar modulepagina's: stuurt autoriteit
@@ -716,6 +729,85 @@ export const ARTICLES: Article[] = [
       { t: 'h2', v: 'Eerlijk over wat het is' },
       { t: 'p', v: 'EmmaCoacht is coaching-administratie met een slimme aanzet, geen HR-adviseur. Wat je bespreekt en afspreekt blijft van jou. De module werkt los van de rest, maar wordt beter met EmmaLoont (je team staat er dan al in) en EmmaWaakt (cijfers als gespreksstof) ernaast.' },
       { t: 'note', v: `<b>Wat het kost:</b> EmmaCoacht kost €${MODULE_PRICE.coacht} per maand, exclusief btw. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.` },
+    ],
+  },
+  {
+    /* Blog 1 uit "Social week 1 (10 tot 16 december 2026)", blog1_doelen_2027.md,
+       letterlijk overgenomen. Go van Tom voor publicatie op 12-12-2026; de
+       publicatiedatum is de dag dat het live ging (de bron noemde 21-12).
+       Beeld: Emma_4_klembord.png uit "04 Beeld/Emma personage", omgezet naar JPG. */
+    slug: 'doelen-2027-elke-maand-bijhouden',
+    cat: 'Grip op cijfers',
+    accent: '#44857C',
+    glyph: 'waakt',
+    section: 'kennisbank',
+    title: 'Doelen voor 2027: zo houd je ze elke maand bij, en niet pas in december',
+    dek: 'Je doelen voor 2027 staan. Maar wanneer kijk je er weer naar? Zo knip je een jaardoel op in maanden en zie je in maart al of je op koers ligt.',
+    date: '12 december 2026',
+    read: '5 min',
+    image: '/kennisbank/doelen-2027-elke-maand-bijhouden.jpg',
+    imagePosition: 'center 20%',
+    author: 'Emma van EmmaStudio',
+    body: [
+      { t: 'p', v: 'In december maken veel ondernemers plannen voor het nieuwe jaar. Meer omzet. Een betere marge. Een extra medewerker erbij. Allemaal goede doelen.' },
+      { t: 'p', html: true, v: 'Maar de vraag die het verschil maakt, wordt zelden gesteld: <b>wanneer kijk je er weer naar?</b> Is het antwoord december 2027, dan ben je te laat om nog bij te sturen. Een doel dat je één keer per jaar bekijkt, is geen doel. Het is een wens.' },
+      { t: 'p', v: 'In dit artikel lees je hoe je van je jaardoel iets maakt dat je elke maand bijhoudt. Het kost je een uur in december en een kwartier per maand.' },
+      { t: 'h2', v: '1. Kijk eerst eerlijk naar 2026' },
+      { t: 'p', v: 'Een goed doel voor 2027 begint bij een eerlijk beeld van 2026. Stel jezelf drie vragen.' },
+      { t: 'p', html: true, v: '<b>Wist je dit jaar elke maand hoe je ervoor stond?</b> Of hoorde je het pas als de boekhouder klaar was, soms maanden later?' },
+      { t: 'p', html: true, v: '<b>Heb je de cijfers van 2026 per maand bij elkaar?</b> Het gaat om vier dingen:' },
+      { t: 'ul', v: [
+        'je omzet per maand;',
+        'je kosten per maand;',
+        'je loonkosten per maand, als je personeel hebt;',
+        'wat er onderaan overbleef, je marge.',
+      ] },
+      { t: 'p', html: true, v: '<b>Weet je welke maanden goed en slecht waren, en waarom?</b> Een kapsalon heeft een andere decembermaand dan een terras. Een installateur heeft een ander voorjaar dan een restaurant.' },
+      { t: 'p', v: 'Staan je cijfers verspreid over je kassasysteem, je boekhouding en je loonstroken? Zet ze dan nu eerst op een rij. Zonder dat beeld stel je een doel op gevoel.' },
+      { t: 'h2', v: '2. Kies hooguit drie doelen' },
+      { t: 'p', v: 'Meer doelen betekent niet meer resultaat. Kies er hooguit drie, en maak ze meetbaar.' },
+      { t: 'ul', html: true, v: [
+        '<b>Een omzetdoel.</b> Bijvoorbeeld: 8% meer omzet dan in 2026.',
+        '<b>Een margedoel.</b> Bijvoorbeeld: van elke euro omzet blijft er 2 cent meer over.',
+        '<b>Een doel voor je team of je klanten.</b> Bijvoorbeeld: een vaste medewerker erbij, of meer vaste klanten.',
+      ] },
+      { t: 'p', v: 'Een doel is meetbaar als je aan het eind van elke maand kunt zeggen: ja, ik lig op koers, of nee, ik lig achter.' },
+      { t: 'h2', v: '3. Knip je jaardoel op in twaalf maanden' },
+      { t: 'p', v: 'Hier gaat het vaak mis. Een jaardoel delen door twaalf klinkt logisch, maar geen enkele zaak heeft twaalf gelijke maanden.' },
+      { t: 'p', v: 'Gebruik daarom 2026 als basis. Kijk welk deel van je jaaromzet elke maand binnenkwam, en verdeel je doel voor 2027 op dezelfde manier.' },
+      { t: 'p', html: true, v: '<b>Een rekenvoorbeeld</b> (de bedragen zijn een voorbeeld):' },
+      { t: 'ul', html: true, v: [
+        'In 2026 draaide je zaak € 300.000 omzet.',
+        'Je doel voor 2027 is 8% groei: € 324.000.',
+        'Gewoon delen door twaalf geeft € 27.000 per maand. Maar januari was in 2026 een rustige maand: 7% van je jaaromzet.',
+        'Je doel voor januari 2027 is dan 7% van € 324.000, dus <b>€ 22.680</b>.',
+      ] },
+      { t: 'p', v: 'Zo zet je jezelf niet in januari al op achterstand, en schrik je niet onnodig van een rustige maand.' },
+      { t: 'p', html: true, v: '<b>Doe hetzelfde met je kosten.</b> Ook je kosten zijn niet elke maand even hoog. Denk aan de jaarpremie van je verzekering, het vakantiegeld in mei of juni, of de inkoop vóór je drukke seizoen. Verdeel je verwachte kosten voor 2027 per maand op basis van wat je in 2026 echt betaalde.' },
+      { t: 'p', html: true, v: '<b>Leg omzet en kosten daarna naast elkaar.</b> Dan weet je niet alleen nauwkeuriger wat je per maand kunt verwachten. Je ziet ook waar het krap kan worden op je rekening. Betaal je in februari veel, terwijl de omzet pas in april binnenkomt, dan weet je nu al dat maart een krappe maand wordt. Dat wil je liever in december weten dan in maart.' },
+      { t: 'h2', v: '4. Zet elke maand je echte cijfers ernaast' },
+      { t: 'p', v: 'Een doel werkt pas als je het vergelijkt met wat er echt gebeurt. Plan daarom een vast moment, bijvoorbeeld de eerste maandag van elke maand. Kijk dan naar drie dingen:' },
+      { t: 'ol', html: true, v: [
+        '<b>Lig ik op koers?</b> Je omzet, kosten en marge van de afgelopen maand naast het doel voor die maand.',
+        '<b>Waarom wel of niet?</b> Was het het weer, een zieke medewerker, een nieuwe zaak in de straat, een prijsverhoging?',
+        '<b>Wat doe ik deze maand anders?</b> Eén concrete actie is genoeg.',
+      ] },
+      { t: 'p', v: 'Zo zie je in maart al of je op koers ligt, en niet pas aan het eind van het jaar.' },
+      { t: 'h2', v: '5. Kijk ook vooruit' },
+      { t: 'p', v: 'Elke maand vergelijken vertelt je waar je staat. Wil je ook weten waar je uitkomt, kijk dan vooruit. Stel jezelf de vraag: als de rest van het jaar loopt zoals de afgelopen maanden, waar sta ik dan in december?' },
+      { t: 'p', v: 'Die vooruitblik, ook wel prognose genoemd, laat op tijd zien of je moet bijsturen. Liever in april een kleine bijsturing dan in november een grote.' },
+      { t: 'h2', v: 'Drie valkuilen' },
+      { t: 'ul', html: true, v: [
+        '<b>Te veel doelen.</b> Je verliest het overzicht en kiest uiteindelijk niets.',
+        '<b>Alleen omzet.</b> Meer omzet met een lagere marge kan betekenen dat je harder werkt voor minder.',
+        '<b>Geen vast moment.</b> Wat niet in je agenda staat, gebeurt niet.',
+      ] },
+      { t: 'h2', v: 'Zo doe ik dat in EmmaWaakt' },
+      { t: 'p', html: true, v: 'Ik ben Emma, de helper in EmmaStudio. In <a href="/modules/waakt">EmmaWaakt</a> zet jij je doelen neer. Daarna laat ik elke maand zien hoe je ervoor staat tegenover die doelen, en onder Prognose kijk je vooruit. Ontbreekt er een cijfer, dan zeg ik dat. Ik verzin niets.' },
+      { t: 'p', v: 'Jij doet je werk. Ik doe het voorwerk.' },
+      { t: 'p', html: true, v: '<a href="https://app.emmastudio.nl/signup">Probeer EmmaStudio 14 dagen gratis</a>' },
+      { t: 'hr' },
+      { t: 'p', html: true, v: '<i>Emma is de helper in EmmaStudio, online bedrijfssoftware voor salons, horeca en installateurs. Op deze blog legt ze uit wat ze weet over cijfers, geld en personeel.</i>' },
     ],
   },
 ];

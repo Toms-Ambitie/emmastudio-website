@@ -86,7 +86,7 @@ function Check({ color }: { color: string }) {
 /** Coverlaag met terugval: foto als die er is, anders het gekleurde vlak met
  *  watermerk. Zelfde patroon als op de overzichtspagina. */
 function CoverLayer({ article, decorSize, sizes, priority = false }: {
-  article: { image?: string; glyph: string };
+  article: { image?: string; imagePosition?: string; glyph: string };
   decorSize: number;
   sizes: string;
   priority?: boolean;
@@ -94,7 +94,7 @@ function CoverLayer({ article, decorSize, sizes, priority = false }: {
   if (!article.image) return <CoverDecor glyph={article.glyph} size={decorSize} />;
   return (
     <>
-      <Image src={article.image} alt="" fill sizes={sizes} priority={priority} className="object-cover" />
+      <Image src={article.image} alt="" fill sizes={sizes} priority={priority} className="object-cover" style={article.imagePosition ? { objectPosition: article.imagePosition } : undefined} />
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-black/20" aria-hidden="true" />
     </>
   );
@@ -115,7 +115,9 @@ function CoverDecor({ glyph, size = 150 }: { glyph: string; size?: number }) {
 function renderBlock(block: ArticleBlock, accent: string, i: number) {
   switch (block.t) {
     case 'p':
-      return <p key={i} className="mt-5 text-lg leading-relaxed text-emma-ink-2">{block.v}</p>;
+      return block.html
+        ? <p key={i} className="mt-5 text-lg leading-relaxed text-emma-ink-2 [&_b]:font-semibold [&_b]:text-emma-ink [&_a]:font-medium [&_a]:text-emma-coral hover:[&_a]:underline" dangerouslySetInnerHTML={{ __html: block.v }} />
+        : <p key={i} className="mt-5 text-lg leading-relaxed text-emma-ink-2">{block.v}</p>;
     case 'h2':
       return <h2 key={i} className="mt-12 mb-1 font-display text-2xl font-bold tracking-tight text-emma-ink">{block.v}</h2>;
     case 'h3':
@@ -136,11 +138,26 @@ function renderBlock(block: ArticleBlock, accent: string, i: number) {
           {block.v.map((item, j) => (
             <li key={j} className="flex gap-3 text-lg leading-relaxed text-emma-ink-2">
               <Check color={accent} />
-              <span>{item}</span>
+              {block.html ? <span className="[&_b]:font-semibold [&_b]:text-emma-ink [&_a]:font-medium [&_a]:text-emma-coral hover:[&_a]:underline" dangerouslySetInnerHTML={{ __html: item }} /> : <span>{item}</span>}
             </li>
           ))}
         </ul>
       );
+    case 'ol':
+      /* Zelfde opbouw als de lijst hierboven, met het nummer in de accentkleur
+         op de plek van het vinkje. */
+      return (
+        <ol key={i} className="mt-5 space-y-2.5">
+          {block.v.map((item, j) => (
+            <li key={j} className="flex gap-3 text-lg leading-relaxed text-emma-ink-2">
+              <span className="w-[18px] shrink-0 text-right font-semibold" style={{ color: accent, fontVariantNumeric: 'tabular-nums' }} aria-hidden="true">{j + 1}.</span>
+              {block.html ? <span className="[&_b]:font-semibold [&_b]:text-emma-ink [&_a]:font-medium [&_a]:text-emma-coral hover:[&_a]:underline" dangerouslySetInnerHTML={{ __html: item }} /> : <span>{item}</span>}
+            </li>
+          ))}
+        </ol>
+      );
+    case 'hr':
+      return <hr key={i} className="mt-10 border-emma-line" />;
     default:
       return null;
   }

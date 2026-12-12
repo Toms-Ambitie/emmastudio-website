@@ -835,7 +835,7 @@ function KbPreview({ posts }: { posts: Article[] }) {
             <div className="relative aspect-[16/10] overflow-hidden" style={{ backgroundColor: post.accent }}>
               {post.image ? (
                 <>
-                  <Image src={post.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
+                  <Image src={post.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" style={post.imagePosition ? { objectPosition: post.imagePosition } : undefined} />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-black/20" aria-hidden="true" />
                 </>
               ) : (

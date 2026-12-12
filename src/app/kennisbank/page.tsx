@@ -51,7 +51,7 @@ function ArrowRight({ size = 14 }: { size?: number }) {
  *  het was. De accentkleur staat er in beide gevallen onder, dus tijdens het
  *  laden valt er nooit een wit gat. */
 function CoverLayer({ article, decorSize, sizes, priority = false }: {
-  article: { image?: string; glyph: string; title: string };
+  article: { image?: string; imagePosition?: string; glyph: string; title: string };
   decorSize: number;
   sizes: string;
   priority?: boolean;
@@ -61,7 +61,7 @@ function CoverLayer({ article, decorSize, sizes, priority = false }: {
     <>
       {/* alt is leeg: de kaart draagt de titel al als tekst, dus een beschrijving
           hier zou een schermlezer de kop twee keer laten voorlezen. */}
-      <Image src={article.image} alt="" fill sizes={sizes} priority={priority} className="object-cover" />
+      <Image src={article.image} alt="" fill sizes={sizes} priority={priority} className="object-cover" style={article.imagePosition ? { objectPosition: article.imagePosition } : undefined} />
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-black/20" aria-hidden="true" />
     </>
   );
