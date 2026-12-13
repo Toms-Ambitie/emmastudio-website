@@ -83,7 +83,7 @@ export const MODULE_VERGELIJK: Record<string, ModuleVergelijk> = {
   },
   waakt: {
     kop: 'Elke week weten hoe je ervoor staat',
-    emma: `EmmaWaakt à €${MODULE_PRICE.waakt} per maand: doelen, prognoses, kostensignalen en een advies op je eigen cijfers, op het ritme dat jij instelt en door een mens nagekeken voordat jij het ziet.`,
+    emma: `EmmaWaakt à €${MODULE_PRICE.waakt} per maand: doelen, prognoses, kostensignalen en een advies op je eigen cijfers, op het ritme dat jij instelt. Elk advies gaat eerst langs een automatische controle; wat die niet goedkeurt, krijg je niet te zien.`,
     ankers: [
       { naam: 'SnelStart inZicht', prijs: '€54 p/mnd', toelichting: 'boekhouding met inzicht-laag' },
       { naam: 'Visionplanner', prijs: 'prijs op aanvraag', toelichting: 'rapportagetool, meestal via je accountant' },

@@ -396,8 +396,8 @@ export const MODULES: Record<string, ModuleData> = {
           list:['Omzet per medewerker, per maand','Naast het doel dat jij hebt gesteld','Op basis van de cijfers die je aanlevert'], vig:'waakt_doel' },
         { tag:'Cijfers uploaden', h:'Ook zonder boekhoudkoppeling.', p:'Heb je EmmaBoekt niet? Dan upload je je omzet- en kostenoverzicht als screenshot, Excel of PDF. Emma leest het bedrag en de periode eruit, jij bevestigt. Uit één medewerkersexport haalt Emma tegelijk je omzet en de cijfers per medewerker.',
           list:['Screenshot, Excel of PDF uit je eigen systeem','Emma leest het voor, jij bevestigt of corrigeert','Eén medewerkersexport voedt omzet én teamcijfers'], vig:'waakt_prognose' },
-        { tag:'Wekelijks advies', h:'Drie acties, elke week.', p:'Een rustig, kort advies op je cijfers, op het ritme dat jij instelt. Elk advies wordt eerst door een mens bij EmmaStudio nagekeken voordat het bij jou verschijnt: geen ongecontroleerde AI-tekst op je scherm.',
-          list:['Kort advies op jouw situatie','Door een mens nagekeken voordat jij het ziet','Jij beslist wat je doet'], vig:'waakt_doel' },
+        { tag:'Wekelijks advies', h:'Drie acties, elke week.', p:'Een rustig, kort advies op je cijfers, op het ritme dat jij instelt. Elk advies gaat eerst langs een automatische controle. Wat die niet goedkeurt, krijg je niet te zien. Er leest niemand van EmmaStudio mee in je cijfers of gesprekken.',
+          list:['Kort advies op jouw situatie','Eerst langs een automatische controle','Jij beslist wat je doet'], vig:'waakt_doel' },
       ],
     },
     steps:{ title:'Zo houd je grip.', items:[

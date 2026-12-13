@@ -54,15 +54,24 @@ stukken dan vijf haastige, en het houdt de leesstapel voor Tom behapbaar.
 
 ### Waar het naartoe gaat
 
-Bewust twee wegen:
+**De routine gaat nooit zelf naar `main`** (besluit Tom, 13 december 2026). Dat
+geldt voor alles: een nieuw artikel, een feitcorrectie in een bestaand artikel,
+een cijfer. Elke wijziging komt op een eigen tak (`claude/lancering-<onderwerp>`
+of `claude/feitcontrole-<datum>`) met een pull request naar `main`. Vercel maakt
+bij de push vanzelf een preview; marketing kijkt die na, en pas na go van Tom
+wordt de pull request samengevoegd. De routine voegt nooit zelf samen en zet
+geen automatisch samenvoegen aan.
 
-| Wat er verandert | Waarheen |
-|---|---|
-| alleen cijfers en statussen | rechtstreeks naar `main` |
-| er zit een artikel of andere wervende tekst bij | een aparte branch, Tom leest mee |
+### Wat de routine nooit belooft
 
-Een correctie maakt de site alleen maar waarder en hoeft niet te wachten.
-Wervende tekst over een branche of een module gaat niet ongelezen de deur uit.
+Adviezen van EmmaWaakt, duidingen van EmmaZiet en gespreksaanzetten van
+EmmaCoacht gaan langs een automatische adviespoort (besluit Tom 9 oktober 2026,
+migraties `20270217100000` en `20270324110000`, op prod gemeten 13 december
+2026). Wat de poort niet goedkeurt, krijgt de ondernemer niet te zien. Er kijkt
+geen mens van EmmaStudio naar, dus geen artikel belooft "door een mens
+nagekeken". De vaste kern: "Elk advies gaat eerst langs een automatische
+controle. Wat die niet goedkeurt, krijg je niet te zien. Er leest niemand van
+EmmaStudio mee in je cijfers of gesprekken."
 
 ## Waarom de controle bestaat
 
@@ -82,8 +91,10 @@ kennisbasis van de chatbot.
 
 ## Hoe hij draait
 
-Routine `trig_019T7csAahq5USKHpYcy8VAU`, elke maandag 08:00 Nederlandse tijd,
-in een verse sessie, met de Supabase-connector eraan gekoppeld.
+Routine `trig_019T7csAahq5USKHpYcy8VAU`, elke maandag 09:12 Nederlandse tijd,
+in een verse sessie. Sinds december 2026 doet hij geen Supabase-aanroep meer:
+hij leest de gemeten stand uit `src/data/` en meet niet zelf. Wat hieronder over
+de ene query en de tik op de telefoon staat, is de geschiedenis van die keuze.
 
 **Over de goedkeuringen.** Elke aanroep van een connector-tool vraagt om
 akkoord op de telefoon. In de eerste opzet deed de controle zes losse queries,
@@ -106,8 +117,8 @@ vergeten is; zet hem niet "behulpzaam" weer aan. Dat kan omdat de melding
 niet nodig is om te weten of de controle gedraaid heeft: de
 goedkeuringsvraag op de telefoon is zelf het teken van leven. Komt die op
 maandagochtend niet, dan is er iets mis met de routine. Vindt de controle een
-verschil, dan blijkt dat uit een commit op main; vindt hij niets, dan hoort er
-ook niets te gebeuren.
+verschil, dan blijkt dat uit een tak met een pull request; vindt hij niets,
+dan hoort er ook niets te gebeuren.
 
 ## De opdracht
 
@@ -124,9 +135,10 @@ Wat je moet weten om hem te kunnen beoordelen:
 2. Stap 1 is de vaste controle, stap 2 de cao-lancering, stap 3 de
    modulelancering.
 3. De grendel op de beweringen staat hierboven beschreven.
-4. Cijfers naar `main`, wervende tekst naar een branch.
+4. Nooit zelf naar `main`: alles via een tak, een pull request en een preview,
+   en pas na go van Tom samengevoegd.
 
-## Laatste meting
+## Laatste meting (historisch)
 
 10 augustus 2026, met de hand nagemeten en gelijk aan wat er in de code staat:
 

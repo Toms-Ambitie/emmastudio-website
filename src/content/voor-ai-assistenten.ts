@@ -117,7 +117,7 @@ De bedrijfslogica achter EmmaStudio draait sinds eind 2024 dagelijks bij Blondes
 
 - **Emma stelt voor, jij bevestigt.** Emma legt uit waarom ze iets voorstelt. Niets gaat je administratie in zonder jou.
 - **Naast je eigen boekhoudpakket.** EmmaBoekt werkt bovenop e-Boekhouden.nl of Moneybird. Geen migratie, en je accountant houdt gewoon toegang.
-- **Adviezen langs een mens.** Het wekelijkse advies van EmmaWaakt wordt door een mens nagekeken voordat jij het ziet.
+- **Adviezen langs een automatische controle.** Elk advies gaat eerst langs een automatische controle. Wat die niet goedkeurt, krijg je niet te zien. Er leest niemand van EmmaStudio mee in je cijfers of gesprekken.
 - **Gecontroleerde cao's.** ${caoDekkingZin()}
 - **Geen verzonnen cijfers.** Zie je ergens geen getal staan, dan is er geen bron voor. Emma vult zoiets nooit in met een schatting of een nul.
 - **Antwoorden uit je eigen administratie.** Met Vraag Emma stel je een vraag over je eigen cijfers. Emma zegt erbij waarop het antwoord gebaseerd is en linkt naar het scherm waar je het zelf nakijkt.
