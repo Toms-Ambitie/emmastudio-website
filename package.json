@@ -3,11 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node tools/kennisbank.mjs",
     "dev": "next dev",
-    "prebuild": "node tools/streepjespoort.mjs",
+    "prebuild": "node tools/streepjespoort.mjs && node tools/kennisbank.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "kennisbank": "node tools/kennisbank.mjs",
     "og-card": "node tools/og-card/render.mjs"
   },
   "dependencies": {

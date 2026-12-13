@@ -43,7 +43,8 @@ cao's tegelijk af en schrijft de routine er twee, dan staan alle vijf daarna in
 `cao.ts` en zijn de andere drie de week erna niet meer "nieuw". Die krijgen dan
 nooit een artikel.
 
-De achterstand komt daarom uit `ARTICLES` zelf: bestaat er al een artikel over
+De achterstand komt daarom uit de artikelen zelf (`content/kennisbank/*.md`,
+zie `CONTENT.md`): bestaat er al een artikel over
 deze branche of deze module? Zo niet, dan staat hij op de lijst, hoe lang
 geleden de data ook veranderd is. Dat overleeft een overgeslagen week en een
 mislukte run.

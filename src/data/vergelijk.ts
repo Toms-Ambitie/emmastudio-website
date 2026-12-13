@@ -26,8 +26,9 @@ import { MODULE_PRICE } from './modules';
    bronnen uiteenliepen. Verander een bedrag hier nooit zonder de peildatum
    bij te werken. e-Boekhouden.nl, Moneybird en SnelStart horen hier NIET als
    concurrent in: dat zijn motoren waar EmmaBoekt bovenop werkt. SnelStart is
-   een boekhoudmotor; SnelStart inZicht is een rapportageproduct en wel een
-   vergelijking voor EmmaWaakt. */
+   een boekhoudmotor; SnelStart inZicht is het duurste boekhoudpakket van
+   SnelStart (€54 p/mnd, boekhouding met een inzicht-laag) en staat daarom wel
+   als vergelijking bij EmmaWaakt. */
 
 export const PEILDATUM = 'december 2026';
 

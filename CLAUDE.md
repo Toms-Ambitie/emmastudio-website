@@ -206,8 +206,12 @@ een body- of mono-font mét `wdth`-as toe, zet die dan expliciet op `normal`.
   productschermen en niet als mascotte die overal opduikt (geen hoekje op elke
   pagina, geen icoon, geen chatavatar). Beelden komen uit "04 Beeld/Emma personage"
   in Drive, nooit uit de archiefmap daarin. Een staand beeld als kennisbank-cover
-  krijgt in `src/data/articles.ts` een `imagePosition`, zodat het gezicht in het
-  liggende kader valt (eerste keer: /kennisbank/doelen-2027-elke-maand-bijhouden).
+  krijgt in de frontmatter van `content/kennisbank/<slug>.md` een `beeldpositie`,
+  zodat het gezicht in het liggende kader valt (eerste keer:
+  /kennisbank/doelen-2027-elke-maand-bijhouden).
+- **Kennisbank-artikelen staan als Markdown in `content/kennisbank/`** (sinds 13
+  december 2026), niet meer in code. Hoe je er een toevoegt staat in `CONTENT.md`;
+  de build controleert frontmatter, beeld, payoff en bedragen.
 
 ---
 

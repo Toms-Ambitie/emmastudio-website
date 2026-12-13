@@ -109,11 +109,12 @@ werknemers) of zijn kantoor.
 | **EmmaWaakt** | €19 p/mnd | eigen prijs |
 | Zelf een spreadsheet bijhouden | geen geld, wel avonden | geen bedrag |
 | Tussentijdse cijfers via de accountant | apart betaald, geen openbaar bedrag | geen bedrag |
-| SnelStart inZicht (rapportageproduct) | €54 p/mnd | snelstart.nl/pakketten |
+| SnelStart inZicht (duurste boekhoudpakket van SnelStart) | €54 p/mnd | snelstart.nl/pakketten |
 | Visionplanner (rapportagetool) | prijs op aanvraag | visionplanner.nl/prijzen (alleen demo) |
 
-SnelStart is een boekhoudmotor; SnelStart inZicht is een rapportageproduct
-en wel een vergelijking voor EmmaWaakt.
+SnelStart is een boekhoudmotor; SnelStart inZicht is het duurste
+boekhoudpakket van SnelStart (boekhouding met een inzicht-laag) en daarom wel
+een eerlijke vergelijking voor EmmaWaakt.
 
 ### Eerlijke grenzen
 

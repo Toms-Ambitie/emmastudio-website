@@ -44,3 +44,6 @@ next-env.d.ts
 .devserver.mjs
 build.log
 devserver.log
+
+# gegenereerd door tools/kennisbank.mjs uit content/kennisbank/ (prebuild/predev)
+src/data/kennisbank.generated.json
