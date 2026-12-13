@@ -25,7 +25,7 @@ Je zet per functie een scorecard op; er staan voorbeelden klaar, dus je hoeft ni
 
 ## Aanzetten uit je eigen cijfers
 
-Gebruik je ook EmmaWaakt, dan geeft Emma gespreksaanzetten op de laatste cijfers en de open afspraken, zodat je niet met algemeenheden hoeft te openen. Die aanzetten worden eerst door een mens bij EmmaStudio nagekeken voordat ze bij je verschijnen. Van een getypt verslag maakt Emma desgewenst een lijstje afspraken; jij beslist zelf welke je overneemt.
+Gebruik je ook EmmaWaakt, dan geeft Emma gespreksaanzetten op de laatste cijfers en de open afspraken, zodat je niet met algemeenheden hoeft te openen. Van een getypt verslag maakt Emma desgewenst een lijstje afspraken; jij beslist zelf welke je overneemt.
 
 > Een goed gesprek is geen moment. Het is een lijn door het jaar heen.
 
@@ -38,5 +38,5 @@ Je medewerker ziet via de eigen inlog alleen de eigen scorecards, gesprekken en 
 EmmaCoacht is coaching-administratie met een slimme aanzet, geen HR-adviseur. Wat je bespreekt en afspreekt blijft van jou. De module werkt los van de rest, maar wordt beter met EmmaLoont (je team staat er dan al in) en EmmaWaakt (cijfers als gespreksstof) ernaast.
 
 ::: notitie
-**Wat het kost:** EmmaCoacht kost €12 per maand, exclusief btw. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.
+**Wat het kost:** EmmaCoacht kost €12 per maand, exclusief btw. Hij zit ook in elk branchepakket: Emma voor Salons, Horeca en Installateurs, alle zes modules voor €69 per maand. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.
 :::
