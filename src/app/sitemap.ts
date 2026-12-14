@@ -1,6 +1,10 @@
 import type { MetadataRoute } from 'next';
 import { MODULE_ORDER } from '@/data/modules';
 import { ARTICLES, gepubliceerd } from '@/data/articles';
+import { controleerCodesporen } from '@/data/codesporenBewaking';
+
+// Bij elke build: geen codesporen (zoals "` }," of "${") in zichtbare tekst. Zie codesporenBewaking.ts.
+controleerCodesporen();
 
 export const revalidate = 21600;
 

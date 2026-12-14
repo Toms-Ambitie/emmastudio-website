@@ -10,7 +10,8 @@
 //   - de publicatiedatum geen echte datum in de vorm JJJJ-MM-DD is;
 //   - het beeld niet in public/kennisbank/ staat;
 //   - de payoff in een variant voorkomt (alleen "Jij doet je werk. Emma de rest.");
-//   - er een em- of en-streepje in de tekst staat (huisregel).
+//   - er een em- of en-streepje in de tekst staat (huisregel);
+//   - er een codespoor in de tekst staat (backtick, ${, {{, }}, undefined, NaN).
 // Bedragen worden gecontroleerd tegen de prijsbron in src/data/kennisbankBewaking.ts,
 // omdat de prijzen in TypeScript staan; die controle draait als de site de JSON inlaadt.
 //
@@ -173,6 +174,11 @@ function controleerPayoff(a, bestand) {
   if (m) fout(bestand, `de payoff staat er in een variant: "${m[0].trim()}". Hij is altijd precies "${PAYOFF}"`);
 }
 
+function controleerCodesporen(a, bestand) {
+  const m = alleTekst(a).replace(/<[^>]+>/g, '').match(/[^\n]{0,30}(`|\$\{|\{\{|\}\}|\[object Object\]|\bundefined\b|\bNaN\b)[^\n]{0,30}/);
+  if (m) fout(bestand, `codespoor in "${m[0].trim()}". Backticks, \${, {{, }}, undefined en NaN horen niet in de tekst.`);
+}
+
 function controleerStreepjes(a, bestand) {
   const m = alleTekst(a).match(/[^\n]{0,30}[–—][^\n]{0,30}/);
   if (m) fout(bestand, `em- of en-streepje in "${m[0].trim()}". Herschrijf met een komma, dubbele punt of haakjes.`);
@@ -257,6 +263,7 @@ for (const naam of bestanden) {
   };
   controleerPayoff(artikel, bestand);
   controleerStreepjes(artikel, bestand);
+  controleerCodesporen(artikel, bestand);
   artikelen.push(artikel);
 }
 
