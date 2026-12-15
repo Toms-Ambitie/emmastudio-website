@@ -6,6 +6,7 @@
 // geen codewijziging; zie CONTENT.md.
 import gegenereerd from './kennisbank.generated.json';
 import { controleerBedragen } from './kennisbankBewaking';
+import { loonbeloften } from './loonBewaking';
 
 
 /** `html: true` = de tekst bevat inline <b>, <i> of <a href> en wordt als HTML
@@ -119,6 +120,17 @@ if (prijsproblemen.length > 0) {
     `Kennisbank: ${prijsproblemen.length} prijsprobleem/-problemen tegen de prijsbron ` +
     `(src/data/modules.ts en src/data/packages.ts):\n${prijsproblemen.join('\n')}`,
   );
+}
+
+/** EmmaLoont maakt geen loonstroken (besluit 15-12-2026): een artikel dat dat wel
+ *  belooft, stopt de build. Een concept staat niet in BRON en telt niet mee. */
+const loonproblemen = BRON.flatMap(a => {
+  const tekst = [a.title, a.dek, a.seoTitle, ...a.body.flatMap(b => ('v' in b ? b.v : [])), ...(a.related?.links ?? []).map(l => l.anchor)]
+    .join('\n').replace(/<[^>]+>/g, '');
+  return loonbeloften(tekst).map(p => `  content/kennisbank/${a.slug}.md: ${p}`);
+});
+if (loonproblemen.length > 0) {
+  throw new Error(`Kennisbank: ${loonproblemen.length} belofte(n) die EmmaLoont niet waarmaakt (src/data/loonBewaking.ts):\n${loonproblemen.join('\n')}`);
 }
 
 /** Alle artikelen, nieuwste eerst (zoals de generator ze sorteert). */

@@ -70,6 +70,7 @@ Nog een alinea, met **vet**, *cursief* en een [link naar EmmaWaakt](/modules/waa
 | `verder-lezen` | Links onder het artikel. Eén per regel: `  - /pad \| linktekst`. | Geen links. |
 | `verder-lezen-intro` | Het zinnetje voor die links, bijvoorbeeld `Meer weten? Bekijk`. | `Meer hierover:` |
 | `volgorde` | Alleen nodig als twee artikelen dezelfde datum hebben: het laagste getal komt bovenaan. | Op alfabet. |
+| `concept` | `ja` haalt het artikel van de site zonder het weg te gooien. | `nee` |
 | `uitgelicht` | `ja` of `nee`. | `nee` |
 
 Staat er een dubbele punt in een waarde, dan mag je de hele waarde tussen dubbele
@@ -115,8 +116,10 @@ De build stopt als:
 - het beeld niet in `public/kennisbank/` staat;
 - de payoff in een variant staat. Hij is altijd precies: **Jij doet je werk. Emma de rest.**
 - er een bedrag staat dat niet klopt met de prijzen in de site (bijvoorbeeld
-  "EmmaLoont kost €19" terwijl EmmaLoont €24 kost), een bedrag bij een module die nog
+  "EmmaLoont kost €24" terwijl EmmaLoont €19 kost), een bedrag bij een module die nog
   in ontwikkeling is, of het woord "korting" of "je bespaart";
+- er staat dat Emma loonstroken maakt, het loon uitrekent of loonkosten boekt (besluit
+  15-12-2026; ontkennen mag, zie `src/data/loonBewaking.ts`);
 - er een lang gedachtestreepje (— of –) in staat. Schrijf met een komma, dubbele punt
   of haakjes.
 
@@ -128,6 +131,13 @@ tutoyeren, geen uitroeptekens, geen bedrag of percentage zonder openbare bron.
 Zet een datum in de toekomst. Het artikel staat dan klaar, maar is nergens te zien
 tot die dag: niet in de lijst, niet in de sitemap, niet voor de chatbot. Op de dag
 zelf verschijnt het vanzelf, zonder nieuwe livegang.
+
+## Een artikel van de site halen
+
+Zet `concept: ja` in de frontmatter. Het bestand blijft bewaard, maar het artikel
+staat nergens meer: niet in de lijst, niet in de sitemap, niet voor de chatbot, en
+de eigen URL geeft 404. Stond het al online, zet dan ook een verwijzing in
+`next.config.ts` (`redirects`), zodat oude links ergens uitkomen.
 
 ## Aanleveren via GitHub (voor marketing)
 

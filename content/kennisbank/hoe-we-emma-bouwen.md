@@ -30,7 +30,7 @@ Eind 2024 bouwden we voor haar een tool met vier overzichten: hoe staat de zaak 
 
 ## Van vier overzichten naar acht modules
 
-Toen we gingen kijken of dit voor meer ondernemers bruikbaar was, viel iets op. Dit waren geen vier onderdelen van één product. Het waren losse stukken werk die ondernemers los of gebundeld willen afnemen. Een zzp'er zonder personeel heeft niets aan een loonadministratie. Een praktijk met acht mensen heeft er alles aan.
+Toen we gingen kijken of dit voor meer ondernemers bruikbaar was, viel iets op. Dit waren geen vier onderdelen van één product. Het waren losse stukken werk die ondernemers los of gebundeld willen afnemen. Een zzp'er zonder personeel heeft niets aan een personeelsadministratie. Een praktijk met acht mensen heeft er alles aan.
 
 Zo werden de vier overzichten zeven modules. Daar kwam er een achtste bij, en die had een andere aanleiding: onze eigen ergernis. Boekhoudpakketten zijn krachtig, maar onvriendelijk in dagelijks gebruik. Zes klikken om een factuur te maken die je in twintig seconden had kunnen versturen. EmmaBoekt is de enige module die niet uit de salon komt maar uit die frustratie.
 
@@ -54,9 +54,9 @@ Dat maakt de keuze om te beginnen kleiner, en dat is precies de bedoeling. Je ho
 
 ## Waar het vandaag staat
 
-Zes van de acht modules zijn er en zijn te gebruiken: de boekhoudschil, het financiële overzicht, de marktverkenner, de personeelszoeker, de loonadministratie en de coaching van je team. Twee zijn er nog niet: content en adverteren. Die staan op de planning, zonder datum, want een gemiste datum kost meer vertrouwen dan geen datum.
+Zes van de acht modules zijn er en zijn te gebruiken: de boekhoudschil, het financiële overzicht, de marktverkenner, de personeelszoeker, de personeelsadministratie en de coaching van je team. Twee zijn er nog niet: content en adverteren. Die staan op de planning, zonder datum, want een gemiste datum kost meer vertrouwen dan geen datum.
 
-En omdat eerlijkheid twee kanten op werkt, ook de grenzen: Emma bereidt je btw-aangifte niet voor, en de loonaangifte bij de Belastingdienst blijft bij jou of je kantoor. Als je die twee dingen zoekt, weet je het nu voordat je begint in plaats van erna.
+En omdat eerlijkheid twee kanten op werkt, ook de grenzen: Emma bereidt je btw-aangifte niet voor, en de loonstroken en de loonaangifte blijven bij je boekhouder of salarisverwerker. Als je die dingen zoekt, weet je het nu voordat je begint in plaats van erna.
 
 ::: notitie
 **Wat het kost:** losse modules vanaf €12 per maand, of een pakket voor je branche met alle zes modules voor €69 per maand, exclusief btw. Je probeert het 14 dagen gratis en je kunt maandelijks opzeggen. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven.

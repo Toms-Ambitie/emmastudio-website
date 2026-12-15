@@ -223,19 +223,19 @@ Emma heeft 8 modules — elke module is een Nederlands werkwoord. CamelCase: `Em
 |---|--------------|-----------|--------|-----------------------------------------------------------|
 | 1 | EmmaBoekt    | `#16B79C` | €12/mnd| Boekhouden zonder boekhoudsoftware aan te raken           |
 | 2 | EmmaWaakt    | `#FFB23E` | €19/mnd| Continu zicht op hoe je bedrijf ervoor staat              |
-| 3 | EmmaLoont    | `#4D6BF5` | €24/mnd| Salaris, contracten en verlof zonder gedoe                |
+| 3 | EmmaLoont    | `#4D6BF5` | €19/mnd| Contracten, verlof en verzuim zonder gedoe                |
 | 4 | EmmaVindt    | `#EB5C43` | €12/mnd| Personeel vinden dat past, in je eigen radius             |
 | 5 | EmmaCoacht   | `#FF7FA3` | €12/mnd| Voortgang van je mensen op één plek                       |
 | 6 | EmmaZiet     | `#9B6BE0` | €19/mnd| Markt en concurrenten in beeld zonder zoekwerk            |
 | 7 | EmmaSchrijft | `#1FA4E0` | in ontwikkeling | Content schrijven en plannen met jouw stem                |
 | 8 | EmmaPromoot  | `#FF4D2E` | in ontwikkeling | Advertenties die echt iets opleveren                      |
 
-**Prijzen (besluit eigenaar 11 december 2026):** Boekt, Vindt en Coacht €12, Waakt en Ziet €19, Loont €24 (was 9, 9, 9, 9, 9, 19). Schrijft en Promoot zijn in ontwikkeling en niet te koop, en hebben daarom geen prijs: in `MODULE_PRICE` staan ze op `null` en de site toont "In ontwikkeling" (ronde OGPRIJS, 11-12-2026). De build faalt als een module in ontwikkeling een bedrag krijgt. De twee categorieën "standaard €9" en "premium €19" bestaan niet meer. Bron in de code: `MODULE_PRICE` in `src/data/modules.ts`; teksten halen het bedrag daar op (`MODULE_PRIJS_VANAF` voor "vanaf", `modulePrijzenZin()` voor de hele reeks).
-- Los samen kosten de zes modules die te koop zijn €98/mnd
+**Prijzen (besluit eigenaar 11 december 2026):** Boekt, Vindt en Coacht €12, Waakt en Ziet €19, Loont €24 (was 9, 9, 9, 9, 9, 19). **Besluit 15 december 2026: Loont €19**, omdat EmmaLoont geen loonstroken meer maakt. Schrijft en Promoot zijn in ontwikkeling en niet te koop, en hebben daarom geen prijs: in `MODULE_PRICE` staan ze op `null` en de site toont "In ontwikkeling" (ronde OGPRIJS, 11-12-2026). De build faalt als een module in ontwikkeling een bedrag krijgt. De twee categorieën "standaard €9" en "premium €19" bestaan niet meer. Bron in de code: `MODULE_PRICE` in `src/data/modules.ts`; teksten halen het bedrag daar op (`MODULE_PRIJS_VANAF` voor "vanaf", `modulePrijzenZin()` voor de hele reeks).
+- Los samen kosten de zes modules die te koop zijn €93/mnd
 - Prijzen exclusief BTW · 14 dagen gratis proefperiode · maandelijks opzegbaar · betalen gaat per maand (jaarbetaling bestaat op prod niet; niet beloven)
 
 **Feitenregels voor alle teksten (besluit Tom, 12 december 2026):**
-- **EmmaLoont is voor teams tot 10 medewerkers.** De loonaangifte zit er niet in; die doet de ondernemer zelf via Mijn Belastingdienst Zakelijk (mag tot en met 10 werknemers) of zijn kantoor.
+- **EmmaLoont is voor teams tot 10 medewerkers en maakt geen loonstroken** (besluit Tom, 15 december 2026). Emma werkt naast de salarisadministratie: contracten met ondertekening, proforma (altijd een indicatie noemen), cao, verlof, verzuim en declaraties. Loonstroken, loonkosten boeken en loonaangifte blijven bij de boekhouder of salarisverwerker. Schrijf nergens dat medewerkers hun loonstroken in Emma vinden of dat je ze er kunt bewaren: dat bestaat nog niet. `src/data/loonBewaking.ts` laat de build vallen bij een belofte.
 - **Doelgroep:** ondernemers met een team tot ongeveer 10 medewerkers, te beginnen bij salons, horeca en installateurs. Niet zzp'ers of zorgpraktijken als focus.
 - **Cijfers:** geen bedrag of percentage zonder openbare bron die zelf is nagelezen. Kan dat niet, dan blijft de zin staan zonder bedrag. Bronnen van concurrentprijzen staan in `docs/CONCURRENTIE-ANALYSE.md`.
 
@@ -256,13 +256,13 @@ Emma heeft 8 modules — elke module is een Nederlands werkwoord. CamelCase: `Em
 
 **EmmaVindt is een personeelswervingsmodule.** Het klanten-zoekdeel is eind augustus bewust verwijderd; de module doet alleen nog kandidaten. Schrijf nergens meer "klanten en kandidaten". De navigatietaak in de app heet "Personeel werven". Sinds oktober horen er ook **Vacatures** bij (`/vacatures`): vacature vastleggen met status, tekstconcept door Emma op basis van wat de ondernemer invult, kandidaten eraan gekoppeld; Emma publiceert of verstuurt nooit. De kandidaat-discovery leest naast het KvK-register ook openbare **teampagina's** (met respect voor robots.txt); een vermoedelijke eigenaar komt op afgewezen met reden.
 
-**EmmaLoont rekent met tien branches**, alle tien op prod cel voor cel gecontroleerd zonder afwijkingen: Kappers, Horeca, Huisartsenzorg, Schilders, Motorvoertuigen en tweewielers, Technisch installatiebedrijf, Carrosserie, Metaalbewerking, Isolatie, Goud- en zilvernijverheid. De ene bron voor site en chatbot is `src/data/cao.ts`; werk die bij, niet losse teksten.
+**EmmaLoont kent de cao van tien branches**, alle tien op prod cel voor cel gecontroleerd zonder afwijkingen: Kappers, Horeca, Huisartsenzorg, Schilders, Motorvoertuigen en tweewielers, Technisch installatiebedrijf, Carrosserie, Metaalbewerking, Isolatie, Goud- en zilvernijverheid. De ene bron voor site en chatbot is `src/data/cao.ts`; werk die bij, niet losse teksten.
 
 **AI-teksten gaan langs een automatische adviespoort, niet langs een mens** (besluit Tom 9 oktober 2026, migraties `20270217100000` en `20270324110000`, beide op prod gemeten 13 december 2026). De adviezen van EmmaWaakt, de duidingen van EmmaZiet en de gespreksaanzetten van EmmaCoacht gaan eerst langs die poort; wat de poort niet goedkeurt, krijgt de ondernemer niet te zien. Er kijkt geen mens van EmmaStudio naar. Beloof dus nergens "door een mens nagekeken". Vaste kern voor de site: "Elk advies gaat eerst langs een automatische controle. Wat die niet goedkeurt, krijg je niet te zien. Er leest niemand van EmmaStudio mee in je cijfers of gesprekken." Nooit als realtime-advies brengen.
 
 **De prijsvergelijking per dienst van EmmaZiet werkt waar concurrenten hun prijzen online zetten** (op prod ook bij horeca gezien, december 2026). Staat er geen prijslijst, dan zegt het scherm dat. Prijzen worden maandelijks opnieuw opgehaald. Bij een nieuwe concurrent gaat er een mail uit (standaard aan, uit te zetten). Google geeft per zaak maximaal vijf reviews mee: thema's zijn een indruk, geen onderzoek.
 
-**De app-navigatie groepeert op taken, niet op modulenamen** (nieuwe UX, augustus 2026): gebieden Werk, Cijfers, Financiën, Relaties, Markt, Werving en Personeel. Modulenamen leven op het abonnementsscherm en in de modulesignatuur boven de schermtitel. Verwijs in hulpteksten naar taken ("onder Personeel bij Loonrun"), niet naar moduleschermen die niet meer zo heten.
+**De app-navigatie groepeert op taken, niet op modulenamen** (nieuwe UX, augustus 2026): gebieden Werk, Cijfers, Financiën, Relaties, Markt, Werving en Personeel. Modulenamen leven op het abonnementsscherm en in de modulesignatuur boven de schermtitel. Verwijs in hulpteksten naar taken ("onder Personeel bij Verlof & verzuim"), niet naar moduleschermen die niet meer zo heten.
 
 **Naamgeving:** EmmaBoekt is een communicatietitel, geen productnaam. Het product is EmmaStudio met een boekhoudmodule. De losse Emma-domeinen in TransIP zijn communicatie-URL's, geen zelfstandige sites: elk moduledomein (emmaboekt.nl, emmawaakt.nl, emmaloont.nl, emmavindt.nl, emmavind.nl, emmacoacht.nl, emmaziet.nl, emmaschrijft.nl, emmapromoot.nl) verwijst naar zijn modulepagina op www.emmastudio.nl/modules/[id]; de merkdomeinen zonder module (emmastudio.eu, emmacorp.nl, emmaregelt.nl) naar de homepage. Geregeld in `next.config.ts` via host-redirects. Een redirect werkt pas als het domein óók aan het Vercel-project emmastudio-website hangt — staat het domein elders, dan doet de config niets.
 
@@ -279,9 +279,9 @@ EmmaZiet is **niet langer gedeeltelijk**. Prijsvergelijking, reviews-analyse, se
 
 EmmaLoont stond tot 8 augustus ten onrechte op "Binnenkort" terwijl hij op prod al te koop was. Nu live op de site.
 
-**Twee claims die NIET waargemaakt worden — nooit op de site zetten:**
+**Claims die NIET waargemaakt worden — nooit op de site zetten:**
 - **Geen BTW-scherm en geen BTW-aangifte.** EmmaBoekt bereidt geen aangifte voor.
-- **Geen loonaangifte bij de Belastingdienst.** EmmaLoont rekent, maakt stroken en journaalposten; de aangifte blijft bij de klant of zijn kantoor.
+- **Geen loonstroken, geen loonkosten in de boekhouding en geen loonaangifte.** Dat blijft bij de boekhouder of salarisverwerker van de klant.
 
 **Twee claims die sinds augustus WEL waar zijn — maar alleen in deze bewoordingen:**
 - **Vraag Emma bestaat en werkt** (knop in de kopbalk, Ctrl+K/Cmd+K, aangezet 17 augustus; RPC's en ai-functie op prod gemeten 2 september). Antwoorden komen uit de eigen administratie, met bronvermelding en schermlinks, binnen de rechten van de rol. Beloof geen vrije kletschat; het is vraag-en-antwoord op eigen cijfers.
@@ -301,12 +301,12 @@ Format: `Emma voor [branche]` — geen sub-merken, geen aparte logo's.
 
 | Pakket                  | Modules                                              | Los samen | Pakketprijs    |
 |-------------------------|------------------------------------------------------|-----------|----------------|
-| Emma voor Salons        | 6: Boekt + Waakt + Loont + Vindt + Ziet + Coacht     | €98/mnd   | €69/mnd        |
-| Emma voor Horeca        | 6: Boekt + Waakt + Loont + Vindt + Ziet + Coacht     | €98/mnd   | €69/mnd        |
-| Emma voor Installateurs | 6: Boekt + Waakt + Loont + Vindt + Ziet + Coacht     | €98/mnd   | €69/mnd        |
+| Emma voor Salons        | 6: Boekt + Waakt + Loont + Vindt + Ziet + Coacht     | €93/mnd   | €69/mnd        |
+| Emma voor Horeca        | 6: Boekt + Waakt + Loont + Vindt + Ziet + Coacht     | €93/mnd   | €69/mnd        |
+| Emma voor Installateurs | 6: Boekt + Waakt + Loont + Vindt + Ziet + Coacht     | €93/mnd   | €69/mnd        |
 | Emma Compleet           | Alle 8 modules                                       | (niet tonen) | prijs volgt |
 
-**Prijslogica (besluit eigenaar 11 december 2026):** elk branchepakket bevat alle zes modules die te koop zijn en kost €69/mnd. De regel "som min 10%" is vervallen: nergens "10% korting" of "je bespaart". "Los samen €98" mag als vergelijking getoond worden, want die losse prijzen zijn echt. Geen doorgestreepte prijs. In de code: `BRANCHEPAKKET_PRIJS` en `BRANCHEPAKKET_LOS_SAMEN` in `src/data/packages.ts`. Stripe is leidend, want dat is wat er wordt afgerekend; de prijs staat daarom hard in de code.
+**Prijslogica (besluit eigenaar 11 december 2026):** elk branchepakket bevat alle zes modules die te koop zijn en kost €69/mnd. De regel "som min 10%" is vervallen: nergens "10% korting" of "je bespaart". "Los samen €93" mag als vergelijking getoond worden, want die losse prijzen zijn echt. Geen doorgestreepte prijs. In de code: `BRANCHEPAKKET_PRIJS` en `BRANCHEPAKKET_LOS_SAMEN` in `src/data/packages.ts`. Stripe is leidend, want dat is wat er wordt afgerekend; de prijs staat daarom hard in de code.
 
 **Emma Compleet heeft bewust geen prijs** tot alle acht modules gebouwd zijn. Zet er geen indicatie bij, ook geen som van de losse modules.
 

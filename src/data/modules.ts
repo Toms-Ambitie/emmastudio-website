@@ -61,7 +61,7 @@ export const ICONS: Record<string, string> = {
 export const MODULE_TAGS: Record<string, string> = {
   boekt:    'Boekhouden zonder je boekhoudsoftware aan te raken.',
   waakt:    'Het financiële brein van je zaak.',
-  loont:    'Loon en contracten, zonder gedoe.',
+  loont:    'Contracten, verlof en verzuim, zonder gedoe.',
   vindt:    'Vind personeel dat past.',
   coacht:   'Coaching en voortgang voor jou en je team.',
   ziet:     'Weet wat je concurrenten in de buurt doen.',
@@ -74,7 +74,8 @@ export const MODULE_TAGS: Record<string, string> = {
  *  bedrag hier op in plaats van het zelf te noemen.
  *
  *  Prijsbesluit 11 december 2026: Boekt, Vindt en Coacht 12, Waakt en Ziet 19,
- *  Loont 24 (was 9, 9, 9, 9, 9, 19).
+ *  Loont 24 (was 9, 9, 9, 9, 9, 19). Besluit 15 december 2026: Loont 19, omdat
+ *  EmmaLoont geen loonstroken meer maakt.
  *
  *  `null` = in ontwikkeling, niet te koop, GEEN prijs. Brandbook v2.1:
  *  "Verkoop niets wat 'in ontwikkeling' is." Dat geldt voor Schrijft en
@@ -83,7 +84,7 @@ export const MODULE_TAGS: Record<string, string> = {
  *  `modulePrijsLabel`). Krijgt zo'n module een prijs, zet die dan hier en
  *  zet tegelijk MODULE_STATUS[id].live op true. */
 export const MODULE_PRICE: Record<string, number | null> = {
-  boekt:12, waakt:19, loont:24, vindt:12, coacht:12, ziet:19, schrijft:null, promoot:null,
+  boekt:12, waakt:19, loont:19, vindt:12, coacht:12, ziet:19, schrijft:null, promoot:null,
 };
 
 /** Wat er staat waar bij een module zonder prijs een bedrag zou staan. */
@@ -123,8 +124,8 @@ export const MODULE_SEO: Record<string, { title: string; desc: string }> = {
     desc: `EmmaWaakt is je financiële dashboard: doelen, prognoses en wekelijks advies op je eigen cijfers. Zie hoe je bedrijf ervoor staat, zonder Excel. €${MODULE_PRICE.waakt} per maand.`,
   },
   loont: {
-    title: `EmmaLoont · Loonadministratie zonder loonbureau, vanaf €${MODULE_PRICE.loont}`,
-    desc: 'EmmaLoont doet je loonadministratie: loon berekenen conform cao, loonstroken, contracten en verlof. De loonkosten belanden direct in je boekhouding.',
+    title: `EmmaLoont · Contracten, verlof en je cao, €${MODULE_PRICE.loont} per maand`,
+    desc: 'EmmaLoont houdt je personeelsadministratie bij: contracten ondertekenen, verlof, verzuim en declaraties, met je cao ernaast. Werkt naast je salarisadministratie.',
   },
   vindt: {
     title: 'EmmaVindt · Personeel werven in je eigen regio',
@@ -155,7 +156,7 @@ export const MODULE_SEO: Record<string, { title: string; desc: string }> = {
 export const MODULE_RELATED: Record<string, { lead: string; links: { href: string; anchor: string }[] }> = {
   boekt: { lead: 'EmmaBoekt werkt goed samen met', links: [
     { href: '/modules/waakt', anchor: 'EmmaWaakt om je cijfers in de gaten te houden' },
-    { href: '/modules/loont', anchor: 'EmmaLoont voor je loonadministratie' },
+    { href: '/modules/loont', anchor: 'EmmaLoont voor de contracten en het verlof van je team' },
     { href: '/vergelijk', anchor: 'de vergelijking met losse boekhoudtools' },
   ] },
   waakt: { lead: 'EmmaWaakt werkt goed samen met', links: [
@@ -164,7 +165,7 @@ export const MODULE_RELATED: Record<string, { lead: string; links: { href: strin
     { href: '/modules/ziet', anchor: 'EmmaZiet om je prijzen naast die van de buurt te leggen' },
   ] },
   loont: { lead: 'EmmaLoont werkt goed samen met', links: [
-    { href: '/modules/boekt', anchor: 'EmmaBoekt zodat de loonkosten in je boekhouding landen' },
+    { href: '/modules/boekt', anchor: 'EmmaBoekt voor je dagelijkse boekhouding' },
     { href: '/modules/coacht', anchor: 'EmmaCoacht om je mensen te begeleiden' },
     { href: '/modules/vindt', anchor: 'EmmaVindt om nieuw personeel te vinden' },
   ] },
@@ -212,9 +213,10 @@ export const LAUNCHED = true;
  *  Stand 8 augustus 2026, gemeten en vastgelegd in emmastudio-app/docs/
  *  FUNCTIES.md: vijf modules draaien en staan op `plans.purchasable = true`
  *  op prod (boekt, waakt, ziet, vindt, loont). EmmaLoont stond hier ten
- *  onrechte op "Binnenkort" terwijl hij op prod al te koop was: loonrun,
- *  loonstroken, proforma's, contracten, verlof, verzuim, declaraties,
- *  journaalpost en cao-beheer zijn alle gebouwd en op dev gedraaid.
+ *  onrechte op "Binnenkort" terwijl hij op prod al te koop was.
+ *  Besluit Tom 15 december 2026: EmmaLoont maakt geen loonstroken meer. Wat de
+ *  module doet: contracten met ondertekening, proforma, cao, verlof, verzuim en
+ *  declaraties. Wat hij niet doet, bewaakt loonBewaking.ts.
  *  EmmaZiet is niet langer "gedeeltelijk": prijsvergelijking, reviews en
  *  sentiment-over-tijd draaien ook, dus het roadmap-blok is vervallen.
  *  EmmaCoacht draait sinds december 2026 en is te koop (plans en entitlements
@@ -280,7 +282,7 @@ export const MODULE_ORDER = [...MODULE_BASE_ORDER].sort(
 
 /** De prijzen van de modules die te koop zijn, als één zin, gegroepeerd per
  *  bedrag en uit MODULE_PRICE gelezen: "EmmaBoekt, EmmaVindt en EmmaCoacht
- *  kosten €12 per maand, EmmaWaakt en EmmaZiet €19 en EmmaLoont €24".
+ *  kosten €12 per maand, EmmaWaakt, EmmaZiet en EmmaLoont €19".
  *  Zonder slotpunt, zodat de zin in een langere tekst past. `euro` bepaalt de
  *  notatie ("€12" of "€ 12"). Zo hoeft geen tekst de indeling zelf te kennen. */
 export function modulePrijzenZin(euro: (n: number) => string = n => `€${n}`): string {
@@ -418,43 +420,39 @@ export const MODULES: Record<string, ModuleData> = {
   },
   loont:{
     id:'loont', name:'Loont', num:'03', price:MODULE_PRICE.loont, accentVar:'--m-loont',
-    chip:'loon, contracten en verlof op één plek',
-    head:'Loon en contracten, zonder gedoe.',
-    intro:'De personeelsadministratie op één plek. Loonstroken, contracten, verlof, verzuim en declaraties, met je cao ernaast als die is ingelezen. De loonkosten landen daarna in je boekhouding.',
-    heroVig:'loont_strook',
+    chip:'contracten, verlof en je cao op één plek',
+    head:'Je personeel op orde, zonder gedoe.',
+    intro:'De personeelsadministratie op één plek, naast je salarisadministratie. Contracten, verlof, verzuim en declaraties, met je cao ernaast als die is ingelezen. De loonstroken blijf je krijgen van je boekhouder of salarisverwerker.',
+    heroVig:'loont_contract',
     does:{
       title:'Wat EmmaLoont voor je doet.',
-      sub:'Alles rond je personeel, rustig geregeld. Van contract tot loonstrook, en de loonkosten belanden meteen in je boekhouding.',
+      sub:'Alles rond je personeel, rustig geregeld. Van de eerste berekening tot het getekende contract en het verlof daarna.',
       feats:[
-        { tag:'Salaris', h:'Loonstroken die kloppen.', p:'Draai de loonronde met je cao als basis, of zonder cao als je die niet volgt. Emma bereidt voor, jij controleert, en de loonstroken gaan als nette PDF naar je mensen. Werkgeverslasten rekent Emma mee.',
-          list:['Loonronde voorbereiden, controleren, versturen','Loonstrook als PDF, per e-mail bij toestemming','Werkgeverslasten automatisch berekend'], vig:'loont_strook' },
-        { tag:'Proforma', h:'Wat gaat het kosten, en wat houdt hij over?', p:'Reken een loonstrook door vóór iemand in dienst is. Handig in een sollicitatiegesprek: je laat zien wat er netto overblijft, en je weet zelf wat de werkgeverslasten worden.',
-          list:['Doorrekenen zonder iemand in dienst te nemen','Netto voor de kandidaat, bruto en lasten voor jou','Bewaren en later teruglezen'], vig:'loont_strook' },
-        { tag:'Cao', h:'Je cao ernaast, als die er is.', p:`Emma leest openbare cao-loontabellen in en bewaart ze per versie. ${caoDekkingZin()} Bij het vastleggen van een contract zie je die schaal ernaast staan, met een waarschuwing als je eronder gaat zitten. Volg je geen cao, dan werkt de module net zo goed: je legt het contract vast zonder schaal ernaast.`,
-          list:[`Gecontroleerd en te kiezen: ${CAO_GEVALIDEERD.join(', ')}`,'De schaal staat naast je contract, als hulp','Geen cao? Dan gewoon zonder schaal'], vig:'loont_contract' },
         { tag:'Contracten', h:'Contracten vastgelegd en ondertekend.', p:'Leg per medewerker het contract vast met uren, functie en beloning. Elke wijziging wordt een nieuwe versie, zodat je altijd terug kunt zien wat er wanneer gold. Werkgever en medewerker ondertekenen allebei in EmmaStudio; Emma legt vast wie er wanneer tekende.',
           list:['Contract per medewerker, met versiehistorie','Ondertekend in Emma, door beide kanten','De cao-schaal ernaast als ondergrens'], vig:'loont_contract' },
-        { tag:'Verlof, verzuim & declaraties', h:'Bijgehouden zonder rekenwerk.', p:'Je medewerker vraagt verlof aan, jij keurt goed. Ziekmeldingen en declaraties lopen langs dezelfde weg: indienen, beoordelen, afhandelen.',
-          list:['Verlof aanvragen en goedkeuren','Verzuim in- en uitmelden','Declaraties indienen, beoordelen en verwerken'], vig:'loont_verlof' },
-        { tag:'Voor je medewerkers', h:'Je team regelt het zelf.', p:'Elke medewerker heeft een eigen scherm "Mijn loon". Daar staan zijn loonstroken, kan hij verlof aanvragen en een declaratie indienen met bon erbij. Jij krijgt het ter beoordeling binnen, in plaats van via een appje of een briefje.',
-          list:['Eigen loonstroken openen en bewaren','Verlof aanvragen, met het saldo erbij','Declaratie indienen met bon of factuur'], vig:'loont_verlof' },
-        { tag:'Boekhouding', h:'De loonkosten in je boekhouding.', p:'Na de loonronde zet Emma de loonjournaalpost klaar. Heb je EmmaBoekt, dan boekt hij door naar je boekhouding. Heb je die niet, dan krijg je een CSV voor je eigen pakket of je kantoor.',
-          list:['Loonjournaalpost automatisch klaargezet','Grootboekrekeningen eenmalig gekoppeld','Zonder EmmaBoekt: export als CSV'], vig:'loont_strook' },
-        { tag:'Wel en niet', h:'Wat EmmaLoont wel en niet doet.', p:'EmmaLoont rekent het loon, maakt de loonstroken, legt contracten vast en laat ze in EmmaStudio ondertekenen, houdt verlof, verzuim en declaraties bij, en zet de loonkosten in je boekhouding. Toeslagen die uit de cao en de leeftijd volgen rekent Emma mee. Toeslagen per dag of tijdstip, zoals overwerk, zondag, feestdagen en ploegendienst, voer je zelf in. De loonaangifte bij de Belastingdienst doe je zelf via Mijn Belastingdienst Zakelijk, of via je administratiekantoor.',
-          list:['Loon, loonstroken, contracten en verlof: ja','Loonkosten in je boekhouding: ja','Loonaangifte bij de Belastingdienst: nee, die blijft bij jou'], vig:'loont_strook' },
+        { tag:'Proforma', h:'Wat gaat het kosten, en wat blijft er netto over?', p:'Reken het loon door vóór iemand in dienst is. Handig in een sollicitatiegesprek: je laat zien wat er netto ongeveer overblijft, en je ziet zelf wat de werkgeverslasten worden. Een proforma is een indicatie, geen loonstrook.',
+          list:['Doorrekenen zonder iemand in dienst te nemen','Netto voor de kandidaat, bruto en lasten voor jou','Bewaren en later teruglezen'], vig:'loont_proforma' },
+        { tag:'Cao', h:'Je cao ernaast, als die er is.', p:`Emma leest openbare cao-loontabellen in en bewaart ze per versie. ${caoDekkingZin()} Bij het vastleggen van een contract zie je die schaal ernaast staan, met een waarschuwing als je eronder gaat zitten. Volg je geen cao, dan werkt de module net zo goed: je legt het contract vast zonder schaal ernaast.`,
+          list:[`Gecontroleerd en te kiezen: ${CAO_GEVALIDEERD.join(', ')}`,'De schaal staat naast je contract, als hulp','Geen cao? Dan gewoon zonder schaal'], vig:'loont_contract' },
+        { tag:'Verlof, verzuim & declaraties', h:'Aangevraagd, beoordeeld, vastgelegd.', p:'Je medewerker vraagt verlof aan, jij keurt goed. Ziekmeldingen en declaraties lopen langs dezelfde weg: indienen, beoordelen, afhandelen. Een goedgekeurde declaratie betaal je zelf uit, buiten Emma.',
+          list:['Verlof aanvragen en goedkeuren','Verzuim in- en uitmelden','Declaraties indienen, beoordelen en afhandelen'], vig:'loont_verlof' },
+        { tag:'Voor je medewerkers', h:'Je team regelt het zelf.', p:'Nodig je een medewerker uit, dan krijgt die een eigen inlog. Daar staat het eigen contract, en daar vraag je als medewerker verlof aan of dien je een declaratie in met de bon erbij. Jij krijgt het ter beoordeling binnen, in plaats van via een appje of een briefje.',
+          list:['Eigen contract teruglezen en ondertekenen','Verlof aanvragen, met het saldo erbij','Declaratie indienen met bon of factuur'], vig:'loont_verlof' },
+        { tag:'Wel en niet', h:'Wat EmmaLoont wel en niet doet.', p:'EmmaLoont legt contracten vast en laat ze in EmmaStudio ondertekenen, zet je cao ernaast, rekent vooraf door wat iemand kost en houdt verlof, verzuim en declaraties bij. EmmaLoont maakt geen loonstroken, betaalt geen loon uit, boekt geen loonkosten en doet geen loonaangifte bij de Belastingdienst. Dat blijft bij je boekhouder of salarisverwerker.',
+          list:['Contracten, cao, verlof en verzuim: ja','Vooraf doorrekenen wat iemand kost: ja, als indicatie','Loonstroken en loonaangifte: nee, die blijven bij je salarisadministratie'], vig:'loont_contract' },
       ],
     },
     steps:{ title:'Zo werkt het.', items:[
       { n:'01 · KIES CAO', h:'Stel je branche in', p:'Kies je cao als die is ingelezen, of geef aan dat je er geen volgt. Emma zet de loontabellen klaar.' },
       { n:'02 · VOEG TOE', h:'Zet je team erin', p:'Voeg je medewerkers toe en leg per persoon het contract vast. Volg je een cao, dan staat de schaal ernaast.' },
-      { n:'03 · DRAAI', h:'Draai de loonronde', p:'Emma bereidt de ronde voor, jij controleert. De loonstroken gaan als PDF naar je mensen.' },
-      { n:'04 · BOEK', h:'Loonkosten in je boekhouding', p:'De loonjournaalpost staat klaar. Met EmmaBoekt boekt hij door, anders krijg je een CSV.' },
+      { n:'03 · TEKEN', h:'Onderteken het contract', p:'Jij tekent, je medewerker tekent, allebei in EmmaStudio. Emma legt vast wie dat wanneer deed.' },
+      { n:'04 · HOUD BIJ', h:'Verlof en verzuim lopen mee', p:'Aanvragen, ziekmeldingen en declaraties komen bij jou binnen. Jij beoordeelt, Emma houdt het bij.' },
     ] },
     faq:[
       { q:'Voor wie is EmmaLoont bedoeld?', a:'Voor ondernemers met één of meer medewerkers, in salons, horeca, installatiebedrijven en andere kleine teams. Werk je alleen, dan heb je deze module simpelweg niet nodig.' },
       { q:'Welke cao\'s ondersteunt het?', a:`${caoDekkingZin()} Er staat niets half klaar: wat erin zit, is cel voor cel gecontroleerd tegen de gepubliceerde bron. ${CAO_REGEL}` },
-      { q:'Vervangt het mijn loonbureau?', a:'Grotendeels, maar niet helemaal. EmmaLoont rekent het loon, maakt de loonstroken, legt contracten vast, houdt verlof, verzuim en declaraties bij en zet de loonkosten in je boekhouding. De loonaangifte bij de Belastingdienst doe je zelf via Mijn Belastingdienst Zakelijk, wat mag bij tien of minder werknemers, of je laat die bij je administratiekantoor.' },
-      { q:'Krijgen mijn medewerkers zelf toegang?', a:'Als je dat wilt. Je nodigt ze uit met hun e-mailadres en de rol medewerker. Ze zien dan alleen hun eigen scherm: hun loonstroken, hun verlofsaldo en hun declaraties. Niet de cijfers van het bedrijf en niet het loon van collega\'s. Nodig je niemand uit, dan doe jij het werk en verstrek je de loonstroken zelf.' },
+      { q:'Vervangt het mijn salarisadministratie?', a:'Nee. Emma werkt ernaast: contracten, verlof en verzuim, de cao en je loonstroken op één plek. Het loon uitrekenen, de loonstroken maken en de loonaangifte doen blijft bij je boekhouder of salarisverwerker.' },
+      { q:'Krijgen mijn medewerkers zelf toegang?', a:'Als je dat wilt. Je nodigt ze uit met hun e-mailadres en de rol medewerker. Ze zien dan alleen hun eigen scherm: hun contract, hun verlofsaldo en hun declaraties. Niet de cijfers van het bedrijf en niets van collega\'s. Hun loonstroken krijgen ze van jou of van je salarisverwerker.' },
       { q:'Kunnen contracten in Emma ondertekend worden?', a:'Ja. Werkgever en medewerker ondertekenen het contract allebei in EmmaStudio, en Emma legt vast wie er wanneer tekende. Op het contract staat dan: ondertekend in Emma. Het is geen gekwalificeerde elektronische handtekening met certificaat; wie die specifiek nodig heeft, regelt dat buiten Emma om.' },
       { q:'Wat als ik onder de cao-schaal wil betalen?', a:'Dat mag, en Emma houdt je niet tegen. Er zijn legitieme redenen voor, bijvoorbeeld een andere urenbasis of functie. Wat Emma wel doet: de schaal ernaast zetten en waarschuwen als je eronder gaat zitten, zodat je het bewust doet.' },
       { q:'Wat kost EmmaLoont en kan ik het nu gebruiken?', a: LAUNCHED
@@ -689,12 +687,12 @@ export const VIGNETTES: Record<string, string> = {
     <div class="vig__li"><span class="vig__tick">✓</span><span>Omzet op koers</span><b class="vig__pill">+ doel</b></div>
     <div class="vig__li vig__li--soft"><span class="vig__scan"></span><span>Kosten lopen op</span><b class="vig__pill vig__pill--w">let op</b></div>
     <div class="vig__li"><span class="vig__tick">✓</span><span>Marge stabiel</span><b class="vig__pill">rustig</b></div>`,
-  loont_strook:`
-    <div class="vig__row vig__row--head"><span class="vig__dot"></span> Loonstrook</div>
+  loont_proforma:`
+    <div class="vig__row vig__row--head"><span class="vig__dot"></span> Proforma</div>
     <div class="vig__pay"><span>Brutoloon</span><i></i></div>
     <div class="vig__pay"><span>Werkgeverslasten</span><i style="width:54%"></i></div>
-    <div class="vig__pay"><span>Vakantiegeld · pro rata</span><i style="width:30%"></i></div>
-    <div class="vig__li" style="margin-top:12px"><span class="vig__tick">✓</span><span>Loonstrook · PDF</span><b class="vig__pill">klaar</b></div>`,
+    <div class="vig__pay"><span>Netto voor de kandidaat</span><i style="width:72%"></i></div>
+    <div class="vig__li" style="margin-top:12px"><span class="vig__tick">✓</span><span>Vóór iemand in dienst is</span><b class="vig__pill">indicatie</b></div>`,
   loont_contract:`
     <div class="vig__row vig__row--head"><span class="vig__dot"></span> Contract</div>
     <div class="vig__li"><span class="vig__tick">✓</span><span>Arbeidsovereenkomst</span><b class="vig__pill">vastgelegd</b></div>

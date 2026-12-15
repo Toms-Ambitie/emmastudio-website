@@ -41,7 +41,7 @@ export const HERO = {
    te corrigeren viel; met akkoord van Tom (ronde 2) hier meegenomen. */
 export const THREE_PROBLEMS = [
   { num: '01', title: 'Boekhouding vreet je avonden op', desc: 'Bonnetjes overtypen als de zaak dicht is. Zes tabbladen open en nog steeds geen idee wat je marge is. Het werk is niet moeilijk, het is alleen nooit klaar.', solution: 'EmmaBoekt + EmmaWaakt' },
-  { num: '02', title: 'Loonadministratie is een ramp', desc: 'Contracten, verlof, salaris, en één fout is er één te veel. Een loonbureau lost het op, maar rekent per medewerker, ook in de maanden dat er niets verandert.', solution: 'EmmaLoont' },
+  { num: '02', title: 'Personeel geeft papierwerk', desc: 'Contracten in een map, verlof via een appje, een ziekmelding tussendoor en een cao die verandert. Het staat overal een beetje, en één fout is er één te veel.', solution: 'EmmaLoont' },
   { num: '03', title: 'Goed personeel vinden en houden', desc: 'Vakmensen zijn schaars en werken vaak al ergens in de buurt. En de mensen die je hebt, wil je zien groeien, maar dat gesprek schiet er tussen de klanten door bij in.', solution: 'EmmaVindt + EmmaCoacht' },
 ];
 export const PROBLEM_PULL = {
@@ -160,7 +160,7 @@ export const PRICE_COMPARISON = {
      module, en krijgt altijd een vinkje. */
   rows: [
     { need: 'Boekhouding', modules: ['boekt'], loose: 'Losse boekhoudapp', bureau: 'Inbegrepen, maar traag' },
-    { need: 'Loonadministratie', modules: ['loont'], loose: 'Loonbureau, per medewerker', bureau: 'Meerprijs' },
+    { need: 'Contracten en verlof', modules: ['loont'], loose: 'HR-app, per medewerker', bureau: 'Meerprijs' },
     { need: 'Marketing & ads', modules: ['promoot', 'schrijft'], loose: 'Marketingbureau', bureau: 'Niet inbegrepen' },
     { need: 'Personeel werven', modules: ['vindt'], loose: 'Vacaturebank of recruiter', bureau: 'Niet inbegrepen' },
     { need: 'Zicht op je cijfers', modules: ['waakt'], loose: null, bureau: null },
@@ -233,7 +233,7 @@ export const FAQ = {
     { q: 'Kan ik met een module beginnen en later uitbreiden?', a: `Ja. Elke module is zelfstandig levensvatbaar. Begin met EmmaBoekt voor €${MODULE_PRICE.boekt} per maand. Voeg er later andere modules aan toe.` },
     { q: 'Wat als ik stop met Emma?', a: 'Je verliest geen data. Alles wat je via Emma doet, landt ook in je onderliggende pakket. Emma is een schil, geen kooi. Je data blijft van jou.' },
     { q: 'Wat kost Emma?', a: `${modulePrijzenZin()}, exclusief btw. Een branchepakket met alle zes modules kost €${BRANCHEPAKKET_PRIJS} per maand. Je begint met 14 dagen gratis en je kunt maandelijks opzeggen.` },
-    { q: 'Welke modules kan ik nu gebruiken?', a: `Zes. EmmaBoekt voor je boekhouding, EmmaWaakt voor je cijfers, EmmaZiet voor je markt, EmmaVindt voor personeel werven, EmmaCoacht voor gesprekken met je team en EmmaLoont voor loon, contracten en verlof. ${modulePrijzenZin()}. Je begint met 14 dagen gratis en betaalt pas vanaf dag 15. EmmaSchrijft en EmmaPromoot zijn in ontwikkeling. Op elke modulepagina zie je waar een module staat.` },
+    { q: 'Welke modules kan ik nu gebruiken?', a: `Zes. EmmaBoekt voor je boekhouding, EmmaWaakt voor je cijfers, EmmaZiet voor je markt, EmmaVindt voor personeel werven, EmmaCoacht voor gesprekken met je team en EmmaLoont voor contracten, verlof en je cao. ${modulePrijzenZin()}. Je begint met 14 dagen gratis en betaalt pas vanaf dag 15. EmmaSchrijft en EmmaPromoot zijn in ontwikkeling. Op elke modulepagina zie je waar een module staat.` },
     { q: 'Kan ik Emma gewoon een vraag stellen over mijn cijfers?', a: 'Ja. In EmmaStudio zit Vraag Emma: je typt een vraag over je eigen administratie, bijvoorbeeld wie er nog niet heeft betaald, en het antwoord komt uit je eigen gegevens. Emma zegt er altijd bij waarop het antwoord is gebaseerd en linkt naar het scherm waar je het zelf kunt nakijken.' },
     { q: 'Wat gebeurt er na die 14 dagen?', a: 'Bij het starten vul je je betaalgegevens in, met automatische incasso of een kaart. De eerste 14 dagen wordt er niets afgeschreven. Zeg je voor dag 15 op, dan betaal je niets. Opzeggen doe je zelf in EmmaStudio, onder Abonnement. Zeg je niet op, dan loopt je abonnement door en betaal je vanaf dag 15 per maand.' },
     { q: 'Hoe zit het met privacy en beveiliging?', a: 'Je bedrijfsdata staat binnen de Europese Unie, op servers in Frankfurt. Onze website en e-mailverzending lopen via Amerikaanse dienstverleners onder Europese standaardcontractbepalingen. Je gegevens worden alleen verwerkt om Emma te laten werken. Je bedrijfsgegevens, zoals je boekhouding en loon, worden nooit verkocht of gedeeld. De website meet bezoek met je toestemming via de cookiemelding. De koppeling met je boekhouding is versleuteld en voldoet aan de AVG.' },

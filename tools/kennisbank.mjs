@@ -32,7 +32,7 @@ const STANDAARD_ACCENT = { boekt:'#2F7A6E', waakt:'#44857C', loont:'#40548F', vi
 const STANDAARD_INTRO = 'Meer hierover:';
 
 const VERPLICHT = ['titel','metatitel','metabeschrijving','slug','auteur','publicatiedatum','categorie','beeld','module'];
-const OPTIONEEL = ['beeldpositie','sectie','leestijd','accentkleur','uitgelicht','volgorde','verder-lezen-intro','verder-lezen'];
+const OPTIONEEL = ['beeldpositie','sectie','leestijd','accentkleur','uitgelicht','volgorde','verder-lezen-intro','verder-lezen','concept'];
 const PAYOFF = 'Jij doet je werk. Emma de rest.';
 
 const fouten = [];
@@ -185,6 +185,7 @@ function controleerStreepjes(a, bestand) {
 }
 
 const artikelen = [];
+const concepten = [];
 const bestanden = existsSync(MAP) ? readdirSync(MAP).filter(f => f.endsWith('.md')).sort() : [];
 if (bestanden.length === 0) fout('content/kennisbank', 'geen enkel artikel gevonden.');
 
@@ -218,6 +219,7 @@ for (const naam of bestanden) {
   else if (!/^#[0-9A-Fa-f]{6}$/.test(accent)) fout(bestand, `accentkleur "${accent}" moet een kleurcode als #44857C zijn.`);
 
   if (v.uitgelicht && !['ja', 'nee'].includes(v.uitgelicht)) fout(bestand, `uitgelicht moet "ja" of "nee" zijn.`);
+  if (v.concept && !['ja', 'nee'].includes(v.concept)) fout(bestand, `concept moet "ja" of "nee" zijn.`);
   if (v.volgorde && !/^\d+$/.test(v.volgorde)) fout(bestand, `volgorde moet een heel getal zijn.`);
   if (v.leestijd && !/^\d+$/.test(v.leestijd)) fout(bestand, `leestijd is het aantal minuten als getal, bijvoorbeeld 4.`);
 
@@ -264,6 +266,8 @@ for (const naam of bestanden) {
   controleerPayoff(artikel, bestand);
   controleerStreepjes(artikel, bestand);
   controleerCodesporen(artikel, bestand);
+  // Een concept wordt wel gecontroleerd, maar komt niet in de JSON en dus nergens op de site.
+  if (v.concept === 'ja') { concepten.push(naam); continue; }
   artikelen.push(artikel);
 }
 
@@ -279,4 +283,4 @@ artikelen.sort((a, b) => b._sleutel - a._sleutel || a._volgorde - b._volgorde ||
 for (const a of artikelen) { delete a._sleutel; delete a._volgorde; }
 
 writeFileSync(UIT, JSON.stringify(artikelen, null, 1) + '\n');
-console.log(`Kennisbank: ${artikelen.length} artikelen gelezen uit content/kennisbank/ en gecontroleerd.`);
+console.log(`Kennisbank: ${artikelen.length} artikelen gelezen uit content/kennisbank/ en gecontroleerd.${concepten.length ? ` Concept, niet op de site: ${concepten.join(', ')}.` : ''}`);

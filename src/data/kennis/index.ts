@@ -5,6 +5,7 @@ import { ARTICLES, gepubliceerd } from '@/data/articles';
 import { BEDRIJF } from '@/data/bedrijf';
 import { MODULE_VERGELIJK, PEILDATUM } from '@/data/vergelijk';
 import { MAANDEN_PRAKTIJK } from '@/data/proof';
+import { LOON_MAG_NIET } from '../loonBewaking';
 import { GEDRAG } from './gedrag';
 import { SUPPORT } from './support';
 
@@ -297,6 +298,8 @@ const MAG_NIET: { naam: string; patroon: RegExp }[] = [
      of een FAQ-antwoord en de chatbot neemt het patroon over in elk antwoord.
      Vandaar hier en niet alleen in gedrag.ts. */
   { naam: 'een em-dash of en-dash', patroon: /[—–]/ },
+  // EmmaLoont maakt geen loonstroken (besluit 15-12-2026). Ontkennen mag, beloven niet.
+  ...LOON_MAG_NIET,
 ];
 
 /** Dingen die er juist wél in moeten. Verdwijnt er een bron, dan valt dit op. */

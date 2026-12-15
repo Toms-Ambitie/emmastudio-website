@@ -9,6 +9,7 @@ categorie: Personeel
 beeld: loon-zonder-loonbureau.jpg
 module: loont
 sectie: kennisbank
+concept: ja
 leestijd: 3
 verder-lezen-intro: Meer hierover:
 verder-lezen:

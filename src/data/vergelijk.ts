@@ -11,16 +11,15 @@ import { MODULE_PRICE } from './modules';
    tweede winnen we het vaakst. Niet vijf concurrenten per module: dat leest
    als een spreadsheet en verwatert de klap.
 
-   Bij elke module hoort ook één eerlijke grens (btw-aangifte, loonaangifte).
+   Bij elke module hoort ook één eerlijke grens (btw-aangifte, loonstroken).
    Die is verplicht: vergelijkende reclame moet juist en actueel zijn
    (art. 6:194a BW), en een boekhouder die de tabel leest moet hem heel laten.
 
    PRIJZEN VAN ANDEREN: openbare prijsinformatie, op 12 december 2026 elk
    bedrag opnieuw op de bron zelf nagelezen (bron per regel hieronder en in
    docs/CONCURRENTIE-ANALYSE.md). Wat daar niet te vinden was, is weggehaald.
-   Bronnen: SnelStart inZicht snelstart.nl/pakketten; Employes
-   employes.nl/tarieven; uitbesteden loket.nl/kennisbank/salarisadministratie-
-   uitbesteden; werving en selectie youngcapital.nl/recruitment-guide/
+   Bronnen: SnelStart inZicht snelstart.nl/pakketten; Buddee
+   buddee.nl/tarieven (gelezen 15 december 2026); werving en selectie youngcapital.nl/recruitment-guide/
    recruitment-kosten/kosten-werving-selectie; Semrush semrush.com/prices;
    Birdeye en Visionplanner tonen geen prijs (formulier of demo). Bewust afgerond en met "±" waar
    bronnen uiteenliepen. Verander een bedrag hier nooit zonder de peildatum
@@ -94,19 +93,27 @@ export const MODULE_VERGELIJK: Record<string, ModuleVergelijk> = {
     grens:
       'Eerlijk: Waakt is dag-tot-dag zicht, geen jaarrekening. Dat blijft werk voor je boekhouder.',
   },
+  /* EmmaLoont werkt sinds 15 december 2026 (besluit Tom) naast de
+     salarisadministratie en vervangt die niet. Salarispakketten en loonbureaus
+     zijn dus geen concurrent meer; wat de ondernemer anders koopt is een
+     HR-app, en wat hij nu doet is het zelf bijhouden.
+     Bron: buddee.nl/tarieven, gelezen 15 december 2026: "HRM Essentials €4,50
+     per medewerker/maand, minimaal 5 medewerkers", met verlofadministratie,
+     verzuimregistratie, document- en contractbeheer (uit Basics) en
+     declaraties. De pagina zegt niet of het bedrag met of zonder btw is. */
   loont: {
-    kop: 'Waarom betaal je per medewerker om je eigen mensen uit te betalen?',
-    emma: `EmmaLoont à €${MODULE_PRICE.loont} per maand, vast, voor teams tot 10 medewerkers. Of je nu twee of tien mensen hebt.`,
+    kop: 'Je personeel op orde, naast je salarisadministratie',
+    emma: `EmmaLoont à €${MODULE_PRICE.loont} per maand, vast, voor teams tot 10 medewerkers: contracten die jullie in EmmaStudio ondertekenen, verlof, verzuim en declaraties, met je cao ernaast. Of je nu twee of tien mensen hebt.`,
     ankers: [
-      { naam: 'Employes', prijs: '€29,95 p/mnd + €7 per loonstrook', toelichting: 'bij vijf medewerkers ± €65 p/mnd' },
-      { naam: 'Salarisadministratie uitbesteden', prijs: 'vanaf €5 per medewerker p/mnd', toelichting: 'tarief van het accountants- of administratiekantoor (Loket.nl)' },
+      { naam: 'Zelf bijhouden in mappen, Excel en appjes', prijs: 'geen extra kosten', toelichting: 'wel je eigen tijd: contracten zoeken, verlof tellen en de cao erbij pakken' },
+      { naam: 'Buddee HRM Essentials', prijs: '€4,50 per medewerker p/mnd', toelichting: 'HR-app met verlof, verzuim en declaraties, minimaal 5 medewerkers; de tarievenpagina zegt niet of dat met btw is' },
     ],
     statusQuo:
-      'Uitbesteden en elke maand betalen, ook in de maanden dat er niets verandert. ' +
-      'Het verschil groeit met elke medewerker die je aanneemt.',
+      'Het contract in een map, het verlof in een schriftje en de ziekmelding in een appje. ' +
+      'Het werkt, tot iemand vraagt hoeveel dagen er nog staan of wat er ook alweer was afgesproken.',
     grens:
-      'Eerlijk: de loonaangifte bij de Belastingdienst doen zij wel en Emma niet. ' +
-      'Die doe je zelf via Mijn Belastingdienst Zakelijk (mag tot tien werknemers) of via je kantoor.',
+      'Eerlijk: EmmaLoont vervangt je salarisadministratie niet. De loonstroken en de loonaangifte ' +
+      'bij de Belastingdienst blijven bij je boekhouder of salarisverwerker.',
   },
   vindt: {
     kop: 'Personeel vinden zonder bureaufee',

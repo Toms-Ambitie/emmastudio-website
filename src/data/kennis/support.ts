@@ -176,18 +176,20 @@ vacature, zodat je ziet wie waarvoor in beeld is.
 
 ## EmmaLoont
 
-**"Vervangt dit mijn loonbureau?"**
-Grotendeels, maar niet helemaal, en dat hoor je vooraf te weten. Emma rekent het
-loon, maakt de loonstroken, legt contracten vast, houdt verlof, verzuim en
-declaraties bij en zet de loonkosten in je boekhouding. Wat Emma niet doet, is
-de loonaangifte bij de Belastingdienst. Die doe je zelf via Mijn Belastingdienst
-Zakelijk, wat mag bij tien of minder werknemers, of je laat die bij je
-administratiekantoor.
+**"Vervangt dit mijn salarisadministratie?"** (of: mijn loonbureau)
+Nee. Emma werkt ernaast. Emma legt contracten vast en laat ze ondertekenen, zet
+de cao ernaast en houdt verlof, verzuim en declaraties bij. Het loon uitrekenen,
+de loonstroken en de loonaangifte bij de Belastingdienst blijven bij je
+boekhouder of salarisverwerker. Zeg je die op omdat je Emma hebt, dan mis je dat
+deel. Dat hoor je vooraf te weten.
 
-**"Waarom is het zo goedkoop vergeleken met mijn payroll-bureau?"**
-Omdat je bij een bureau vooral uren betaalt. Bij Emma is het software die het
-rekenwerk doet, en software schaalt. Er zit geen addertje onder: je krijgt het
-reken-, loonstrook- en boekwerk, en niet de aangifte.
+**"Maakt Emma loonstroken?"**
+Nee. Je krijgt ze van je boekhouder of salarisverwerker. In Emma reken je met de
+proforma wel vooraf door wat iemand ongeveer gaat kosten en netto overhoudt. Dat
+is een indicatie, geen loonstrook.
+
+**"Kan ik de loonstroken van mijn boekhouder in Emma bewaren?"**
+Dat kan op dit moment niet. Er is ook geen datum voor.
 
 **"Zit mijn cao erin?"**
 Hier hoef je niet omheen te draaien, want je weet het antwoord. ${caoDekkingZin()}
@@ -206,18 +208,18 @@ een andere urenbasis of functie. Wat Emma wel doet is de schaal ernaast zetten
 en waarschuwen, zodat je het bewust doet en later kunt uitleggen.
 
 **"Hoe komen de loonkosten in mijn boekhouding?"**
-Na de loonronde zet Emma de loonjournaalpost klaar. Met EmmaBoekt boekt hij door
-naar je boekhouding; zonder krijg je een CSV voor je eigen pakket of je kantoor.
-Je koppelt eenmalig welke grootboekrekeningen erbij horen.
+Niet via Emma. Je boekhouder of salarisverwerker verwerkt ze in je
+boekhoudpakket, zoals je dat nu gewend bent.
+
+**"Wat gebeurt er met een declaratie die ik goedkeur?"**
+Je betaalt hem zelf uit, buiten Emma, en zet hem in Emma op afgehandeld. Zo
+zien jij en je medewerker allebei dat het geregeld is.
 
 **"Kunnen mijn medewerkers zelf iets zien?"**
 Ja. Je geeft ze een eigen inlog met de rol medewerker. Ze zien hun eigen
-loonstroken en gegevens, en kunnen verlof aanvragen en declaraties indienen. Ze
-zien geen bedrijfscijfers en niets van collega's.
-
-**"Krijgt mijn medewerker zijn loonstrook per e-mail?"**
-Alleen met zijn toestemming; dat schrijft de wet voor. Zonder toestemming opent
-hij hem zelf in EmmaStudio.
+contract en gegevens, en kunnen verlof aanvragen en declaraties indienen. Ze
+zien geen bedrijfscijfers en niets van collega's. Hun loonstroken krijgen ze van
+hun werkgever, niet via Emma.
 
 **"Kan ik contracten in Emma laten ondertekenen?"**
 Ja. Werkgever en medewerker ondertekenen het contract allebei in EmmaStudio, en
@@ -251,7 +253,7 @@ Abonnement, en daarna verschijnen de schermen vanzelf. Emma laat alleen zien
 waar je iets aan hebt.
 
 **"Ik ben medewerker en zie bijna niets."**
-Dat klopt. Als medewerker zie je alleen wat jou aangaat: je eigen loonstroken,
+Dat klopt. Als medewerker zie je alleen wat jou aangaat: je eigen contract,
 je eigen gegevens, je verlof en je declaraties. Bedrijfscijfers en gegevens van
 collega's zijn afgeschermd.
 

@@ -23,8 +23,7 @@ document is de achtergrond en de bronnenlijst.
 | Boekhouder €50 tot €125 per uur | qonto.com/nl/blog/bedrijfsbeheer/boekhouding/kosten-boekhouder-zzp (18 juni 2026) | "Uurtarief traditionele boekhouder: €50 – €125 per uur exclusief btw" |
 | SnelStart inKaart / inBalans / inZicht | snelstart.nl/pakketten | "22,00", "39,50", "54,00" per maand; "Alle prijzen zijn exclusief btw." |
 | e-Boekhouden ZZP Pakket / Standaard | e-boekhouden.nl/prijzen | "Eerste 12 mnd, daarna € 9,95"; Standaard "daarna € 14,50" |
-| Employes Salaris | employes.nl/tarieven | "€7,- / loonstrook + €29,95 per maand (excl. BTW)" |
-| Salarisadministratie uitbesteden | loket.nl/kennisbank/salarisadministratie-uitbesteden | "Je kunt uitgaan van prijzen vanaf €5,00 per medewerker." |
+| Buddee HRM Essentials (gelezen 15 december 2026) | buddee.nl/tarieven | "€ 4,50 per medewerker/maand minimaal 5 medewerkers"; de pagina noemt geen btw |
 | Werving- en selectiebureau | youngcapital.nl/recruitment-guide/recruitment-kosten/kosten-werving-selectie | "Pak 'm beet tussen de 20% en 35%" (van het brutojaarloon) |
 | Semrush | semrush.com/prices | SEO "$ 139 monthly" |
 
@@ -66,39 +65,34 @@ AFAS staan er sinds 12 december 2026 niet meer als prijsanker.
   administratie in.
 - **Geen migratie.** De boekhouding blijft in je eigen pakket staan; stoppen
   met Emma kost je niets.
-- **Samenspel met de andere modules** (Waakt leest mee, Loont boekt de
-  loonjournaalpost door).
+- **Samenspel met de andere modules** (Waakt leest mee).
 
 ---
 
-## EmmaLoont (€24 p/mnd): loon, contracten, verlof
+## EmmaLoont (€19 p/mnd): contracten, verlof, verzuim en je cao
 
-Voor teams tot 10 medewerkers. De loonaangifte zit er niet in: die doet de
-ondernemer zelf via Mijn Belastingdienst Zakelijk (mag tot en met 10
-werknemers) of zijn kantoor.
+Voor teams tot 10 medewerkers. Herzien 15 december 2026: EmmaLoont maakt geen
+loonstroken meer (besluit Tom) en werkt naast de salarisadministratie. Employes
+en het uitbesteden van de salarisadministratie zijn daarom geen concurrent meer.
 
 ### Het veld
 
 | Alternatief | Prijsmodel | Bron |
 |---|---|---|
-| **EmmaLoont** | vast €24 p/mnd | eigen prijs |
-| Employes Salaris | €29,95 p/mnd + €7 per loonstrook (bij vijf medewerkers ± €65) | employes.nl/tarieven |
-| Salarisadministratie uitbesteden | vanaf €5 per medewerker p/mnd, tarief van het kantoor | loket.nl kennisbank |
+| **EmmaLoont** | vast €19 p/mnd | eigen prijs |
+| Zelf bijhouden (mappen, Excel, appjes) | geen extra kosten, wel eigen tijd | geen bedrag, dus geen bron |
+| Buddee HRM Essentials | €4,50 per medewerker p/mnd, minimaal 5 medewerkers | buddee.nl/tarieven |
 
 ### Wat zij hebben en wij niet (eerlijk benoemen)
 
-- **Loonaangifte bij de Belastingdienst.** Een salarispakket of kantoor doet
-  die; EmmaLoont niet. Dit hoort prominent in de vergelijking.
-- Pensioenaangifte-koppelingen.
+- Een HR-app als Buddee heeft ook beoordelingen, urenregistratie en
+  werkstromen, en verkoopt loonstroken als apart product.
 
 ### Wat wij hebben en zij niet
 
-- **Vaste prijs, geen prijs per medewerker of per loonstrook.**
-- **Proforma-loonstrook** vóór iemand in dienst is.
+- **Vaste prijs, geen prijs per medewerker.**
 - **Cao-loonschaal naast het contract**, alleen voor de gecontroleerde cao's
   in `cao.ts`; niet breder claimen dan die lijst.
-- **Contracten ondertekend in Emma**, door werkgever en medewerker.
-- **Loonjournaalpost in je boekhouding** via EmmaBoekt, of als CSV.
 
 ---
 

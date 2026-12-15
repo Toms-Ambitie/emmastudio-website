@@ -35,6 +35,9 @@ const nextConfig: NextConfig = {
         destination: 'https://www.emmastudio.nl/:path*',
         permanent: true,
       },
+      // Van de site gehaald op 15-12-2026 (concept: ja in de frontmatter): EmmaLoont maakt geen
+      // loonstroken meer. 307, want het artikel kan herschreven terugkomen.
+      { source: '/kennisbank/loon-zonder-loonbureau', destination: '/modules/loont', permanent: false },
       // Moduledomeinen → de modulepagina. 307 en niet 308: de bestemming is al een keer verschoven
       // (eerst /boekhouding, nu /modules/boekt) en een 308 blijft eeuwig in de browsercache hangen.
       // Zodra de module-URL's vastliggen is `permanent: true` één woord werk.
