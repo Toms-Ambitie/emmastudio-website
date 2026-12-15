@@ -8,6 +8,7 @@ import * as bedrijf from './bedrijf';
 import * as articles from './articles';
 import { SUPPORT } from './kennis/support';
 import { bouwKennisbasis } from './kennis/index';
+import { loonbeloften } from './loonBewaking';
 import * as voorAi from '../content/voor-ai-assistenten';
 
 /** Codesporenbewaking.
@@ -24,7 +25,10 @@ import * as voorAi from '../content/voor-ai-assistenten';
  *  Wordt aangeroepen vanuit src/app/sitemap.ts; die route wordt bij elke build
  *  geladen, dus een treffer stopt de build met de plek en de tekst erbij. De
  *  artikelen in content/kennisbank/ worden daarnaast al door tools/kennisbank.mjs
- *  gekeurd. */
+ *  gekeurd.
+ *
+ *  Dezelfde ronde kijkt sinds 15 december 2026 ook of er ergens beloofd wordt dat
+ *  Emma loonstroken maakt (loonBewaking.ts). */
 
 const SPOOR = /`|\$\{|\{\{|\}\}|\[object Object\]|\bundefined\b|\bNaN\b/;
 
@@ -33,8 +37,9 @@ const SPOOR = /`|\$\{|\{\{|\}\}|\[object Object\]|\bundefined\b|\bNaN\b/;
  *  een opdracht aan het model, geen zichtbare tekst. */
 const UITZONDERINGEN = ['`doorzetten_voorstellen`'];
 
-function zoek(waarde: unknown, pad: string, gezien: Set<unknown>, treffers: string[]) {
+function zoek(waarde: unknown, pad: string, gezien: Set<unknown>, treffers: string[], loon: string[]) {
   if (typeof waarde === 'string') {
+    for (const b of loonbeloften(waarde)) loon.push(`  ${pad}: ${b}`);
     let tekst = waarde;
     for (const u of UITZONDERINGEN) tekst = tekst.split(u).join('');
     const m = tekst.match(SPOOR);
@@ -46,7 +51,7 @@ function zoek(waarde: unknown, pad: string, gezien: Set<unknown>, treffers: stri
   if (typeof waarde === 'function') {
     // Functies zonder argumenten die tekst opleveren (zoals modulePrijzenZin) ook nalopen.
     if (waarde.length === 0) {
-      try { zoek(waarde(), `${pad}()`, gezien, treffers); } catch { /* geen tekstfunctie */ }
+      try { zoek(waarde(), `${pad}()`, gezien, treffers, loon); } catch { /* geen tekstfunctie */ }
     }
     return;
   }
@@ -55,7 +60,7 @@ function zoek(waarde: unknown, pad: string, gezien: Set<unknown>, treffers: stri
     gezien.add(waarde);
     for (const [k, v] of Object.entries(waarde)) {
       if (k === 'ICONS') continue; // SVG-markup, geen tekst
-      zoek(v, `${pad}.${k}`, gezien, treffers);
+      zoek(v, `${pad}.${k}`, gezien, treffers, loon);
     }
   }
 }
@@ -77,7 +82,14 @@ export function controleerCodesporen(): void {
     'chatbotkennis (bouwKennisbasis)': bouwKennisbasis(),
   };
   const treffers: string[] = [];
-  for (const [naam, waarde] of Object.entries(bronnen)) zoek(waarde, naam, new Set(), treffers);
+  const loon: string[] = [];
+  for (const [naam, waarde] of Object.entries(bronnen)) zoek(waarde, naam, new Set(), treffers, loon);
+  if (loon.length > 0) {
+    throw new Error(
+      `Loonbewaking: ${loon.length} zin(nen) beloven iets wat EmmaLoont niet doet ` +
+      `(zie src/data/loonBewaking.ts):\n${loon.join('\n')}`,
+    );
+  }
   if (treffers.length > 0) {
     throw new Error(
       `Codesporenbewaking: ${treffers.length} codespoor/codesporen in zichtbare tekst ` +

@@ -2,9 +2,9 @@
  *
  *  De site, de kennisbank en de chatbot mogen niet beloven dat Emma loonstroken
  *  maakt, het loon uitrekent of loonkosten boekt. Deze patronen draaien bij elke
- *  build over de kennisbasis van de chatbot (kennis/index.ts), over elk
- *  gepubliceerd artikel (articles.ts) en over de pagina voor AI-assistenten
- *  (voor-ai-assistenten.ts). Een treffer laat de build vallen.
+ *  build over alle zichtbare tekst (codesporenBewaking.ts), over elk gepubliceerd
+ *  artikel (articles.ts) en over de kennisbasis van de chatbot, ook in de
+ *  chatroute zelf (kennis/index.ts). Een treffer laat de build vallen.
  *
  *  ONTKENNEN MAG. "Emma maakt geen loonstroken" en "de loonstroken blijven bij je
  *  boekhouder" moeten juist te schrijven zijn. Daarom zoeken de eerste twee
