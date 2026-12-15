@@ -36,5 +36,5 @@ De loonstroken maakt je boekhouder of salarisverwerker, niet Emma. Geef het gete
 Je medewerker krijgt een eigen inlog voor het contract, verlof en declaraties. De vraag om een snipperdag komt binnen in EmmaStudio, jij keurt goed, klaar. Ziekmeldingen gaan dezelfde weg.
 
 ::: notitie
-**Wat het kost:** EmmaLoont kost €19 per maand, exclusief btw, of je nu één of tien mensen hebt. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.
+**Wat het kost:** EmmaLoont kost €19 per maand, exclusief btw, voor werkgever en werknemer. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.
 :::

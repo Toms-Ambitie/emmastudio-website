@@ -235,8 +235,8 @@ Emma heeft 8 modules — elke module is een Nederlands werkwoord. CamelCase: `Em
 - Prijzen exclusief BTW · 14 dagen gratis proefperiode · maandelijks opzegbaar · betalen gaat per maand (jaarbetaling bestaat op prod niet; niet beloven)
 
 **Feitenregels voor alle teksten (besluit Tom, 12 december 2026):**
-- **EmmaLoont is voor teams tot 10 medewerkers en maakt geen loonstroken** (besluit Tom, 15 december 2026). Emma werkt naast de salarisadministratie: contracten met ondertekening, proforma (altijd een indicatie noemen), cao, verlof, verzuim en declaraties. Loonstroken, loonkosten boeken en loonaangifte blijven bij de boekhouder of salarisverwerker. Schrijf nergens dat medewerkers hun loonstroken in Emma vinden of dat je ze er kunt bewaren: dat bestaat nog niet. `src/data/loonBewaking.ts` laat de build vallen bij een belofte.
-- **Doelgroep:** ondernemers met een team tot ongeveer 10 medewerkers, te beginnen bij salons, horeca en installateurs. Niet zzp'ers of zorgpraktijken als focus.
+- **EmmaLoont is voor werkgever en werknemer en maakt geen loonstroken** (besluit Tom, 15 december 2026). Noem geen grens van 10 medewerkers en beloof ook geen onbeperkt aantal. Emma werkt naast de salarisadministratie: contracten met ondertekening, proforma (altijd een indicatie noemen), cao, verlof, verzuim en declaraties. Loonstroken, loonkosten boeken en loonaangifte blijven bij de boekhouder of salarisverwerker. Schrijf nergens dat medewerkers hun loonstroken in Emma vinden of dat je ze er kunt bewaren: dat bestaat nog niet. `src/data/loonBewaking.ts` laat de build vallen bij een belofte.
+- **Doelgroep:** ondernemers met een team, te beginnen bij salons, horeca en installateurs. Niet zzp'ers of zorgpraktijken als focus.
 - **Cijfers:** geen bedrag of percentage zonder openbare bron die zelf is nagelezen. Kan dat niet, dan blijft de zin staan zonder bedrag. Bronnen van concurrentprijzen staan in `docs/CONCURRENTIE-ANALYSE.md`.
 
 **Geen module:** AI-chat (platform-feature, altijd beschikbaar) · Medewerker-view (rol/view)

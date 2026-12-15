@@ -71,7 +71,7 @@ AFAS staan er sinds 12 december 2026 niet meer als prijsanker.
 
 ## EmmaLoont (€19 p/mnd): contracten, verlof, verzuim en je cao
 
-Voor teams tot 10 medewerkers. Herzien 15 december 2026: EmmaLoont maakt geen
+Voor werkgever en werknemer. Herzien 15 december 2026: EmmaLoont maakt geen
 loonstroken meer (besluit Tom) en werkt naast de salarisadministratie. Employes
 en het uitbesteden van de salarisadministratie zijn daarom geen concurrent meer.
 

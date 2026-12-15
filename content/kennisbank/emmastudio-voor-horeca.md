@@ -42,5 +42,5 @@ Een declaratie met bon erbij komt bij jou binnen. Keur je hem goed, dan betaal j
 Emma vervangt je salarisadministratie niet. De loonstroken en de loonaangifte blijven bij je boekhouder of salarisverwerker. Emma neemt het werk eromheen over: het contract, de cao, het verlof en de ziekmeldingen.
 
 ::: notitie
-**Wat het kost:** EmmaLoont kost €19 per maand, exclusief btw, voor teams tot 10 medewerkers. Wil je alles, dan is er Emma voor Horeca: alle zes modules voor €69 per maand. Je probeert het 14 dagen gratis en je kunt maandelijks opzeggen. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven.
+**Wat het kost:** EmmaLoont kost €19 per maand, exclusief btw, voor werkgever en werknemer. Wil je alles, dan is er Emma voor Horeca: alle zes modules voor €69 per maand. Je probeert het 14 dagen gratis en je kunt maandelijks opzeggen. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven.
 :::

@@ -36,5 +36,5 @@ Je monteurs hebben een eigen inlog. Verlof aanvragen, een ziekmelding, een bon d
 Eerlijk over de grens: Emma vervangt je salarisadministratie niet. De loonstroken en de loonaangifte blijven bij je boekhouder of salarisverwerker.
 
 ::: notitie
-**Wat het kost:** EmmaLoont kost €19 per maand, exclusief btw, voor teams tot 10 medewerkers. Wil je alles, dan is er Emma voor Installateurs: alle zes modules voor €69 per maand. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.
+**Wat het kost:** EmmaLoont kost €19 per maand, exclusief btw, voor werkgever en werknemer. Wil je alles, dan is er Emma voor Installateurs: alle zes modules voor €69 per maand. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.
 :::

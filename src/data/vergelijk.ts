@@ -103,7 +103,7 @@ export const MODULE_VERGELIJK: Record<string, ModuleVergelijk> = {
      declaraties. De pagina zegt niet of het bedrag met of zonder btw is. */
   loont: {
     kop: 'Je personeel op orde, naast je salarisadministratie',
-    emma: `EmmaLoont à €${MODULE_PRICE.loont} per maand, vast, voor teams tot 10 medewerkers: contracten die jullie in EmmaStudio ondertekenen, verlof, verzuim en declaraties, met je cao ernaast. Of je nu twee of tien mensen hebt.`,
+    emma: `EmmaLoont à €${MODULE_PRICE.loont} per maand, vast, voor werkgever en werknemer: contracten die jullie in EmmaStudio ondertekenen, verlof, verzuim en declaraties, met je cao ernaast. Je medewerkers hebben een eigen inlog.`,
     ankers: [
       { naam: 'Zelf bijhouden in mappen, Excel en appjes', prijs: 'geen extra kosten', toelichting: 'wel je eigen tijd: contracten zoeken, verlof tellen en de cao erbij pakken' },
       { naam: 'Buddee HRM Essentials', prijs: '€4,50 per medewerker p/mnd', toelichting: 'HR-app met verlof, verzuim en declaraties, minimaal 5 medewerkers; de tarievenpagina zegt niet of dat met btw is' },

@@ -90,7 +90,7 @@ export const SHOWCASE = {
     {
       src: '/assets/app/loont.jpg',
       label: 'EmmaLoont',
-      desc: 'Je medewerkers met hun cao. Gaat het cao-loon omhoog, dan zegt Emma per persoon wat er verandert en vanaf wanneer.',
+      desc: 'Verlofaanvragen en ziekmeldingen bij elkaar, met het saldo per medewerker. Jij keurt goed of wijst af.',
     },
     {
       src: '/assets/app/vindt.jpg',

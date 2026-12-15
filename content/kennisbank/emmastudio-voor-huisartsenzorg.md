@@ -34,5 +34,5 @@ Vooraf doorrekenen wat een extra ondersteuner ongeveer kost, doe je met de profo
 Emma vervangt je salarisadministratie niet: de loonstroken en de loonaangifte blijven bij je boekhouder of salarisverwerker. En Emma geeft geen fiscaal of arbeidsrechtelijk advies: ze zet de cao ernaast, de keuzes blijven van jou.
 
 ::: notitie
-**Wat het kost:** EmmaLoont kost €19 per maand, exclusief btw, voor teams tot 10 medewerkers. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.
+**Wat het kost:** EmmaLoont kost €19 per maand, exclusief btw, voor werkgever en werknemer. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, maar er wordt pas op dag 15 iets afgeschreven; zeg je eerder op, dan betaal je niets.
 :::

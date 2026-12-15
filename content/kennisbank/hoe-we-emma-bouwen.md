@@ -42,7 +42,7 @@ Dat kun je er niet later bij plakken. Als de scheiding tussen klanten niet vanaf
 
 ## Voor wie Emma bedoeld is
 
-Voor de ondernemer met een team die de randzaken er zelf bij doet en er niet vrolijk van wordt. Kleine bedrijven tot ongeveer tien medewerkers, te beginnen bij salons, horeca en installateurs. Mensen die geen controller in dienst hebben en geen bureau willen inhuren, maar wel willen weten waar ze staan.
+Voor de ondernemer met een team die de randzaken er zelf bij doet en er niet vrolijk van wordt. Kleine bedrijven met personeel, te beginnen bij salons, horeca en installateurs. Mensen die geen controller in dienst hebben en geen bureau willen inhuren, maar wel willen weten waar ze staan.
 
 Niet voor grote organisaties met een eigen financiële afdeling. Wie een eigen financiële afdeling heeft, heeft Emma niet nodig. Dat is geen bescheidenheid, het is afbakening: software die voor iedereen bedoeld is, past uiteindelijk niemand.
 
