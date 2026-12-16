@@ -1148,6 +1148,7 @@ h1,h2,h3{ font-family:var(--display); font-weight:800; line-height:1.0; letter-s
 .legal__kicker{ margin-bottom:32px; }
 .legal__back{ font-size:14px; font-family:var(--mono); letter-spacing:.04em; color:var(--ink-soft); text-decoration:none; }
 .legal__back:hover{ color:var(--coral); }
+.legal p.legal__versie{ margin:16px 0 0; font-size:15px; }
 .legal h1{ font-family:var(--display); font-size:clamp(28px,4vw,44px); font-weight:800; letter-spacing:-.03em; margin-bottom:8px; }
 .legal__meta{ font-size:13px; font-family:var(--mono); color:var(--ink-soft); margin-bottom:56px; letter-spacing:.04em; }
 .legal h2{ font-family:var(--display); font-size:clamp(17px,2vw,21px); font-weight:700; letter-spacing:-.02em; margin:48px 0 12px; color:var(--ink); }

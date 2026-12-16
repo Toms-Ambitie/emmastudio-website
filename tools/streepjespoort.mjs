@@ -1,7 +1,7 @@
 // Streepjespoort: huisregel van Tom. Een streepje op de juridische pagina's mag
 // alleen een koppelteken zijn. Deze poort draait voor elke build (prebuild) en
 // faalt zodra er een em-streepje (U+2014) of en-streepje (U+2013) in een van de
-// vijf bestanden hieronder staat. De kennisbasis van de chatbot heeft een eigen
+// bestanden hieronder staat. De kennisbasis van de chatbot heeft een eigen
 // controle in src/data/kennis/index.ts; die valt hier bewust buiten.
 
 import { readFileSync } from 'node:fs';
@@ -16,6 +16,11 @@ const BESTANDEN = [
   'src/app/cookiebeleid/page.tsx',
   'src/app/privacy/page.tsx',
   'src/app/veiligheid/page.tsx',
+  // De tekst zelf staat sinds ronde LOONTEKST in een component, zodat de aangekondigde versie ernaast past.
+  'src/components/juridisch/VoorwaardenTekst.tsx',
+  'src/components/juridisch/VerwerkersovereenkomstTekst.tsx',
+  'src/components/juridisch/PrivacyTekst.tsx',
+  'src/components/juridisch/VersieRegel.tsx',
 ];
 
 const VERBODEN = /[–—]/g;

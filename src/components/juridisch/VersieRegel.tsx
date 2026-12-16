@@ -1,0 +1,15 @@
+import Link from 'next/link';
+import { INGANGSDATUM, INGANGSDATUM_TEKST, NIEUW, nieuweVersieGeldt, type JuridischeSoort } from '@/data/juridischeVersies';
+
+/* Staat in de navigatie boven de tekst, dus niet in de juridische tekst zelf: die blijft op de byte gelijk aan de app. */
+export default function VersieRegel({ soort, nieuw }: { soort: JuridischeSoort; nieuw: boolean }) {
+  if (!INGANGSDATUM || nieuweVersieGeldt()) return null;
+  const { versie, pad } = NIEUW[soort];
+  return (
+    <p className="legal__versie">
+      {nieuw
+        ? <>Deze versie geldt vanaf {INGANGSDATUM_TEKST}. <Link href={pad}>Lees de versie die nu geldt</Link></>
+        : <>Vanaf {INGANGSDATUM_TEKST} geldt een nieuwe versie. <Link href={`${pad}/${versie}`}>Lees versie {versie}</Link></>}
+    </p>
+  );
+}
