@@ -57,8 +57,10 @@ Deze bestaan niet. Ze klinken plausibel en worden per ongeluk toegezegd:
    kost en netto overhoudt. Noem dat altijd een indicatie.
 3. **Loonaangifte bij de Belastingdienst.** Die doet Emma niet.
 
-Loonstroken van de salarisverwerker in Emma bewaren of daar door medewerkers
-laten openen kan op dit moment niet. Beloof dat dus ook niet, en noem geen datum.
+Wat wel kan: loonstroken en jaaropgaven die de klant van de boekhouder of
+salarisverwerker krijgt, in Emma bewaren en door de medewerker zelf laten openen.
+Dat zit in EmmaLoont. De eigenaar zet die kluis zelf aan en gaat daarbij akkoord
+met de voorwaarden en de verwerkersovereenkomst. Emma maakt ze dus niet.
 
 En twee die je juist wél mag noemen, maar precies zo:
 

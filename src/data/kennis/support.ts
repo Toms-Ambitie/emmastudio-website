@@ -189,7 +189,11 @@ proforma wel vooraf door wat iemand ongeveer gaat kosten en netto overhoudt. Dat
 is een indicatie, geen loonstrook.
 
 **"Kan ik de loonstroken van mijn boekhouder in Emma bewaren?"**
-Dat kan op dit moment niet. Er is ook geen datum voor.
+Ja, met EmmaLoont. Je zet de loonstroken en jaaropgaven die je van je boekhouder
+of salarisverwerker krijgt in Emma. Alleen jij en de medewerker zelf kunnen ze
+openen. Je zet dit als eigenaar zelf aan bij Loondocumenten, na een tweede stap
+bij het inloggen. Emma bewaart ze 7 jaar, gerekend vanaf het einde van het jaar
+waarover ze gaan, en vraagt je daarna of ze weg mogen.
 
 **"Zit mijn cao erin?"**
 Hier hoef je niet omheen te draaien, want je weet het antwoord. ${caoDekkingZin()}
@@ -218,8 +222,8 @@ zien jij en je medewerker allebei dat het geregeld is.
 **"Kunnen mijn medewerkers zelf iets zien?"**
 Ja. Je geeft ze een eigen inlog met de rol medewerker. Ze zien hun eigen
 contract en gegevens, en kunnen verlof aanvragen en declaraties indienen. Ze
-zien geen bedrijfscijfers en niets van collega's. Hun loonstroken krijgen ze van
-hun werkgever, niet via Emma.
+zien geen bedrijfscijfers en niets van collega's. Zet je
+hun loonstroken en jaaropgaven in Emma, dan openen ze die daar ook zelf.
 
 **"Kan ik contracten in Emma laten ondertekenen?"**
 Ja. Werkgever en medewerker ondertekenen het contract allebei in EmmaStudio, en
