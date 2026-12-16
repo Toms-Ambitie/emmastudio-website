@@ -3,7 +3,7 @@ import { BEDRIJF, NUMMERS_KORT } from '@/data/bedrijf';
 import { INGANGSDATUM_TEKST } from '@/data/juridischeVersies';
 import VersieRegel from './VersieRegel';
 
-/* Versie 1.8 staat er naast de versie die nu geldt; alleen de stukken achter `nieuw` verschillen. De woorden komen uit
+/* Versie 1.9 staat er naast de versie die nu geldt; alleen de stukken achter `nieuw` verschillen. De woorden komen uit
    docs/juridisch van de app-repo en zijn daar op de byte mee te vergelijken (tools/juridisch-website.mjs). */
 export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
   return (
@@ -20,11 +20,11 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
             <h1>Privacyverklaring</h1>
             {nieuw ? (
               <>
-                <p className="legal__meta">Toms Ambitie · Versie 1.8 · Ingangsdatum: {INGANGSDATUM_TEKST}</p>
+                <p className="legal__meta">Toms Ambitie · Versie 1.9 · Ingangsdatum: {INGANGSDATUM_TEKST}</p>
               </>
             ) : (
               <>
-                <p className="legal__meta">Toms Ambitie · Versie 1.7 · Ingangsdatum: 11 december 2026</p>
+                <p className="legal__meta">Toms Ambitie · Versie 1.8 · Ingangsdatum: 16 december 2026</p>
               </>
             )}
 
@@ -47,13 +47,10 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
               <li><b>Accountgegevens:</b> e-mailadres, bedrijfsnaam en inloggegevens bij registratie voor Emma.</li>
               <li><b>Gebruiksgegevens:</b> welke modules worden gebruikt, tijdstippen van gebruik en technische loggegevens.</li>
               <li><b>Betalingsgegevens:</b> betalingen worden verwerkt via Stripe. Toms Ambitie slaat zelf geen betaalkaartgegevens op.</li>
-              {nieuw ? (
+              <li><b>Bedrijfsgegevens:</b> gegevens die de Klant invoert in Emma, zoals factuurinformatie, loongegevens, personeelsdossiers, en loonstroken en jaaropgaven van een boekhouder of salarisverwerker. Toms Ambitie verwerkt deze gegevens als verwerker (zie artikel 7).</li>
+              {nieuw && (
                 <>
-                  <li><b>Bedrijfsgegevens:</b> gegevens die de Klant invoert in Emma, zoals factuurinformatie, loongegevens, personeelsdossiers, en loonstroken en jaaropgaven van een boekhouder of salarisverwerker. Toms Ambitie verwerkt deze gegevens als verwerker (zie artikel 7).</li>
-                </>
-              ) : (
-                <>
-                  <li><b>Bedrijfsgegevens:</b> gegevens die de Klant invoert in Emma, zoals factuurinformatie, loongegevens en personeelsdossiers. Toms Ambitie verwerkt deze gegevens als verwerker (zie artikel 7).</li>
+                  <li><b>Kopie van looncomponenten:</b> van loonstroken die een werkgever in Emma zet, bewaren wij een kopie van de bedragen, de cao, de schaal, de trede en de uren. Voor deze kopie zijn wij zelf verwerkingsverantwoordelijke (zie artikel 7).</li>
                 </>
               )}
               <li><b>Chatberichten:</b> wat je typt in de chat-assistent op deze website, plus je e-mailadres als je je vraag laat doorzetten. De chat-assistent heeft geen toegang tot accounts of klantgegevens en kan er dus niets over vertellen; zet er geen bijzondere of gevoelige gegevens in.</li>
@@ -70,6 +67,11 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
                 <tr><td>Facturering en betalingsverwerking</td><td>Uitvoering overeenkomst</td></tr>
                 <tr><td>Klantenservice en communicatie</td><td>Gerechtvaardigd belang</td></tr>
                 <tr><td>Verbetering en doorontwikkeling van Emma</td><td>Gerechtvaardigd belang</td></tr>
+                {nieuw && (
+                  <>
+                    <tr><td>Bouwen en controleren van de loonberekening in Emma, met een kopie van looncomponenten uit loonstroken</td><td>Gerechtvaardigd belang: een loonberekening maken die per cao klopt</td></tr>
+                  </>
+                )}
                 <tr><td>Verzending van de wachtlijst-nieuwsbrief</td><td>Toestemming</td></tr>
                 <tr><td>Voldoen aan wettelijke verplichtingen (o.a. fiscale bewaarplicht)</td><td>Wettelijke verplichting</td></tr>
               </tbody>
@@ -80,31 +82,19 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
             <ul>
               <li><b>Accountgegevens:</b> je naam, je e-mailadres en je inloggegevens bewaren wij zolang je een login bij Emma hebt. Worden de bedrijfsgegevens opgeruimd (zie hieronder), dan is je login niet meer aan dat bedrijf gekoppeld, maar de login zelf verwijderen wij niet vanzelf. Wil je dat wij die daarna ook verwijderen, dan kun je dat vragen via info@emmastudio.nl (zie artikel 8).</li>
               <li><b>Factuurgegevens en je abonnement:</b> de facturen die wij jou sturen, de betalingen daarop, en wanneer en door wie je abonnement is opgezegd, gesloten of heropend. Dat is onze eigen administratie. Wij bewaren die ten minste 7 jaar, op grond van onze eigen fiscale bewaarplicht, en ruimen die niet op met je bedrijfsgegevens.</li>
-              {nieuw ? (
-                <>
-                  <li><b>Bedrijfsgegevens:</b> de gegevens die je als Klant zelf in Emma invoert, zoals factuurinformatie, loongegevens en personeelsdossiers, en de bestanden die je uploadt of die Emma voor je maakt, zoals contracten, bonnen en facturen. Ook de loonstroken en jaaropgaven die je van je boekhouder of salarisverwerker kreeg en in Emma zet, horen hierbij. Je zegt je account op in Emma, bij Abonnement. Je abonnement loopt dan door tot het einde van de lopende betaalperiode, en aan het einde van die periode archiveren wij je account. Vanaf de dag van archiveren bewaren wij je bedrijfsgegevens nog 24 maanden. Daarna verwijderen wij ze, met de uitzondering hieronder.</li>
-                </>
-              ) : (
-                <>
-                  <li><b>Bedrijfsgegevens:</b> de gegevens die je als Klant zelf in Emma invoert, zoals factuurinformatie, loongegevens en personeelsdossiers, en de bestanden die je uploadt of die Emma voor je maakt, zoals loonstroken, contracten, bonnen en facturen. Je zegt je account op in Emma, bij Abonnement. Je abonnement loopt dan door tot het einde van de lopende betaalperiode, en aan het einde van die periode archiveren wij je account. Vanaf de dag van archiveren bewaren wij je bedrijfsgegevens nog 24 maanden. Daarna verwijderen wij ze, met de uitzondering hieronder.</li>
-                </>
-              )}
+              <li><b>Bedrijfsgegevens:</b> de gegevens die je als Klant zelf in Emma invoert, zoals factuurinformatie, loongegevens en personeelsdossiers, en de bestanden die je uploadt of die Emma voor je maakt, zoals contracten, bonnen en facturen. Ook de loonstroken en jaaropgaven die je van je boekhouder of salarisverwerker kreeg en in Emma zet, horen hierbij. Je zegt je account op in Emma, bij Abonnement. Je abonnement loopt dan door tot het einde van de lopende betaalperiode, en aan het einde van die periode archiveren wij je account. Vanaf de dag van archiveren bewaren wij je bedrijfsgegevens nog 24 maanden. Daarna verwijderen wij ze, met de uitzondering hieronder.</li>
               <li><b>Na het archiveren:</b> je account is dan gesloten. Je kunt er niets meer in toevoegen, wijzigen of verwijderen, maar je kunt alles nog lezen, en als eigenaar van het account kun je een volledige export maken van alles wat je in Emma hebt vastgelegd. Dat kan tot wij je bedrijfsgegevens na die 24 maanden verwijderen.</li>
               <li><b>Heropenen:</b> binnen zes maanden na het archiveren heropen je je account zelf, met een klik in je account. Je sluit dan een nieuw abonnement af en alles staat er weer zoals je het achterliet. Na die zes maanden kan heropenen nog steeds tot de 24 maanden voorbij zijn, maar niet meer met een klik: mail dan naar info@emmastudio.nl. Heropen je je account, dan stopt de termijn van 24 maanden. Wordt je account later opnieuw gearchiveerd, dan begint die termijn opnieuw.</li>
-              {nieuw ? (
+              <li><b>Langere wettelijke termijn:</b> voor een deel van je bedrijfsgegevens geldt voor jou als ondernemer een langere wettelijke bewaartermijn: voor je administratie, ook je loonadministratie, 7 jaar (de fiscale bewaarplicht), en voor de gegevens voor de loonheffingen van een medewerker ten minste 5 kalenderjaren na het kalenderjaar waarin het dienstverband eindigt. Dat deel verwijderen wij later dan de rest: wij laten het staan tot het einde van het zevende kalenderjaar na de dag van archiveren, of na de laatste einddatum van een dienstverband als die later ligt. Staat bij een medewerker geen einddatum van het dienstverband, dan is die termijn niet te berekenen en laten wij dat deel staan. De bestanden die bij dat deel horen, zoals contracten, bonnen en facturen, volgen dezelfde termijn. Voor de loonstroken en jaaropgaven die je zelf in Emma zet, en voor ziekmeldingen, gelden de twee punten hieronder.</li>
+              <li><b>Loonstroken en jaaropgaven die je zelf in Emma zet:</b> zolang je klant bent, bewaren wij ze 7 jaar, gerekend vanaf het einde van het jaar waarover het document gaat. Daarna vragen wij de eigenaar of ze weg mogen. Er volgen twee herinneringen, steeds na 30 dagen. Krijgen wij 30 dagen na de tweede herinnering geen antwoord, dan verwijderen wij ze. De eigenaar kan ze langer bewaren met een reden en een einddatum. Na het einde van je abonnement verwijderen wij ze binnen 30 dagen, met wat wij eruit overnamen en met de lijst van wie ze opende. Wij mailen je vooraf op welke dag. Haal ze voor die dag op met een export. Vraag je ons voor die dag schriftelijk om ze langer te bewaren, dan doen wij dat tot de datum die we afspreken.</li>
+              <li><b>Ziekmeldingen van ex-medewerkers:</b> twee jaar na uitdiensttreding vragen wij de eigenaar of de ziekmeldingen weg mogen, op dezelfde manier: een vraag, twee herinneringen en daarna verwijderen. De eigenaar kan ze langer bewaren als het bedrijf eigenrisicodrager is voor de Ziektewet (tot 5 jaar na uitdiensttreding) of voor de WGA (zolang het traject duurt), of als er een geschil loopt. Is je account gearchiveerd, dan verwijderen wij ziekmeldingen uiterlijk 2 jaar na het einde van het dienstverband. Staat er geen einddatum, dan 2 jaar na de dag van archiveren. Legde je vast dat je bedrijf eigenrisicodrager is voor de Ziektewet, dan is dat 5 jaar. Emma legt nooit vast waaraan iemand ziek is.</li>
+              {nieuw && (
                 <>
-                  <li><b>Langere wettelijke termijn:</b> voor een deel van je bedrijfsgegevens geldt voor jou als ondernemer een langere wettelijke bewaartermijn: voor je administratie, ook je loonadministratie, 7 jaar (de fiscale bewaarplicht), en voor de gegevens voor de loonheffingen van een medewerker ten minste 5 kalenderjaren na het kalenderjaar waarin het dienstverband eindigt. Dat deel verwijderen wij later dan de rest: wij laten het staan tot het einde van het zevende kalenderjaar na de dag van archiveren, of na de laatste einddatum van een dienstverband als die later ligt. Staat bij een medewerker geen einddatum van het dienstverband, dan is die termijn niet te berekenen en laten wij dat deel staan. De bestanden die bij dat deel horen, zoals contracten, bonnen en facturen, volgen dezelfde termijn. Voor de loonstroken en jaaropgaven die je zelf in Emma zet, en voor ziekmeldingen, gelden de twee punten hieronder.</li>
-                  <li><b>Loonstroken en jaaropgaven die je zelf in Emma zet:</b> zolang je klant bent, bewaren wij ze 7 jaar, gerekend vanaf het einde van het jaar waarover het document gaat. Daarna vragen wij de eigenaar of ze weg mogen. Er volgen twee herinneringen, steeds na 30 dagen. Krijgen wij 30 dagen na de tweede herinnering geen antwoord, dan verwijderen wij ze. De eigenaar kan ze langer bewaren met een reden en een einddatum. Na het einde van je abonnement verwijderen wij ze binnen 30 dagen, met wat wij eruit overnamen en met de lijst van wie ze opende. Wij mailen je vooraf op welke dag. Haal ze voor die dag op met een export. Vraag je ons voor die dag schriftelijk om ze langer te bewaren, dan doen wij dat tot de datum die we afspreken.</li>
-                  <li><b>Ziekmeldingen van ex-medewerkers:</b> twee jaar na uitdiensttreding vragen wij de eigenaar of de ziekmeldingen weg mogen, op dezelfde manier: een vraag, twee herinneringen en daarna verwijderen. De eigenaar kan ze langer bewaren als het bedrijf eigenrisicodrager is voor de Ziektewet (tot 5 jaar na uitdiensttreding) of voor de WGA (zolang het traject duurt), of als er een geschil loopt. Is je account gearchiveerd, dan verwijderen wij ziekmeldingen uiterlijk 2 jaar na het einde van het dienstverband. Staat er geen einddatum, dan 2 jaar na de dag van archiveren. Legde je vast dat je bedrijf eigenrisicodrager is voor de Ziektewet, dan is dat 5 jaar. Emma legt nooit vast waaraan iemand ziek is.</li>
-                  <li><b>Jouw bewaarplicht:</b> de wettelijke bewaarplicht voor je administratie en je loonadministratie ligt bij jou als ondernemer, ook na je opzegging. Je kunt je loonstroken en jaaropgaven in Emma bewaren, maar wij nemen die plicht op geen enkel moment van je over, ook niet doordat wij een deel van je gegevens langer laten staan. Je boekhouder of salarisverwerker bewaart de loonadministratie zelf. Loonstroken en jaaropgaven verwijderen wij binnen 30 dagen na het einde van je abonnement. De rest kun je na de 24 maanden niet meer inzien, en wij staan er niet voor in dat je het dan nog bij ons kunt opvragen. Zeg je op, maak dan eerst een volledige export en bewaar die zelf zolang de wet dat van je vraagt.</li>
-                  <li><b>Ex-medewerkers:</b> ben je medewerker van een bedrijf dat met Emma werkt en ga je uit dienst, dan kun je je loonstroken, jaaropgaven en je contract nog lezen tot en met 31 december van het jaar daarna. Download ze voor die tijd. Daarna vraag je ze aan je oude werkgever.</li>
-                </>
-              ) : (
-                <>
-                  <li><b>Langere wettelijke termijn:</b> voor een deel van je bedrijfsgegevens geldt voor jou als ondernemer een langere wettelijke bewaartermijn: voor je administratie, ook je loonadministratie, 7 jaar (de fiscale bewaarplicht), en voor de gegevens voor de loonheffingen van een medewerker ten minste 5 kalenderjaren na het kalenderjaar waarin het dienstverband eindigt. Dat deel verwijderen wij later dan de rest: wij laten het staan tot het einde van het zevende kalenderjaar na de dag van archiveren, of na de laatste einddatum van een dienstverband als die later ligt. Staat bij een medewerker geen einddatum van het dienstverband, dan is die termijn niet te berekenen en laten wij dat deel staan. De bestanden die bij dat deel horen, zoals loonstroken, contracten, bonnen en facturen, volgen dezelfde termijn.</li>
-                  <li><b>Jouw bewaarplicht:</b> de wettelijke bewaarplicht voor je administratie en je loonadministratie ligt bij jou als ondernemer, ook na je opzegging. Emma is geen archief voor je administratie, en wij nemen die plicht op geen enkel moment van je over, ook niet doordat wij een deel van je gegevens langer laten staan. Na de 24 maanden kun je dat deel niet meer inzien, en wij staan er niet voor in dat je het dan nog bij ons kunt opvragen. Maak daarom voordat die 24 maanden voorbij zijn een volledige export, en bewaar die zelf zolang de wet dat van je vraagt.</li>
+                  <li><b>Kopie van looncomponenten:</b> ten hoogste 24 maanden. Maak je bezwaar, zet je werkgever de kopie uit of eindigt zijn abonnement, dan verwijderen wij de kopie eerder.</li>
                 </>
               )}
+              <li><b>Jouw bewaarplicht:</b> de wettelijke bewaarplicht voor je administratie en je loonadministratie ligt bij jou als ondernemer, ook na je opzegging. Je kunt je loonstroken en jaaropgaven in Emma bewaren, maar wij nemen die plicht op geen enkel moment van je over, ook niet doordat wij een deel van je gegevens langer laten staan. Je boekhouder of salarisverwerker bewaart de loonadministratie zelf. Loonstroken en jaaropgaven verwijderen wij binnen 30 dagen na het einde van je abonnement. De rest kun je na de 24 maanden niet meer inzien, en wij staan er niet voor in dat je het dan nog bij ons kunt opvragen. Zeg je op, maak dan eerst een volledige export en bewaar die zelf zolang de wet dat van je vraagt.</li>
+              <li><b>Ex-medewerkers:</b> ben je medewerker van een bedrijf dat met Emma werkt en ga je uit dienst, dan kun je je loonstroken, jaaropgaven en je contract nog lezen tot en met 31 december van het jaar daarna. Download ze voor die tijd. Daarna vraag je ze aan je oude werkgever.</li>
               <li><b>Bewijs van akkoord en van opruimen:</b> het akkoord dat je bij het aanmelden gaf op de algemene voorwaarden en de verwerkersovereenkomst, met je e-mailadres en het moment, en het verslag dat wij je bedrijfsgegevens hebben opgeruimd, met de naam en het KvK-nummer van je bedrijf, bewaren wij ook na het opruimen, als bewijs.</li>
               <li><b>Wachtlijst-e-mailadressen:</b> totdat je je uitschrijft via de afmeldlink in de e-mail.</li>
               <li><b>Contactformulierberichten:</b> maximaal 1 jaar.</li>
@@ -115,15 +105,7 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
             <p>Wij delen persoonsgegevens met de volgende categorieën verwerkers of ontvangers:</p>
             <ul>
               <li><b>Stripe:</b> voor betalingsverwerking. Stripe is gevestigd in de Verenigde Staten; de doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
-              {nieuw ? (
-                <>
-                  <li><b>Resend:</b> voor het verzenden van e-mail (wachtlijst-bevestigingen, berichten via het contactformulier en berichten uit het platform, zoals het bericht dat er een loonstrook klaarstaat; in dat bericht staat geen bedrag en zit geen bijlage). Resend is gevestigd in de Verenigde Staten; de doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
-                </>
-              ) : (
-                <>
-                  <li><b>Resend:</b> voor het verzenden van e-mail (wachtlijst-bevestigingen en berichten via het contactformulier). Resend is gevestigd in de Verenigde Staten; de doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
-                </>
-              )}
+              <li><b>Resend:</b> voor het verzenden van e-mail (wachtlijst-bevestigingen, berichten via het contactformulier en berichten uit het platform, zoals het bericht dat er een loonstrook klaarstaat; in dat bericht staat geen bedrag en zit geen bijlage). Resend is gevestigd in de Verenigde Staten; de doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
               <li><b>Vercel:</b> voor de hosting van de website. Vercel is gevestigd in de Verenigde Staten; de doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
               <li><b>Supabase:</b> voor de database en opslag van het Emma-platform. De gegevens staan op servers binnen de Europese Unie (Frankfurt).</li>
               <li><b>Anthropic:</b> voor de chat-assistent op deze website. Wat je in de chat typt, gaat naar Anthropic om het antwoord te laten opstellen. Onder de zakelijke voorwaarden die wij hebben afgenomen, gebruikt Anthropic die berichten niet om modellen mee te trainen. Anthropic is gevestigd in de Verenigde Staten; de doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
@@ -145,13 +127,10 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
 
             <h2>7. Emma als verwerker</h2>
             <p>Wanneer je als Klant bedrijfsgegevens invoert in Emma (zoals facturen, loongegevens of personeelsdossiers), treedt Toms Ambitie op als verwerker in de zin van de AVG en ben jij de verwerkingsverantwoordelijke. Je bent zelf verantwoordelijk voor de rechtmatigheid van de verwerking van die gegevens.</p>
-            {nieuw ? (
+            <p>Onze <Link href="/verwerkersovereenkomst">verwerkersovereenkomst</Link> staat gewoon online. Je accepteert die bij het aanmelden voor Emma met een vinkje, samen met de algemene voorwaarden. Je hoeft er dus niet apart om te vragen. Welke partijen wij voor jouw bedrijfsgegevens inschakelen en waar zij die verwerken, staat in artikel 7 van de verwerkersovereenkomst.</p>
+            {nieuw && (
               <>
-                <p>Onze <Link href="/verwerkersovereenkomst">verwerkersovereenkomst</Link> staat gewoon online. Je accepteert die bij het aanmelden voor Emma met een vinkje, samen met de algemene voorwaarden. Je hoeft er dus niet apart om te vragen. Welke partijen wij voor jouw bedrijfsgegevens inschakelen en waar zij die verwerken, staat in artikel 7 van de verwerkersovereenkomst.</p>
-              </>
-            ) : (
-              <>
-                <p>Onze <Link href="/verwerkersovereenkomst">verwerkersovereenkomst</Link> staat gewoon online. Je accepteert die bij het aanmelden voor Emma met een vinkje, samen met de algemene voorwaarden. Je hoeft er dus niet apart om te vragen.</p>
+                <p>Een kopie van loonstroken om Emma te verbeteren. Zet je werkgever je loonstrook in Emma, dan bewaren wij een kopie van de bedragen op die strook, zoals bruto loon, inhoudingen, cao, schaal, trede en uren. Bij een cao met jeugdschalen ook je leeftijd. Wij gebruiken die kopie alleen om de loonberekening in Emma te bouwen en te controleren. Wij nemen er geen besluiten over jou mee. Je naam, BSN, rekeningnummer, adres, geboortedatum en de naam van je werkgever staan er niet in. Wij nemen alleen looncomponenten van een vaste lijst over; regels over ziekte, arbeidsongeschiktheid of een vakbond staan niet op die lijst. Wij krijgen de gegevens van je werkgever. Voor deze kopie zijn wij, Toms Ambitie, zelf verwerkingsverantwoordelijke, niet je werkgever. De grondslag is ons gerechtvaardigd belang om een loonberekening te maken die klopt. De kopie staat bij onze hostingpartij Supabase, binnen de Europese Unie (Frankfurt). Verder delen wij haar met niemand. Wij wissen haar na ten hoogste 24 maanden. Je kunt altijd bezwaar maken, in je portaal of via info@emmastudio.nl. Wij wissen dan je kopieën en maken geen nieuwe. Je werkgever ziet niet dat je bezwaar hebt gemaakt. Je andere rechten staan in artikel 8.</p>
               </>
             )}
 

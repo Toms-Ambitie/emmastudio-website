@@ -4,12 +4,12 @@
    nieuwe versienummer bestaan niet. Op de dag van de aankondigingsmail komt hier de ingangsdatum in te staan (die dag plus
    30 dagen). Vanaf dat moment staat er bij elke tekst een link naar de nieuwe versie, en op de ingangsdatum zelf wisselt
    de website vanzelf. De datum is dezelfde als in docs/juridisch/register.json van de app-repo. */
-export const INGANGSDATUM: string | null = '2026-12-16';
+export const INGANGSDATUM: string | null = null;
 
 export const NIEUW = {
-  voorwaarden: { versie: '1.6', pad: '/algemene-voorwaarden' },
-  verwerkersovereenkomst: { versie: '1.4', pad: '/verwerkersovereenkomst' },
-  privacyverklaring: { versie: '1.8', pad: '/privacy' },
+  voorwaarden: { versie: '1.7', pad: '/algemene-voorwaarden' },
+  verwerkersovereenkomst: { versie: '1.5', pad: '/verwerkersovereenkomst' },
+  privacyverklaring: { versie: '1.9', pad: '/privacy' },
 } as const;
 
 export type JuridischeSoort = keyof typeof NIEUW;

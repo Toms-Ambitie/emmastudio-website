@@ -3,7 +3,7 @@ import { BEDRIJF, NUMMERS_KORT } from '@/data/bedrijf';
 import { INGANGSDATUM_TEKST } from '@/data/juridischeVersies';
 import VersieRegel from './VersieRegel';
 
-/* Versie 1.6 staat er naast de versie die nu geldt; alleen de stukken achter `nieuw` verschillen. De woorden komen uit
+/* Versie 1.7 staat er naast de versie die nu geldt; alleen de stukken achter `nieuw` verschillen. De woorden komen uit
    docs/juridisch van de app-repo en zijn daar op de byte mee te vergelijken (tools/juridisch-website.mjs). */
 export default function VoorwaardenTekst({ nieuw = false }: { nieuw?: boolean }) {
   return (
@@ -20,11 +20,11 @@ export default function VoorwaardenTekst({ nieuw = false }: { nieuw?: boolean })
             <h1>Algemene Voorwaarden</h1>
             {nieuw ? (
               <>
-                <p className="legal__meta">Toms Ambitie · Versie 1.6 · Ingangsdatum: {INGANGSDATUM_TEKST}</p>
+                <p className="legal__meta">Toms Ambitie · Versie 1.7 · Ingangsdatum: {INGANGSDATUM_TEKST}</p>
               </>
             ) : (
               <>
-                <p className="legal__meta">Toms Ambitie · Versie 1.5 · Ingangsdatum: 12 december 2026</p>
+                <p className="legal__meta">Toms Ambitie · Versie 1.6 · Ingangsdatum: 16 december 2026</p>
               </>
             )}
 
@@ -37,11 +37,7 @@ export default function VoorwaardenTekst({ nieuw = false }: { nieuw?: boolean })
               <li><b>Module:</b> een afzonderlijk onderdeel van Emma, zoals EmmaBoekt, EmmaWaakt, EmmaLoont, EmmaVindt, EmmaCoacht, EmmaZiet, EmmaSchrijft of EmmaPromoot.</li>
               <li><b>Overeenkomst:</b> de abonnementsovereenkomst tussen Toms Ambitie en de Klant.</li>
               <li><b>Gebruiker:</b> een medewerker of andere persoon die namens de Klant gebruik maakt van Emma.</li>
-              {nieuw && (
-                <>
-                  <li><b>Loondocument:</b> een loonstrook of jaaropgave die de Klant van zijn boekhouder of salarisverwerker heeft gekregen en in Emma zet.</li>
-                </>
-              )}
+              <li><b>Loondocument:</b> een loonstrook of jaaropgave die de Klant van zijn boekhouder of salarisverwerker heeft gekregen en in Emma zet.</li>
             </ul>
 
             <h2>Artikel 2. Toepasselijkheid</h2>
@@ -76,33 +72,29 @@ export default function VoorwaardenTekst({ nieuw = false }: { nieuw?: boolean })
             <p>6.1 Het abonnement wordt aangegaan per maand en wordt na afloop automatisch verlengd.</p>
             <p>6.2 De Klant kan het abonnement op elk moment opzeggen via de accountinstellingen. De opzegging gaat in aan het einde van de lopende betaalperiode.</p>
             <p>6.3 Toms Ambitie kan het abonnement opzeggen met inachtneming van een opzegtermijn van 30 dagen, tenzij sprake is van een zwaarwegende reden zoals schending van deze voorwaarden of niet-betaling.</p>
-            {nieuw ? (
-              <>
-                <p>6.4 Bij opzegging worden de gegevens van de Klant conform de Privacyverklaring bewaard en na de bewaartermijn verwijderd. Loondocumenten verwijdert Toms Ambitie binnen 30 dagen na het einde van de overeenkomst, tenzij de Klant voor die tijd schriftelijk om langer bewaren vraagt. Toms Ambitie mailt de Klant vooraf de dag van verwijderen. De Klant haalt de Loondocumenten voor die dag op met een export.</p>
-                <p>6.5 Is tijdens de overeenkomst een bewaartermijn van Loondocumenten of van ziekmeldingen van een ex-medewerker voorbij, dan vraagt Toms Ambitie de Klant of die gegevens weg mogen. Na twee herinneringen zonder antwoord verwijdert Toms Ambitie ze. De termijnen staan in de Privacyverklaring.</p>
-              </>
-            ) : (
-              <>
-                <p>6.4 Bij opzegging worden de gegevens van de Klant conform de Privacyverklaring bewaard en na de bewaartermijn verwijderd.</p>
-              </>
-            )}
+            <p>6.4 Bij opzegging worden de gegevens van de Klant conform de Privacyverklaring bewaard en na de bewaartermijn verwijderd. Loondocumenten verwijdert Toms Ambitie binnen 30 dagen na het einde van de overeenkomst, tenzij de Klant voor die tijd schriftelijk om langer bewaren vraagt. Toms Ambitie mailt de Klant vooraf de dag van verwijderen. De Klant haalt de Loondocumenten voor die dag op met een export.</p>
+            <p>6.5 Is tijdens de overeenkomst een bewaartermijn van Loondocumenten of van ziekmeldingen van een ex-medewerker voorbij, dan vraagt Toms Ambitie de Klant of die gegevens weg mogen. Na twee herinneringen zonder antwoord verwijdert Toms Ambitie ze. De termijnen staan in de Privacyverklaring.</p>
 
             <h2>Artikel 7. Gebruik van de dienst</h2>
             <p>7.1 De Klant gebruikt Emma uitsluitend voor wettige doeleinden en in overeenstemming met deze voorwaarden.</p>
             <p>7.2 Het is de Klant niet toegestaan Emma te gebruiken voor handelingen die in strijd zijn met de wet, de openbare orde of de goede zeden.</p>
             <p>7.3 Het is de Klant niet toegestaan Emma te reverse-engineeren, te kopiëren, aan te passen of de broncode te extraheren.</p>
             <p>7.4 De Klant mag Emma niet doorverkopen of ter beschikking stellen aan derden, tenzij Toms Ambitie hier schriftelijk toestemming voor heeft gegeven.</p>
-            {nieuw && (
-              <>
-                <p>7.5 Emma maakt geen loonstroken en geen jaaropgaven. De Klant zet een Loondocument in Emma en bevestigt bij welke medewerker en welke periode het hoort. Vanaf dat moment kan die medewerker het lezen. De Klant controleert dat het document bij de juiste medewerker staat.</p>
-                <p>7.6 Emma neemt gegevens van een Loondocument over en toont waar ze staan. Emma rekent die gegevens niet na. Het document zelf is leidend.</p>
-              </>
-            )}
+            <p>7.5 Emma maakt geen loonstroken en geen jaaropgaven. De Klant zet een Loondocument in Emma en bevestigt bij welke medewerker en welke periode het hoort. Vanaf dat moment kan die medewerker het lezen. De Klant controleert dat het document bij de juiste medewerker staat.</p>
+            <p>7.6 Emma neemt gegevens van een Loondocument over en toont waar ze staan. Emma rekent die gegevens niet na. Het document zelf is leidend.</p>
 
             <h2>Artikel 8. Intellectueel eigendom</h2>
             <p>8.1 Alle intellectuele eigendomsrechten op Emma, inclusief de software, het ontwerp, de documentatie en alle daarmee samenhangende materialen, berusten bij Toms Ambitie of diens licentiegevers.</p>
             <p>8.2 De Klant verkrijgt een beperkt, niet-exclusief en niet-overdraagbaar gebruiksrecht voor de duur van het abonnement.</p>
-            <p>8.3 Gegevens die de Klant invoert in Emma blijven te allen tijde eigendom van de Klant. Toms Ambitie verwerkt deze gegevens uitsluitend op instructie van de Klant.</p>
+            {nieuw ? (
+              <>
+                <p>8.3 Gegevens die de Klant invoert in Emma blijven te allen tijde eigendom van de Klant. Toms Ambitie verwerkt deze gegevens uitsluitend op instructie van de Klant. De enige uitzondering is de kopie uit artikel 10.5.</p>
+              </>
+            ) : (
+              <>
+                <p>8.3 Gegevens die de Klant invoert in Emma blijven te allen tijde eigendom van de Klant. Toms Ambitie verwerkt deze gegevens uitsluitend op instructie van de Klant.</p>
+              </>
+            )}
 
             <h2>Artikel 9. Beschikbaarheid en onderhoud</h2>
             <p>9.1 Toms Ambitie streeft naar een beschikbaarheid van Emma van minimaal 99,5% per maand, berekend op jaarbasis, exclusief gepland onderhoud.</p>
@@ -110,10 +102,23 @@ export default function VoorwaardenTekst({ nieuw = false }: { nieuw?: boolean })
             <p>9.3 Bij onvoorziene storingen doet Toms Ambitie zijn uiterste best om de dienst zo spoedig mogelijk te herstellen.</p>
 
             <h2>Artikel 10. Gegevensverwerking</h2>
-            <p>10.1 Toms Ambitie verwerkt persoonsgegevens van de Klant en diens medewerkers als verwerker in de zin van de Algemene Verordening Gegevensbescherming (AVG).</p>
+            {nieuw ? (
+              <>
+                <p>10.1 Toms Ambitie verwerkt persoonsgegevens van de Klant en diens medewerkers als verwerker in de zin van de Algemene Verordening Gegevensbescherming (AVG). De enige uitzondering is de kopie uit artikel 10.5.</p>
+              </>
+            ) : (
+              <>
+                <p>10.1 Toms Ambitie verwerkt persoonsgegevens van de Klant en diens medewerkers als verwerker in de zin van de Algemene Verordening Gegevensbescherming (AVG).</p>
+              </>
+            )}
             <p>10.2 De Klant is de verwerkingsverantwoordelijke voor de persoonsgegevens die hij invoert in Emma en is verantwoordelijk voor de rechtmatigheid van die verwerking.</p>
             <p>10.3 De <Link href="/verwerkersovereenkomst">verwerkersovereenkomst</Link> maakt integraal onderdeel uit van deze overeenkomst en wordt door de Klant bij het aanmaken van het account samen met deze voorwaarden geaccepteerd.</p>
             <p>10.4 Voor meer informatie over de verwerking van persoonsgegevens verwijzen wij naar onze <Link href="/privacy">Privacyverklaring</Link> en het <Link href="/cookiebeleid">Cookiebeleid</Link>.</p>
+            {nieuw && (
+              <>
+                <p>10.5 Toms Ambitie bewaart van Loondocumenten een kopie van de looncomponenten, om de loonberekening in Emma te bouwen en te controleren. In de kopie staan geen naam, BSN, rekeningnummer, adres, geboortedatum of bedrijfsgegevens. Alleen looncomponenten van een vaste lijst worden overgenomen; regels over ziekte, arbeidsongeschiktheid of een vakbond staan niet op die lijst. Voor deze kopie is Toms Ambitie zelf verwerkingsverantwoordelijke. De Klant stemt in met deze verstrekking en kan haar op elk moment uitzetten in de instellingen; Toms Ambitie verwijdert de kopieën van de Klant dan. Toms Ambitie informeert de medewerkers van de Klant rechtstreeks en geeft hun de mogelijkheid bezwaar te maken. Toms Ambitie verstrekt de kopie niet aan derden en bewaart haar ten hoogste 24 maanden.</p>
+              </>
+            )}
 
             <h2>Artikel 11. Aansprakelijkheid</h2>
             <p>11.1 De totale aansprakelijkheid van Toms Ambitie is beperkt tot directe schade en bedraagt maximaal het bedrag dat de Klant in de drie kalendermaanden voorafgaand aan de schadeveroorzakende gebeurtenis aan abonnementskosten heeft betaald.</p>
@@ -148,9 +153,10 @@ export default function VoorwaardenTekst({ nieuw = false }: { nieuw?: boolean })
               <li><b>Versie 1.3</b>, 28 september 2026: artikel 5 is aangepast omdat bij het starten van de proefperiode wel een betaalmiddel wordt gevraagd en de proefperiode automatisch overgaat in een betaald abonnement.</li>
               <li><b>Versie 1.4</b>, 10 december 2026: in artikel 1 en 15 staat de vestigingsplaats in plaats van het volledige adres, en de zin over handelsnamen in artikel 1 is eruit. Inhoudelijk is er niets gewijzigd: je contractpartij blijft Toms Ambitie, KvK {BEDRIJF.kvk}. Het volledige adres staat op <Link href="/contact">/contact</Link>.</li>
               <li><b>Versie 1.5</b>, 12 december 2026: betalen gaat per maand. Jaarlijkse betaling en de korting daarbij zijn vervallen (artikel 4.2, 4.3 en 6.1), en artikel 4.1 noemt ook emmastudio.nl/pakketten.</li>
+              <li><b>Versie 1.6</b>, 16 december 2026: je kunt loonstroken en jaaropgaven van je boekhouder in Emma bewaren en met je medewerker delen (artikel 1, 7.5 en 7.6). In artikel 6.4 en 6.5 staat wanneer wij die verwijderen.</li>
               {nieuw && (
                 <>
-                  <li><b>Versie 1.6</b>, {INGANGSDATUM_TEKST}: je kunt loonstroken en jaaropgaven van je boekhouder in Emma bewaren en met je medewerker delen (artikel 1, 7.5 en 7.6). In artikel 6.4 en 6.5 staat wanneer wij die verwijderen.</li>
+                  <li><b>Versie 1.7</b>, {INGANGSDATUM_TEKST}: wij bewaren van loonstroken een kopie van de bedragen, zonder naam en BSN, om de loonberekening in Emma te bouwen (artikel 8.3, 10.1 en 10.5). Je kunt dat uitzetten.</li>
                 </>
               )}
             </ul>
