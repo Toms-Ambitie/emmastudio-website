@@ -7,9 +7,9 @@
 export const INGANGSDATUM: string | null = '2026-12-16';
 
 export const NIEUW = {
-  voorwaarden: { versie: '1.6', pad: '/algemene-voorwaarden' },
-  verwerkersovereenkomst: { versie: '1.4', pad: '/verwerkersovereenkomst' },
-  privacyverklaring: { versie: '1.8', pad: '/privacy' },
+  voorwaarden: { versie: '1.7', pad: '/algemene-voorwaarden' },
+  verwerkersovereenkomst: { versie: '1.5', pad: '/verwerkersovereenkomst' },
+  privacyverklaring: { versie: '1.9', pad: '/privacy' },
 } as const;
 
 export type JuridischeSoort = keyof typeof NIEUW;

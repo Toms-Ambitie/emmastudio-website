@@ -14,7 +14,7 @@ import VersieRegel from './VersieRegel';
    models.json). Die laatste twee zijn geen detail: bonnen, facturen en financiele
    overzichten gaan er doorheen. Ze horen dus in de lijst, niet erbuiten. */
 
-/* Versie 1.4 staat er naast de versie die nu geldt; alleen de stukken achter `nieuw` verschillen. De woorden komen uit
+/* Versie 1.5 staat er naast de versie die nu geldt; alleen de stukken achter `nieuw` verschillen. De woorden komen uit
    docs/juridisch van de app-repo en zijn daar op de byte mee te vergelijken (tools/juridisch-website.mjs). */
 export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?: boolean }) {
   return (
@@ -31,11 +31,11 @@ export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?:
             <h1>Verwerkersovereenkomst</h1>
             {nieuw ? (
               <>
-                <p className="legal__meta">Toms Ambitie · Versie 1.4 · Ingangsdatum: {INGANGSDATUM_TEKST}</p>
+                <p className="legal__meta">Toms Ambitie · Versie 1.5 · Ingangsdatum: {INGANGSDATUM_TEKST}</p>
               </>
             ) : (
               <>
-                <p className="legal__meta">Toms Ambitie · Versie 1.3 · Ingangsdatum: 10 december 2026</p>
+                <p className="legal__meta">Toms Ambitie · Versie 1.4 · Ingangsdatum: 16 december 2026</p>
               </>
             )}
 
@@ -58,11 +58,19 @@ export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?:
               1.2 <b>Verwerkingsverantwoordelijke:</b> de Klant, zijnde de onderneming die een
               abonnement op Emma heeft en persoonsgegevens invoert in het platform.
             </p>
-            <p>
-              1.3 Voor gegevens die wij voor onszelf verwerken (jouw accountgegevens, facturatie en
-              het gebruik van de website) zijn wij zélf verwerkingsverantwoordelijke. Daarvoor geldt
-              onze <Link href="/privacy">Privacyverklaring</Link>, niet deze overeenkomst.
-            </p>
+            {nieuw ? (
+              <>
+                <p>1.3 Voor gegevens die wij voor onszelf verwerken (jouw accountgegevens, facturatie, het gebruik van de website en de kopie voor productontwikkeling uit artikel 10.5 van de Algemene Voorwaarden) zijn wij zélf verwerkingsverantwoordelijke. Daarvoor geldt onze <Link href="/privacy">Privacyverklaring</Link>, niet deze overeenkomst.</p>
+              </>
+            ) : (
+              <>
+                <p>
+                  1.3 Voor gegevens die wij voor onszelf verwerken (jouw accountgegevens, facturatie en
+                  het gebruik van de website) zijn wij zélf verwerkingsverantwoordelijke. Daarvoor geldt
+                  onze <Link href="/privacy">Privacyverklaring</Link>, niet deze overeenkomst.
+                </p>
+              </>
+            )}
 
             <h2>Artikel 2. Onderwerp, aard en duur</h2>
             <p>
@@ -81,19 +89,7 @@ export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?:
                 <tr><th>Betrokkenen</th><th>Gegevens</th><th>Bij welke module</th></tr>
               </thead>
               <tbody>
-                {nieuw ? (
-                  <>
-                    <tr><td>Jouw medewerkers, ook na hun vertrek</td><td>Naam, adres, contactgegevens, geboortedatum, BSN, bankrekeningnummer, contractgegevens, salaris, verlof, verzuim, declaraties, en de loonstroken en jaaropgaven die je in Emma zet.</td><td>EmmaLoont</td></tr>
-                  </>
-                ) : (
-                  <>
-                    <tr>
-                      <td>Jouw medewerkers</td>
-                      <td>Naam, adres, contactgegevens, geboortedatum, BSN, bankrekeningnummer, contractgegevens, salaris, verlof, verzuim en declaraties.</td>
-                      <td>EmmaLoont</td>
-                    </tr>
-                  </>
-                )}
+                <tr><td>Jouw medewerkers, ook na hun vertrek</td><td>Naam, adres, contactgegevens, geboortedatum, BSN, bankrekeningnummer, contractgegevens, salaris, verlof, verzuim, declaraties, en de loonstroken en jaaropgaven die je in Emma zet.</td><td>EmmaLoont</td></tr>
                 <tr>
                   <td>Jouw klanten en relaties</td>
                   <td>Naam, adres, contactgegevens, factuur- en betaalgegevens.</td>
@@ -116,22 +112,26 @@ export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?:
               gebeuren), dan blijf jij verantwoordelijk voor de rechtmatigheid daarvan. Emma vraagt
               bewust niet naar de aard of oorzaak van verzuim.
             </p>
-            {nieuw && (
-              <>
-                <p>3.2 Op een loonstrook of jaaropgave staat vaak het BSN van je medewerker, en soms een regel waaruit ziekte of lidmaatschap van een vakbond blijkt. Je zet zo&apos;n document in Emma om het te bewaren en aan die medewerker te geven. Alleen jij als eigenaar en de medewerker zelf kunnen het openen. Een beheerder kan dat niet. Emma legt vast wie een document wanneer opende.</p>
-                <p>3.3 Gaat een medewerker uit dienst, dan kan die tot en met 31 december van het jaar daarna de eigen loondocumenten en het eigen contract lezen. Daarna niet meer.</p>
-              </>
-            )}
+            <p>3.2 Op een loonstrook of jaaropgave staat vaak het BSN van je medewerker, en soms een regel waaruit ziekte of lidmaatschap van een vakbond blijkt. Je zet zo&apos;n document in Emma om het te bewaren en aan die medewerker te geven. Alleen jij als eigenaar en de medewerker zelf kunnen het openen. Een beheerder kan dat niet. Emma legt vast wie een document wanneer opende.</p>
+            <p>3.3 Gaat een medewerker uit dienst, dan kan die tot en met 31 december van het jaar daarna de eigen loondocumenten en het eigen contract lezen. Daarna niet meer.</p>
 
             <h2>Artikel 4. Instructies</h2>
             <p>
               4.1 Wij verwerken persoonsgegevens uitsluitend op jouw instructie. Het gebruik van het
               platform door jou en je gebruikers geldt als die instructie.
             </p>
-            <p>
-              4.2 Wij verwerken jouw gegevens niet voor eigen doeleinden. Wij verkopen ze niet, delen
-              ze niet met andere klanten, en gebruiken ze niet om AI-modellen te trainen.
-            </p>
+            {nieuw ? (
+              <>
+                <p>4.2 Wij verwerken jouw gegevens niet voor eigen doeleinden. De enige uitzondering is de kopie voor productontwikkeling uit artikel 10.5 van de Algemene Voorwaarden. Daarvoor zijn wij zelf verantwoordelijk en geldt deze overeenkomst niet. Wij verkopen jouw gegevens niet, delen ze niet met andere klanten, en gebruiken ze niet om AI-modellen te trainen.</p>
+              </>
+            ) : (
+              <>
+                <p>
+                  4.2 Wij verwerken jouw gegevens niet voor eigen doeleinden. Wij verkopen ze niet, delen
+                  ze niet met andere klanten, en gebruiken ze niet om AI-modellen te trainen.
+                </p>
+              </>
+            )}
             <p>
               4.3 Zijn wij van mening dat een instructie in strijd is met de AVG, dan melden wij dat
               bij jou voordat wij die instructie uitvoeren.
@@ -151,17 +151,9 @@ export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?:
               <li>scheiding van klantgegevens op databaseniveau, afgedwongen door de database zelf en niet alleen door de applicatie (row level security per tenant);</li>
               <li>toegang op basis van rollen, waarbij een medewerker van jouw bedrijf alleen zijn eigen gegevens ziet;</li>
               <li>een auditlog van handelingen in het systeem;</li>
-              {nieuw ? (
-                <>
-                  <li>dagelijkse back-ups van de database;</li>
-                  <li>loondocumenten staan in een afgesloten opslag. Een link om er een te openen werkt zestig seconden, en elke keer openen wordt vastgelegd;</li>
-                  <li>de eigenaar opent loondocumenten alleen na inloggen met een tweede stap.</li>
-                </>
-              ) : (
-                <>
-                  <li>dagelijkse back-ups van de database.</li>
-                </>
-              )}
+              <li>dagelijkse back-ups van de database;</li>
+              <li>loondocumenten staan in een afgesloten opslag. Een link om er een te openen werkt zestig seconden, en elke keer openen wordt vastgelegd;</li>
+              <li>de eigenaar opent loondocumenten alleen na inloggen met een tweede stap.</li>
             </ul>
             <p>
               6.2 Wij beoordelen deze maatregelen periodiek en passen ze aan wanneer de stand van de
@@ -181,41 +173,26 @@ export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?:
                 <tr><td>Supabase</td><td>Database en bestandsopslag van het platform</td><td>Europese Unie (Frankfurt)</td></tr>
                 <tr><td>Vercel</td><td>Hosting van de applicatie en de website</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
                 <tr><td>Stripe</td><td>Verwerking van abonnementsbetalingen</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
+                <tr><td>Resend</td><td>Verzending van e-mail, waaronder facturen en berichten dat er iets klaarstaat</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
                 {nieuw ? (
                   <>
-                    <tr><td>Resend</td><td>Verzending van e-mail, waaronder facturen en berichten dat er iets klaarstaat</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
+                    <tr><td>Anthropic</td><td>Analyse van tekst: grootboeksuggesties, wekelijkse adviezen, de antwoorden van Vraag Emma, en het opstellen van conceptberichten en gespreksaanzetten</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
                   </>
                 ) : (
                   <>
-                    <tr><td>Resend</td><td>Verzending van e-mail, waaronder loonstroken en facturen</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
+                    <tr><td>Anthropic</td><td>Analyse van tekst: grootboeksuggesties, wekelijkse adviezen en het opstellen van conceptberichten</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
                   </>
                 )}
-                <tr><td>Anthropic</td><td>Analyse van tekst: grootboeksuggesties, wekelijkse adviezen en het opstellen van conceptberichten</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
-                {nieuw ? (
-                  <>
-                    <tr><td>Google</td><td>Uitlezen van bonnen, facturen, financiële overzichten en de loonregels van loondocumenten (OCR en tekstherkenning)</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
-                  </>
-                ) : (
-                  <>
-                    <tr><td>Google</td><td>Uitlezen van bonnen, facturen en financiële overzichten (OCR en tekstherkenning)</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
-                  </>
-                )}
+                <tr><td>Google</td><td>Uitlezen van bonnen, facturen, financiële overzichten en de loonregels van loondocumenten (OCR en tekstherkenning)</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
               </tbody>
             </table>
             {nieuw ? (
               <>
-                <p>7.2 <b>Over de AI-partijen.</b> Bonnen, facturen en financiële overzichten die je uploadt, gaan langs Anthropic of Google om uitgelezen te worden. Van een loonstrook of jaaropgave sturen wij nooit het document zelf. Wij maken er eerst zelf tekst van; een scan lezen wij in jouw eigen browser. Alleen regels over loon gaan naar Google, zonder naam, BSN, rekeningnummer, adres en geboortedatum. Regels over ziekte, arbeidsongeschiktheid of een vakbond filteren wij op trefwoorden; die sturen wij niet mee en lezen wij niet uit. Een regel die alleen met een code is afgedrukt, herkent het filter niet. Wij nemen de diensten van Anthropic en Google uitsluitend af onder zakelijke voorwaarden die het gebruik van jouw gegevens voor het trainen van modellen uitsluiten. Emma stuurt per taak alleen wat daarvoor nodig is, en niets gebeurt automatisch: Emma stelt voor, jij bevestigt. Wij gebruiken jouw gegevens zelf nooit om modellen te trainen of te verbeteren.</p>
+                <p>7.2 <b>Over de AI-partijen.</b> Bonnen, facturen en financiële overzichten die je uploadt, gaan langs Anthropic of Google om uitgelezen te worden. Van een loonstrook of jaaropgave sturen wij nooit het document zelf. Wij maken er eerst zelf tekst van; een scan lezen wij in jouw eigen browser. Alleen regels over loon gaan naar Google, zonder naam, BSN, rekeningnummer, adres en geboortedatum. Regels over ziekte, arbeidsongeschiktheid of een vakbond filteren wij op trefwoorden; die sturen wij niet mee en lezen wij niet uit. Een regel die alleen met een code is afgedrukt, herkent het filter niet. Wij nemen de diensten van Anthropic en Google uitsluitend af onder zakelijke voorwaarden die het gebruik van jouw gegevens voor het trainen van modellen uitsluiten. Emma stuurt per taak alleen wat daarvoor nodig is, en niets gebeurt automatisch: Emma stelt voor, jij bevestigt. Wij gebruiken jouw gegevens zelf nooit om AI-modellen te trainen. De kopie uit artikel 10.5 van de Algemene Voorwaarden gebruiken wij alleen om de loonberekening in Emma te bouwen en te controleren.</p>
               </>
             ) : (
               <>
-                <p>
-                  7.2 <b>Over de AI-partijen.</b> Bonnen, facturen en financiële overzichten die je
-                  uploadt, gaan langs Anthropic of Google om uitgelezen te worden. Wij nemen die diensten
-                  uitsluitend af onder zakelijke voorwaarden die het gebruik van jouw gegevens voor het
-                  trainen van modellen uitsluiten. Emma stuurt per taak alleen wat daarvoor nodig is, en
-                  niets gebeurt automatisch: Emma stelt voor, jij bevestigt. Wij gebruiken jouw gegevens
-                  zelf nooit om modellen te trainen of te verbeteren.
-                </p>
+                <p>7.2 <b>Over de AI-partijen.</b> Bonnen, facturen en financiële overzichten die je uploadt, gaan langs Anthropic of Google om uitgelezen te worden. Van een loonstrook of jaaropgave sturen wij nooit het document zelf. Wij maken er eerst zelf tekst van; een scan lezen wij in jouw eigen browser. Alleen regels over loon gaan naar Google, zonder naam, BSN, rekeningnummer, adres en geboortedatum. Regels over ziekte, arbeidsongeschiktheid of een vakbond filteren wij op trefwoorden; die sturen wij niet mee en lezen wij niet uit. Een regel die alleen met een code is afgedrukt, herkent het filter niet. Wij nemen de diensten van Anthropic en Google uitsluitend af onder zakelijke voorwaarden die het gebruik van jouw gegevens voor het trainen van modellen uitsluiten. Emma stuurt per taak alleen wat daarvoor nodig is, en niets gebeurt automatisch: Emma stelt voor, jij bevestigt. Wij gebruiken jouw gegevens zelf nooit om modellen te trainen of te verbeteren.</p>
               </>
             )}
             <p>
@@ -257,20 +234,9 @@ export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?:
               daarna conform de bewaartermijnen in de <Link href="/privacy">Privacyverklaring</Link>
               {' '}en verwijderen ze na afloop daarvan, tenzij wij ze wettelijk moeten bewaren.
             </p>
-            {nieuw ? (
-              <>
-                <p>9.2 Wil je dat we eerder verwijderen, dan doen we dat op jouw schriftelijke verzoek, behalve waar een wettelijke bewaarplicht die op ons rust dat verhindert.</p>
-                <p>9.3 Eindigt de overeenkomst, dan verwijderen wij de loondocumenten binnen 30 dagen: de bestanden, de gegevens die wij eruit overnamen, en de lijst van wie ze opende. Wij mailen je vooraf de dag. Je haalt ze voor die dag op met een export. Een export die je zelf maakte, blijft daarna nog hooguit 30 dagen in de exportopslag staan en wordt dan ook verwijderd. Wil je dat wij de loondocumenten langer bewaren, dan vraag je dat ons voor die dag schriftelijk, met de reden en de einddatum.</p>
-                <p>9.4 Is tijdens de overeenkomst de bewaartermijn van loondocumenten voorbij, of is een medewerker twee jaar uit dienst en staan er nog ziekmeldingen, dan vragen wij jou of die gegevens weg mogen. Wij herinneren je daar twee keer aan, steeds na 30 dagen. Krijgen wij 30 dagen na de tweede herinnering geen antwoord, dan verwijderen wij ze. Dat is een vaste instructie van jou aan ons. Je kunt ze langer laten staan met een reden uit onze lijst en een einddatum. De termijnen staan in de Privacyverklaring.</p>
-              </>
-            ) : (
-              <>
-                <p>
-                  9.2 Wil je dat we eerder verwijderen, dan doen we dat op jouw schriftelijke verzoek,
-                  behalve waar een wettelijke bewaarplicht dat verhindert.
-                </p>
-              </>
-            )}
+            <p>9.2 Wil je dat we eerder verwijderen, dan doen we dat op jouw schriftelijke verzoek, behalve waar een wettelijke bewaarplicht die op ons rust dat verhindert.</p>
+            <p>9.3 Eindigt de overeenkomst, dan verwijderen wij de loondocumenten binnen 30 dagen: de bestanden, de gegevens die wij eruit overnamen, en de lijst van wie ze opende. Wij mailen je vooraf de dag. Je haalt ze voor die dag op met een export. Een export die je zelf maakte, blijft daarna nog hooguit 30 dagen in de exportopslag staan en wordt dan ook verwijderd. Wil je dat wij de loondocumenten langer bewaren, dan vraag je dat ons voor die dag schriftelijk, met de reden en de einddatum.</p>
+            <p>9.4 Is tijdens de overeenkomst de bewaartermijn van loondocumenten voorbij, of is een medewerker twee jaar uit dienst en staan er nog ziekmeldingen, dan vragen wij jou of die gegevens weg mogen. Wij herinneren je daar twee keer aan, steeds na 30 dagen. Krijgen wij 30 dagen na de tweede herinnering geen antwoord, dan verwijderen wij ze. Dat is een vaste instructie van jou aan ons. Je kunt ze langer laten staan met een reden uit onze lijst en een einddatum. De termijnen staan in de Privacyverklaring.</p>
 
             <h2>Artikel 10. Controle</h2>
             <p>
@@ -307,9 +273,10 @@ export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?:
               <li><b>Versie 1.1</b>, 27 september 2026: hoe je deze overeenkomst accepteert staat er nu goed in, en de gedachtestreepjes zijn eruit.</li>
               <li><b>Versie 1.2</b>, 1 december 2026: het scoren van kandidaten is eruit. Emma berekent sinds 9 oktober 2026 geen score meer voor kandidaten.</li>
               <li><b>Versie 1.3</b>, 10 december 2026: in artikel 1.1 staat de vestigingsplaats in plaats van het volledige adres. Inhoudelijk is er niets gewijzigd: de verwerker blijft Toms Ambitie, KvK {BEDRIJF.kvk}. Het volledige adres staat op <Link href="/contact">/contact</Link>.</li>
+              <li><b>Versie 1.4</b>, 16 december 2026: loonstroken en jaaropgaven van je boekhouder staan erin (artikel 3, 6, 7 en 9). Resend verstuurt geen loonstroken meer. In artikel 9.2 staat nu dat het om een bewaarplicht van ons gaat, niet van jou.</li>
               {nieuw && (
                 <>
-                  <li><b>Versie 1.4</b>, {INGANGSDATUM_TEKST}: loonstroken en jaaropgaven van je boekhouder staan erin (artikel 3, 6, 7 en 9). Resend verstuurt geen loonstroken meer. In artikel 9.2 staat nu dat het om een bewaarplicht van ons gaat, niet van jou.</li>
+                  <li><b>Versie 1.5</b>, {INGANGSDATUM_TEKST}: de kopie van loonstroken om Emma te verbeteren valt buiten deze overeenkomst; daarvoor zijn wij zelf verantwoordelijk (artikel 1.3, 4.2 en 7.2). In artikel 7.1 staat nu ook dat Anthropic de antwoorden van Vraag Emma opstelt.</li>
                 </>
               )}
             </ul>
