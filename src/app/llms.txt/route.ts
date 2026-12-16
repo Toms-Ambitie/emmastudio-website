@@ -22,7 +22,7 @@ const MODULES = [
   ['waakt', 'EmmaWaakt', 'je cijfers op één scherm, tegenover je doelen'],
   ['ziet', 'EmmaZiet', 'wat de zaken in je buurt vragen'],
   ['vindt', 'EmmaVindt', 'personeel vinden in je regio'],
-  ['loont', 'EmmaLoont', 'contracten, verlof en verzuim, met je cao ernaast'],
+  ['loont', 'EmmaLoont', 'contracten, verlof en verzuim, met je cao ernaast; loonstroken en jaaropgaven van je boekhouder bewaren en met je medewerker delen'],
   ['coacht', 'EmmaCoacht', 'coaching en voortgang voor jou en je team'],
 ] as const;
 

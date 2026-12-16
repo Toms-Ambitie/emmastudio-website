@@ -61,7 +61,7 @@ export const ICONS: Record<string, string> = {
 export const MODULE_TAGS: Record<string, string> = {
   boekt:    'Boekhouden zonder je boekhoudsoftware aan te raken.',
   waakt:    'Het financiële brein van je zaak.',
-  loont:    'Contracten, verlof en verzuim, zonder gedoe.',
+  loont:    'Contracten, verlof, verzuim en loonstroken bewaren, zonder gedoe.',
   vindt:    'Vind personeel dat past.',
   coacht:   'Coaching en voortgang voor jou en je team.',
   ziet:     'Weet wat je concurrenten in de buurt doen.',
@@ -420,9 +420,9 @@ export const MODULES: Record<string, ModuleData> = {
   },
   loont:{
     id:'loont', name:'Loont', num:'03', price:MODULE_PRICE.loont, accentVar:'--m-loont',
-    chip:'contracten, verlof en je cao op één plek',
+    chip:'contracten, verlof, je cao en loondocumenten op één plek',
     head:'Je personeel op orde, zonder gedoe.',
-    intro:'De personeelsadministratie op één plek, naast je salarisadministratie. Contracten, verlof, verzuim en declaraties, met je cao ernaast als die is ingelezen. De loonstroken blijf je krijgen van je boekhouder of salarisverwerker.',
+    intro:'De personeelsadministratie op één plek, naast je salarisadministratie. Contracten, verlof, verzuim en declaraties, met je cao ernaast als die is ingelezen. De loonstroken maakt je boekhouder of salarisverwerker; je bewaart ze in Emma, voor jou en je medewerker.',
     heroVig:'loont_contract',
     does:{
       title:'Wat EmmaLoont voor je doet.',
@@ -436,10 +436,12 @@ export const MODULES: Record<string, ModuleData> = {
           list:[`Gecontroleerd en te kiezen: ${CAO_GEVALIDEERD.join(', ')}`,'De schaal staat naast je contract, als hulp','Geen cao? Dan gewoon zonder schaal'], vig:'loont_contract' },
         { tag:'Verlof, verzuim & declaraties', h:'Aangevraagd, beoordeeld, vastgelegd.', p:'Je medewerker vraagt verlof aan, jij keurt goed. Ziekmeldingen en declaraties lopen langs dezelfde weg: indienen, beoordelen, afhandelen. Een goedgekeurde declaratie betaal je zelf uit, buiten Emma.',
           list:['Verlof aanvragen en goedkeuren','Verzuim in- en uitmelden','Declaraties indienen, beoordelen en afhandelen'], vig:'loont_verlof' },
-        { tag:'Voor je medewerkers', h:'Je team regelt het zelf.', p:'Nodig je je medewerkers uit, dan krijgen ze een eigen inlog. Daar staat hun contract, vragen ze verlof aan en dienen ze een declaratie in met de bon erbij. Jij krijgt het ter beoordeling binnen, in plaats van via een appje of een briefje.',
-          list:['Eigen contract teruglezen en ondertekenen','Verlof aanvragen, met het saldo erbij','Declaratie indienen met bon of factuur'], vig:'loont_verlof' },
+        { tag:'Loondocumenten', h:'Loonstroken en jaaropgaven op één veilige plek.', p:'Je bewaart de loonstroken en jaaropgaven van je boekhouder of salarisverwerker in Emma. Alleen jij en de medewerker zelf kunnen ze openen, en elke opening wordt vastgelegd. Ze blijven 7 jaar bewaard. Daarna vraagt Emma of ze weg mogen. Emma rekent een loonstrook niet na: het document van je boekhouder is leidend.',
+          list:['Loonstroken en jaaropgaven van je boekhouder bewaren','Alleen jij en de medewerker zelf openen ze, elke opening vastgelegd','7 jaar bewaard, daarna vraagt Emma of ze weg mogen'], vig:'loont_contract' },
+        { tag:'Voor je medewerkers', h:'Je team regelt het zelf.', p:'Nodig je je medewerkers uit, dan krijgen ze een eigen inlog. Daar staat hun contract, vragen ze verlof aan en dienen ze een declaratie in met de bon erbij. Jij krijgt het ter beoordeling binnen, in plaats van via een appje of een briefje. In hun eigen omgeving zien ze ook hun loonstroken en jaaropgaven. Gaan ze uit dienst, dan kunnen ze die tot en met 31 december van het jaar daarna nog lezen.',
+          list:['Eigen contract teruglezen en ondertekenen','Verlof aanvragen, met het saldo erbij','Declaratie indienen met bon of factuur','Eigen loonstroken en jaaropgaven lezen'], vig:'loont_verlof' },
         { tag:'Wel en niet', h:'Wat EmmaLoont wel en niet doet.', p:'EmmaLoont legt contracten vast en laat ze in EmmaStudio ondertekenen, zet je cao ernaast, rekent vooraf door wat iemand kost en houdt verlof, verzuim en declaraties bij. EmmaLoont maakt geen loonstroken, betaalt geen loon uit, boekt geen loonkosten en doet geen loonaangifte bij de Belastingdienst. Dat blijft bij je boekhouder of salarisverwerker.',
-          list:['Contracten, cao, verlof en verzuim: ja','Vooraf doorrekenen wat iemand kost: ja, als indicatie','Loonstroken en loonaangifte: nee, die blijven bij je salarisadministratie'], vig:'loont_contract' },
+          list:['Contracten, cao, verlof en verzuim: ja','Vooraf doorrekenen wat iemand kost: ja, als indicatie','Loonstroken maken en loonaangifte: nee, die blijven bij je salarisadministratie'], vig:'loont_contract' },
       ],
     },
     steps:{ title:'Zo werkt het.', items:[
@@ -452,7 +454,7 @@ export const MODULES: Record<string, ModuleData> = {
       { q:'Voor wie is EmmaLoont bedoeld?', a:'Voor ondernemers met één of meer medewerkers, in salons, horeca, installatiebedrijven en andere kleine teams. Werk je alleen, dan heb je deze module simpelweg niet nodig.' },
       { q:'Welke cao\'s ondersteunt het?', a:`${caoDekkingZin()} Er staat niets half klaar: wat erin zit, is cel voor cel gecontroleerd tegen de gepubliceerde bron. ${CAO_REGEL}` },
       { q:'Vervangt het mijn salarisadministratie?', a:'Nee. Emma werkt ernaast: contracten, verlof en verzuim, declaraties en de cao op één plek. Het loon uitrekenen, de loonstroken maken en de loonaangifte doen blijft bij je boekhouder of salarisverwerker.' },
-      { q:'Krijgen mijn medewerkers zelf toegang?', a:'Als je dat wilt. Je nodigt ze uit met hun e-mailadres en de rol medewerker. Ze zien dan alleen hun eigen scherm: hun contract, hun verlofsaldo en hun declaraties. Niet de cijfers van het bedrijf en niets van collega\'s. Hun loonstroken krijgen ze van jou of van je salarisverwerker.' },
+      { q:'Krijgen mijn medewerkers zelf toegang?', a:'Als je dat wilt. Je nodigt ze uit met hun e-mailadres en de rol medewerker. Ze zien dan alleen hun eigen scherm: hun contract, hun verlofsaldo en hun declaraties. Niet de cijfers van het bedrijf en niets van collega\'s. Zet je de loonstroken van je boekhouder in Emma, dan zien ze die ook in hun eigen omgeving.' },
       { q:'Kunnen contracten in Emma ondertekend worden?', a:'Ja. Werkgever en medewerker ondertekenen het contract allebei in EmmaStudio, en Emma legt vast wie er wanneer tekende. Op het contract staat dan: ondertekend in Emma. Het is geen gekwalificeerde elektronische handtekening met certificaat; wie die specifiek nodig heeft, regelt dat buiten Emma om.' },
       { q:'Wat als ik onder de cao-schaal wil betalen?', a:'Dat mag, en Emma houdt je niet tegen. Er zijn legitieme redenen voor, bijvoorbeeld een andere urenbasis of functie. Wat Emma wel doet: de schaal ernaast zetten en waarschuwen als je eronder gaat zitten, zodat je het bewust doet.' },
       { q:'Wat kost EmmaLoont en kan ik het nu gebruiken?', a: LAUNCHED

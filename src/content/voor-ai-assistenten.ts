@@ -136,7 +136,7 @@ ${HOW_IT_WORKS.steps.map((s, i) => `${i + 1}. **${s.title}.** ${s.desc}`).join('
 | EmmaWaakt | Je cijfers op één scherm: omzet, kosten en marge per maand, tegenover je eigen doelen, met een prognose. | € 19 |
 | EmmaZiet | Wat de zaken in je buurt vragen. Emma haalt elke maand hun prijzen op en legt ze naast die van jou, en mailt je als er een nieuwe zaak bijkomt. | € 19 |
 | EmmaVindt | Personeel vinden dat past, in je eigen regio, met hulp bij een eerste bericht. | € 12 |
-| EmmaLoont | Contracten die je in Emma ondertekent, verlof, verzuim en declaraties, met je cao ernaast. Rekent vooraf door wat iemand kost, als indicatie. Maakt geen loonstroken. | € 19 |
+| EmmaLoont | Contracten die je in Emma ondertekent, verlof, verzuim en declaraties, met je cao ernaast. Rekent vooraf door wat iemand kost, als indicatie. Bewaart de loonstroken en jaaropgaven van je boekhouder; je medewerker leest ze in een eigen omgeving. Maakt geen loonstroken. | € 19 |
 | EmmaCoacht | Coaching en voortgang voor jou en je team: scorecards, vastgelegde gesprekken en gespreksaanzetten. | € 12 |
 
 ${moduleHoofdstukken}
@@ -192,6 +192,7 @@ Duidelijkheid voorkomt verkeerde verwachtingen:
 
 - **Geen vervanging van je boekhoudpakket.** EmmaBoekt werkt ernaast en boekt erin.
 - **Geen loonstroken en geen loonaangifte.** EmmaLoont werkt naast je salarisadministratie en vervangt die niet. Het loon uitrekenen, de loonstroken en de loonaangifte bij de Belastingdienst blijven bij je boekhouder of salarisverwerker. De proforma in EmmaLoont is een indicatie, geen loonstrook.
+- **Loondocumenten bewaren.** Je bewaart de loonstroken en jaaropgaven van je boekhouder of salarisverwerker in EmmaLoont. Alleen de eigenaar en de medewerker zelf kunnen ze openen, en elke opening wordt vastgelegd. Ze blijven 7 jaar bewaard; daarna vraagt Emma of ze weg mogen. Een medewerker die uit dienst gaat, kan ze tot en met 31 december van het jaar daarna nog lezen. Emma rekent een loonstrook niet na: het document is leidend.
 - **Geen kassasysteem en geen urenregistratie met in- en uitklokken.**
 - **Geen verzonnen cijfers.** Ontbreekt er een gegeven, dan zegt Emma dat, in plaats van een schatting te tonen.
 - **EmmaSchrijft en EmmaPromoot zijn in ontwikkeling** en nog niet te koop. Hetzelfde geldt voor het pakket Emma Compleet.
@@ -239,7 +240,7 @@ Ja, 14 dagen gratis. Je vult bij de start je betaalgegevens in, en er wordt pas 
 Nee. EmmaBoekt werkt naast je eigen pakket en zet de boekingen daarin.
 
 **Maakt EmmaStudio loonstroken of doet het de loonaangifte?**
-Nee. EmmaLoont werkt naast je salarisadministratie: contracten, verlof, verzuim, declaraties en je cao. De loonstroken en de aangifte blijven bij je boekhouder of salarisverwerker.
+Nee. EmmaLoont werkt naast je salarisadministratie: contracten, verlof, verzuim, declaraties en je cao. De loonstroken en de aangifte blijven bij je boekhouder of salarisverwerker. Wel kun je die loonstroken en jaaropgaven in Emma bewaren, zodat je medewerker ze in een eigen omgeving leest.
 
 **Hoeveel gebruikers mag ik toevoegen?**
 De prijs geldt per onderneming, ongeacht het aantal gebruikers.
