@@ -3,7 +3,7 @@ import { BEDRIJF, NUMMERS_KORT } from '@/data/bedrijf';
 import { INGANGSDATUM_TEKST } from '@/data/juridischeVersies';
 import VersieRegel from './VersieRegel';
 
-/* Versie 1.9 staat er naast de versie die nu geldt; alleen de stukken achter `nieuw` verschillen. De woorden komen uit
+/* Versie 1.10 staat er naast de versie die nu geldt; alleen de stukken achter `nieuw` verschillen. De woorden komen uit
    docs/juridisch van de app-repo en zijn daar op de byte mee te vergelijken (tools/juridisch-website.mjs). */
 export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
   return (
@@ -20,11 +20,11 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
             <h1>Privacyverklaring</h1>
             {nieuw ? (
               <>
-                <p className="legal__meta">Toms Ambitie · Versie 1.9 · Ingangsdatum: {INGANGSDATUM_TEKST}</p>
+                <p className="legal__meta">Toms Ambitie · Versie 1.10 · Ingangsdatum: {INGANGSDATUM_TEKST}</p>
               </>
             ) : (
               <>
-                <p className="legal__meta">Toms Ambitie · Versie 1.8 · Ingangsdatum: 16 december 2026</p>
+                <p className="legal__meta">Toms Ambitie · Versie 1.9 · Ingangsdatum: 16 december 2026</p>
               </>
             )}
 
@@ -48,11 +48,7 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
               <li><b>Gebruiksgegevens:</b> welke modules worden gebruikt, tijdstippen van gebruik en technische loggegevens.</li>
               <li><b>Betalingsgegevens:</b> betalingen worden verwerkt via Stripe. Toms Ambitie slaat zelf geen betaalkaartgegevens op.</li>
               <li><b>Bedrijfsgegevens:</b> gegevens die de Klant invoert in Emma, zoals factuurinformatie, loongegevens, personeelsdossiers, en loonstroken en jaaropgaven van een boekhouder of salarisverwerker. Toms Ambitie verwerkt deze gegevens als verwerker (zie artikel 7).</li>
-              {nieuw && (
-                <>
-                  <li><b>Kopie van looncomponenten:</b> van loonstroken die een werkgever in Emma zet, bewaren wij een kopie van de bedragen, de cao, de schaal, de trede en de uren. Voor deze kopie zijn wij zelf verwerkingsverantwoordelijke (zie artikel 7).</li>
-                </>
-              )}
+              <li><b>Kopie van looncomponenten:</b> van loonstroken die een werkgever in Emma zet, bewaren wij een kopie van de bedragen, de cao, de schaal, de trede en de uren. Voor deze kopie zijn wij zelf verwerkingsverantwoordelijke (zie artikel 7).</li>
               <li><b>Chatberichten:</b> wat je typt in de chat-assistent op deze website, plus je e-mailadres als je je vraag laat doorzetten. De chat-assistent heeft geen toegang tot accounts of klantgegevens en kan er dus niets over vertellen; zet er geen bijzondere of gevoelige gegevens in.</li>
             </ul>
 
@@ -67,11 +63,7 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
                 <tr><td>Facturering en betalingsverwerking</td><td>Uitvoering overeenkomst</td></tr>
                 <tr><td>Klantenservice en communicatie</td><td>Gerechtvaardigd belang</td></tr>
                 <tr><td>Verbetering en doorontwikkeling van Emma</td><td>Gerechtvaardigd belang</td></tr>
-                {nieuw && (
-                  <>
-                    <tr><td>Bouwen en controleren van de loonberekening in Emma, met een kopie van looncomponenten uit loonstroken</td><td>Gerechtvaardigd belang: een loonberekening maken die per cao klopt</td></tr>
-                  </>
-                )}
+                <tr><td>Bouwen en controleren van de loonberekening in Emma, met een kopie van looncomponenten uit loonstroken</td><td>Gerechtvaardigd belang: een loonberekening maken die per cao klopt</td></tr>
                 <tr><td>Verzending van de wachtlijst-nieuwsbrief</td><td>Toestemming</td></tr>
                 <tr><td>Voldoen aan wettelijke verplichtingen (o.a. fiscale bewaarplicht)</td><td>Wettelijke verplichting</td></tr>
               </tbody>
@@ -88,11 +80,7 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
               <li><b>Langere wettelijke termijn:</b> voor een deel van je bedrijfsgegevens geldt voor jou als ondernemer een langere wettelijke bewaartermijn: voor je administratie, ook je loonadministratie, 7 jaar (de fiscale bewaarplicht), en voor de gegevens voor de loonheffingen van een medewerker ten minste 5 kalenderjaren na het kalenderjaar waarin het dienstverband eindigt. Dat deel verwijderen wij later dan de rest: wij laten het staan tot het einde van het zevende kalenderjaar na de dag van archiveren, of na de laatste einddatum van een dienstverband als die later ligt. Staat bij een medewerker geen einddatum van het dienstverband, dan is die termijn niet te berekenen en laten wij dat deel staan. De bestanden die bij dat deel horen, zoals contracten, bonnen en facturen, volgen dezelfde termijn. Voor de loonstroken en jaaropgaven die je zelf in Emma zet, en voor ziekmeldingen, gelden de twee punten hieronder.</li>
               <li><b>Loonstroken en jaaropgaven die je zelf in Emma zet:</b> zolang je klant bent, bewaren wij ze 7 jaar, gerekend vanaf het einde van het jaar waarover het document gaat. Daarna vragen wij de eigenaar of ze weg mogen. Er volgen twee herinneringen, steeds na 30 dagen. Krijgen wij 30 dagen na de tweede herinnering geen antwoord, dan verwijderen wij ze. De eigenaar kan ze langer bewaren met een reden en een einddatum. Na het einde van je abonnement verwijderen wij ze binnen 30 dagen, met wat wij eruit overnamen en met de lijst van wie ze opende. Wij mailen je vooraf op welke dag. Haal ze voor die dag op met een export. Vraag je ons voor die dag schriftelijk om ze langer te bewaren, dan doen wij dat tot de datum die we afspreken.</li>
               <li><b>Ziekmeldingen van ex-medewerkers:</b> twee jaar na uitdiensttreding vragen wij de eigenaar of de ziekmeldingen weg mogen, op dezelfde manier: een vraag, twee herinneringen en daarna verwijderen. De eigenaar kan ze langer bewaren als het bedrijf eigenrisicodrager is voor de Ziektewet (tot 5 jaar na uitdiensttreding) of voor de WGA (zolang het traject duurt), of als er een geschil loopt. Is je account gearchiveerd, dan verwijderen wij ziekmeldingen uiterlijk 2 jaar na het einde van het dienstverband. Staat er geen einddatum, dan 2 jaar na de dag van archiveren. Legde je vast dat je bedrijf eigenrisicodrager is voor de Ziektewet, dan is dat 5 jaar. Emma legt nooit vast waaraan iemand ziek is.</li>
-              {nieuw && (
-                <>
-                  <li><b>Kopie van looncomponenten:</b> ten hoogste 24 maanden. Maak je bezwaar, zet je werkgever de kopie uit of eindigt zijn abonnement, dan verwijderen wij de kopie eerder.</li>
-                </>
-              )}
+              <li><b>Kopie van looncomponenten:</b> ten hoogste 24 maanden. Maak je bezwaar, zet je werkgever de kopie uit of eindigt zijn abonnement, dan verwijderen wij de kopie eerder.</li>
               <li><b>Jouw bewaarplicht:</b> de wettelijke bewaarplicht voor je administratie en je loonadministratie ligt bij jou als ondernemer, ook na je opzegging. Je kunt je loonstroken en jaaropgaven in Emma bewaren, maar wij nemen die plicht op geen enkel moment van je over, ook niet doordat wij een deel van je gegevens langer laten staan. Je boekhouder of salarisverwerker bewaart de loonadministratie zelf. Loonstroken en jaaropgaven verwijderen wij binnen 30 dagen na het einde van je abonnement. De rest kun je na de 24 maanden niet meer inzien, en wij staan er niet voor in dat je het dan nog bij ons kunt opvragen. Zeg je op, maak dan eerst een volledige export en bewaar die zelf zolang de wet dat van je vraagt.</li>
               <li><b>Ex-medewerkers:</b> ben je medewerker van een bedrijf dat met Emma werkt en ga je uit dienst, dan kun je je loonstroken, jaaropgaven en je contract nog lezen tot en met 31 december van het jaar daarna. Download ze voor die tijd. Daarna vraag je ze aan je oude werkgever.</li>
               <li><b>Bewijs van akkoord en van opruimen:</b> het akkoord dat je bij het aanmelden gaf op de algemene voorwaarden en de verwerkersovereenkomst, met je e-mailadres en het moment, en het verslag dat wij je bedrijfsgegevens hebben opgeruimd, met de naam en het KvK-nummer van je bedrijf, bewaren wij ook na het opruimen, als bewijs.</li>
@@ -111,11 +99,27 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
               <li><b>Anthropic:</b> voor de chat-assistent op deze website. Wat je in de chat typt, gaat naar Anthropic om het antwoord te laten opstellen. Onder de zakelijke voorwaarden die wij hebben afgenomen, gebruikt Anthropic die berichten niet om modellen mee te trainen. Anthropic is gevestigd in de Verenigde Staten; de doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
               <li><b>CookieYes:</b> voor de cookiebanner waarmee je je toestemming beheert. CookieYes verwerkt je toestemmingskeuze en het bijbehorende IP-adres als bewijs van die keuze. CookieYes Limited is gevestigd in het Verenigd Koninkrijk (3 Warren Yard, Warren Park, Wolverton Mill, Milton Keynes MK12 5NW); de doorgifte vindt plaats op basis van het adequaatheidsbesluit van de Europese Commissie voor het Verenigd Koninkrijk, hernieuwd in december 2025. Voor sub-verwerkers hanteert CookieYes een verwerkersovereenkomst met EU-standaardcontractbepalingen.</li>
               <li><b>Google Ireland Limited:</b> voor Google Tag Manager, waarmee wij meetinstrumenten op de website plaatsen. Google Tag Manager laadt alleen ná jouw toestemming via de cookiebanner. Welke meetinstrumenten daarmee worden geplaatst, staat in het <Link href="/cookiebeleid">Cookiebeleid</Link>. Google kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
-              <li><b>Google Ireland Limited:</b> voor Google Analytics 4, waarmee wij meten hoe bezoekers de website gebruiken. Daarnaast meldt het Emma-platform aan Google Analytics drie momenten: het aanmaken van een account (het begin van de proefperiode), het eerste gebruik van een module, en de eerste betaling met het pakket en het bedrag. Die melding gaat van onze server naar onze eigen meetserver op toekomst.emmastudio.nl (Taggrs) en van daar naar Google Analytics, en als je toestemming gaf voor advertenties ook naar Google Ads, Meta, LinkedIn en TikTok. De melding draagt geen naam en geen adres. Wel draagt hij het willekeurige nummer uit de meetcookie van de website, zodat hij bij jouw bezoek hoort, en de bron van je bezoek (zoals een campagnelink). Alleen als je toestemming gaf voor advertenties, gaat er ook een versleutelde vorm (een hash) van je e-mailadres mee. Dit alles gebeurt alleen als je op de website toestemming gaf voor analytische cookies; zonder die toestemming meldt het platform niets. Google kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
+              {nieuw ? (
+                <>
+                  <li><b>Google Ireland Limited:</b> voor Google Analytics 4, waarmee wij meten hoe bezoekers de website gebruiken. Daarnaast meldt het Emma-platform aan Google Analytics drie momenten: het aanmaken van een account (het begin van de proefperiode), het eerste gebruik van een module, en de eerste betaling met het pakket en het bedrag. Die melding gaat van onze server naar onze eigen meetserver op toekomst.emmastudio.nl (Taggrs) en van daar naar Google Analytics, en als je toestemming gaf voor advertenties ook naar Google Ads, Meta, Microsoft Advertising, LinkedIn en TikTok. De melding draagt geen naam en geen adres. Wel draagt hij het willekeurige nummer uit de meetcookie van de website, zodat hij bij jouw bezoek hoort, en de bron van je bezoek (zoals een campagnelink). Alleen als je toestemming gaf voor advertenties, gaat er ook een versleutelde vorm (een hash) van je e-mailadres mee. Dit alles gebeurt alleen als je op de website toestemming gaf voor analytische cookies; zonder die toestemming meldt het platform niets. Google kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
+                </>
+              ) : (
+                <>
+                  <li><b>Google Ireland Limited:</b> voor Google Analytics 4, waarmee wij meten hoe bezoekers de website gebruiken. Daarnaast meldt het Emma-platform aan Google Analytics drie momenten: het aanmaken van een account (het begin van de proefperiode), het eerste gebruik van een module, en de eerste betaling met het pakket en het bedrag. Die melding gaat van onze server naar onze eigen meetserver op toekomst.emmastudio.nl (Taggrs) en van daar naar Google Analytics, en als je toestemming gaf voor advertenties ook naar Google Ads, Meta, LinkedIn en TikTok. De melding draagt geen naam en geen adres. Wel draagt hij het willekeurige nummer uit de meetcookie van de website, zodat hij bij jouw bezoek hoort, en de bron van je bezoek (zoals een campagnelink). Alleen als je toestemming gaf voor advertenties, gaat er ook een versleutelde vorm (een hash) van je e-mailadres mee. Dit alles gebeurt alleen als je op de website toestemming gaf voor analytische cookies; zonder die toestemming meldt het platform niets. Google kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
+                </>
+              )}
               <li><b>Microsoft</b>, voor Microsoft Clarity. Daarmee zien wij hoe bezoekers de website gebruiken: waar je klikt en hoe ver je scrolt, als heatmap en als opname van een bezoek. Zo zien we waar de website onduidelijk is. Clarity laadt alleen ná jouw toestemming via de cookiebanner en plaatst dan cookies; welke, staat in ons <Link href="/cookiebeleid">Cookiebeleid</Link>. Op het Emma-platform zelf draait Clarity niet. Microsoft kan gegevens buiten de Europese Unie verwerken. Hoe Microsoft met die gegevens omgaat, staat in de privacyverklaring van Microsoft.</li>
               <li><b>Metricool Software S.L. (Spanje)</b>, voor de bezoekstatistiek in Metricool, waarmee wij onze website naast onze sociale kanalen volgen. Na jouw toestemming voor statistiek via de cookiebanner stuurt de website per bezochte pagina het adres van die pagina, de pagina waar je vandaan kwam en de afmeting van je scherm naar Metricool. Metricool plaatst daarvoor geen cookies. Metricool ontvangt daarbij ook je IP-adres, omdat dat bij elk verzoek via internet hoort. De gegevens blijven binnen de Europese Unie.</li>
               <li><b>Meta Platforms Ireland Limited</b>, voor de Meta-pixel en de Conversions API. Daarmee meten wij welke advertenties op Facebook en Instagram tot een bezoek, een klik naar de app, een aanmelding of een betaling leiden. De pixel laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding of betaling krijgt Meta van onze meetserver het klik-ID van de advertentie, je browsergegevens (user agent) en een versleutelde vorm (een hash) van je e-mailadres, nooit je naam of je e-mailadres zelf. Meta kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
-              <li><b>Microsoft Ireland Operations Limited</b>, voor Microsoft Advertising (de UET-tag). Daarmee meten wij welke advertenties in Bing en het Microsoft-netwerk tot een bezoek of een klik naar de app leiden. De tag laadt alleen ná jouw toestemming voor advertenties. Microsoft kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework.</li>
+              {nieuw ? (
+                <>
+                  <li><b>Microsoft Ireland Operations Limited</b>, voor Microsoft Advertising (de UET-tag). Daarmee meten wij welke advertenties in Bing en het Microsoft-netwerk tot een bezoek of een klik naar de app leiden. De tag laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding of betaling krijgt Microsoft van onze meetserver, alleen als je toestemming gaf voor advertenties, het klik-ID van de advertentie als dat er is en een versleutelde vorm (een hash) van je e-mailadres, nooit je naam of je e-mailadres zelf. Microsoft kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework.</li>
+                </>
+              ) : (
+                <>
+                  <li><b>Microsoft Ireland Operations Limited</b>, voor Microsoft Advertising (de UET-tag). Daarmee meten wij welke advertenties in Bing en het Microsoft-netwerk tot een bezoek of een klik naar de app leiden. De tag laadt alleen ná jouw toestemming voor advertenties. Microsoft kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework.</li>
+                </>
+              )}
               <li><b>LinkedIn Ireland Unlimited Company</b>, voor de LinkedIn Insight Tag en de Conversions API. Daarmee meten wij welke advertenties op LinkedIn tot een bezoek, een klik naar de app, een aanmelding of een betaling leiden. De tag laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding of betaling krijgt LinkedIn van onze meetserver het klik-ID van de advertentie en een versleutelde vorm (een hash) van je e-mailadres. LinkedIn kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
               <li><b>TikTok Technology Limited (Ierland)</b>, voor de TikTok-pixel en de Events API. Daarmee meten wij welke advertenties op TikTok tot een bezoek, een klik naar de app, een aanmelding of een betaling leiden. De pixel laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding of betaling krijgt TikTok van onze meetserver het klik-ID van de advertentie, je browsergegevens (user agent) en een versleutelde vorm (een hash) van je e-mailadres. TikTok kan gegevens buiten de Europese Unie verwerken; die doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
             </ul>
@@ -128,11 +132,7 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
             <h2>7. Emma als verwerker</h2>
             <p>Wanneer je als Klant bedrijfsgegevens invoert in Emma (zoals facturen, loongegevens of personeelsdossiers), treedt Toms Ambitie op als verwerker in de zin van de AVG en ben jij de verwerkingsverantwoordelijke. Je bent zelf verantwoordelijk voor de rechtmatigheid van de verwerking van die gegevens.</p>
             <p>Onze <Link href="/verwerkersovereenkomst">verwerkersovereenkomst</Link> staat gewoon online. Je accepteert die bij het aanmelden voor Emma met een vinkje, samen met de algemene voorwaarden. Je hoeft er dus niet apart om te vragen. Welke partijen wij voor jouw bedrijfsgegevens inschakelen en waar zij die verwerken, staat in artikel 7 van de verwerkersovereenkomst.</p>
-            {nieuw && (
-              <>
-                <p>Een kopie van loonstroken om Emma te verbeteren. Zet je werkgever je loonstrook in Emma, dan bewaren wij een kopie van de bedragen op die strook, zoals bruto loon, inhoudingen, cao, schaal, trede en uren. Bij een cao met jeugdschalen ook je leeftijd. Wij gebruiken die kopie alleen om de loonberekening in Emma te bouwen en te controleren. Wij nemen er geen besluiten over jou mee. Je naam, BSN, rekeningnummer, adres, geboortedatum en de naam van je werkgever staan er niet in. Wij nemen alleen looncomponenten van een vaste lijst over; regels over ziekte, arbeidsongeschiktheid of een vakbond staan niet op die lijst. Wij krijgen de gegevens van je werkgever. Voor deze kopie zijn wij, Toms Ambitie, zelf verwerkingsverantwoordelijke, niet je werkgever. De grondslag is ons gerechtvaardigd belang om een loonberekening te maken die klopt. De kopie staat bij onze hostingpartij Supabase, binnen de Europese Unie (Frankfurt). Verder delen wij haar met niemand. Wij wissen haar na ten hoogste 24 maanden. Je kunt altijd bezwaar maken, in je portaal of via info@emmastudio.nl. Wij wissen dan je kopieën en maken geen nieuwe. Je werkgever ziet niet dat je bezwaar hebt gemaakt. Je andere rechten staan in artikel 8.</p>
-              </>
-            )}
+            <p>Een kopie van loonstroken om Emma te verbeteren. Zet je werkgever je loonstrook in Emma, dan bewaren wij een kopie van de bedragen op die strook, zoals bruto loon, inhoudingen, cao, schaal, trede en uren. Bij een cao met jeugdschalen ook je leeftijd. Wij gebruiken die kopie alleen om de loonberekening in Emma te bouwen en te controleren. Wij nemen er geen besluiten over jou mee. Je naam, BSN, rekeningnummer, adres, geboortedatum en de naam van je werkgever staan er niet in. Wij nemen alleen looncomponenten van een vaste lijst over; regels over ziekte, arbeidsongeschiktheid of een vakbond staan niet op die lijst. Wij krijgen de gegevens van je werkgever. Voor deze kopie zijn wij, Toms Ambitie, zelf verwerkingsverantwoordelijke, niet je werkgever. De grondslag is ons gerechtvaardigd belang om een loonberekening te maken die klopt. De kopie staat bij onze hostingpartij Supabase, binnen de Europese Unie (Frankfurt). Verder delen wij haar met niemand. Wij wissen haar na ten hoogste 24 maanden. Je kunt altijd bezwaar maken, in je portaal of via info@emmastudio.nl. Wij wissen dan je kopieën en maken geen nieuwe. Je werkgever ziet niet dat je bezwaar hebt gemaakt. Je andere rechten staan in artikel 8.</p>
 
             <h2>8. Jouw rechten</h2>
             <p>Op grond van de AVG heb je de volgende rechten ten aanzien van jouw persoonsgegevens:</p>
@@ -159,6 +159,15 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
 
             <h2>11. Contact</h2>
             <p>Heb je vragen over deze privacyverklaring of over de verwerking van jouw persoonsgegevens? Neem dan contact op via <Link href="/contact">emmastudio.nl/contact</Link> of mail naar <a href="mailto:info@emmastudio.nl">info@emmastudio.nl</a>.</p>
+
+            {nieuw && (
+              <>
+                <h2>Versiegeschiedenis</h2>
+                <ul>
+                  <li><b>Versie 1.10</b>, {INGANGSDATUM_TEKST}: bij Microsoft Advertising staat nu dat onze meetserver bij een aanmelding of betaling een versleutelde vorm van je e-mailadres doorgeeft, alleen met jouw toestemming voor advertenties.</li>
+                </ul>
+              </>
+            )}
 
             <p style={{ marginTop: '48px', paddingTop: '24px', borderTop: '1px solid var(--line)', fontSize: '13px', color: 'var(--ink-soft)' }}>
               {BEDRIJF.naam} · {NUMMERS_KORT} · <Link href="/algemene-voorwaarden">Algemene Voorwaarden</Link> · <Link href="/cookiebeleid">Cookiebeleid</Link>
