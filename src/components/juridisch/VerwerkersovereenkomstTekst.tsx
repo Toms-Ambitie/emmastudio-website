@@ -72,29 +72,31 @@ export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?:
             </p>
 
             <h2>Artikel 3. Categorieën gegevens en betrokkenen</h2>
-            <table>
-              <thead>
-                <tr><th>Betrokkenen</th><th>Gegevens</th><th>Bij welke module</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Jouw medewerkers, ook na hun vertrek</td><td>Naam, adres, contactgegevens, geboortedatum, BSN, bankrekeningnummer, contractgegevens, salaris, verlof, verzuim, declaraties, en de loonstroken en jaaropgaven die je in Emma zet.</td><td>EmmaLoont</td></tr>
-                <tr>
-                  <td>Jouw klanten en relaties</td>
-                  <td>Naam, adres, contactgegevens, factuur- en betaalgegevens.</td>
-                  <td>EmmaBoekt</td>
-                </tr>
-                <tr>
-                  <td>Zakelijke contacten en kandidaten</td>
-                  <td>Bedrijfsnaam, openbaar beschikbare contactgegevens en locatie.</td>
-                  <td>EmmaVindt</td>
-                </tr>
-                <tr>
-                  <td>Jouw gebruikers</td>
-                  <td>E-mailadres, rol en handelingen in het systeem (auditlog).</td>
-                  <td>Platform</td>
-                </tr>
-              </tbody>
-            </table>
+            <div className="legal__tabel">
+              <table>
+                <thead>
+                  <tr><th>Betrokkenen</th><th>Gegevens</th><th>Bij welke module</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Jouw medewerkers, ook na hun vertrek</td><td>Naam, adres, contactgegevens, geboortedatum, BSN, bankrekeningnummer, contractgegevens, salaris, verlof, verzuim, declaraties, en de loonstroken en jaaropgaven die je in Emma zet.</td><td>EmmaLoont</td></tr>
+                  <tr>
+                    <td>Jouw klanten en relaties</td>
+                    <td>Naam, adres, contactgegevens, factuur- en betaalgegevens.</td>
+                    <td>EmmaBoekt</td>
+                  </tr>
+                  <tr>
+                    <td>Zakelijke contacten en kandidaten</td>
+                    <td>Bedrijfsnaam, openbaar beschikbare contactgegevens en locatie.</td>
+                    <td>EmmaVindt</td>
+                  </tr>
+                  <tr>
+                    <td>Jouw gebruikers</td>
+                    <td>E-mailadres, rol en handelingen in het systeem (auditlog).</td>
+                    <td>Platform</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <p>
               3.1 Verwerk je via Emma bijzondere persoonsgegevens (bij verzuimregistratie kan dat
               gebeuren), dan blijf jij verantwoordelijk voor de rechtmatigheid daarvan. Emma vraagt
@@ -142,36 +144,46 @@ export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?:
               7.1 Je geeft ons toestemming om de hieronder genoemde subverwerkers in te schakelen.
               Met elk van hen hebben wij afspraken die niet minder streng zijn dan deze overeenkomst.
             </p>
-            <table>
-              <thead>
-                <tr><th>Subverwerker</th><th>Waarvoor</th><th>Locatie</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Supabase</td><td>Database en bestandsopslag van het platform</td><td>Europese Unie (Frankfurt)</td></tr>
-                <tr><td>Vercel</td><td>Hosting van de applicatie en de website</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
-                <tr><td>Stripe</td><td>Verwerking van abonnementsbetalingen</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
-                <tr><td>Resend</td><td>Verzending van e-mail, waaronder facturen en berichten dat er iets klaarstaat</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
-                {nieuw ? (
-                  <>
-                    <tr><td>Anthropic</td><td>Analyse en opstellen van tekst: grootboeksuggesties, wekelijkse adviezen, de antwoorden van Vraag Emma, offerteteksten, vacatureteksten en conceptberichten aan kandidaten, het lezen van openbare teampagina&apos;s bij het zoeken naar kandidaten, het koppelen van diensten aan die van concurrenten, het samenvatten van reviews en advies over prijs en positie, en gespreksaanzetten, samenvattingen en patronen bij coaching</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
-                  </>
-                ) : (
-                  <>
-                    <tr><td>Anthropic</td><td>Analyse van tekst: grootboeksuggesties, wekelijkse adviezen, de antwoorden van Vraag Emma, en het opstellen van conceptberichten en gespreksaanzetten</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
-                  </>
-                )}
-                {nieuw ? (
-                  <>
-                    <tr><td>Google</td><td>Uitlezen van bonnen, facturen, financiële overzichten, overzichten van medewerkers en de loonregels van loondocumenten (OCR en tekstherkenning), en het uitlezen van prijzen op openbare websites van concurrenten</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
-                  </>
-                ) : (
-                  <>
-                    <tr><td>Google</td><td>Uitlezen van bonnen, facturen, financiële overzichten en de loonregels van loondocumenten (OCR en tekstherkenning)</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
-                  </>
-                )}
-              </tbody>
-            </table>
-            <p>7.2 <b>Over de AI-partijen.</b> Bonnen, facturen en financiële overzichten die je uploadt, gaan langs Anthropic of Google om uitgelezen te worden. Van een loonstrook of jaaropgave sturen wij nooit het document zelf. Wij maken er eerst zelf tekst van; een scan lezen wij in jouw eigen browser. Alleen regels over loon gaan naar Google, zonder naam, BSN, rekeningnummer, adres en geboortedatum. Regels over ziekte, arbeidsongeschiktheid of een vakbond filteren wij op trefwoorden; die sturen wij niet mee en lezen wij niet uit. Een regel die alleen met een code is afgedrukt, herkent het filter niet. Wij nemen de diensten van Anthropic en Google uitsluitend af onder zakelijke voorwaarden die het gebruik van jouw gegevens voor het trainen van modellen uitsluiten. Emma stuurt per taak alleen wat daarvoor nodig is, en niets gebeurt automatisch: Emma stelt voor, jij bevestigt. Wij gebruiken jouw gegevens zelf nooit om AI-modellen te trainen. De kopie uit artikel 10.5 van de Algemene Voorwaarden gebruiken wij alleen om de loonberekening in Emma te bouwen en te controleren.</p>
+            <div className="legal__tabel">
+              <table>
+                <thead>
+                  <tr><th>Subverwerker</th><th>Waarvoor</th><th>Locatie</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Supabase</td><td>Database en bestandsopslag van het platform</td><td>Europese Unie (Frankfurt)</td></tr>
+                  <tr><td>Vercel</td><td>Hosting van de applicatie en de website</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
+                  <tr><td>Stripe</td><td>Verwerking van abonnementsbetalingen</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
+                  <tr><td>Resend</td><td>Verzending van e-mail, waaronder facturen en berichten dat er iets klaarstaat</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
+                  {nieuw ? (
+                    <>
+                      <tr><td>Anthropic</td><td>Analyse en opstellen van tekst: grootboeksuggesties, wekelijkse adviezen, de antwoorden van Vraag Emma, offerteteksten, vacatureteksten en conceptberichten aan kandidaten, het lezen van openbare teampagina&apos;s bij het zoeken naar kandidaten, het koppelen van diensten aan die van concurrenten, het samenvatten van reviews en advies over prijs en positie, en gespreksaanzetten, samenvattingen en patronen bij coaching</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
+                    </>
+                  ) : (
+                    <>
+                      <tr><td>Anthropic</td><td>Analyse van tekst: grootboeksuggesties, wekelijkse adviezen, de antwoorden van Vraag Emma, en het opstellen van conceptberichten en gespreksaanzetten</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
+                    </>
+                  )}
+                  {nieuw ? (
+                    <>
+                      <tr><td>Google</td><td>Uitlezen van bonnen, facturen, financiële overzichten, overzichten van medewerkers en de loonregels van loondocumenten (OCR en tekstherkenning), en het uitlezen van prijzen op openbare websites van concurrenten en op je eigen website</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
+                    </>
+                  ) : (
+                    <>
+                      <tr><td>Google</td><td>Uitlezen van bonnen, facturen, financiële overzichten en de loonregels van loondocumenten (OCR en tekstherkenning)</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
+                    </>
+                  )}
+                </tbody>
+              </table>
+            </div>
+            {nieuw ? (
+              <>
+                <p>7.2 <b>Over de AI-partijen.</b> Bonnen, facturen en financiële overzichten die je uploadt, gaan langs Google om uitgelezen te worden. Voor een voorstel voor de grootboekrekening gaat de uitgelezen tekst daarna langs Anthropic. Van een loonstrook of jaaropgave sturen wij nooit het document zelf. Wij maken er eerst zelf tekst van; een scan lezen wij in jouw eigen browser. Alleen regels over loon gaan naar Google, zonder naam, BSN, rekeningnummer, adres en geboortedatum. Regels over ziekte, arbeidsongeschiktheid of een vakbond filteren wij op trefwoorden; die sturen wij niet mee en lezen wij niet uit. Een regel die alleen met een code is afgedrukt, herkent het filter niet. Wij nemen de diensten van Anthropic en Google uitsluitend af onder zakelijke voorwaarden die het gebruik van jouw gegevens voor het trainen van modellen uitsluiten. Emma stuurt per taak alleen wat daarvoor nodig is, en niets gebeurt automatisch: Emma stelt voor, jij bevestigt. Wij gebruiken jouw gegevens zelf nooit om AI-modellen te trainen. De kopie uit artikel 10.5 van de Algemene Voorwaarden gebruiken wij alleen om de loonberekening in Emma te bouwen en te controleren.</p>
+              </>
+            ) : (
+              <>
+                <p>7.2 <b>Over de AI-partijen.</b> Bonnen, facturen en financiële overzichten die je uploadt, gaan langs Anthropic of Google om uitgelezen te worden. Van een loonstrook of jaaropgave sturen wij nooit het document zelf. Wij maken er eerst zelf tekst van; een scan lezen wij in jouw eigen browser. Alleen regels over loon gaan naar Google, zonder naam, BSN, rekeningnummer, adres en geboortedatum. Regels over ziekte, arbeidsongeschiktheid of een vakbond filteren wij op trefwoorden; die sturen wij niet mee en lezen wij niet uit. Een regel die alleen met een code is afgedrukt, herkent het filter niet. Wij nemen de diensten van Anthropic en Google uitsluitend af onder zakelijke voorwaarden die het gebruik van jouw gegevens voor het trainen van modellen uitsluiten. Emma stuurt per taak alleen wat daarvoor nodig is, en niets gebeurt automatisch: Emma stelt voor, jij bevestigt. Wij gebruiken jouw gegevens zelf nooit om AI-modellen te trainen. De kopie uit artikel 10.5 van de Algemene Voorwaarden gebruiken wij alleen om de loonberekening in Emma te bouwen en te controleren.</p>
+              </>
+            )}
             <p>
               7.3 Willen wij een subverwerker toevoegen of vervangen, dan melden wij dat minimaal 30
               dagen van tevoren per e-mail. Maak je bezwaar en komen we er niet uit, dan mag je het
@@ -254,7 +266,7 @@ export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?:
               <li><b>Versie 1.5</b>, 16 december 2026: de kopie van loonstroken om Emma te verbeteren valt buiten deze overeenkomst; daarvoor zijn wij zelf verantwoordelijk (artikel 1.3, 4.2 en 7.2). In artikel 7.1 staat nu ook dat Anthropic de antwoorden van Vraag Emma opstelt.</li>
               {nieuw && (
                 <>
-                  <li><b>Versie 1.6</b>, {INGANGSDATUM_TEKST}: in artikel 7.1 staat nu bij Anthropic en Google elke taak waarvoor Emma ze inzet, ook bij werving, concurrenten en coaching, en dat Google overzichten van medewerkers uitleest. Er komt geen nieuwe subverwerker bij.</li>
+                  <li><b>Versie 1.6</b>, {INGANGSDATUM_TEKST}: in artikel 7.1 staat nu bij Anthropic en Google elke taak waarvoor Emma ze inzet, ook bij werving, concurrenten en coaching, en dat Google overzichten van medewerkers en de prijzen op je eigen website uitleest. In artikel 7.2 staat nu dat Google bonnen en facturen uitleest. Er komt geen nieuwe subverwerker bij.</li>
                 </>
               )}
             </ul>

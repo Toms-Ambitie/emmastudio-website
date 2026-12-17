@@ -110,18 +110,42 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
               )}
               <li><b>Microsoft</b>, voor Microsoft Clarity. Daarmee zien wij hoe bezoekers de website gebruiken: waar je klikt en hoe ver je scrolt, als heatmap en als opname van een bezoek. Zo zien we waar de website onduidelijk is. Clarity laadt alleen ná jouw toestemming via de cookiebanner en plaatst dan cookies; welke, staat in ons <Link href="/cookiebeleid">Cookiebeleid</Link>. Op het Emma-platform zelf draait Clarity niet. Microsoft kan gegevens buiten de Europese Unie verwerken. Hoe Microsoft met die gegevens omgaat, staat in de privacyverklaring van Microsoft.</li>
               <li><b>Metricool Software S.L. (Spanje)</b>, voor de bezoekstatistiek in Metricool, waarmee wij onze website naast onze sociale kanalen volgen. Na jouw toestemming voor statistiek via de cookiebanner stuurt de website per bezochte pagina het adres van die pagina, de pagina waar je vandaan kwam en de afmeting van je scherm naar Metricool. Metricool plaatst daarvoor geen cookies. Metricool ontvangt daarbij ook je IP-adres, omdat dat bij elk verzoek via internet hoort. De gegevens blijven binnen de Europese Unie.</li>
-              <li><b>Meta Platforms Ireland Limited</b>, voor de Meta-pixel en de Conversions API. Daarmee meten wij welke advertenties op Facebook en Instagram tot een bezoek, een klik naar de app, een aanmelding of een betaling leiden. De pixel laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding of betaling krijgt Meta van onze meetserver het klik-ID van de advertentie, je browsergegevens (user agent) en een versleutelde vorm (een hash) van je e-mailadres, nooit je naam of je e-mailadres zelf. Meta kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
               {nieuw ? (
                 <>
-                  <li><b>Microsoft Ireland Operations Limited</b>, voor Microsoft Advertising (de UET-tag). Daarmee meten wij welke advertenties in Bing en het Microsoft-netwerk tot een bezoek of een klik naar de app leiden. De tag laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding of betaling krijgt Microsoft van onze meetserver, alleen als je toestemming gaf voor advertenties, het klik-ID van de advertentie als dat er is en een versleutelde vorm (een hash) van je e-mailadres, nooit je naam of je e-mailadres zelf. Microsoft kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework.</li>
+                  <li><b>Meta Platforms Ireland Limited</b>, voor de Meta-pixel en de Conversions API. Daarmee meten wij welke advertenties op Facebook en Instagram tot een bezoek, een klik naar de app, een aanmelding, het eerste gebruik van een module of een betaling leiden. De pixel laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding, het eerste gebruik van een module of een betaling krijgt Meta van onze meetserver het klik-ID van de advertentie, je browsergegevens (user agent) en een versleutelde vorm (een hash) van je e-mailadres, nooit je naam of je e-mailadres zelf. Meta kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
+                </>
+              ) : (
+                <>
+                  <li><b>Meta Platforms Ireland Limited</b>, voor de Meta-pixel en de Conversions API. Daarmee meten wij welke advertenties op Facebook en Instagram tot een bezoek, een klik naar de app, een aanmelding of een betaling leiden. De pixel laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding of betaling krijgt Meta van onze meetserver het klik-ID van de advertentie, je browsergegevens (user agent) en een versleutelde vorm (een hash) van je e-mailadres, nooit je naam of je e-mailadres zelf. Meta kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
+                </>
+              )}
+              {nieuw ? (
+                <>
+                  <li><b>Microsoft Ireland Operations Limited</b>, voor Microsoft Advertising (de UET-tag). Daarmee meten wij welke advertenties in Bing en het Microsoft-netwerk tot een bezoek, een klik naar de app, een aanmelding, het eerste gebruik van een module of een betaling leiden. De tag laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding, het eerste gebruik van een module of een betaling geeft onze meetserver, alleen als je toestemming gaf voor advertenties, het klik-ID van de advertentie als dat er is en een versleutelde vorm (een hash) van je e-mailadres door aan Microsoft, nooit je naam of je e-mailadres zelf. Microsoft kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework.</li>
                 </>
               ) : (
                 <>
                   <li><b>Microsoft Ireland Operations Limited</b>, voor Microsoft Advertising (de UET-tag). Daarmee meten wij welke advertenties in Bing en het Microsoft-netwerk tot een bezoek of een klik naar de app leiden. De tag laadt alleen ná jouw toestemming voor advertenties. Microsoft kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework.</li>
                 </>
               )}
-              <li><b>LinkedIn Ireland Unlimited Company</b>, voor de LinkedIn Insight Tag en de Conversions API. Daarmee meten wij welke advertenties op LinkedIn tot een bezoek, een klik naar de app, een aanmelding of een betaling leiden. De tag laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding of betaling krijgt LinkedIn van onze meetserver het klik-ID van de advertentie en een versleutelde vorm (een hash) van je e-mailadres. LinkedIn kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
-              <li><b>TikTok Technology Limited (Ierland)</b>, voor de TikTok-pixel en de Events API. Daarmee meten wij welke advertenties op TikTok tot een bezoek, een klik naar de app, een aanmelding of een betaling leiden. De pixel laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding of betaling krijgt TikTok van onze meetserver het klik-ID van de advertentie, je browsergegevens (user agent) en een versleutelde vorm (een hash) van je e-mailadres. TikTok kan gegevens buiten de Europese Unie verwerken; die doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
+              {nieuw ? (
+                <>
+                  <li><b>LinkedIn Ireland Unlimited Company</b>, voor de LinkedIn Insight Tag en de Conversions API. Daarmee meten wij welke advertenties op LinkedIn tot een bezoek, een klik naar de app, een aanmelding, het eerste gebruik van een module of een betaling leiden. De tag laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding, het eerste gebruik van een module of een betaling krijgt LinkedIn van onze meetserver het klik-ID van de advertentie en een versleutelde vorm (een hash) van je e-mailadres. LinkedIn kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
+                </>
+              ) : (
+                <>
+                  <li><b>LinkedIn Ireland Unlimited Company</b>, voor de LinkedIn Insight Tag en de Conversions API. Daarmee meten wij welke advertenties op LinkedIn tot een bezoek, een klik naar de app, een aanmelding of een betaling leiden. De tag laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding of betaling krijgt LinkedIn van onze meetserver het klik-ID van de advertentie en een versleutelde vorm (een hash) van je e-mailadres. LinkedIn kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
+                </>
+              )}
+              {nieuw ? (
+                <>
+                  <li><b>TikTok Technology Limited (Ierland)</b>, voor de TikTok-pixel en de Events API. Daarmee meten wij welke advertenties op TikTok tot een bezoek, een klik naar de app, een aanmelding, het eerste gebruik van een module of een betaling leiden. De pixel laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding, het eerste gebruik van een module of een betaling krijgt TikTok van onze meetserver het klik-ID van de advertentie, je browsergegevens (user agent) en een versleutelde vorm (een hash) van je e-mailadres. TikTok kan gegevens buiten de Europese Unie verwerken; die doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
+                </>
+              ) : (
+                <>
+                  <li><b>TikTok Technology Limited (Ierland)</b>, voor de TikTok-pixel en de Events API. Daarmee meten wij welke advertenties op TikTok tot een bezoek, een klik naar de app, een aanmelding of een betaling leiden. De pixel laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding of betaling krijgt TikTok van onze meetserver het klik-ID van de advertentie, je browsergegevens (user agent) en een versleutelde vorm (een hash) van je e-mailadres. TikTok kan gegevens buiten de Europese Unie verwerken; die doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
+                </>
+              )}
             </ul>
             <p>Een volledig en actueel overzicht van wat er precies laadt, wanneer en waarom, staat in ons <Link href="/cookiebeleid">Cookiebeleid</Link>.</p>
             <p>Persoonsgegevens die je invoert <em>in</em> het Emma-platform worden opgeslagen op servers binnen de Europese Unie (Frankfurt). Wij verkopen jouw gegevens nooit aan derden.</p>
@@ -164,7 +188,7 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
               <>
                 <h2>Versiegeschiedenis</h2>
                 <ul>
-                  <li><b>Versie 1.10</b>, {INGANGSDATUM_TEKST}: bij Microsoft Advertising staat nu dat onze meetserver bij een aanmelding of betaling een versleutelde vorm van je e-mailadres doorgeeft, alleen met jouw toestemming voor advertenties.</li>
+                  <li><b>Versie 1.10</b>, {INGANGSDATUM_TEKST}: bij Microsoft Advertising staat nu dat onze meetserver bij een aanmelding, het eerste gebruik van een module of een betaling het klik-ID van de advertentie en een versleutelde vorm van je e-mailadres doorgeeft, alleen met jouw toestemming voor advertenties. Bij Meta, LinkedIn en TikTok staat nu ook het eerste gebruik van een module.</li>
                 </ul>
               </>
             )}
