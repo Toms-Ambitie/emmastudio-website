@@ -1,16 +1,17 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import VoorwaardenTekst from '@/components/juridisch/VoorwaardenTekst';
-import { INGANGSDATUM, NIEUW } from '@/data/juridischeVersies';
+
+/* Er is geen nieuwe versie van de voorwaarden aangekondigd. Versie 1.7 geldt en houdt haar eigen adres. */
+const VERSIE = '1.7';
 
 export const metadata: Metadata = {
-  title: `Algemene Voorwaarden ${NIEUW.voorwaarden.versie} · Emma`,
+  title: `Algemene Voorwaarden ${VERSIE} · Emma`,
   robots: { index: false },
 };
 
-/* De aangekondigde versie, te lezen voordat hij geldt. Zonder ingangsdatum bestaat deze pagina niet. */
 export default async function AlgemeneVoorwaardenVersie({ params }: { params: Promise<{ versie: string }> }) {
   const { versie } = await params;
-  if (!INGANGSDATUM || versie !== NIEUW.voorwaarden.versie) notFound();
-  return <VoorwaardenTekst nieuw />;
+  if (versie !== VERSIE) notFound();
+  return <VoorwaardenTekst />;
 }
