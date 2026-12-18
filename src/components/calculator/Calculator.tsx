@@ -354,7 +354,11 @@ export default function Calculator({ edges, sitekey, nonce }: { edges: string; s
           </div>
         </div>
         {geenCao && (
-          <div className={s.hulp}>Zonder cao rekenen we met het wettelijk minimumloon voor de leeftijd.</div>
+          <div className={s.hulp}>
+            Zonder cao rekenen we met het wettelijk minimumloon voor de leeftijd, en zonder pensioenpremie. Een verplicht
+            bedrijfstakpensioenfonds hangt aan je branche en niet aan een cao. Valt je bedrijf onder zo&apos;n fonds, of heb je
+            zelf een pensioenregeling, dan komt die premie erbij.
+          </div>
         )}
         <div className={s.sec}>2 · Medewerker</div>
         <div className={s.grid2}>
