@@ -34,7 +34,7 @@
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
 @media (max-width: 520px) { .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-.fieldset { border: 0; padding: 0; margin: 0; border-top: 1px solid var(--line); padding-top: 14px; }
+.fieldset { border: 0; padding: 0; margin: 0; }
 .fieldset legend { font-size: 14px; font-weight: 600; margin-bottom: 8px; padding: 0; }
 .licht { color: var(--subtext); font-weight: 400; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }

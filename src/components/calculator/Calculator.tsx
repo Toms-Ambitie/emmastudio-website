@@ -401,8 +401,9 @@ export default function Calculator({ edges, sitekey, nonce }: { edges: string; s
           </div>
           {foutBij('toeslaguren')}
         </details>
+        {/* Een legend staat altijd bovenaan zijn fieldset; het sectielabel staat er daarom voor. */}
+        <div className={s.sec}>4 · Je bedrijf</div>
         <fieldset className={s.fieldset}>
-          <div className={s.sec} style={{ borderTop: 0, paddingTop: 0, marginBottom: 10 }}>4 · Je bedrijf</div>
           <legend>Hoeveel medewerkers heb je? *</legend>
           <div className={s.chips}>
             {AANTAL_MEDEWERKERS.map((o) => (
