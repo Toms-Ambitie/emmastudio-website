@@ -23,7 +23,13 @@ import s from './Calculator.module.css';
 
 type Trede = { trede: string; label?: string };
 type Schaal = { schaal: string; label?: string; treden: Trede[] };
-type Cao = { sleutel: string; naam: string; jaar: number; peildatum: string; schalen: Schaal[]; toeslagen: string[] };
+type Cao = {
+  sleutel: string; naam: string; jaar: number; peildatum: string; schalen: Schaal[]; toeslagen: string[];
+  bronnen?: string[]; gecontroleerdOp?: string | null;
+};
+/** Een regel van de specificatie, zoals de edge hem geeft: bedrag null betekent niet meegerekend. */
+type Specregel = { omschrijving: string; bedrag: number | null; af?: true; tekst?: string };
+type Specificatie = { medewerker: Specregel[]; netto: number; werkgever: Specregel[]; werkgeverslasten: number };
 type Uitkomst = {
   cao: { sleutel: string; naam: string };
   jaar: number;
@@ -35,6 +41,9 @@ type Uitkomst = {
   aannames: string[];
   indicatie: string;
   minimumloon: string | null;
+  specificatie?: Specificatie;
+  bronnen?: string[];
+  nagekekenOp?: string | null;
   bewijs: string;
 };
 
@@ -69,8 +78,14 @@ type TurnstileApi = {
   remove: (id: string) => void;
 };
 
+/** Een bedrag in de specificatie: een inhouding met een minteken, een niet meegerekende post als tekst. */
+const specBedrag = (r: Specregel) => (r.bedrag == null ? (r.tekst ?? '') : r.af ? `− ${euro(r.bedrag)}` : euro(r.bedrag));
+
 export default function Calculator({ edges, sitekey, nonce }: { edges: string; sitekey: string | null; nonce?: string }) {
   const [caos, setCaos] = useState<Cao[] | null>(null);
+  const [jaren, setJaren] = useState<number[]>([]);
+  const [jaar, setJaar] = useState('');
+  const [lhk, setLhk] = useState<'ja' | 'nee'>('ja');
   const [lijstFout, setLijstFout] = useState<string | null>(null);
   const [cao, setCao] = useState('');
   const [schaal, setSchaal] = useState('');
@@ -108,7 +123,14 @@ export default function Calculator({ edges, sitekey, nonce }: { edges: string; s
         const j = await r.json().catch(() => null);
         if (weg) return;
         if (!r.ok || !Array.isArray(j?.caos)) throw new Error('lijst');
-        setCaos(j.caos as Cao[]);
+        const lijst = j.caos as Cao[];
+        const js: number[] = Array.isArray(j.jaren) && j.jaren.length
+          ? (j.jaren as number[])
+          : [...new Set(lijst.map((c) => c.jaar))];
+        js.sort((a, b) => b - a);
+        setCaos(lijst);
+        setJaren(js);
+        setJaar((v) => v || (js[0] != null ? String(js[0]) : ''));
       })
       .catch(() => {
         if (!weg) setLijstFout('De lijst met cao\'s is nu niet te laden. Probeer het later opnieuw.');
@@ -148,7 +170,9 @@ export default function Calculator({ edges, sitekey, nonce }: { edges: string; s
   };
 
   // ---- invoer ------------------------------------------------------------------------------------
-  const gekozen = useMemo(() => caos?.find((c) => c.sleutel === cao) ?? null, [caos, cao]);
+  /** Alleen de cao's van het gekozen jaar: een cao staat er pas als elk cijfer voor dat jaar is nagekeken. */
+  const vanJaar = useMemo(() => (caos ?? []).filter((c) => String(c.jaar) === jaar), [caos, jaar]);
+  const gekozen = useMemo(() => vanJaar.find((c) => c.sleutel === cao) ?? null, [vanJaar, cao]);
   const geenCao = cao === 'geen';
   const schalen = gekozen?.schalen ?? [];
   const treden = schalen.find((x) => x.schaal === schaal)?.treden ?? [];
@@ -162,6 +186,7 @@ export default function Calculator({ edges, sitekey, nonce }: { edges: string; s
   const bereken = async () => {
     setFout(null);
     setRem(null);
+    if (!jaar) return setFout({ tekst: 'Kies een jaar.', veld: 'jaar' });
     if (!cao) return setFout({ tekst: 'Kies een cao, of Geen cao.', veld: 'cao' });
     if (!geenCao && (!schaal || !trede)) return setFout({ tekst: 'Kies een functie of schaal en een trede.', veld: schaal ? 'trede' : 'schaal' });
     const u = leesGetal(uren);
@@ -186,8 +211,8 @@ export default function Calculator({ edges, sitekey, nonce }: { edges: string; s
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          actie: 'bereken', cao, schaal: geenCao ? undefined : schaal, trede: geenCao ? undefined : trede,
-          urenPerWeek: u, leeftijd: l, toeslaguren, aantalMedewerkers: team, turnstile: token,
+          actie: 'bereken', jaar: Number(jaar), cao, schaal: geenCao ? undefined : schaal, trede: geenCao ? undefined : trede,
+          urenPerWeek: u, leeftijd: l, loonheffingskorting: lhk === 'ja', toeslaguren, aantalMedewerkers: team, turnstile: token,
         }),
       });
       const j = await r.json().catch(() => null);
@@ -267,34 +292,52 @@ export default function Calculator({ edges, sitekey, nonce }: { edges: string; s
         }}
         onFocusCapture={aangeraakt}
       >
-        <div className={s.kop}>Jouw situatie</div>
-        <div>
-          <label htmlFor="calc-cao">Cao</label>
-          <select
-            id="calc-cao"
-            value={cao}
-            onChange={(e) => {
-              setCao(e.target.value);
-              setSchaal('');
-              setTrede('');
-            }}
-            aria-invalid={fout?.veld === 'cao'}
-          >
-            <option value="">{caos ? 'Kies je cao' : lijstFout ? 'Niet te laden' : 'Laden'}</option>
-            {(caos ?? []).filter((c) => c.sleutel !== 'geen').map((c) => (
-              <option key={c.sleutel} value={c.sleutel}>{c.naam}</option>
-            ))}
-            {(caos ?? []).filter((c) => c.sleutel === 'geen').map((c) => (
-              <option key={c.sleutel} value={c.sleutel}>{c.naam}</option>
-            ))}
-          </select>
-          <div className={s.hulp}>Staat je cao er niet bij? Dan zijn de cijfers voor 2027 nog niet gecontroleerd.</div>
-          {lijstFout && <div className={s.fout} role="alert">{lijstFout}</div>}
-          {foutBij('cao')}
+        <div className={s.kopRij}>
+          <h2 className={s.h2}>Loonkostenberekening</h2>
+          <span className={s.verplicht}>Velden met * zijn verplicht</span>
         </div>
+        <div className={s.sec}>1 · Jaar en cao</div>
         <div className={s.grid2}>
           <div>
-            <label htmlFor="calc-schaal">Functie of schaal</label>
+            <label htmlFor="calc-jaar">Jaar *</label>
+            <select
+              id="calc-jaar"
+              value={jaar}
+              onChange={(e) => { setJaar(e.target.value); setCao(''); setSchaal(''); setTrede(''); }}
+              aria-invalid={fout?.veld === 'jaar'}
+            >
+              {jaren.length === 0 && <option value="">{lijstFout ? 'Niet te laden' : 'Laden'}</option>}
+              {jaren.map((j) => <option key={j} value={String(j)}>{j}</option>)}
+            </select>
+            <div className={s.hulp}>Alleen jaren waarvan alle cijfers zijn nagekeken.</div>
+            {foutBij('jaar')}
+          </div>
+          <div>
+            <label htmlFor="calc-cao">Cao *</label>
+            <select
+              id="calc-cao"
+              value={cao}
+              onChange={(e) => {
+                setCao(e.target.value);
+                setSchaal('');
+                setTrede('');
+              }}
+              aria-invalid={fout?.veld === 'cao'}
+            >
+              <option value="">{caos ? 'Kies je cao' : lijstFout ? 'Niet te laden' : 'Laden'}</option>
+              {vanJaar.filter((c) => c.sleutel !== 'geen').map((c) => (
+                <option key={c.sleutel} value={c.sleutel}>{c.naam}</option>
+              ))}
+              {vanJaar.filter((c) => c.sleutel === 'geen').map((c) => (
+                <option key={c.sleutel} value={c.sleutel}>{c.naam}</option>
+              ))}
+            </select>
+            <div className={s.hulp}>Staat je cao er niet bij? Dan zijn de cijfers voor dat jaar nog niet nagekeken.</div>
+            {lijstFout && <div className={s.fout} role="alert">{lijstFout}</div>}
+            {foutBij('cao')}
+          </div>
+          <div>
+            <label htmlFor="calc-schaal">Functie of schaal{geenCao ? '' : ' *'}</label>
             <select id="calc-schaal" value={schaal} disabled={!cao || geenCao} onChange={(e) => { setSchaal(e.target.value); setTrede(''); }}>
               <option value="">{geenCao ? 'Niet nodig zonder cao' : 'Kies een functie'}</option>
               {schalen.map((x) => <option key={x.schaal} value={x.schaal}>{x.label ?? x.schaal}</option>)}
@@ -302,30 +345,44 @@ export default function Calculator({ edges, sitekey, nonce }: { edges: string; s
             {foutBij('schaal')}
           </div>
           <div>
-            <label htmlFor="calc-trede">Trede of ervaringsjaar</label>
+            <label htmlFor="calc-trede">Trede of ervaringsjaar{geenCao ? '' : ' *'}</label>
             <select id="calc-trede" value={trede} disabled={!schaal || geenCao} onChange={(e) => setTrede(e.target.value)}>
               <option value="">{geenCao ? 'Niet nodig zonder cao' : 'Kies'}</option>
               {treden.map((x) => <option key={x.trede} value={x.trede}>{x.label ?? x.trede}</option>)}
             </select>
             {foutBij('trede')}
           </div>
-          <div>
-            <label htmlFor="calc-uren">Uren per week</label>
-            <input id="calc-uren" type="number" inputMode="decimal" min={1} max={60} step="0.5" value={uren} onChange={(e) => setUren(e.target.value)} />
-            {foutBij('uren')}
-          </div>
-          <div>
-            <label htmlFor="calc-leeftijd">Leeftijd</label>
-            <input id="calc-leeftijd" type="number" inputMode="numeric" min={15} max={80} step={1} value={leeftijd} onChange={(e) => setLeeftijd(e.target.value)} />
-            {foutBij('leeftijd')}
-          </div>
         </div>
         {geenCao && (
           <div className={s.hulp}>Zonder cao rekenen we met het wettelijk minimumloon voor de leeftijd.</div>
         )}
+        <div className={s.sec}>2 · Medewerker</div>
+        <div className={s.grid2}>
+          <div>
+            <label htmlFor="calc-uren">Uren per week *</label>
+            <input id="calc-uren" type="number" inputMode="decimal" min={1} max={60} step="0.5" value={uren} onChange={(e) => setUren(e.target.value)} />
+            <div className={s.hulp}>Volgens het contract.</div>
+            {foutBij('uren')}
+          </div>
+          <div>
+            <label htmlFor="calc-leeftijd">Leeftijd *</label>
+            <input id="calc-leeftijd" type="number" inputMode="numeric" min={15} max={80} step={1} value={leeftijd} onChange={(e) => setLeeftijd(e.target.value)} />
+            <div className={s.hulp}>Telt mee bij jeugdlonen en pensioen.</div>
+            {foutBij('leeftijd')}
+          </div>
+          <div>
+            <label htmlFor="calc-lhk">Loonheffingskorting *</label>
+            <select id="calc-lhk" value={lhk} onChange={(e) => setLhk(e.target.value === 'nee' ? 'nee' : 'ja')}>
+              <option value="ja">Ja, toepassen</option>
+              <option value="nee">Nee</option>
+            </select>
+            <div className={s.hulp}>Meestal ja, bij de hoofdbaan.</div>
+            {foutBij('loonheffingskorting')}
+          </div>
+        </div>
         <details className={s.details}>
-          <summary>Toeslaguren per maand (niet verplicht)</summary>
-          <div className={s.grid2}>
+          <summary>3 · Toeslaguren per maand (niet verplicht)</summary>
+          <div className={s.grid3}>
             {TOESLAGEN.map(({ sleutel, label }) => (
               <div key={sleutel}>
                 <label htmlFor={`calc-${sleutel}`}>{label}</label>
@@ -345,7 +402,8 @@ export default function Calculator({ edges, sitekey, nonce }: { edges: string; s
           {foutBij('toeslaguren')}
         </details>
         <fieldset className={s.fieldset}>
-          <legend>Hoeveel medewerkers heb je? <span className={s.licht}>Verplicht</span></legend>
+          <div className={s.sec} style={{ borderTop: 0, paddingTop: 0, marginBottom: 10 }}>4 · Je bedrijf</div>
+          <legend>Hoeveel medewerkers heb je? *</legend>
           <div className={s.chips}>
             {AANTAL_MEDEWERKERS.map((o) => (
               <button
@@ -370,7 +428,7 @@ export default function Calculator({ edges, sitekey, nonce }: { edges: string; s
         </div>
         {foutBij('turnstile')}
         {fout && !fout.veld && <div className={s.fout} role="alert">{fout.tekst}</div>}
-        {fout?.veld && !['cao', 'schaal', 'trede', 'uren', 'leeftijd', 'toeslaguren', 'team', 'aantalMedewerkers', 'turnstile'].includes(fout.veld) && (
+        {fout?.veld && !['jaar', 'cao', 'schaal', 'trede', 'uren', 'leeftijd', 'loonheffingskorting', 'toeslaguren', 'team', 'aantalMedewerkers', 'turnstile'].includes(fout.veld) && (
           <div className={s.fout} role="alert">{fout.tekst}</div>
         )}
         {dicht && <div className={s.hulp}>De calculator is hier nog niet open: de controle tegen robots is nog niet ingesteld.</div>}
@@ -385,28 +443,49 @@ export default function Calculator({ edges, sitekey, nonce }: { edges: string; s
         )}
         {!uitkomst && !rem && (
           <div className={s.leeg}>
-            Vul je situatie in en kies Bereken. Je ziet dan wat een medewerker je per maand en per jaar kost, met het jaar en de peildatum erbij.
+            Vul de velden in en kies Bereken. Je ziet dan een specificatie per maand: wat je medewerker bruto en netto krijgt, je werkgeverslasten en de loonkosten per maand en per jaar, met de bronnen erbij.
           </div>
         )}
         {uitkomst && (
           <>
             <div className={s.kaart}>
-              <div className={s.kaartkop}>{uitkomst.jaar} · peildatum {dagNl(uitkomst.peildatum)}</div>
-              <div>
-                <div className={s.zacht}>Werkgeverslasten per maand</div>
-                <div className={s.groot}>{euro(uitkomst.perMaand)}</div>
+              <div className={s.kopRij}>
+                <h2 className={s.h2}>Specificatie per maand</h2>
+                <span className={s.kaartkop}>{uitkomst.jaar} · peildatum {dagNl(uitkomst.peildatum)}</span>
               </div>
-              <div className={s.paar}>
+              {uitkomst.specificatie && (
+                <table className={s.sp}>
+                  <tbody>
+                    <tr><th colSpan={2} scope="colgroup">Medewerker</th></tr>
+                    {uitkomst.specificatie.medewerker.map((r, n) => (
+                      <tr key={`m${n}`}><td>{r.omschrijving}</td><td>{specBedrag(r)}</td></tr>
+                    ))}
+                    <tr className={s.totaal}><td>Netto, indicatie</td><td>{euro(uitkomst.specificatie.netto)}</td></tr>
+                    <tr><th colSpan={2} scope="colgroup">Werkgeverslasten</th></tr>
+                    {uitkomst.specificatie.werkgever.map((r, n) => (
+                      <tr key={`w${n}`}><td>{r.omschrijving}</td><td>{specBedrag(r)}</td></tr>
+                    ))}
+                    <tr className={s.totaal}><td>Werkgeverslasten</td><td>{euro(uitkomst.specificatie.werkgeverslasten)}</td></tr>
+                  </tbody>
+                </table>
+              )}
+              <div className={s.loonkosten}>
                 <div>
-                  <div className={s.klein}>Per jaar</div>
-                  <div className={s.middel}>{uitkomst.perJaar != null ? euro(uitkomst.perJaar) : 'Niet te berekenen'}</div>
+                  <div className={s.klein}>Loonkosten per maand</div>
+                  <div className={s.groot}>{euro(uitkomst.perMaand)}</div>
                 </div>
                 <div>
-                  <div className={s.klein}>Netto voor je medewerker, indicatie</div>
-                  <div className={s.middel}>{euro(uitkomst.netto)}</div>
+                  <div className={s.klein}>Loonkosten per jaar</div>
+                  <div className={s.groot}>{uitkomst.perJaar != null ? euro(uitkomst.perJaar) : 'Niet te berekenen'}</div>
                 </div>
               </div>
-              <div className={s.zin}>{uitkomst.indicatie}</div>
+              <p className={s.zin}>{uitkomst.indicatie}</p>
+              {(uitkomst.bronnen?.length || uitkomst.nagekekenOp) && (
+                <div className={s.bronnen}>
+                  <b>Bronnen.</b> {(uitkomst.bronnen ?? []).join(' ')}
+                  {uitkomst.nagekekenOp ? ` Laatst nagekeken op ${dagNl(uitkomst.nagekekenOp)}.` : ''}
+                </div>
+              )}
               <details className={s.hoe}>
                 <summary>Hoe we rekenden</summary>
                 <ul>

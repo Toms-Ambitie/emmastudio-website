@@ -6,30 +6,33 @@
 .wrap { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; font-family: var(--body); color: var(--ink); }
 
 .form {
-  flex: 1 1 420px; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 22px;
-  padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: var(--sh-card);
-}
+  flex: 1 1 420px; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  padding: 28px; display: flex; flex-direction: column; gap: 18px; }
 @media (max-width: 520px) { .form { padding: 20px; } }
 
-.kop { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--subtext); }
+.kopRij { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.h2 { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 700; color: var(--ink); }
+.verplicht { font-size: 13px; color: var(--subtext); }
+.sec { font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--subtext); border-top: 1px solid var(--line); padding-top: 16px; }
 
 .form label, .mail label.veldnaam { display: block; font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
 .form select, .form input[type=number], .mail input[type=email] {
-  width: 100%; box-sizing: border-box; height: 46px; border: 1px solid var(--line-strong); border-radius: 10px;
+  width: 100%; box-sizing: border-box; height: 44px; border: 1px solid var(--line-strong); border-radius: 10px;
   background: #fff; padding: 0 12px; font-size: 15px; color: var(--ink); font-family: inherit;
 }
 .form select:disabled { background: var(--creme); color: var(--subtext); }
 .form select:focus-visible, .form input:focus-visible, .mail input:focus-visible, .chip:focus-visible, .knop:focus-visible {
   outline: 2px solid var(--petrol); outline-offset: 2px;
 }
-.hulp { font-size: 13px; color: var(--subtext); margin-top: 6px; line-height: 1.45; }
+.hulp { font-size: 12.5px; color: var(--subtext); margin-top: 5px; line-height: 1.4; }
 .fout { font-size: 13px; color: var(--error); margin-top: 6px; line-height: 1.45; }
 
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 
 .details { border-top: 1px solid var(--line); padding-top: 14px; }
 .details summary { font-size: 14px; font-weight: 600; cursor: pointer; }
-.details .grid2 { margin-top: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+@media (max-width: 520px) { .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .fieldset { border: 0; padding: 0; margin: 0; border-top: 1px solid var(--line); padding-top: 14px; }
 .fieldset legend { font-size: 14px; font-weight: 600; margin-bottom: 8px; padding: 0; }
@@ -55,22 +58,31 @@
 .secundair:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--ink); }
 
 .uitkomst { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-.leeg { border: 1px dashed var(--line-strong); border-radius: 22px; padding: 32px; color: var(--ink-2, #4A423B); font-size: 15px; line-height: 1.55; }
+.leeg { border: 1px dashed var(--line-strong); border-radius: 16px; padding: 32px; color: var(--ink-2, #4A423B); font-size: 15px; line-height: 1.55; }
 
-.kaart { background: var(--petrol); color: var(--creme); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 18px; }
-.kaartkop { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(251,244,234,.72); }
-.zacht { font-size: 14px; color: rgba(251,244,234,.72); }
-.groot { font-family: var(--display); font-weight: 800; font-size: 46px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; border-top: 1px solid rgba(251,244,234,.16); padding-top: 16px; }
+.kaart { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 520px) { .kaart { padding: 20px; } }
+.kaartkop { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--subtext); }
+
+.sp { width: 100%; border-collapse: collapse; margin-top: 4px; }
+.sp th { text-align: left; font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--subtext); font-weight: 500; padding: 18px 0 6px; }
+.sp td { padding: 7px 0; font-size: 14px; color: var(--ink-2, #4A423B); border-bottom: 1px solid var(--line); vertical-align: top; }
+.sp td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; padding-left: 12px; }
+.sp tr.totaal td { font-weight: 700; color: var(--ink); border-bottom: 2px solid var(--ink); }
+
+.loonkosten { margin-top: 18px; background: var(--petrol); color: var(--creme); border-radius: 12px; padding: 18px 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .klein { font-size: 13px; color: rgba(251,244,234,.72); }
-.middel { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.zin { font-size: 13.5px; color: rgba(251,244,234,.72); line-height: 1.5; }
-.hoe { font-size: 13px; color: rgba(251,244,234,.82); line-height: 1.5; border-top: 1px solid rgba(251,244,234,.16); padding-top: 12px; }
-.hoe summary { cursor: pointer; font-weight: 600; }
+.groot { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+@media (max-width: 520px) { .groot { font-size: 24px; } }
+.zin { margin: 14px 0 0; font-size: 13.5px; color: var(--ink-2, #4A423B); line-height: 1.5; }
+.bronnen { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 12.5px; color: var(--subtext); line-height: 1.6; }
+.bronnen b { color: var(--ink-2, #4A423B); }
+.hoe { margin-top: 10px; font-size: 12.5px; color: var(--subtext); line-height: 1.5; }
+.hoe summary { cursor: pointer; font-weight: 600; color: var(--ink-2, #4A423B); }
 .hoe ul { margin: 8px 0 0; padding-left: 18px; }
 .hoe li { margin-bottom: 4px; }
 
-.mail { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.mail { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 .mailrij { display: flex; gap: 10px; flex-wrap: wrap; }
 .mailrij input { flex: 1 1 220px; }
 .vinkje { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14px; color: var(--ink-2, #4A423B); margin: 0; cursor: pointer; }

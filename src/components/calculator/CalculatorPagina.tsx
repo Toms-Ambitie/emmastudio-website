@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import { SIGNUP_URL } from '@/data/modules';
 import { calculatorOmgeving } from '@/lib/calculator';
+import Voetregel from '@/components/Voetregel';
 import Calculator from './Calculator';
 
 /**
@@ -9,21 +10,25 @@ import Calculator from './Calculator';
  * de titel verschillen; de calculator is voor beide dezelfde.
  *
  * AFWIJKING VAN HET ONTWERP, MET REDEN. De kop en de voet van het ontwerp zijn een schets; hier
- * staan de echte Nav en Footer uit layout.tsx, zoals op elke pagina van de site.
+ * staan de echte Nav en Footer uit layout.tsx, zoals op elke pagina van de site. De voetregel van
+ * het ontwerp (handelsnaam, KvK, indicatie) staat er als eigen band direct boven (Voetregel).
+ *
+ * ONTWERP VERSIE 2 (18-12-2026): kleinere kop, de calculator direct onder de inleiding, en een blok
+ * Zo rekenen we met een petrol rand.
  */
 
 const BLOKKEN = [
   {
-    h: 'Wat je ziet',
-    p: 'Bruto loon uit de loontabel van je cao, de premies en reserveringen die jij als werkgever betaalt, en wat je medewerker ongeveer netto krijgt.',
+    h: 'Officiële tabellen',
+    p: 'De loonheffing komt uit de loonbelastingtabellen van de Belastingdienst voor het gekozen jaar. De premies werknemersverzekeringen en de werkgeversheffing Zvw uit de percentages van dat jaar.',
   },
   {
-    h: 'Met je eigen cao',
-    p: "Alleen cao's waarvan de cijfers voor 2027 zijn nagekeken tegen de officiële bronnen staan in de lijst. Werk je zonder cao, kies dan Geen cao.",
+    h: 'Je eigen cao',
+    p: 'Loontabel, pensioenpremie en fondsen per cao, uit de cao-tekst en de opgaven van de fondsen. Bij elke uitkomst staan de bronnen en de datum waarop we ze nakeken.',
   },
   {
-    h: 'Wat we bewaren',
-    p: 'Niets van wat je invult. Alleen je e-mailadres, als je wilt dat we de berekening sturen.',
+    h: 'Niets bewaard',
+    p: 'Wat je invult, bewaren we niet. Alleen je e-mailadres, als je vraagt om de berekening te sturen.',
   },
 ];
 
@@ -32,13 +37,13 @@ export default async function CalculatorPagina({ h1, intro, sub }: { h1: string;
   const { edges, sitekey } = calculatorOmgeving();
   return (
     <main id="main-content">
-      <section className="px-5 pb-8 pt-28 md:px-8 md:pt-36 lg:px-10">
+      <section className="px-5 pb-6 pt-28 md:px-8 md:pt-32 lg:px-10">
         <div className="mx-auto flex max-w-7xl flex-col gap-5">
           <div className="flex items-center gap-2">
             <span className="flex h-2 w-2 rounded-full bg-emma-coral" aria-hidden="true" />
             <span className="em-label text-emma-subtext">Gratis rekenhulp · zonder inloggen</span>
           </div>
-          <h1 className="max-w-[18ch] font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-emma-ink md:text-5xl lg:text-6xl">{h1}</h1>
+          <h1 className="max-w-[22ch] font-display text-[clamp(32px,4vw,48px)] font-extrabold leading-[1.05] tracking-[-0.025em] text-emma-ink">{h1}</h1>
           <p className="max-w-[60ch] text-lg leading-relaxed text-emma-ink-2 md:text-[19px]">{intro}</p>
           <p className="max-w-[60ch] text-[15px] leading-relaxed text-emma-subtext">{sub}</p>
         </div>
@@ -50,14 +55,17 @@ export default async function CalculatorPagina({ h1, intro, sub }: { h1: string;
         </div>
       </section>
 
-      <section className="px-5 py-16 md:px-8 md:py-[72px] lg:px-10">
-        <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-3">
-          {BLOKKEN.map((b) => (
-            <div key={b.h} className="border-t-2 border-emma-coral pt-[18px]">
-              <h2 className="mb-2 font-display text-xl font-bold text-emma-ink">{b.h}</h2>
-              <p className="text-[15px] leading-relaxed text-emma-ink-2">{b.p}</p>
-            </div>
-          ))}
+      <section className="px-5 py-16 md:px-8 lg:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6">
+          <h2 className="font-display text-[28px] font-bold tracking-[-0.02em] text-emma-ink">Zo rekenen we</h2>
+          <div className="grid gap-6 md:grid-cols-3">
+            {BLOKKEN.map((b) => (
+              <div key={b.h} className="border-t-2 border-emma-petrol pt-4">
+                <h3 className="mb-2 font-display text-lg font-bold text-emma-ink">{b.h}</h3>
+                <p className="text-[15px] leading-relaxed text-emma-ink-2">{b.p}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -79,6 +87,7 @@ export default async function CalculatorPagina({ h1, intro, sub }: { h1: string;
           </a>
         </div>
       </section>
+      <Voetregel indicatie />
     </main>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Voetregel from '@/components/Voetregel';
 import { SIGNUP_URL } from '@/data/modules';
 import { BRANCHEPAKKET_PRIJS, formatPrice } from '@/data/packages';
 
@@ -107,6 +108,7 @@ export default async function Salons({ searchParams }: { searchParams: Promise<{
           </p>
         </div>
       </section>
+      <Voetregel />
     </main>
   );
 }
