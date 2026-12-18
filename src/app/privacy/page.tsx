@@ -12,5 +12,5 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 export default function Privacy() {
-  return <PrivacyTekst nieuw={nieuweVersieGeldt()} />;
+  return <PrivacyTekst nieuw={nieuweVersieGeldt('privacyverklaring')} />;
 }

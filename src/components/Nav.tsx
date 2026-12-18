@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import {
   APP_URL,
@@ -52,6 +53,7 @@ function ModuleIcon({ id, size = 18 }: { id: string; size?: number }) {
 export default function Nav() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     document.body.style.overflow = openMenu ? 'hidden' : '';
@@ -59,6 +61,20 @@ export default function Nav() {
       document.body.style.overflow = '';
     };
   }, [openMenu]);
+
+  // RONDE CALC: /salons is een landingspagina voor advertenties met één boodschap en één knop
+  // (calc-ontwerp/Salons.dc.html). Daar alleen het woordmerk, zonder menu en zonder tweede knop.
+  if (pathname === '/salons') {
+    return (
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-emma-line/60 bg-emma-creme/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-7xl items-center px-5 md:px-8 lg:px-10">
+          <Link href="/" className="-my-2 flex items-center rounded py-2" aria-label="emma. home">
+            <Image src="/logo-dark.svg" alt="emma." width={90} height={23} priority />
+          </Link>
+        </div>
+      </header>
+    );
+  }
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-emma-line/60 bg-emma-creme/90 backdrop-blur-md">

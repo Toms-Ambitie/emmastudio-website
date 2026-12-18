@@ -33,6 +33,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/over`,         priority: 0.6,  changeFrequency: 'monthly' },
     { url: `${BASE}/contact`,      priority: 0.5,  changeFrequency: 'yearly'  },
     { url: `${BASE}/voor-ai-assistenten`, priority: 0.6, changeFrequency: 'monthly' },
+    // Ronde CALC: de twee calculatorpagina's. /salons (noindex, advertenties) en /afmelden (noindex) niet.
+    { url: `${BASE}/proforma-loonstrook`, priority: 0.8, changeFrequency: 'monthly' },
+    { url: `${BASE}/werkgeverslasten-berekenen`, priority: 0.8, changeFrequency: 'monthly' },
     ...MODULE_ORDER.map(id => ({
       url: `${BASE}/modules/${id}`,
       priority: 0.85,

@@ -12,5 +12,5 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 export default function Verwerkersovereenkomst() {
-  return <VerwerkersovereenkomstTekst nieuw={nieuweVersieGeldt()} />;
+  return <VerwerkersovereenkomstTekst nieuw={nieuweVersieGeldt('verwerkersovereenkomst')} />;
 }

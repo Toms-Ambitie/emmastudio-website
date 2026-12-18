@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { BEDRIJF, NUMMERS_KORT } from '@/data/bedrijf';
-import { INGANGSDATUM_TEKST } from '@/data/juridischeVersies';
+import { ingangsdatumTekst } from '@/data/juridischeVersies';
+
+const INGANGSDATUM_TEKST = ingangsdatumTekst('verwerkersovereenkomst');
 import VersieRegel from './VersieRegel';
 
 /* Verwerkersovereenkomst (AVG art. 28). Staat online in plaats van "op verzoek":

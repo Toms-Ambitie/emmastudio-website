@@ -40,10 +40,21 @@
  *   Metricool als afbeelding (tracker.metricool.com/c3po.jpg), zonder extern script en
  *   zonder cookies. Daarom staat alleen die host in IMG_HOSTS.
  *
+ * Calculator (ronde CALC, dec 2026): /proforma-loonstrook en /werkgeverslasten-berekenen praten
+ *   met de edge proforma-openbaar en /afmelden met mail-afmelden. Productie met prod, previews en
+ *   localhost met dev (src/lib/calculator.ts); daarom staat de dev-host alleen buiten productie in
+ *   connect-src. Turnstile van Cloudflare laadt zijn script via next/script met de nonce (mag dus
+ *   dankzij 'strict-dynamic') en zet een iframe op challenges.cloudflare.com: die host staat in
+ *   frame-src en, als terugval, in script-src.
+ *
  * Meldingen gaan naar de bestaande meldfunctie csp-melding van de app.
  * Nieuw domein nodig (bijv. een nieuwe tag in GTM die naar een andere host
  * meldt)? Hier toevoegen; zonder dat blokkeert de browser het verzoek.
  */
+
+import { CALC_DEV, CALC_PROD } from './calculator';
+
+const TURNSTILE = 'https://challenges.cloudflare.com';
 
 const REPORT_URI = 'https://rzizzoatvfdzmbwornss.supabase.co/functions/v1/csp-melding';
 
@@ -106,6 +117,7 @@ const ADVERTENTIE_SCRIPTS_TERUGVAL = [
   'https://analytics.tiktok.com',
   'https://snap.licdn.com',
   'https://www.googleadservices.com',
+  TURNSTILE,
 ];
 
 // Iframes die Google Ads (remarketing/conversie) en Meta na toestemming plaatsen.
@@ -139,8 +151,8 @@ export function bouwCsp(nonce: string, isDev = false, isPreview = false): string
     ['style-src', "'self'", "'unsafe-inline'", ...tb('style')].join(' '),
     ['img-src', "'self'", 'data:', 'blob:', ...IMG_HOSTS, ...ADVERTENTIE_HOSTS, ...tb('img')].join(' '),
     ['font-src', "'self'", ...tb('font')].join(' '),
-    ['connect-src', "'self'", ...CONNECT_HOSTS, ...ADVERTENTIE_HOSTS, ...tb('connect')].join(' '),
-    ['frame-src', 'https://www.googletagmanager.com', 'https://toekomst.emmastudio.nl', ...ADVERTENTIE_FRAMES, ...tb('frame')].join(' '),
+    ['connect-src', "'self'", ...CONNECT_HOSTS, ...ADVERTENTIE_HOSTS, CALC_PROD, ...(process.env.VERCEL_ENV !== 'production' ? [CALC_DEV] : []), ...tb('connect')].join(' '),
+    ['frame-src', 'https://www.googletagmanager.com', 'https://toekomst.emmastudio.nl', ...ADVERTENTIE_FRAMES, TURNSTILE, ...tb('frame')].join(' '),
     "worker-src 'self' blob:",
     "manifest-src 'self'",
     "object-src 'none'",

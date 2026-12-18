@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { BEDRIJF, NUMMERS_KORT } from '@/data/bedrijf';
-import { INGANGSDATUM_TEKST } from '@/data/juridischeVersies';
+import { ingangsdatumTekst } from '@/data/juridischeVersies';
+
+const INGANGSDATUM_TEKST = ingangsdatumTekst('privacyverklaring');
 import VersieRegel from './VersieRegel';
 
-/* Versie 1.10 staat er naast de versie die nu geldt; alleen de stukken achter `nieuw` verschillen. De woorden komen uit
+/* Versie 1.11 staat er naast de versie die nu geldt (1.10, sinds 17 december 2026); alleen de stukken achter `nieuw` verschillen. De woorden komen uit
    docs/juridisch van de app-repo en zijn daar op de byte mee te vergelijken (tools/juridisch-website.mjs). */
 export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
   return (
@@ -19,13 +21,9 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
 
             <h1>Privacyverklaring</h1>
             {nieuw ? (
-              <>
-                <p className="legal__meta">Toms Ambitie · Versie 1.10 · Ingangsdatum: {INGANGSDATUM_TEKST}</p>
-              </>
+              <p className="legal__meta">Toms Ambitie · Versie 1.11 · Ingangsdatum: {INGANGSDATUM_TEKST}</p>
             ) : (
-              <>
-                <p className="legal__meta">Toms Ambitie · Versie 1.9 · Ingangsdatum: 16 december 2026</p>
-              </>
+              <p className="legal__meta">Toms Ambitie · Versie 1.10 · Ingangsdatum: 17 december 2026</p>
             )}
 
             <h2>1. Wie zijn wij?</h2>
@@ -50,6 +48,9 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
               <li><b>Bedrijfsgegevens:</b> gegevens die de Klant invoert in Emma, zoals factuurinformatie, loongegevens, personeelsdossiers, en loonstroken en jaaropgaven van een boekhouder of salarisverwerker. Toms Ambitie verwerkt deze gegevens als verwerker (zie artikel 7).</li>
               <li><b>Kopie van looncomponenten:</b> van loonstroken die een werkgever in Emma zet, bewaren wij een kopie van de bedragen, de cao, de schaal, de trede en de uren. Voor deze kopie zijn wij zelf verwerkingsverantwoordelijke (zie artikel 7).</li>
               <li><b>Chatberichten:</b> wat je typt in de chat-assistent op deze website, plus je e-mailadres als je je vraag laat doorzetten. De chat-assistent heeft geen toegang tot accounts of klantgegevens en kan er dus niets over vertellen; zet er geen bijzondere of gevoelige gegevens in.</li>
+              {nieuw && (
+                <li><b>Calculator op de website:</b> wat je invult in de calculator op emmastudio.nl (cao, functie of schaal, uren, leeftijd, toeslaguren en het aantal medewerkers) gebruiken wij alleen om de berekening te maken. Dat bewaren wij niet. Gaf je toestemming voor analytische cookies, dan meten wij welke cao en welk aantal medewerkers is gekozen, zonder je naam of e-mailadres. Vul je je e-mailadres in, dan bewaren wij dat adres, met je keuze of je af en toe een mail van ons wilt.</li>
+              )}
             </ul>
 
             <h2>3. Doeleinden en grondslagen</h2>
@@ -65,6 +66,14 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
                 <tr><td>Verbetering en doorontwikkeling van Emma</td><td>Gerechtvaardigd belang</td></tr>
                 <tr><td>Bouwen en controleren van de loonberekening in Emma, met een kopie van looncomponenten uit loonstroken</td><td>Gerechtvaardigd belang: een loonberekening maken die per cao klopt</td></tr>
                 <tr><td>Verzending van de wachtlijst-nieuwsbrief</td><td>Toestemming</td></tr>
+                {nieuw && (
+                  <>
+                    <tr><td>Je de berekening uit de calculator mailen, als je daarom vraagt</td><td>Uitvoering overeenkomst: jouw verzoek</td></tr>
+                    <tr><td>Af en toe een mail over inzicht in omzet, kosten en personeel, als je daarvoor in de calculator het vinkje aanzette</td><td>Toestemming</td></tr>
+                    <tr><td>Uitlegmails tijdens je proefperiode van 14 dagen</td><td>Uitvoering overeenkomst</td></tr>
+                    <tr><td>Formulieren beschermen tegen misbruik door robots, bij het inloggen in Emma en bij de calculator</td><td>Gerechtvaardigd belang: misbruik voorkomen</td></tr>
+                  </>
+                )}
                 <tr><td>Voldoen aan wettelijke verplichtingen (o.a. fiscale bewaarplicht)</td><td>Wettelijke verplichting</td></tr>
               </tbody>
             </table>
@@ -85,6 +94,12 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
               <li><b>Ex-medewerkers:</b> ben je medewerker van een bedrijf dat met Emma werkt en ga je uit dienst, dan kun je je loonstroken, jaaropgaven en je contract nog lezen tot en met 31 december van het jaar daarna. Download ze voor die tijd. Daarna vraag je ze aan je oude werkgever.</li>
               <li><b>Bewijs van akkoord en van opruimen:</b> het akkoord dat je bij het aanmelden gaf op de algemene voorwaarden en de verwerkersovereenkomst, met je e-mailadres en het moment, en het verslag dat wij je bedrijfsgegevens hebben opgeruimd, met de naam en het KvK-nummer van je bedrijf, bewaren wij ook na het opruimen, als bewijs.</li>
               <li><b>Wachtlijst-e-mailadressen:</b> totdat je je uitschrijft via de afmeldlink in de e-mail.</li>
+              {nieuw && (
+                <>
+                  <li><b>E-mailadressen uit de calculator:</b> vroeg je alleen om de berekening, dan verwijderen wij je adres binnen 30 dagen nadat wij de berekening stuurden. Zette je ook het vinkje aan voor af en toe een mail, dan bewaren wij je adres tot je je afmeldt, en uiterlijk 24 maanden nadat je het vinkje aanzette. Na het afmelden bewaren wij alleen een versleutelde vorm (een hash) van je adres, zodat wij je niet opnieuw mailen.</li>
+                  <li><b>Uitlegmails tijdens je proef:</b> die sturen wij alleen tijdens je proefperiode, en niet meer zodra je betaalt of opzegt. Afmelden kan in elke mail.</li>
+                </>
+              )}
               <li><b>Contactformulierberichten:</b> maximaal 1 jaar.</li>
               <li><b>Chatgesprekken:</b> het gesprek zelf staat alleen in je eigen browser en verdwijnt zodra je de pagina sluit. Van elke vraag komt de tekst wel kort in onze serverlogboeken terecht, zonder je IP-adres en zonder het antwoord, zodat wij zien welke onderwerpen langskomen en de assistent kunnen verbeteren. Die logboeken worden automatisch opgeruimd door onze hostingpartij. Stuur je je vraag met de knop door naar ons, dan wordt dat deel van het gesprek als e-mail bewaard, maximaal 1 jaar, net als een contactformulierbericht.</li>
             </ul>
@@ -93,59 +108,30 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
             <p>Wij delen persoonsgegevens met de volgende categorieën verwerkers of ontvangers:</p>
             <ul>
               <li><b>Stripe:</b> voor betalingsverwerking. Stripe is gevestigd in de Verenigde Staten; de doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
-              <li><b>Resend:</b> voor het verzenden van e-mail (wachtlijst-bevestigingen, berichten via het contactformulier en berichten uit het platform, zoals het bericht dat er een loonstrook klaarstaat; in dat bericht staat geen bedrag en zit geen bijlage). Resend is gevestigd in de Verenigde Staten; de doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
+              {nieuw ? (
+                <>
+                  <li><b>Resend:</b> voor het verzenden van e-mail (wachtlijst-bevestigingen, berichten via het contactformulier, de berekening uit de calculator, af en toe een mail over inzicht als je daarvoor koos, de uitlegmails tijdens je proefperiode en berichten uit het platform, zoals het bericht dat er een loonstrook klaarstaat; in dat bericht staat geen bedrag en zit geen bijlage). Resend is gevestigd in de Verenigde Staten; de doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
+                  <li><b>Cloudflare, Inc.:</b> voor Cloudflare Turnstile, de controle tegen robots bij het inloggen in Emma en bij de calculator op de website. Turnstile kijkt naar technische gegevens van je browser en verbinding, zoals je IP-adres en je browsergegevens (user agent), om te zien of er een mens achter zit. Voor die controle werkt Cloudflare in onze opdracht. Cloudflare gebruikt dezelfde gegevens ook zelf om haar robotdetectie te verbeteren; daarvoor is Cloudflare zelf verantwoordelijk. Cloudflare is gevestigd in de Verenigde Staten; de doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
+                </>
+              ) : (
+                <li><b>Resend:</b> voor het verzenden van e-mail (wachtlijst-bevestigingen, berichten via het contactformulier en berichten uit het platform, zoals het bericht dat er een loonstrook klaarstaat; in dat bericht staat geen bedrag en zit geen bijlage). Resend is gevestigd in de Verenigde Staten; de doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
+              )}
               <li><b>Vercel:</b> voor de hosting van de website. Vercel is gevestigd in de Verenigde Staten; de doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
               <li><b>Supabase:</b> voor de database en opslag van het Emma-platform. De gegevens staan op servers binnen de Europese Unie (Frankfurt).</li>
               <li><b>Anthropic:</b> voor de chat-assistent op deze website. Wat je in de chat typt, gaat naar Anthropic om het antwoord te laten opstellen. Onder de zakelijke voorwaarden die wij hebben afgenomen, gebruikt Anthropic die berichten niet om modellen mee te trainen. Anthropic is gevestigd in de Verenigde Staten; de doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
               <li><b>CookieYes:</b> voor de cookiebanner waarmee je je toestemming beheert. CookieYes verwerkt je toestemmingskeuze en het bijbehorende IP-adres als bewijs van die keuze. CookieYes Limited is gevestigd in het Verenigd Koninkrijk (3 Warren Yard, Warren Park, Wolverton Mill, Milton Keynes MK12 5NW); de doorgifte vindt plaats op basis van het adequaatheidsbesluit van de Europese Commissie voor het Verenigd Koninkrijk, hernieuwd in december 2025. Voor sub-verwerkers hanteert CookieYes een verwerkersovereenkomst met EU-standaardcontractbepalingen.</li>
               <li><b>Google Ireland Limited:</b> voor Google Tag Manager, waarmee wij meetinstrumenten op de website plaatsen. Google Tag Manager laadt alleen ná jouw toestemming via de cookiebanner. Welke meetinstrumenten daarmee worden geplaatst, staat in het <Link href="/cookiebeleid">Cookiebeleid</Link>. Google kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
-              {nieuw ? (
-                <>
-                  <li><b>Google Ireland Limited:</b> voor Google Analytics 4, waarmee wij meten hoe bezoekers de website gebruiken. Daarnaast meldt het Emma-platform aan Google Analytics drie momenten: het aanmaken van een account (het begin van de proefperiode), het eerste gebruik van een module, en de eerste betaling met het pakket en het bedrag. Die melding gaat van onze server naar onze eigen meetserver op toekomst.emmastudio.nl (Taggrs) en van daar naar Google Analytics, en als je toestemming gaf voor advertenties ook naar Google Ads, Meta, Microsoft Advertising, LinkedIn en TikTok. De melding draagt geen naam en geen adres. Wel draagt hij het willekeurige nummer uit de meetcookie van de website, zodat hij bij jouw bezoek hoort, en de bron van je bezoek (zoals een campagnelink). Alleen als je toestemming gaf voor advertenties, gaat er ook een versleutelde vorm (een hash) van je e-mailadres mee. Dit alles gebeurt alleen als je op de website toestemming gaf voor analytische cookies; zonder die toestemming meldt het platform niets. Google kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
-                </>
-              ) : (
-                <>
-                  <li><b>Google Ireland Limited:</b> voor Google Analytics 4, waarmee wij meten hoe bezoekers de website gebruiken. Daarnaast meldt het Emma-platform aan Google Analytics drie momenten: het aanmaken van een account (het begin van de proefperiode), het eerste gebruik van een module, en de eerste betaling met het pakket en het bedrag. Die melding gaat van onze server naar onze eigen meetserver op toekomst.emmastudio.nl (Taggrs) en van daar naar Google Analytics, en als je toestemming gaf voor advertenties ook naar Google Ads, Meta, LinkedIn en TikTok. De melding draagt geen naam en geen adres. Wel draagt hij het willekeurige nummer uit de meetcookie van de website, zodat hij bij jouw bezoek hoort, en de bron van je bezoek (zoals een campagnelink). Alleen als je toestemming gaf voor advertenties, gaat er ook een versleutelde vorm (een hash) van je e-mailadres mee. Dit alles gebeurt alleen als je op de website toestemming gaf voor analytische cookies; zonder die toestemming meldt het platform niets. Google kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
-                </>
-              )}
+              <li><b>Google Ireland Limited:</b> voor Google Analytics 4, waarmee wij meten hoe bezoekers de website gebruiken. Daarnaast meldt het Emma-platform aan Google Analytics drie momenten: het aanmaken van een account (het begin van de proefperiode), het eerste gebruik van een module, en de eerste betaling met het pakket en het bedrag. Die melding gaat van onze server naar onze eigen meetserver op toekomst.emmastudio.nl (Taggrs) en van daar naar Google Analytics, en als je toestemming gaf voor advertenties ook naar Google Ads, Meta, Microsoft Advertising, LinkedIn en TikTok. De melding draagt geen naam en geen adres. Wel draagt hij het willekeurige nummer uit de meetcookie van de website, zodat hij bij jouw bezoek hoort, en de bron van je bezoek (zoals een campagnelink). Alleen als je toestemming gaf voor advertenties, gaat er ook een versleutelde vorm (een hash) van je e-mailadres mee. Dit alles gebeurt alleen als je op de website toestemming gaf voor analytische cookies; zonder die toestemming meldt het platform niets. Google kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
               <li><b>Microsoft</b>, voor Microsoft Clarity. Daarmee zien wij hoe bezoekers de website gebruiken: waar je klikt en hoe ver je scrolt, als heatmap en als opname van een bezoek. Zo zien we waar de website onduidelijk is. Clarity laadt alleen ná jouw toestemming via de cookiebanner en plaatst dan cookies; welke, staat in ons <Link href="/cookiebeleid">Cookiebeleid</Link>. Op het Emma-platform zelf draait Clarity niet. Microsoft kan gegevens buiten de Europese Unie verwerken. Hoe Microsoft met die gegevens omgaat, staat in de privacyverklaring van Microsoft.</li>
               <li><b>Metricool Software S.L. (Spanje)</b>, voor de bezoekstatistiek in Metricool, waarmee wij onze website naast onze sociale kanalen volgen. Na jouw toestemming voor statistiek via de cookiebanner stuurt de website per bezochte pagina het adres van die pagina, de pagina waar je vandaan kwam en de afmeting van je scherm naar Metricool. Metricool plaatst daarvoor geen cookies. Metricool ontvangt daarbij ook je IP-adres, omdat dat bij elk verzoek via internet hoort. De gegevens blijven binnen de Europese Unie.</li>
               {nieuw ? (
-                <>
-                  <li><b>Meta Platforms Ireland Limited</b>, voor de Meta-pixel en de Conversions API. Daarmee meten wij welke advertenties op Facebook en Instagram tot een bezoek, een klik naar de app, een aanmelding, het eerste gebruik van een module of een betaling leiden. De pixel laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding, het eerste gebruik van een module of een betaling krijgt Meta van onze meetserver het klik-ID van de advertentie, je browsergegevens (user agent) en een versleutelde vorm (een hash) van je e-mailadres, nooit je naam of je e-mailadres zelf. Meta kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
-                </>
+                <li><b>Meta Platforms Ireland Limited</b>, voor de Meta-pixel en de Conversions API. Daarmee meten wij welke advertenties op Facebook en Instagram tot een bezoek, een klik naar de app, een aanmelding, het eerste gebruik van een module of een betaling leiden. Ook het gebruik van de calculator op de website meten wij zo: dat je een berekening start, dat je een uitkomst krijgt, en of je je e-mailadres achterlaat. Dat gaat alleen met jouw toestemming voor advertenties, en zonder je naam of e-mailadres. De pixel laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding, het eerste gebruik van een module of een betaling krijgt Meta van onze meetserver het klik-ID van de advertentie, je browsergegevens (user agent) en een versleutelde vorm (een hash) van je e-mailadres, nooit je naam of je e-mailadres zelf. Meta kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
               ) : (
-                <>
-                  <li><b>Meta Platforms Ireland Limited</b>, voor de Meta-pixel en de Conversions API. Daarmee meten wij welke advertenties op Facebook en Instagram tot een bezoek, een klik naar de app, een aanmelding of een betaling leiden. De pixel laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding of betaling krijgt Meta van onze meetserver het klik-ID van de advertentie, je browsergegevens (user agent) en een versleutelde vorm (een hash) van je e-mailadres, nooit je naam of je e-mailadres zelf. Meta kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
-                </>
+                <li><b>Meta Platforms Ireland Limited</b>, voor de Meta-pixel en de Conversions API. Daarmee meten wij welke advertenties op Facebook en Instagram tot een bezoek, een klik naar de app, een aanmelding, het eerste gebruik van een module of een betaling leiden. De pixel laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding, het eerste gebruik van een module of een betaling krijgt Meta van onze meetserver het klik-ID van de advertentie, je browsergegevens (user agent) en een versleutelde vorm (een hash) van je e-mailadres, nooit je naam of je e-mailadres zelf. Meta kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
               )}
-              {nieuw ? (
-                <>
-                  <li><b>Microsoft Ireland Operations Limited</b>, voor Microsoft Advertising (de UET-tag). Daarmee meten wij welke advertenties in Bing en het Microsoft-netwerk tot een bezoek, een klik naar de app, een aanmelding, het eerste gebruik van een module of een betaling leiden. De tag laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding, het eerste gebruik van een module of een betaling geeft onze meetserver, alleen als je toestemming gaf voor advertenties, het klik-ID van de advertentie als dat er is en een versleutelde vorm (een hash) van je e-mailadres door aan Microsoft, nooit je naam of je e-mailadres zelf. Microsoft kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework.</li>
-                </>
-              ) : (
-                <>
-                  <li><b>Microsoft Ireland Operations Limited</b>, voor Microsoft Advertising (de UET-tag). Daarmee meten wij welke advertenties in Bing en het Microsoft-netwerk tot een bezoek of een klik naar de app leiden. De tag laadt alleen ná jouw toestemming voor advertenties. Microsoft kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework.</li>
-                </>
-              )}
-              {nieuw ? (
-                <>
-                  <li><b>LinkedIn Ireland Unlimited Company</b>, voor de LinkedIn Insight Tag en de Conversions API. Daarmee meten wij welke advertenties op LinkedIn tot een bezoek, een klik naar de app, een aanmelding, het eerste gebruik van een module of een betaling leiden. De tag laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding, het eerste gebruik van een module of een betaling krijgt LinkedIn van onze meetserver het klik-ID van de advertentie en een versleutelde vorm (een hash) van je e-mailadres. LinkedIn kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
-                </>
-              ) : (
-                <>
-                  <li><b>LinkedIn Ireland Unlimited Company</b>, voor de LinkedIn Insight Tag en de Conversions API. Daarmee meten wij welke advertenties op LinkedIn tot een bezoek, een klik naar de app, een aanmelding of een betaling leiden. De tag laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding of betaling krijgt LinkedIn van onze meetserver het klik-ID van de advertentie en een versleutelde vorm (een hash) van je e-mailadres. LinkedIn kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
-                </>
-              )}
-              {nieuw ? (
-                <>
-                  <li><b>TikTok Technology Limited (Ierland)</b>, voor de TikTok-pixel en de Events API. Daarmee meten wij welke advertenties op TikTok tot een bezoek, een klik naar de app, een aanmelding, het eerste gebruik van een module of een betaling leiden. De pixel laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding, het eerste gebruik van een module of een betaling krijgt TikTok van onze meetserver het klik-ID van de advertentie, je browsergegevens (user agent) en een versleutelde vorm (een hash) van je e-mailadres. TikTok kan gegevens buiten de Europese Unie verwerken; die doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
-                </>
-              ) : (
-                <>
-                  <li><b>TikTok Technology Limited (Ierland)</b>, voor de TikTok-pixel en de Events API. Daarmee meten wij welke advertenties op TikTok tot een bezoek, een klik naar de app, een aanmelding of een betaling leiden. De pixel laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding of betaling krijgt TikTok van onze meetserver het klik-ID van de advertentie, je browsergegevens (user agent) en een versleutelde vorm (een hash) van je e-mailadres. TikTok kan gegevens buiten de Europese Unie verwerken; die doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
-                </>
-              )}
+              <li><b>Microsoft Ireland Operations Limited</b>, voor Microsoft Advertising (de UET-tag). Daarmee meten wij welke advertenties in Bing en het Microsoft-netwerk tot een bezoek, een klik naar de app, een aanmelding, het eerste gebruik van een module of een betaling leiden. De tag laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding, het eerste gebruik van een module of een betaling geeft onze meetserver, alleen als je toestemming gaf voor advertenties, het klik-ID van de advertentie als dat er is en een versleutelde vorm (een hash) van je e-mailadres door aan Microsoft, nooit je naam of je e-mailadres zelf. Microsoft kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework.</li>
+              <li><b>LinkedIn Ireland Unlimited Company</b>, voor de LinkedIn Insight Tag en de Conversions API. Daarmee meten wij welke advertenties op LinkedIn tot een bezoek, een klik naar de app, een aanmelding, het eerste gebruik van een module of een betaling leiden. De tag laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding, het eerste gebruik van een module of een betaling krijgt LinkedIn van onze meetserver het klik-ID van de advertentie en een versleutelde vorm (een hash) van je e-mailadres. LinkedIn kan gegevens doorgeven aan de Verenigde Staten; die doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en Standard Contractual Clauses.</li>
+              <li><b>TikTok Technology Limited (Ierland)</b>, voor de TikTok-pixel en de Events API. Daarmee meten wij welke advertenties op TikTok tot een bezoek, een klik naar de app, een aanmelding, het eerste gebruik van een module of een betaling leiden. De pixel laadt alleen ná jouw toestemming voor advertenties. Bij een aanmelding, het eerste gebruik van een module of een betaling krijgt TikTok van onze meetserver het klik-ID van de advertentie, je browsergegevens (user agent) en een versleutelde vorm (een hash) van je e-mailadres. TikTok kan gegevens buiten de Europese Unie verwerken; die doorgifte vindt plaats op basis van Standard Contractual Clauses.</li>
             </ul>
             <p>Een volledig en actueel overzicht van wat er precies laadt, wanneer en waarom, staat in ons <Link href="/cookiebeleid">Cookiebeleid</Link>.</p>
             <p>Persoonsgegevens die je invoert <em>in</em> het Emma-platform worden opgeslagen op servers binnen de Europese Unie (Frankfurt). Wij verkopen jouw gegevens nooit aan derden.</p>
@@ -166,6 +152,9 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
               <li><b>Recht op verwijdering:</b> je kunt verzoeken jouw gegevens te verwijderen, voor zover wij daar niet wettelijk toe verplicht zijn ze te bewaren.</li>
               <li><b>Recht op beperking van de verwerking:</b> je kunt in bepaalde gevallen verzoeken de verwerking van jouw gegevens te beperken.</li>
               <li><b>Recht van bezwaar:</b> je kunt bezwaar maken tegen verwerking op basis van gerechtvaardigd belang.</li>
+              {nieuw && (
+                <li><b>Bezwaar tegen mail over ons product:</b> wil je geen mail meer over inzicht in omzet, kosten en personeel, of geen uitlegmails tijdens je proef, klik dan op de afmeldlink onderaan de mail of mail naar <a href="mailto:info@emmastudio.nl">info@emmastudio.nl</a>. Wij stoppen dan direct. Afmelden is even eenvoudig als aanmelden en kost niets.</li>
+              )}
               <li><b>Recht op dataportabiliteit:</b> je kunt jouw gegevens in een gangbaar, machineleesbaar formaat opvragen.</li>
               <li><b>Recht om toestemming in te trekken:</b> indien de verwerking is gebaseerd op toestemming, kun je die toestemming te allen tijde intrekken.</li>
             </ul>
@@ -184,14 +173,13 @@ export default function PrivacyTekst({ nieuw = false }: { nieuw?: boolean }) {
             <h2>11. Contact</h2>
             <p>Heb je vragen over deze privacyverklaring of over de verwerking van jouw persoonsgegevens? Neem dan contact op via <Link href="/contact">emmastudio.nl/contact</Link> of mail naar <a href="mailto:info@emmastudio.nl">info@emmastudio.nl</a>.</p>
 
-            {nieuw && (
-              <>
-                <h2>Versiegeschiedenis</h2>
-                <ul>
-                  <li><b>Versie 1.10</b>, {INGANGSDATUM_TEKST}: bij Microsoft Advertising staat nu dat onze meetserver bij een aanmelding, het eerste gebruik van een module of een betaling het klik-ID van de advertentie en een versleutelde vorm van je e-mailadres doorgeeft, alleen met jouw toestemming voor advertenties. Bij Meta, LinkedIn en TikTok staat nu ook het eerste gebruik van een module.</li>
-                </ul>
-              </>
-            )}
+            <h2>Versiegeschiedenis</h2>
+            <ul>
+              {nieuw && (
+                <li><b>Versie 1.11</b>, {INGANGSDATUM_TEKST}: nieuw zijn de calculator op de website (wat wij wel en niet bewaren, en hoe lang), de uitlegmails tijdens je proefperiode, en Cloudflare Turnstile, de controle tegen robots bij het inloggen en bij de calculator.</li>
+              )}
+              <li><b>Versie 1.10</b>, 17 december 2026: bij Microsoft Advertising staat nu dat onze meetserver bij een aanmelding, het eerste gebruik van een module of een betaling het klik-ID van de advertentie en een versleutelde vorm van je e-mailadres doorgeeft, alleen met jouw toestemming voor advertenties. Bij Meta, LinkedIn en TikTok staat nu ook het eerste gebruik van een module.</li>
+            </ul>
 
             <p style={{ marginTop: '48px', paddingTop: '24px', borderTop: '1px solid var(--line)', fontSize: '13px', color: 'var(--ink-soft)' }}>
               {BEDRIJF.naam} · {NUMMERS_KORT} · <Link href="/algemene-voorwaarden">Algemene Voorwaarden</Link> · <Link href="/cookiebeleid">Cookiebeleid</Link>
