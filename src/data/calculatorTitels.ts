@@ -3,9 +3,10 @@
    /werkgeverslasten-berekenen (ronde CALC-P, 19 december 2026, opdracht van
    de marketing manager met akkoord van Tom).
 
-   WAAROM UIT. Op de lijst van de calculator staat nu alleen "Geen cao". Een
-   cao komt er pas op als elk cijfer voor dat jaar is nagekeken
-   (`calculator_cao.zichtbaar` in de app-databank). Zolang er geen cao op
+   WAAROM UIT. Een cao staat op de lijst van de calculator als
+   `calculator_cao.zichtbaar` in de app-databank aan staat. Is een cijfer voor
+   dat jaar nog niet gepubliceerd, dan rekent de calculator met het laatst
+   bekende en staat er Voorlopig bij, met onderdeel en bron (ronde CALC2). Zolang er geen cao op
    staat, belooft geen titel, h1, metatitel, metabeschrijving, Open Graph of
    inleiding dat je met je eigen cao kunt rekenen. Onder de cao-keuze staat dan
    CAO_VOLGEN.
@@ -20,10 +21,10 @@
 export const EIGEN_CAO_IN_TITEL: boolean = false;
 
 /** De vaste zin onder de cao-keuze zolang de schakelaar uit staat. */
-export const CAO_VOLGEN = "Cao's volgen zodra de cijfers voor 2027 zijn nagekeken.";
+export const CAO_VOLGEN = "Cao's volgen. Tot die tijd reken je hier zonder cao.";
 
 /** De hulptekst onder de cao-keuze zodra de schakelaar aan staat. */
-export const CAO_NIET_ERBIJ = 'Staat je cao er niet bij? Dan zijn de cijfers voor dat jaar nog niet nagekeken.';
+export const CAO_NIET_ERBIJ = 'Staat je cao er niet bij? Dan rekent de calculator er nog niet mee. Kies dan Geen cao.';
 
 type PaginaTekst = { titel: string; beschrijving: string; intro: string };
 
@@ -74,9 +75,9 @@ export const caoBlok = (): { h: string; p: string } =>
   EIGEN_CAO_IN_TITEL
     ? {
         h: 'Je eigen cao',
-        p: 'Loontabel, pensioenpremie en fondsen per cao, uit de cao-tekst en de opgaven van de fondsen. Bij elke uitkomst staan de bronnen en de datum waarop we ze nakeken.',
+        p: 'Loontabel, pensioenpremie en fondsen per cao, uit de cao-tekst en de opgaven van de fondsen. Staat er Voorlopig bij, dan rekenen we met de laatst bekende cijfers en zeggen we welke. Bij elke uitkomst staan de bronnen en de datum waarop we ze nakeken.',
       }
     : {
         h: 'Per cao',
-        p: 'Loontabel, pensioenpremie en fondsen per cao, uit de cao-tekst en de opgaven van de fondsen. Een cao staat pas op de lijst als elk cijfer is nagekeken. Bij elke uitkomst staan de bronnen en de datum waarop we ze nakeken.',
+        p: 'Loontabel, pensioenpremie en fondsen per cao, uit de cao-tekst en de opgaven van de fondsen. Staat er Voorlopig bij, dan rekenen we met de laatst bekende cijfers en zeggen we welke. Bij elke uitkomst staan de bronnen en de datum waarop we ze nakeken.',
       };

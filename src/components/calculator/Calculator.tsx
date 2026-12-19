@@ -13,8 +13,8 @@ import s from './Calculator.module.css';
  * De openbare calculator (ronde CALC). EEN component voor /proforma-loonstrook en
  * /werkgeverslasten-berekenen, naar calc-ontwerp/Calculator.dc.html.
  *
- * WAT HIJ DOET. Hij vraagt de lijst van de edge proforma-openbaar (alleen cao's waarvan elk cijfer
- * voor het jaar is gecontroleerd, en altijd Geen cao), stuurt de invoer met een Turnstile-token, en
+ * WAT HIJ DOET. Hij vraagt de lijst van de edge proforma-openbaar (de cao's die op de calculator
+ * staan, met Voorlopig waar een cijfer nog het laatst bekende is, en altijd Geen cao), stuurt de invoer met een Turnstile-token, en
  * toont wat de edge teruggeeft. Hij rekent zelf niets: elk bedrag komt uit de rekenweg van
  * loont-proforma. Er wordt niets bewaard, ook niet in de browser.
  *
@@ -34,11 +34,14 @@ import s from './Calculator.module.css';
  */
 
 type Trede = { trede: string; label?: string };
-type Schaal = { schaal: string; label?: string; treden: Trede[] };
+type Schaal = { schaal: string; label?: string; gebouw?: string; treden: Trede[] };
+/** Een cao met meer dan een loontabel waartussen een werkgever echt kiest (Retail Non-Food: Mode, Wonen, ...). */
+type Gebouw = { naam: string; uitleg: string; hoofdregel: boolean };
 type Per = 'maand' | 'uur' | 'vierweken';
 type Cao = {
   sleutel: string; naam: string; jaar: number; peildatum: string; schalen: Schaal[]; toeslagen: string[];
   bronnen?: string[]; gecontroleerdOp?: string | null;
+  gebouwen?: Gebouw[];
   // CALC2
   loon?: { modus: 'schaal' | 'indicatie' | 'eigen' | 'geen'; tabelJaar: number | null; per: Per };
   tijdvak?: 'maand' | 'vierweken';
@@ -132,6 +135,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
   const [lhk, setLhk] = useState<'ja' | 'nee'>('ja');
   const [lijstFout, setLijstFout] = useState<string | null>(null);
   const [cao, setCao] = useState('');
+  const [gebouw, setGebouw] = useState('');
   const [schaal, setSchaal] = useState('');
   const [trede, setTrede] = useState('');
   const [uren, setUren] = useState('');
@@ -233,11 +237,14 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
   };
 
   // ---- invoer ------------------------------------------------------------------------------------
-  /** Alleen de cao's van het gekozen jaar: een cao staat er pas als elk cijfer voor dat jaar is nagekeken. */
+  /** Alleen de cao's van het gekozen jaar. Is een cijfer nog niet gepubliceerd, dan staat er Voorlopig bij. */
   const vanJaar = useMemo(() => (caos ?? []).filter((c) => String(c.jaar) === jaar), [caos, jaar]);
   const gekozen = useMemo(() => vanJaar.find((c) => c.sleutel === cao) ?? null, [vanJaar, cao]);
   const geenCao = cao === 'geen';
-  const schalen = gekozen?.schalen ?? [];
+  const gebouwen = gekozen?.gebouwen ?? [];
+  const metGebouw = gebouwen.length > 1;
+  const gekozenGebouw = metGebouw ? gebouwen.find((g) => g.naam === gebouw) ?? null : null;
+  const schalen = (gekozen?.schalen ?? []).filter((x) => !metGebouw || x.gebouw === gebouw);
   const treden = schalen.find((x) => x.schaal === schaal)?.treden ?? [];
 
   const vierWeken = gekozen?.tijdvak === 'vierweken';
@@ -251,6 +258,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
     setSalaris('');
     setSalarisZelf(false);
     const c = vanJaar.find((x) => x.sleutel === sleutel);
+    setGebouw((c?.gebouwen ?? []).find((g) => g.hoofdregel)?.naam ?? c?.gebouwen?.[0]?.naam ?? '');
     setVg(String(c?.vakantiegeldPct ?? 8).replace('.', ','));
     setEjl(String(c?.eindejaarsPct ?? 0).replace('.', ','));
     setPer(c?.loon?.per === 'uur' || sleutel === 'geen' ? 'uur' : c?.tijdvak === 'vierweken' ? 'vierweken' : 'maand');
@@ -495,7 +503,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
               {jaren.length === 0 && <option value="">{lijstFout ? 'Niet te laden' : 'Laden'}</option>}
               {jaren.map((j) => <option key={j} value={String(j)}>{j}</option>)}
             </select>
-            <div className={s.hulp}>Alleen jaren waarvan alle cijfers zijn nagekeken.</div>
+            <div className={s.hulp}>Staat er Voorlopig bij, dan rekenen we met de laatst bekende cijfers en zeggen we welke.</div>
             {foutBij('jaar')}
           </div>
           <div>
@@ -519,6 +527,15 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
           </div>
           {!geenCao && (
             <>
+              {metGebouw && (
+                <div>
+                  <label htmlFor="calc-gebouw">Loontabel *</label>
+                  <select id="calc-gebouw" value={gebouw} onChange={(e) => { setGebouw(e.target.value); setSchaal(''); setTrede(''); }}>
+                    {gebouwen.map((g) => <option key={g.naam} value={g.naam}>{g.naam}</option>)}
+                  </select>
+                  <div className={s.hulp}>{gekozenGebouw?.uitleg ?? 'Deze cao heeft meer dan een loontabel. Kies die van je bedrijf.'}</div>
+                </div>
+              )}
               <div>
                 <label htmlFor="calc-schaal">Functie of schaal *</label>
                 <select id="calc-schaal" value={schaal} disabled={!cao} onChange={(e) => { setSchaal(e.target.value); setTrede(''); }}>
