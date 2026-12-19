@@ -36,7 +36,7 @@ import s from './Calculator.module.css';
 type Trede = { trede: string; label?: string };
 type Schaal = { schaal: string; label?: string; gebouw?: string; treden: Trede[] };
 /** Een cao met meer dan een loontabel waartussen een werkgever echt kiest (Retail Non-Food: Mode, Wonen, ...). */
-type Gebouw = { naam: string; uitleg: string; hoofdregel: boolean };
+type Gebouw = { naam: string; uitleg: string; hoofdregel: boolean; voltijdWeek?: number | null };
 type Per = 'maand' | 'uur' | 'vierweken';
 type Cao = {
   sleutel: string; naam: string; jaar: number; peildatum: string; schalen: Schaal[]; toeslagen: string[];
@@ -248,6 +248,8 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
   const gebouwen = gekozen?.gebouwen ?? [];
   const metGebouw = gebouwen.length > 1;
   const gekozenGebouw = metGebouw ? gebouwen.find((g) => g.naam === gebouw) ?? null : null;
+  /** De werkweek waarmee het cao-loon is omgerekend: die van de gekozen loontabel (Wonen 37), anders die van de cao. */
+  const voltijd = gekozenGebouw?.voltijdWeek ?? gekozen?.voltijdWeek ?? null;
   const schalen = (gekozen?.schalen ?? []).filter((x) => !metGebouw || x.gebouw === gebouw);
   const treden = schalen.find((x) => x.schaal === schaal)?.treden ?? [];
 
@@ -626,7 +628,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
           <div>
             <label htmlFor="calc-uren">Uren per week *</label>
             <input id="calc-uren" type="number" inputMode="decimal" min={1} max={60} step="0.5" placeholder="bijv. 24" value={uren} onChange={(e) => setUren(e.target.value)} />
-            <div className={s.hulp}>Volgens het contract.{gekozen?.voltijdWeek ? ` Voltijd is bij deze cao ${String(gekozen.voltijdWeek).replace('.', ',')} uur.` : ''}</div>
+            <div className={s.hulp}>Volgens het contract.{voltijd ? ` Voltijd is ${metGebouw ? 'bij deze loontabel' : 'bij deze cao'} ${String(voltijd).replace('.', ',')} uur.` : ''}</div>
             {foutBij('uren')}
           </div>
           <div>
