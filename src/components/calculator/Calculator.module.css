@@ -28,6 +28,7 @@
 .fout { font-size: 13px; color: var(--error); margin-top: 6px; line-height: 1.45; }
 
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 520px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
 
 .details { border-top: 1px solid var(--line); padding-top: 14px; }
 .details summary { font-size: 14px; font-weight: 600; cursor: pointer; }
@@ -93,3 +94,25 @@
 
 .rem { background: var(--coral-soft); border-radius: 16px; padding: 18px 20px; font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .rem a { text-decoration: none; }
+
+/* ONTWERP VERSIE 3 (ronde CALC2) */
+.form input[type=text] {
+  width: 100%; box-sizing: border-box; height: 44px; border: 1px solid var(--line-strong); border-radius: 10px;
+  background: #fff; padding: 0 12px; font-size: 15px; color: var(--ink); font-family: inherit;
+}
+.euro { position: relative; }
+.euro span { position: absolute; left: 12px; top: 12px; font-size: 15px; color: var(--subtext); }
+.euro input[type=text] { padding-left: 28px; }
+.pct { display: flex; gap: 6px; align-items: center; }
+.pct input[type=text] { width: 90px; }
+.pct span { font-size: 14px; }
+.twee { display: flex; gap: 8px; }
+.tekst { font-size: 14px; color: var(--ink-2, #4A423B); line-height: 1.45; }
+.vl { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; background: #FBE7C6; color: #7A4B00; border-radius: 6px; padding: 3px 7px; line-height: 1.5; }
+.vlRij { margin-top: 10px; }
+.note { background: #FFF7E8; border: 1px solid #F1D49A; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: var(--ink-2, #4A423B); }
+.medewerker { margin-top: 18px; border: 2px solid var(--petrol); border-radius: 12px; padding: 16px 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.klein2 { font-size: 13px; color: var(--subtext); }
+.petrolTekst { color: var(--petrol); }
+.medewerker + .loonkosten { margin-top: 10px; }
+.knoppen { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
