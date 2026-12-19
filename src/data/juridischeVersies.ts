@@ -13,8 +13,8 @@
    (tools/juridisch-website.mjs --concept <datum> --basis <lokale site>), leest een lokale of preview-build de datum uit
    JURIDISCH_CONCEPTDATUM. Op productie telt alleen de constante hieronder. */
 
-/** De ingangsdatum van de privacyverklaring 1.11. Null tot Tom hem kiest. */
-const PRIVACY_1_11: string | null = null;
+/** De ingangsdatum van de privacyverklaring 1.11: 19 december 2026, de dag van de prod-uitrol (go van Tom, 19-12; ronde CALC-P). */
+const PRIVACY_1_11: string | null = '2026-12-19';
 
 function conceptDatum(): string | null {
   if (process.env.VERCEL_ENV === 'production') return null;

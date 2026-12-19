@@ -3,6 +3,7 @@ import { SIGNUP_URL } from '@/data/modules';
 import { calculatorOmgeving } from '@/lib/calculator';
 import Voetregel from '@/components/Voetregel';
 import Calculator from './Calculator';
+import { caoBlok } from '@/data/calculatorTitels';
 
 /**
  * De pagina rond de calculator (ronde CALC): /proforma-loonstrook en /werkgeverslasten-berekenen,
@@ -22,10 +23,7 @@ const BLOKKEN = [
     h: 'Officiële tabellen',
     p: 'De loonheffing komt uit de loonbelastingtabellen van de Belastingdienst voor het gekozen jaar. De premies werknemersverzekeringen en de werkgeversheffing Zvw uit de percentages van dat jaar.',
   },
-  {
-    h: 'Je eigen cao',
-    p: 'Loontabel, pensioenpremie en fondsen per cao, uit de cao-tekst en de opgaven van de fondsen. Bij elke uitkomst staan de bronnen en de datum waarop we ze nakeken.',
-  },
+  caoBlok(),
   {
     h: 'Niets bewaard',
     p: 'Wat je invult, bewaren we niet. Alleen je e-mailadres, als je vraagt om de berekening te sturen.',

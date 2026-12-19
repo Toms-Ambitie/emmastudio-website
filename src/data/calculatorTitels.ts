@@ -1,0 +1,82 @@
+/* ── CALCULATOR: BELOVEN WE "MET JE EIGEN CAO"? ─────────────────────────────
+   Eén schakelaar voor de titels en teksten van /proforma-loonstrook en
+   /werkgeverslasten-berekenen (ronde CALC-P, 19 december 2026, opdracht van
+   de marketing manager met akkoord van Tom).
+
+   WAAROM UIT. Op de lijst van de calculator staat nu alleen "Geen cao". Een
+   cao komt er pas op als elk cijfer voor dat jaar is nagekeken
+   (`calculator_cao.zichtbaar` in de app-databank). Zolang er geen cao op
+   staat, belooft geen titel, h1, metatitel, metabeschrijving, Open Graph of
+   inleiding dat je met je eigen cao kunt rekenen. Onder de cao-keuze staat dan
+   CAO_VOLGEN.
+
+   WIE ZET HEM AAN, EN WANNEER. De marketing manager, zodra de eerste
+   focus-cao (Kappers, Horeca of Technisch installatiebedrijf) zichtbaar is op
+   www.emmastudio.nl. Dat is deze ene regel op `true`; dan gelden weer de
+   oorspronkelijke titels "… met je eigen cao" en de oude hulptekst onder de
+   cao-keuze. Niets anders hoeft mee. */
+
+/** Aan: de titels en teksten beloven "met je eigen cao". Nu uit: alleen Geen cao staat op de lijst. */
+export const EIGEN_CAO_IN_TITEL: boolean = false;
+
+/** De vaste zin onder de cao-keuze zolang de schakelaar uit staat. */
+export const CAO_VOLGEN = "Cao's volgen zodra de cijfers voor 2027 zijn nagekeken.";
+
+/** De hulptekst onder de cao-keuze zodra de schakelaar aan staat. */
+export const CAO_NIET_ERBIJ = 'Staat je cao er niet bij? Dan zijn de cijfers voor dat jaar nog niet nagekeken.';
+
+type PaginaTekst = { titel: string; beschrijving: string; intro: string };
+
+const PROFORMA: Record<'aan' | 'uit', PaginaTekst> = {
+  aan: {
+    titel: 'Proforma loonstrook berekenen met je eigen cao',
+    beschrijving:
+      'Reken een proforma loonstrook, of pro forma loonstrook, uit met je eigen cao: werkgeverslasten per maand en per jaar en een indicatie van het netto. Gratis en zonder inloggen.',
+    intro:
+      'Zoek je een proforma loonstrook, of een pro forma loonstrook, om te zien wat een medewerker kost? Reken het hier uit met je eigen cao. Je ziet de werkgeverslasten per maand en per jaar, en een indicatie van het netto.',
+  },
+  uit: {
+    titel: 'Proforma loonstrook berekenen',
+    beschrijving:
+      'Reken een proforma loonstrook, of pro forma loonstrook, uit: werkgeverslasten per maand en per jaar en een indicatie van het netto. Gratis en zonder inloggen.',
+    intro:
+      'Zoek je een proforma loonstrook, of een pro forma loonstrook, om te zien wat een medewerker kost? Reken het hier uit. Je ziet de werkgeverslasten per maand en per jaar, en een indicatie van het netto.',
+  },
+};
+
+const WERKGEVERSLASTEN: Record<'aan' | 'uit', PaginaTekst> = {
+  aan: {
+    titel: 'Werkgeverslasten berekenen met je eigen cao',
+    beschrijving:
+      'Wat kost een medewerker je bovenop het brutoloon? Reken je werkgeverslasten uit met je eigen cao, per maand en per jaar. Gratis en zonder inloggen.',
+    intro:
+      'Wat kost een medewerker je echt, bovenop het brutoloon? Reken je werkgeverslasten uit met je eigen cao: premies, pensioen, vakantiegeld en reserveringen, per maand en per jaar.',
+  },
+  uit: {
+    titel: 'Werkgeverslasten berekenen',
+    beschrijving:
+      'Wat kost een medewerker je bovenop het brutoloon? Reken je werkgeverslasten uit, per maand en per jaar. Gratis en zonder inloggen.',
+    intro:
+      'Wat kost een medewerker je echt, bovenop het brutoloon? Reken je werkgeverslasten uit: premies, vakantiegeld en reserveringen, per maand en per jaar.',
+  },
+};
+
+const stand = (): 'aan' | 'uit' => (EIGEN_CAO_IN_TITEL ? 'aan' : 'uit');
+
+export const proformaTekst = (): PaginaTekst => PROFORMA[stand()];
+export const werkgeverslastenTekst = (): PaginaTekst => WERKGEVERSLASTEN[stand()];
+
+/** De hulptekst onder de cao-keuze in de calculator. */
+export const caoHulptekst = (): string => (EIGEN_CAO_IN_TITEL ? CAO_NIET_ERBIJ : CAO_VOLGEN);
+
+/** Het blok over de cao onder "Zo rekenen we". */
+export const caoBlok = (): { h: string; p: string } =>
+  EIGEN_CAO_IN_TITEL
+    ? {
+        h: 'Je eigen cao',
+        p: 'Loontabel, pensioenpremie en fondsen per cao, uit de cao-tekst en de opgaven van de fondsen. Bij elke uitkomst staan de bronnen en de datum waarop we ze nakeken.',
+      }
+    : {
+        h: 'Per cao',
+        p: 'Loontabel, pensioenpremie en fondsen per cao, uit de cao-tekst en de opgaven van de fondsen. Een cao staat pas op de lijst als elk cijfer is nagekeken. Bij elke uitkomst staan de bronnen en de datum waarop we ze nakeken.',
+      };

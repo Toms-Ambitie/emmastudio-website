@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SIGNUP_URL } from '@/data/modules';
 import { AANTAL_MEDEWERKERS } from '@/lib/calculator';
 import { meet } from './meten';
+import { caoHulptekst } from '@/data/calculatorTitels';
 import s from './Calculator.module.css';
 
 /**
@@ -332,7 +333,7 @@ export default function Calculator({ edges, sitekey, nonce }: { edges: string; s
                 <option key={c.sleutel} value={c.sleutel}>{c.naam}</option>
               ))}
             </select>
-            <div className={s.hulp}>Staat je cao er niet bij? Dan zijn de cijfers voor dat jaar nog niet nagekeken.</div>
+            <div className={s.hulp}>{caoHulptekst()}</div>
             {lijstFout && <div className={s.fout} role="alert">{lijstFout}</div>}
             {foutBij('cao')}
           </div>
