@@ -32,6 +32,13 @@ export function calculatorOmgeving(): CalculatorOmgeving {
   return { edges: `${basis}/functions/v1`, sitekey };
 }
 
+/**
+ * De twee pagina's met de calculator (ronde CALC-NA). Het pad gaat mee met de mail, zodat de knop "Reken opnieuw"
+ * terugwijst naar de pagina waar de berekening is gemaakt. De edge neemt alleen deze twee aan
+ * (CALCULATOR_PAGINAS in packages/mail/calculator.ts van de app), anders de standaard.
+ */
+export type CalculatorPad = '/proforma-loonstrook' | '/werkgeverslasten-berekenen';
+
 /** De keuzes bij "Hoeveel medewerkers heb je?", met de waarde die de edge kent. */
 export const AANTAL_MEDEWERKERS: ReadonlyArray<{ label: string; waarde: string }> = [
   { label: 'Geen', waarde: 'geen' },

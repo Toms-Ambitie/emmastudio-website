@@ -17,6 +17,7 @@ export const metadata: Metadata = {
 export default function ProformaLoonstrook() {
   return (
     <CalculatorPagina
+      pagina="/proforma-loonstrook"
       h1={TITEL}
       intro={INTRO}
       sub="De uitkomst is een indicatie, geen loonstrook. Emma maakt geen loonstroken. Bij elke uitkomst staan het jaar en de peildatum."

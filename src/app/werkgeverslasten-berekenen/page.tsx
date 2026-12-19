@@ -17,6 +17,7 @@ export const metadata: Metadata = {
 export default function WerkgeverslastenBerekenen() {
   return (
     <CalculatorPagina
+      pagina="/werkgeverslasten-berekenen"
       h1={TITEL}
       intro={INTRO}
       sub="De uitkomst is een indicatie, geen loonstrook en geen advies. Emma maakt geen loonstroken. Bij elke uitkomst staan het jaar en de peildatum."

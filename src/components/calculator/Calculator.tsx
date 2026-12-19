@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Script from 'next/script';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SIGNUP_URL } from '@/data/modules';
-import { AANTAL_MEDEWERKERS } from '@/lib/calculator';
+import { AANTAL_MEDEWERKERS, type CalculatorPad } from '@/lib/calculator';
 import { meet } from './meten';
 import { caoHulptekst } from '@/data/calculatorTitels';
 import s from './Calculator.module.css';
@@ -82,7 +82,7 @@ type TurnstileApi = {
 /** Een bedrag in de specificatie: een inhouding met een minteken, een niet meegerekende post als tekst. */
 const specBedrag = (r: Specregel) => (r.bedrag == null ? (r.tekst ?? '') : r.af ? `− ${euro(r.bedrag)}` : euro(r.bedrag));
 
-export default function Calculator({ edges, sitekey, nonce }: { edges: string; sitekey: string | null; nonce?: string }) {
+export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: string; sitekey: string | null; nonce?: string; pagina: CalculatorPad }) {
   const [caos, setCaos] = useState<Cao[] | null>(null);
   const [jaren, setJaren] = useState<number[]>([]);
   const [jaar, setJaar] = useState('');
@@ -249,7 +249,8 @@ export default function Calculator({ edges, sitekey, nonce }: { edges: string; s
       const r = await fetch(`${edges}/proforma-openbaar`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ actie: 'mail', email: adres, vinkje, bewijs: uitkomst.bewijs, turnstile: token }),
+        // CALC-NA: het pad van deze pagina, voor de knop Reken opnieuw in de mail.
+        body: JSON.stringify({ actie: 'mail', email: adres, vinkje, bewijs: uitkomst.bewijs, turnstile: token, pagina }),
       });
       const j = await r.json().catch(() => null);
       if (r.status === 429 && j?.rem) {

@@ -1,6 +1,6 @@
 import { headers } from 'next/headers';
 import { SIGNUP_URL } from '@/data/modules';
-import { calculatorOmgeving } from '@/lib/calculator';
+import { calculatorOmgeving, type CalculatorPad } from '@/lib/calculator';
 import Voetregel from '@/components/Voetregel';
 import Calculator from './Calculator';
 import { caoBlok } from '@/data/calculatorTitels';
@@ -30,7 +30,7 @@ const BLOKKEN = [
   },
 ];
 
-export default async function CalculatorPagina({ h1, intro, sub }: { h1: string; intro: string; sub: string }) {
+export default async function CalculatorPagina({ h1, intro, sub, pagina }: { h1: string; intro: string; sub: string; pagina: CalculatorPad }) {
   const nonce = (await headers()).get('x-nonce') ?? undefined;
   const { edges, sitekey } = calculatorOmgeving();
   return (
@@ -49,7 +49,7 @@ export default async function CalculatorPagina({ h1, intro, sub }: { h1: string;
 
       <section className="px-5 md:px-8 lg:px-10">
         <div className="mx-auto max-w-7xl">
-          <Calculator edges={edges} sitekey={sitekey} nonce={nonce} />
+          <Calculator edges={edges} sitekey={sitekey} nonce={nonce} pagina={pagina} />
         </div>
       </section>
 
