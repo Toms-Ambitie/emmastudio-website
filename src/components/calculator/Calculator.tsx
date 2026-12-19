@@ -33,7 +33,8 @@ import s from './Calculator.module.css';
  *   - De hulptekst onder de cao-keuze volgt de lijst: staat er een cao op, dan de zin van het ontwerp.
  */
 
-type Trede = { trede: string; label?: string };
+/** CALC2-B: van en tm zijn de leeftijden waarvoor de rij geldt; jeugd is een rij naar leeftijd (jeugdloon). */
+type Trede = { trede: string; label?: string; van?: number | null; tm?: number | null; jeugd?: boolean };
 type Schaal = { schaal: string; label?: string; gebouw?: string; treden: Trede[] };
 /** Een cao met meer dan een loontabel waartussen een werkgever echt kiest (Retail Non-Food: Mode, Wonen, ...). */
 type Gebouw = { naam: string; uitleg: string; hoofdregel: boolean; voltijdWeek?: number | null };
@@ -52,6 +53,23 @@ type Cao = {
   voorlopig?: string[];
 };
 type Sector = { code: string; naam: string };
+
+/**
+ * DE TREDE VOLGT UIT DE LEEFTIJD (CALC2-B). Dezelfde regel als de edge (proforma-openbaar/loontabel.ts,
+ * `tredenVoorLeeftijd`), die hem ook afdwingt: een jeugdrij staat nooit in het tredeveld; onder de 21 met precies een
+ * rij voor die leeftijd kiest de calculator die zelf; een rij met een leeftijdsband ("21 jaar en ouder, 1e jaar") staat
+ * er alleen als de leeftijd erin valt.
+ */
+const JEUGDGRENS = 21;
+const pastBij = (t: Trede, l: number) => (t.van == null || l >= t.van) && (t.tm == null || l <= t.tm);
+function tredenVoorLeeftijd(treden: Trede[], l: number | null): { stand: 'auto' | 'kies' | 'treden'; treden: Trede[] } {
+  const gewoon = treden.filter((t) => !t.jeugd);
+  if (l == null) return { stand: 'treden', treden: gewoon };
+  const jeugd = l < JEUGDGRENS ? treden.filter((t) => t.jeugd && pastBij(t, l)) : [];
+  if (jeugd.length === 1) return { stand: 'auto', treden: jeugd };
+  if (jeugd.length > 1) return { stand: 'kies', treden: jeugd };
+  return { stand: 'treden', treden: gewoon.filter((t) => pastBij(t, l)) };
+}
 /** Het cao-loon (of het minimumloon) in de drie eenheden van het salarisveld, van de edge (actie caoloon). */
 type CaoLoon = { maand: number; uur: number; vierweken: number; tabelJaar: number | null; ondergrens: 'cao' | 'minimumloon' };
 /** Een regel van de specificatie, zoals de edge hem geeft: bedrag null betekent niet meegerekend. */
@@ -275,9 +293,21 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
   // het loon op de tabel is (of het minimumloon), in de drie eenheden. Rekenen doet de edge, met de rekenweg.
   const uGetal = leesGetal(uren);
   const lGetal = leesGetal(leeftijd);
-  const loonSleutel = cao && (geenCao || (schaal && trede)) && uGetal != null && !Number.isNaN(uGetal) && uGetal >= 1 && uGetal <= 60
+  const lGeldig = lGetal != null && Number.isInteger(lGetal) && lGetal >= 15 && lGetal <= 80 ? lGetal : null;
+  const tredeStand = tredenVoorLeeftijd(treden, lGeldig);
+  const metJeugd = treden.some((t) => t.jeugd);
+  /** De trede die meegaat: de jeugdrij die de leeftijd kiest, of de gekozen trede als die bij de leeftijd past. */
+  const tredeKeuze = tredeStand.stand === 'auto' ? tredeStand.treden[0].trede : tredeStand.treden.some((t) => t.trede === trede) ? trede : '';
+  const tredeHulp = tredeStand.stand === 'auto'
+    ? `Bij ${lGeldig} jaar geldt het jeugdloon van deze functie: de rij ${tredeStand.treden[0].label ?? tredeStand.treden[0].trede}. Die kiezen we vanzelf bij de leeftijd. Betaal je meer, vul dan het salaris in.`
+    : tredeStand.stand === 'kies'
+      ? 'Voor deze leeftijd kent de cao meer dan een rij. Kies de rij die past.'
+      : metJeugd && lGeldig == null
+        ? 'Jonger dan 21? Vul de leeftijd in: het jeugdloon volgt daaruit.'
+        : null;
+  const loonSleutel = cao && (geenCao || (schaal && tredeKeuze)) && uGetal != null && !Number.isNaN(uGetal) && uGetal >= 1 && uGetal <= 60
     && lGetal != null && Number.isInteger(lGetal) && lGetal >= 15 && lGetal <= 80
-    ? JSON.stringify([cao, geenCao ? null : schaal, geenCao ? null : trede, uGetal, lGetal]) : null;
+    ? JSON.stringify([cao, geenCao ? null : schaal, geenCao ? null : tredeKeuze, uGetal, lGetal]) : null;
   const caoLoon = loonAntwoord && loonAntwoord.sleutel === loonSleutel ? loonAntwoord.loon : null;
   useEffect(() => {
     if (!loonSleutel) return;
@@ -320,7 +350,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
     setRem(null);
     if (!jaar) return setFout({ tekst: 'Kies een jaar.', veld: 'jaar' });
     if (!cao) return setFout({ tekst: 'Kies een cao, of Geen cao.', veld: 'cao' });
-    if (!geenCao && (!schaal || !trede)) return setFout({ tekst: 'Kies een functie of schaal en een trede.', veld: schaal ? 'trede' : 'schaal' });
+    if (!geenCao && (!schaal || !tredeKeuze)) return setFout({ tekst: 'Kies een functie of schaal en een trede.', veld: schaal ? 'trede' : 'schaal' });
     const u = leesGetal(uren);
     if (u == null || Number.isNaN(u) || u < 1 || u > 60) return setFout({ tekst: 'Vul de uren per week in, van 1 tot en met 60.', veld: 'uren' });
     const l = leesGetal(leeftijd);
@@ -377,7 +407,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          actie: 'bereken', jaar: Number(jaar), cao, schaal: geenCao ? undefined : schaal, trede: geenCao ? undefined : trede,
+          actie: 'bereken', jaar: Number(jaar), cao, schaal: geenCao ? undefined : schaal, trede: geenCao ? undefined : tredeKeuze,
           urenPerWeek: u, leeftijd: l, loonheffingskorting: lhk === 'ja', toeslaguren, aantalMedewerkers: team, turnstile: token,
           // CALC2. Het salaris alleen als het afwijkt van het cao-loon; leeg is het cao-loon.
           salaris: sal != null && !(caoLoon && Math.abs(sal - caoLoon[per]) < 0.005) ? sal : null, salarisPer: per, ...(boven ? { salarisBevestigd: true } : {}), contract,
@@ -571,10 +601,11 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
               </div>
               <div>
                 <label htmlFor="calc-trede">Trede of ervaringsjaar *</label>
-                <select id="calc-trede" value={trede} disabled={!schaal} onChange={(e) => setTrede(e.target.value)}>
-                  <option value="">Kies</option>
-                  {treden.map((x) => <option key={x.trede} value={x.trede}>{x.label ?? x.trede}</option>)}
+                <select id="calc-trede" value={tredeKeuze} disabled={!schaal || tredeStand.stand === 'auto'} onChange={(e) => setTrede(e.target.value)}>
+                  {tredeStand.stand !== 'auto' && <option value="">Kies</option>}
+                  {tredeStand.treden.map((x) => <option key={x.trede} value={x.trede}>{x.label ?? x.trede}{x.jeugd ? ' (jeugdloon)' : ''}</option>)}
                 </select>
+                {tredeHulp && <div className={s.hulp}>{tredeHulp}</div>}
                 {foutBij('trede')}
               </div>
             </>
