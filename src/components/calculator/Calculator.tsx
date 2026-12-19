@@ -87,6 +87,8 @@ const TOESLAGEN: ReadonlyArray<{ sleutel: string; label: string }> = [
   { sleutel: 'overwerk', label: 'Overwerk' },
 ];
 
+/** Boven deze bedragen vraagt de calculator eerst of het klopt (gelijk aan SALARIS_GRENS in de edge). */
+const SALARIS_GRENS: Record<Per, number> = { uur: 150, maand: 25000, vierweken: 23000 };
 const euro = (n: number) =>
   `€ ${new Intl.NumberFormat('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)}`;
 
@@ -160,7 +162,9 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
   const [reis, setReis] = useState('');
   const [pdfBezig, setPdfBezig] = useState(false);
   const [pdfFout, setPdfFout] = useState<string | null>(null);
-  const [fout, setFout] = useState<{ tekst: string; veld?: string } | null>(null);
+  /** bevestig: de sleutel (bedrag|periode) die de knop "Ja, dit bedrag klopt" bevestigt. */
+  const [fout, setFout] = useState<{ tekst: string; veld?: string; bevestig?: string } | null>(null);
+  const [bevestigd, setBevestigd] = useState<string | null>(null);
   const [rem, setRem] = useState<string | null>(null);
   const [bezig, setBezig] = useState(false);
   const [uitkomst, setUitkomst] = useState<Uitkomst | null>(null);
@@ -261,7 +265,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
     setGebouw((c?.gebouwen ?? []).find((g) => g.hoofdregel)?.naam ?? c?.gebouwen?.[0]?.naam ?? '');
     setVg(String(c?.vakantiegeldPct ?? 8).replace('.', ','));
     setEjl(String(c?.eindejaarsPct ?? 0).replace('.', ','));
-    setPer(c?.loon?.per === 'uur' || sleutel === 'geen' ? 'uur' : c?.tijdvak === 'vierweken' ? 'vierweken' : 'maand');
+    // "Salaris per" blijft wat de bezoeker had (DEV STAAT 4): een andere cao zet het nooit stil om.
     if (sleutel !== 'geen') setPensioen('geen');
   };
 
@@ -298,9 +302,9 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
   const salarisWaarde = salarisZelf ? salaris : caoLoon ? veldBedrag(caoLoon[per]) : '';
 
   const salarisHulp = !caoLoon
-    ? (geenCao ? 'Niet lager dan het minimumloon voor de leeftijd. Vul eerst uren en leeftijd in.' : 'Kies functie, trede, uren en leeftijd: dan vullen we het cao-loon in.')
+    ? (geenCao ? 'Niet lager dan het minimumloon voor de leeftijd. Vul eerst uren en leeftijd in. Reken je met een uurloon? Kies dan Uur bij Salaris per.' : 'Kies functie, trede, uren en leeftijd: dan vullen we het cao-loon in.')
     : geenCao || caoLoon.ondergrens === 'minimumloon'
-      ? `Niet lager dan het minimumloon voor de leeftijd: ${euro(caoLoon[per])} ${PER_LABEL[per]}.${geenCao ? '' : ' Dat ligt hier hoger dan het cao-loon.'}`
+      ? `Niet lager dan het minimumloon voor de leeftijd: ${euro(caoLoon[per])} ${PER_LABEL[per]}.${geenCao ? (per === 'uur' ? '' : ' Reken je met een uurloon? Kies dan Uur bij Salaris per.') : ' Dat ligt hier hoger dan het cao-loon.'}`
       : `Cao-loon voor deze schaal en trede: ${euro(caoLoon[per])} ${PER_LABEL[per]}. Hoger mag, lager niet.`;
 
   const aangeraakt = () => {
@@ -309,7 +313,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
     meet('calculator_start');
   };
 
-  const bereken = async () => {
+  const bereken = async (bevestiging: string | null = bevestigd) => {
     setFout(null);
     setRem(null);
     if (!jaar) return setFout({ tekst: 'Kies een jaar.', veld: 'jaar' });
@@ -334,6 +338,14 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
       return setFout({ veld: 'salaris', tekst: geenCao || caoLoon.ondergrens === 'minimumloon'
         ? `Dit salaris ligt onder het wettelijk minimumloon voor deze leeftijd en deze uren: ${euro(caoLoon[per])} ${PER_LABEL[per]}. Lager mag niet.`
         : `Dit salaris ligt onder het cao-loon voor deze functie en trede: ${euro(caoLoon[per])} ${PER_LABEL[per]}. Lager mag niet volgens de cao; hoger mag wel.` });
+    }
+    // EEN BEDRAG DAT NIET BIJ DE PERIODE PAST (DEV STAAT 4): eerst bevestigen, dan rekenen. Dezelfde grenzen en
+    // zinnen als de edge (SALARIS_GRENS in proforma-openbaar/invoer.ts), die zonder bevestiging ook weigert.
+    const boven = sal != null && sal > SALARIS_GRENS[per];
+    if (boven && bevestiging !== `${sal}|${per}`) {
+      return setFout({ veld: 'salaris', bevestig: `${sal}|${per}`, tekst: per === 'uur'
+        ? `Is dit een bedrag per maand? Kies dan Maand bij Salaris per. Klopt ${euro(sal)} per uur, bevestig het dan.`
+        : `Klopt dit bedrag? ${euro(sal)} ${PER_LABEL[per]} is hoger dan we hier verwachten. Bevestig het, of pas het aan.` });
     }
     const pct = (v: string, veld: string, naam: string) => {
       const w = leesGetal(v);
@@ -366,7 +378,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
           actie: 'bereken', jaar: Number(jaar), cao, schaal: geenCao ? undefined : schaal, trede: geenCao ? undefined : trede,
           urenPerWeek: u, leeftijd: l, loonheffingskorting: lhk === 'ja', toeslaguren, aantalMedewerkers: team, turnstile: token,
           // CALC2. Het salaris alleen als het afwijkt van het cao-loon; leeg is het cao-loon.
-          salaris: sal != null && !(caoLoon && Math.abs(sal - caoLoon[per]) < 0.005) ? sal : null, salarisPer: per, contract,
+          salaris: sal != null && !(caoLoon && Math.abs(sal - caoLoon[per]) < 0.005) ? sal : null, salarisPer: per, ...(boven ? { salarisBevestigd: true } : {}), contract,
           vakantiegeldPct: vgP.w, eindejaarsPct: ejlP.w, pensioen: geenCao ? pensioen : 'geen',
           pensioenWerkgeverPct: geenCao && pensioen === 'eigen' ? wgP.w : null, pensioenWerknemerPct: geenCao && pensioen === 'eigen' ? wnP.w : null,
           sector: sector || null, reiskosten: reisW && reisW > 0 ? reisW : null,
@@ -463,7 +475,18 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
     }
   };
 
-  const foutBij = (veld: string) => (fout?.veld === veld ? <div className={s.fout} role="alert">{fout.tekst}</div> : null);
+  const foutBij = (veld: string) => (fout?.veld === veld ? (
+    <div className={s.fout} role="alert">
+      {fout.tekst}
+      {fout.bevestig && (
+        <div className={s.knoppen}>
+          <button type="button" className={`${s.knop} ${s.secundair}`} onClick={() => { const k = fout.bevestig!; setBevestigd(k); void bereken(k); }}>
+            Ja, dit bedrag klopt
+          </button>
+        </div>
+      )}
+    </div>
+  ) : null);
   const dicht = !sitekey;
 
   return (
