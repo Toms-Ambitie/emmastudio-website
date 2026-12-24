@@ -170,5 +170,9 @@
 .hoe summary em { margin-left: auto; white-space: nowrap; text-align: right; font-style: normal; font-weight: 400; color: var(--subtext); font-size: 14px; }
 .hoe ul { margin: 4px 0 0; padding-left: 18px; }
 .hoe li { margin-bottom: 4px; }
+.hoeKop { margin: 14px 0 0; font-size: 14px; font-weight: 600; color: var(--petrol); }
+.hoe summary + .hoeKop { margin-top: 6px; }
+/* Een rustige regel, geen waarschuwing: geen rood, want er is niets mis. */
+.veranderd { margin: 0 0 14px; padding: 10px 14px; border-left: 3px solid var(--petrol); background: var(--creme, #FBF4EA); font-size: 14px; line-height: 1.5; color: var(--ink); }
 .bronnen { margin: 10px 0 0; font-size: 13.5px; color: var(--subtext); }
 .bronnen b { color: var(--ink-2, #4A423B); }

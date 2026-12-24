@@ -6,6 +6,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNod
 import { SIGNUP_URL } from '@/data/modules';
 import { AANTAL_MEDEWERKERS, type CalculatorPad } from '@/lib/calculator';
 import { meet } from './meten';
+import { CHAT_KLEIN } from '@/components/ChatKnop';
 import { caoHulptekst } from '@/data/calculatorTitels';
 import s from './Calculator.module.css';
 
@@ -169,6 +170,18 @@ const metKop = (zin: string): ReactNode => {
   const i = zin.indexOf(': ');
   return i > 0 ? <><b>{zin.slice(0, i + 1)}</b>{zin.slice(i + 1)}</> : zin;
 };
+
+/** "Voorlopig · loontabel en pensioenpremie van 2026" wordt "Loontabel en pensioenpremie van 2026. De cijfers voor 2027 zijn
+ *  nog niet bekend." Dezelfde regel als voorlopigKort in proforma-openbaar/pdf-v4.ts van de app (de pdf en de mail). */
+function voorlopigKort(label: string | undefined | null, jaar: number): string | null {
+  if (!label) return null;
+  const deel = label.replace(/^Voorlopig\s*·\s*/, '').trim();
+  if (!deel) return null;
+  return `${deel[0].toUpperCase()}${deel.slice(1)}. De cijfers voor ${jaar} zijn nog niet bekend.`;
+}
+
+/** De eerste letter groot: "trede 1" wordt "Trede 1", "loongroep 1" wordt "Loongroep 1" (CALC3-B). */
+const hoofdletter = (t: string) => (t ? `${t[0].toUpperCase()}${t.slice(1)}` : t);
 
 export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRol }: {
   edges: string; sitekey: string | null; nonce?: string; pagina: CalculatorPad; rol: Rol;
@@ -403,6 +416,17 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
     }
   }, [uitkomst]);
 
+  // CALC3-B · EEN OUDE UITKOMST BIJ NIEUWE INVOER. De invoer waarmee de uitkomst is berekend, als vingerafdruk. Wijkt
+  // de invoer van nu af, dan staat er een rustige regel boven het vel en blijven de downloads en de mail dicht tot er
+  // opnieuw is gerekend. Zet de bezoeker de oude waarde terug, dan is de afdruk weer gelijk en gaat de regel weg.
+  // De vragen over het bedrijf tellen alleen bij een werkgeversuitkomst die als werkgever bekeken wordt: het netto
+  // hangt er niet van af (toets V2 in de app).
+  const vingerBasis = JSON.stringify([jaar, cao, gebouw, schaal, tredeKeuze, uren.trim(), leeftijd.trim(), lhk,
+    TOESLAGEN.map(({ sleutel }) => (toeslag[sleutel] ?? '').trim()), salarisWaarde.trim(), per, vg.trim(), ejl.trim(),
+    pensioen, pWg.trim(), pWn.trim(), reis.trim()]);
+  const vingerBedrijf = JSON.stringify([contract, team, sector]);
+  const [gerekend, setGerekend] = useState<{ basis: string; bedrijf: string } | null>(null);
+
   const bereken = async (bevestiging: string | null = bevestigd) => {
     setFout(null);
     setRem(null);
@@ -487,6 +511,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
       }
       naarUitkomst.current = true;
       setUitkomst(j as Uitkomst);
+      setGerekend({ basis: vingerBasis, bedrijf: vingerBedrijf });
       setTab('kosten');
       setMailGoed(false);
       setMailFout(null);
@@ -505,14 +530,23 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
   const docs = uitkomst?.documenten ?? null;
   /** Een werkgever ziet loonkosten alleen bij een berekening met de vragen over het bedrijf. */
   const moetOpnieuw = werkgever && docs != null && docs.rol === 'werknemer';
+
+  /* De chatknop wordt een rondje zolang er een uitkomst staat (zie ChatKnop.tsx). */
+  const heeftUitkomst = docs != null;
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent(CHAT_KLEIN, { detail: heeftUitkomst }));
+  }, [heeftUitkomst]);
+  useEffect(() => () => { window.dispatchEvent(new CustomEvent(CHAT_KLEIN, { detail: false })); }, []);
   const toonLoonstrook = docs != null && !moetOpnieuw && (!werkgever || tab === 'loonstrook');
   const toonKosten = docs != null && werkgever && !moetOpnieuw && tab === 'kosten';
   const perTekst = docs?.per === 'vierweken' ? 'per 4 weken' : 'per maand';
+  const veranderd = docs != null && gerekend != null && (gerekend.basis !== vingerBasis
+    || (werkgever && docs.rol === 'werkgever' && gerekend.bedrijf !== vingerBedrijf));
 
   const stuur = async () => {
     setMailFout(null);
     setMailGoed(false);
-    if (!uitkomst || moetOpnieuw) return;
+    if (!uitkomst || moetOpnieuw || veranderd) return;
     const adres = email.trim();
     if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(adres)) {
       setMailFout('Vul een geldig e-mailadres in.');
@@ -549,7 +583,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
 
   /** Download: de edge maakt de pdf uit het bewijs van deze berekening; dezelfde bedragen, geen persoonsgegevens. */
   const downloadPdf = async (document_: 'loonstrook' | 'loonkosten') => {
-    if (!uitkomst) return;
+    if (!uitkomst || veranderd) return;
     setPdfFout(null);
     setPdfBezig(document_);
     try {
@@ -657,7 +691,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
         <span className={s.tag}>PROFORMA</span>
       </div>
       <dl className={s.feit}>
-        {feiten.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.waarde}</dd></div>)}
+        {feiten.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{hoofdletter(f.waarde)}</dd></div>)}
       </dl>
     </div>
   );
@@ -678,8 +712,11 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
       )}
     </div>
   );
-  const voorlopigRegel = uitkomst?.voorlopig ? (
-    <div className={s.voorlopig}><span className={s.vl}>Voorlopig</span> {uitkomst.voorlopig.zinnen.join(' ')}</div>
+  // CALC3-B: op het vel alleen de korte zin die de pdf en de mail ook hebben (voorlopigKort in pdf-v4.ts van de app).
+  // De volledige zinnen staan onder "Hoe we rekenen en onze bronnen", onder het kopje Voorlopig.
+  const voorlopigZin = voorlopigKort(uitkomst?.voorlopig?.label, docs?.jaar ?? Number(jaar));
+  const voorlopigRegel = voorlopigZin ? (
+    <div className={s.voorlopig}><span className={s.vl}>Voorlopig</span> {voorlopigZin}</div>
   ) : null;
 
   const loonstrookVel = docs && (
@@ -760,9 +797,11 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
   );
 
   const aannames = docs?.aannames ? (werkgever && !moetOpnieuw ? docs.aannames.loonkosten : docs.aannames.loonstrook) : (uitkomst?.aannames ?? []);
-  const privacy = werkgever
+  // CALC3-B: zonder vinkje verwijdert de app het adres binnen 30 dagen (calculator_mail.verwijderen_na, privacyverklaring
+  // 1.11); met het vinkje blijft het tot afmelden, en dan staat er de zin over de mail af en toe.
+  const privacy = werkgever && vinkje
     ? <>We bewaren je e-mailadres alleen als je het invult, met je keuze voor het vinkje. Afmelden kan altijd, met de link onder elke mail. Lees de <Link href="/privacy">privacyverklaring</Link>.</>
-    : <>We bewaren je e-mailadres alleen als je het invult, om deze berekening te sturen. Afmelden kan altijd, met de link onder de mail. Lees de <Link href="/privacy">privacyverklaring</Link>.</>;
+    : <>We sturen je de berekening en verwijderen je adres binnen 30 dagen. Lees de <Link href="/privacy">privacyverklaring</Link>.</>;
 
   return (
     <div className={s.wrap}>
@@ -867,7 +906,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
             uitleg: gekozenGebouw?.uitleg ?? 'Deze cao heeft meer dan een loontabel. Kies die van je bedrijf.',
             veld: (
               <select id="calc-gebouw" value={gebouw} onChange={(e) => { setGebouw(e.target.value); setSchaal(''); setTrede(''); }}>
-                {gebouwen.map((g) => <option key={g.naam} value={g.naam}>{g.naam}</option>)}
+                {gebouwen.map((g) => <option key={g.naam} value={g.naam}>{hoofdletter(g.naam)}</option>)}
               </select>
             ),
           })}
@@ -876,7 +915,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
             veld: (
               <select id="calc-schaal" value={schaal} disabled={!cao} onChange={(e) => { setSchaal(e.target.value); setTrede(''); }} {...invalid('schaal')}>
                 <option value="">{cao ? 'Kies een functie' : 'Kies eerst een cao'}</option>
-                {schalen.map((x) => <option key={x.schaal} value={x.schaal}>{x.label ?? x.schaal}</option>)}
+                {schalen.map((x) => <option key={x.schaal} value={x.schaal}>{hoofdletter(x.label ?? x.schaal)}</option>)}
               </select>
             ),
           })}
@@ -885,7 +924,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
             veld: (
               <select id="calc-trede" value={tredeKeuze} disabled={!schaal || tredeStand.stand === 'auto'} onChange={(e) => setTrede(e.target.value)} {...invalid('trede')}>
                 {tredeStand.stand !== 'auto' && <option value="">{schaal ? 'Kies' : 'Kies eerst een functie'}</option>}
-                {tredeStand.treden.map((x) => <option key={x.trede} value={x.trede}>{x.label ?? x.trede}{x.jeugd ? ' (jeugdloon)' : ''}</option>)}
+                {tredeStand.treden.map((x) => <option key={x.trede} value={x.trede}>{hoofdletter(x.label ?? x.trede)}{x.jeugd ? ' (jeugdloon)' : ''}</option>)}
               </select>
             ),
           })}
@@ -1020,6 +1059,9 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
             </p>
           </div>
         )}
+        {veranderd && !moetOpnieuw && (
+          <p className={s.veranderd} role="status">Je hebt iets veranderd. Kies Bereken voor de nieuwe uitkomst.</p>
+        )}
         {docs && werkgever && !moetOpnieuw && (
           <div className={s.tabs} role="group" aria-label="Kies het document">
             {([['kosten', 'Jouw loonkosten'], ['loonstrook', 'Loonstrook medewerker']] as const).map(([id, label]) => (
@@ -1035,15 +1077,15 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
             <div className={s.knoppen}>
               {werkgever ? (
                 <>
-                  <button type="button" className={`${s.knop} ${s.primair}`} onClick={() => void downloadPdf('loonkosten')} disabled={pdfBezig != null}>
+                  <button type="button" className={`${s.knop} ${s.primair}`} onClick={() => void downloadPdf('loonkosten')} disabled={pdfBezig != null || veranderd}>
                     {pdfBezig === 'loonkosten' ? 'Bezig met de pdf' : 'Download loonkosten'}
                   </button>
-                  <button type="button" className={`${s.knop} ${s.secundair}`} onClick={() => void downloadPdf('loonstrook')} disabled={pdfBezig != null}>
+                  <button type="button" className={`${s.knop} ${s.secundair}`} onClick={() => void downloadPdf('loonstrook')} disabled={pdfBezig != null || veranderd}>
                     {pdfBezig === 'loonstrook' ? 'Bezig met de pdf' : 'Download loonstrook medewerker'}
                   </button>
                 </>
               ) : (
-                <button type="button" className={`${s.knop} ${s.primair}`} onClick={() => void downloadPdf('loonstrook')} disabled={pdfBezig != null}>
+                <button type="button" className={`${s.knop} ${s.primair}`} onClick={() => void downloadPdf('loonstrook')} disabled={pdfBezig != null || veranderd}>
                   {pdfBezig === 'loonstrook' ? 'Bezig met de pdf' : 'Download proforma loonstrook'}
                 </button>
               )}
@@ -1059,7 +1101,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
               <div className={s.mailrij}>
                 <input id="calc-mail" type="email" autoComplete="email" placeholder="naam@voorbeeld.nl" value={email} onChange={(e) => setEmail(e.target.value)}
                   aria-invalid={mailFout ? true : undefined} />
-                <button type="button" className={`${s.knop} ${s.secundair}`} onClick={() => void stuur()} disabled={mailBezig}>
+                <button type="button" className={`${s.knop} ${s.secundair}`} onClick={() => void stuur()} disabled={mailBezig || veranderd}>
                   {mailBezig ? 'Bezig met versturen' : 'Verstuur'}
                 </button>
               </div>
@@ -1080,8 +1122,14 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
         {uitkomst && (
           <details className={s.hoe}>
             <summary>Hoe we rekenen en onze bronnen{uitkomst.nagekekenOp ? <em>nagekeken op {dagNl(uitkomst.nagekekenOp)}</em> : null}</summary>
+            {(uitkomst.voorlopig?.zinnen?.length ?? 0) > 0 && (
+              <>
+                <h3 className={s.hoeKop}>Voorlopig</h3>
+                <ul>{uitkomst.voorlopig!.zinnen.map((z) => <li key={z}>{z}</li>)}</ul>
+                <h3 className={s.hoeKop}>Aannames</h3>
+              </>
+            )}
             <ul>
-              {(uitkomst.voorlopig?.zinnen ?? []).map((z) => <li key={z}>{z}</li>)}
               {aannames.map((a) => <li key={a}>{a}</li>)}
               {uitkomst.minimumloon && <li>{uitkomst.minimumloon}</li>}
               {nietMee.map((n) => <li key={n.post}>Niet meegerekend: {n.post}.{n.reden ? ` ${n.reden}` : ''}</li>)}

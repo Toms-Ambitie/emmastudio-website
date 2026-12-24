@@ -22,11 +22,29 @@ import { useChat } from './useChat';
 
 const VERBORGEN_OP = ['/chat-test'];
 
+/* KLEIN: een pagina kan de knop tijdelijk tot alleen het rondje terugbrengen,
+   met het venster-event `emma:chatklein` (detail true of false). Alleen de
+   rekenhulp doet dat, zolang er een uitkomst staat: op 1512 breed zweefde de
+   knop met tekst over de bedragen en over Verstuur. Andere pagina's sturen het
+   event nooit en houden de knop zoals hij was; bij een andere pagina gaat hij
+   terug naar groot. */
+export const CHAT_KLEIN = 'emma:chatklein';
+
 export default function ChatKnop() {
   const [open, setOpen] = useState(false);
   const paneelRef = useRef<HTMLDivElement>(null);
   const knopRef = useRef<HTMLButtonElement>(null);
   const pad = usePathname();
+  // Het pad waarop om klein gevraagd is; op een ander pad geldt het niet meer.
+  const [kleinOp, setKleinOp] = useState<string | null>(null);
+
+  useEffect(() => {
+    const opKlein = (e: Event) =>
+      setKleinOp((e as CustomEvent<boolean>).detail === true ? window.location.pathname : null);
+    window.addEventListener(CHAT_KLEIN, opKlein);
+    return () => window.removeEventListener(CHAT_KLEIN, opKlein);
+  }, []);
+  const rondje = kleinOp === pad && !open;
 
   /* Het gesprek leeft hier, niet in het venster. ChatKnop hangt in layout.tsx
      en blijft in de app-router gemonteerd bij navigatie, dus een bezoeker die
@@ -135,10 +153,10 @@ export default function ChatKnop() {
         onClick={() => setOpen(v => !v)}
         aria-expanded={open}
         aria-label={open ? 'Chat sluiten' : 'Stel een vraag aan Emma'}
-        className={`fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-4 z-50 flex items-center gap-2.5 rounded-emma-pill bg-emma-petrol px-4 py-3 shadow-emma-pop transition-colors hover:bg-emma-petrol-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emma-coral sm:right-6 ${open ? 'max-sm:hidden' : ''}`}
+        className={`fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-4 z-50 flex items-center gap-2.5 rounded-emma-pill bg-emma-petrol ${rondje ? 'p-3.5' : 'px-4 py-3'} shadow-emma-pop transition-colors hover:bg-emma-petrol-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emma-coral sm:right-6 ${open ? 'max-sm:hidden' : ''}`}
       >
         <span className="flex h-2 w-2 shrink-0 rounded-full bg-emma-coral" aria-hidden="true" />
-        <span className="text-sm font-medium text-emma-creme">
+        <span className={rondje ? 'sr-only' : 'text-sm font-medium text-emma-creme'}>
           {open ? 'Sluiten' : 'Stel een vraag'}
         </span>
       </button>
