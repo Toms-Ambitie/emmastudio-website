@@ -210,6 +210,9 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
   const [contract, setContract] = useState<'vast' | 'flex'>('vast');
   const [vg, setVg] = useState('8');
   const [ejl, setEjl] = useState('0');
+  /** Paste de bezoeker vakantiegeld of eindejaarsuitkering zelf aan? Dan volgen ze de cao niet meer (CALC3-C). */
+  const [vgZelf, setVgZelf] = useState(false);
+  const [ejlZelf, setEjlZelf] = useState(false);
   const [pensioen, setPensioen] = useState<'geen' | 'eigen'>('geen');
   const [pWg, setPWg] = useState('');
   const [pWn, setPWn] = useState('');
@@ -316,17 +319,22 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
   const vierWeken = gekozen?.tijdvak === 'vierweken';
   const voorlopigCao = (gekozen?.voorlopig?.length ?? 0) > 0 || (gekozen?.loon != null && gekozen.loon.modus !== 'schaal' && gekozen.loon.modus !== 'geen');
 
+  /* WAT DE BEZOEKER ZELF INVULDE, BLIJFT STAAN (CALC3-C). In versie 4 is het salaris het eerste veld: wie van boven
+     naar beneden invult, kiest de cao pas daarna. Een andere cao (of een ander jaar, dat kiesCao('') roept) wist dus
+     nooit een getypt salaris, een aangepast vakantiegeld of eindejaarspercentage, of de pensioenkeuze bij geen cao.
+     Alleen wat wij voorvulden volgt de cao: het cao-loon in het salarisveld (zolang salarisZelf onwaar is) en het
+     vakantiegeld en de eindejaarsuitkering van de cao (zolang vgZelf en ejlZelf onwaar zijn). De eenheid (per maand,
+     uur, 4 weken) blijft ook staan; die geldt bij elke cao, de edge rekent een salaris per 4 weken om (toets C1).
+     Ligt een getypt salaris onder het nieuwe cao-loon, dan zegt Bereken dat, met de zin op het veld; er wordt niets
+     stil vervangen. */
   const kiesCao = (sleutel: string) => {
     setCao(sleutel);
     setSchaal('');
     setTrede('');
-    setSalaris('');
-    setSalarisZelf(false);
     const c = vanJaar.find((x) => x.sleutel === sleutel);
     setGebouw((c?.gebouwen ?? []).find((g) => g.hoofdregel)?.naam ?? c?.gebouwen?.[0]?.naam ?? '');
-    setVg(String(c?.vakantiegeldPct ?? 8).replace('.', ','));
-    setEjl(String(c?.eindejaarsPct ?? 0).replace('.', ','));
-    if (sleutel !== 'geen') setPensioen('geen');
+    if (!vgZelf) setVg(String(c?.vakantiegeldPct ?? 8).replace('.', ','));
+    if (!ejlZelf) setEjl(String(c?.eindejaarsPct ?? 0).replace('.', ','));
   };
 
   // HET CAO-LOON VOORINVULLEN (CALC2): de edge rekent het loon op de tabel (of het minimumloon) in drie eenheden.
@@ -998,11 +1006,11 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
           <summary>Vakantiegeld en eindejaarsuitkering <em>{procent(vg)} · {ejlTekst}</em></summary>
           {rij({
             id: 'calc-vg', label: 'Vakantiegeld', fouten: ['vakantiegeldPct'], uitleg: 'Minimaal 8 procent volgens de wet. Je cao kan hoger zijn.',
-            veld: <span className={s.pct}><input id="calc-vg" type="text" inputMode="decimal" value={vg} onChange={(e) => setVg(e.target.value)} {...invalid('vakantiegeldPct')} /><span>%</span></span>,
+            veld: <span className={s.pct}><input id="calc-vg" type="text" inputMode="decimal" value={vg} onChange={(e) => { setVg(e.target.value); setVgZelf(e.target.value.trim() !== ''); }} {...invalid('vakantiegeldPct')} /><span>%</span></span>,
           })}
           {rij({
             id: 'calc-ejl', label: 'Eindejaarsuitkering', fouten: ['eindejaarsPct'], uitleg: 'Of een dertiende maand. Alleen als dat is afgesproken.',
-            veld: <span className={s.pct}><input id="calc-ejl" type="text" inputMode="decimal" value={ejl} onChange={(e) => setEjl(e.target.value)} {...invalid('eindejaarsPct')} /><span>%</span></span>,
+            veld: <span className={s.pct}><input id="calc-ejl" type="text" inputMode="decimal" value={ejl} onChange={(e) => { setEjl(e.target.value); setEjlZelf(e.target.value.trim() !== ''); }} {...invalid('eindejaarsPct')} /><span>%</span></span>,
           })}
         </details>
 
