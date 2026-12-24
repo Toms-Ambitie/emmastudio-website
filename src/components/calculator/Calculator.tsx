@@ -422,8 +422,10 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
   // De vragen over het bedrijf tellen alleen bij een werkgeversuitkomst die als werkgever bekeken wordt: het netto
   // hangt er niet van af (toets V2 in de app).
   const vingerBasis = JSON.stringify([jaar, cao, gebouw, schaal, tredeKeuze, uren.trim(), leeftijd.trim(), lhk,
-    TOESLAGEN.map(({ sleutel }) => (toeslag[sleutel] ?? '').trim()), salarisWaarde.trim(), per, vg.trim(), ejl.trim(),
+    TOESLAGEN.map(({ sleutel }) => (toeslag[sleutel] ?? '').trim()), salarisZelf ? [salaris.trim(), per] : '', vg.trim(), ejl.trim(),
     pensioen, pWg.trim(), pWn.trim(), reis.trim()]);
+  // Het salaris telt alleen als de bezoeker het zelf invulde. Het cao-loon in het veld volgt uit de velden hierboven
+  // en komt soms pas binnen nadat er gerekend is; telde het mee, dan stond de regel er zonder dat er iets veranderde.
   const vingerBedrijf = JSON.stringify([contract, team, sector]);
   const [gerekend, setGerekend] = useState<{ basis: string; bedrijf: string } | null>(null);
 
