@@ -16,6 +16,11 @@ import { caoBlok } from '@/data/calculatorTitels';
  *
  * ONTWERP VERSIE 2 (18-12-2026): kleinere kop, de calculator direct onder de inleiding, en een blok
  * Zo rekenen we met een petrol rand.
+ *
+ * ONTWERP VERSIE 4 (ronde CALC3, calc-ontwerp-v4/PaginaWerknemer.dc.html en PaginaWerkgever.dc.html): alleen de kop
+ * en een zin boven de rekenhulp. De pagina geeft mee voor wie de rekenhulp begint: /proforma-loonstrook op werknemer,
+ * /werkgeverslasten-berekenen op werkgever. De kop is een vaste tekst en hangt niet aan EIGEN_CAO_IN_TITEL: in een kop
+ * staat nergens "met je eigen cao". De metatitel en de beschrijving volgen de schakelaar wel, als voorheen.
  */
 
 const BLOKKEN = [
@@ -30,26 +35,22 @@ const BLOKKEN = [
   },
 ];
 
-export default async function CalculatorPagina({ h1, intro, sub, pagina }: { h1: string; intro: string; sub: string; pagina: CalculatorPad }) {
+export default async function CalculatorPagina({ h1, intro, pagina, rol }: { h1: string; intro: string; pagina: CalculatorPad; rol: 'werknemer' | 'werkgever' }) {
   const nonce = (await headers()).get('x-nonce') ?? undefined;
   const { edges, sitekey } = calculatorOmgeving();
   return (
     <main id="main-content">
-      <section className="px-5 pb-6 pt-28 md:px-8 md:pt-32 lg:px-10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-5">
-          <div className="flex items-center gap-2">
-            <span className="flex h-2 w-2 rounded-full bg-emma-coral" aria-hidden="true" />
-            <span className="em-label text-emma-subtext">Gratis rekenhulp · zonder inloggen</span>
-          </div>
-          <h1 className="max-w-[22ch] font-display text-[clamp(32px,4vw,48px)] font-extrabold leading-[1.05] tracking-[-0.025em] text-emma-ink">{h1}</h1>
-          <p className="max-w-[60ch] text-lg leading-relaxed text-emma-ink-2 md:text-[19px]">{intro}</p>
-          <p className="max-w-[60ch] text-[15px] leading-relaxed text-emma-subtext">{sub}</p>
+      {/* ONTWERP VERSIE 4 (CALC3): een korte kop en een zin, zodat de rekenhulp op 1440 bij 900 boven de vouw begint. */}
+      <section className="px-5 pb-6 pt-24 md:px-8 lg:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2.5">
+          <h1 className="font-display text-[clamp(30px,3.4vw,44px)] font-extrabold leading-[1.08] tracking-[-0.025em] text-emma-ink">{h1}</h1>
+          <p className="max-w-[62ch] text-lg leading-normal text-emma-ink-2">{intro}</p>
         </div>
       </section>
 
       <section className="px-5 md:px-8 lg:px-10">
         <div className="mx-auto max-w-7xl">
-          <Calculator edges={edges} sitekey={sitekey} nonce={nonce} pagina={pagina} />
+          <Calculator edges={edges} sitekey={sitekey} nonce={nonce} pagina={pagina} rol={rol} />
         </div>
       </section>
 

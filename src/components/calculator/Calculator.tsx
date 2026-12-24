@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Script from 'next/script';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { SIGNUP_URL } from '@/data/modules';
 import { AANTAL_MEDEWERKERS, type CalculatorPad } from '@/lib/calculator';
 import { meet } from './meten';
@@ -10,27 +10,29 @@ import { caoHulptekst } from '@/data/calculatorTitels';
 import s from './Calculator.module.css';
 
 /**
- * De openbare calculator (ronde CALC). EEN component voor /proforma-loonstrook en
- * /werkgeverslasten-berekenen, naar calc-ontwerp/Calculator.dc.html.
+ * De openbare rekenhulp (ronde CALC). EEN component voor /proforma-loonstrook en /werkgeverslasten-berekenen.
  *
- * WAT HIJ DOET. Hij vraagt de lijst van de edge proforma-openbaar (de cao's die op de calculator
- * staan, met Voorlopig waar een cijfer nog het laatst bekende is, en altijd Geen cao), stuurt de invoer met een Turnstile-token, en
- * toont wat de edge teruggeeft. Hij rekent zelf niets: elk bedrag komt uit de rekenweg van
- * loont-proforma. Er wordt niets bewaard, ook niet in de browser.
+ * WAT HIJ DOET. Hij vraagt de lijst van de edge proforma-openbaar (de cao's op de rekenhulp, met Voorlopig waar een
+ * cijfer nog het laatst bekende is, en altijd Geen cao), stuurt de invoer met een Turnstile-token, en toont wat de
+ * edge teruggeeft. Hij rekent zelf niets: elk bedrag komt uit de rekenweg van loont-proforma, en de indeling van de
+ * loonstrook en de loonkosten komt uit `documenten` van de edge (proforma-openbaar/document.ts), dezelfde als op de
+ * pdf en in de mail. Er wordt niets bewaard, ook niet in de browser.
  *
- * WAT HIJ NIET DOET. Geen bedrag, naam of adres in de dataLayer (zie meten.ts). Geen cookie, geen
- * localStorage. Het e-mailadres gaat alleen naar de edge, en alleen als iemand op Stuur drukt.
+ * WAT HIJ NIET DOET. Geen bedrag, naam of adres in de dataLayer (zie meten.ts). Geen cookie, geen localStorage. Het
+ * e-mailadres gaat alleen naar de edge, en alleen als iemand op Verstuur drukt.
  *
- * ONTWERP VERSIE 3 (ronde CALC2, calc-ontwerp-v3/Calculator.dc.html). Het brutosalaris per maand, uur of 4 weken,
- * bij een cao vooraf ingevuld met het cao-loon (de edge rekent het uit, actie caoloon); hoger mag, lager niet.
- * Contract, vakantiegeld, eindejaarsuitkering, pensioen, sector en onbelaste reiskosten. De uitkomst met netto
- * en bruto naast elkaar, de loonkosten in petrol, het label Voorlopig uit de berekening zelf, en Download als pdf.
- * AFWIJKINGEN VAN HET ONTWERP, MET REDEN:
- *   - Bij Schilders (759) staan de bedragen per 4 weken: Bpf Schilders maakt de pensioenuren alleen per 4 weken
- *     bekend, en met een maand weigert de rekenweg (in de app net zo).
- *   - Bij het pensioen van een cao noemen we het fonds, niet de percentages: die verschillen per onderdeel en per
- *     leeftijd, en staan per regel in de specificatie.
- *   - De hulptekst onder de cao-keuze volgt de lijst: staat er een cao op, dan de zin van het ontwerp.
+ * ONTWERP VERSIE 4 (ronde CALC3, calc-ontwerp-v4/Rekenhulp.dc.html). Eerst de keuze voor wie: "Wat houd ik over?"
+ * (werknemer) of "Wat kost het mij?" (werkgever). De werknemer krijgt geen vragen over het bedrijf; de edge rekent dan
+ * met vast, 2 tot 5 medewerkers en geen sector, en dat verandert het netto niet (toets V2 in de app). Velden als rijen:
+ * label, veld, en een vraagteken met de uitleg. De uitkomst als proforma loonstrook, en voor de werkgever ook de
+ * loonkosten, met twee knoppen ertussen. Wisselen tussen werknemer en werkgever houdt de invoer en de uitkomst.
+ * AFWIJKINGEN VAN HET ONTWERP, MET REDEN (ook in het verslag van CALC3):
+ *   - Het vraagteken is 44 bij 44 in plaats van 32 breed: de opdracht vraagt tikdoelen van 44 px.
+ *   - De zin onder het mailadres zegt dat we het adres bewaren (dat doen we: calculator_mail_vastleggen), niet alleen
+ *     dat we het gebruiken.
+ *   - De controle tegen robots is compact als er minder dan 300 px is (op 320 breed past de gewone niet).
+ *   - Velden die het ontwerp niet tekent maar die er moeten blijven: Loontabel (Retail Non-Food), alle vijf de
+ *     toeslagen, Pensioen zonder cao, en Salaris per 4 weken.
  */
 
 /** CALC2-B: van en tm zijn de leeftijden waarvoor de rij geldt; jeugd is een rij naar leeftijd (jeugdloon). */
@@ -39,11 +41,11 @@ type Schaal = { schaal: string; label?: string; gebouw?: string; treden: Trede[]
 /** Een cao met meer dan een loontabel waartussen een werkgever echt kiest (Retail Non-Food: Mode, Wonen, ...). */
 type Gebouw = { naam: string; uitleg: string; hoofdregel: boolean; voltijdWeek?: number | null };
 type Per = 'maand' | 'uur' | 'vierweken';
+type Rol = 'werknemer' | 'werkgever';
 type Cao = {
   sleutel: string; naam: string; jaar: number; peildatum: string; schalen: Schaal[]; toeslagen: string[];
   bronnen?: string[]; gecontroleerdOp?: string | null;
   gebouwen?: Gebouw[];
-  // CALC2
   loon?: { modus: 'schaal' | 'indicatie' | 'eigen' | 'geen'; tabelJaar: number | null; per: Per };
   tijdvak?: 'maand' | 'vierweken';
   voltijdWeek?: number | null;
@@ -54,14 +56,9 @@ type Cao = {
 };
 type Sector = { code: string; naam: string };
 
-/**
- * DE TREDE VOLGT UIT DE LEEFTIJD (CALC2-B). Dezelfde regel als de edge (proforma-openbaar/loontabel.ts,
- * `tredenVoorLeeftijd`), die hem ook afdwingt: een jeugdrij staat nooit in het tredeveld; onder de 21 met precies een
- * rij voor die leeftijd kiest de calculator die zelf; een rij met een leeftijdsband ("21 jaar en ouder, 1e jaar") staat
- * er alleen als de leeftijd erin valt.
- */
 const JEUGDGRENS = 21;
 const pastBij = (t: Trede, l: number) => (t.van == null || l >= t.van) && (t.tm == null || l <= t.tm);
+/** DE TREDE VOLGT UIT DE LEEFTIJD (CALC2-B): dezelfde regel als de edge (proforma-openbaar/loontabel.ts). */
 function tredenVoorLeeftijd(treden: Trede[], l: number | null): { stand: 'auto' | 'kies' | 'treden'; treden: Trede[] } {
   const gewoon = treden.filter((t) => !t.jeugd);
   if (l == null) return { stand: 'treden', treden: gewoon };
@@ -70,11 +67,27 @@ function tredenVoorLeeftijd(treden: Trede[], l: number | null): { stand: 'auto' 
   if (jeugd.length > 1) return { stand: 'kies', treden: jeugd };
   return { stand: 'treden', treden: gewoon.filter((t) => pastBij(t, l)) };
 }
-/** Het cao-loon (of het minimumloon) in de drie eenheden van het salarisveld, van de edge (actie caoloon). */
 type CaoLoon = { maand: number; uur: number; vierweken: number; tabelJaar: number | null; ondergrens: 'cao' | 'minimumloon' };
-/** Een regel van de specificatie, zoals de edge hem geeft: bedrag null betekent niet meegerekend. */
-type Specregel = { omschrijving: string; bedrag: number | null; af?: true; tekst?: string };
-type Specificatie = { medewerker: Specregel[]; netto: number; werkgever: Specregel[]; werkgeverslasten: number };
+
+// ---- DE DOCUMENTEN VAN DE EDGE (proforma-openbaar/document.ts) -------------------------------------
+type Docregel = { naam: string; bedrag: number; af?: true; uitleg?: string; delen?: Docregel[] };
+type Groep = { sleutel: 'premies' | 'fondsen' | 'opzij'; titel: string; totaal: number; regels: Docregel[] };
+type Feit = { label: string; waarde: string };
+type Documenten = {
+  versie: 1;
+  rol: Rol;
+  per: 'maand' | 'vierweken';
+  jaar: number;
+  feiten: { loonstrook: Feit[]; loonkosten: Feit[] };
+  loonstrook: {
+    bruto: Docregel; eraf: Docregel[]; totaalEraf: number; erbij: Docregel[]; netto: number; vanElke100: number;
+    opbouw: string[]; werkgeverPensioen: number | null;
+  };
+  loonkosten: {
+    bruto: number; groepen: Groep[]; vergoedingen: Docregel[]; lasten: number; perMaand: number; perJaar: number | null; per100: number;
+  };
+  aannames?: { loonstrook: string[]; loonkosten: string[] };
+};
 type Uitkomst = {
   cao: { sleutel: string; naam: string };
   jaar: number;
@@ -86,29 +99,27 @@ type Uitkomst = {
   aannames: string[];
   indicatie: string;
   minimumloon: string | null;
-  specificatie?: Specificatie;
   bronnen?: string[];
   nagekekenOp?: string | null;
   bewijs: string;
-  // CALC2
-  bruto?: number;
   per?: 'maand' | 'vierweken';
-  contract?: 'vast' | 'flex';
   voorlopig?: { label: string; zinnen: string[] } | null;
+  documenten?: Documenten;
 };
 
 const TOESLAGEN: ReadonlyArray<{ sleutel: string; label: string }> = [
-  { sleutel: 'avond', label: 'Avond' },
-  { sleutel: 'nacht', label: 'Nacht' },
-  { sleutel: 'zondag', label: 'Zondag' },
-  { sleutel: 'feestdag', label: 'Feestdag' },
-  { sleutel: 'overwerk', label: 'Overwerk' },
+  { sleutel: 'avond', label: 'Avonduren' },
+  { sleutel: 'nacht', label: 'Nachturen' },
+  { sleutel: 'zondag', label: 'Zondaguren' },
+  { sleutel: 'feestdag', label: 'Feestdaguren' },
+  { sleutel: 'overwerk', label: 'Overuren' },
 ];
 
-/** Boven deze bedragen vraagt de calculator eerst of het klopt (gelijk aan SALARIS_GRENS in de edge). */
+/** Boven deze bedragen vraagt de rekenhulp eerst of het klopt (gelijk aan SALARIS_GRENS in de edge). */
 const SALARIS_GRENS: Record<Per, number> = { uur: 150, maand: 25000, vierweken: 23000 };
 const euro = (n: number) =>
   `€ ${new Intl.NumberFormat('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)}`;
+const procent = (v: string) => `${v.trim() || '0'}%`;
 
 /** 2027-01-01 naar 01-01-2027: een kalenderdag, zonder tijdzone. */
 const dagNl = (iso: string) => {
@@ -118,7 +129,7 @@ const dagNl = (iso: string) => {
 
 /** Een getal uit een veld, of null als het leeg is. Komma of punt als decimaalteken; "2.256,00" mag ook. */
 const leesGetal = (v: string): number | null => {
-  const r = v.trim().replace(/\s/g, '');
+  const r = v.trim().replace(/\s/g, '').replace(/^€/, '').replace(/%$/, '');
   const t = r.includes(',') ? r.replace(/\./g, '').replace(',', '.') : r;
   if (t === '') return null;
   const n = Number(t);
@@ -131,10 +142,8 @@ type TurnstileApi = {
   remove: (id: string) => void;
 };
 
-/** Een bedrag in de specificatie: een inhouding met een minteken, een niet meegerekende post als tekst. */
 /** Een bedrag voor een invoerveld: 2256,00 (zonder duizendtal, zodat het veld het zelf weer leest). */
 const veldBedrag = (n: number) => n.toFixed(2).replace('.', ',');
-
 const PER_LABEL: Record<Per, string> = { maand: 'per maand', uur: 'per uur', vierweken: 'per 4 weken' };
 
 const CONTRACTEN: ReadonlyArray<{ waarde: 'vast' | 'flex'; label: string }> = [
@@ -142,13 +151,30 @@ const CONTRACTEN: ReadonlyArray<{ waarde: 'vast' | 'flex'; label: string }> = [
   { waarde: 'flex', label: 'Tijdelijk of oproep' },
 ];
 
-/** De velden met een eigen foutregel; een fout op een ander veld staat onder de knop. */
-const VELDEN_MET_FOUT = ['jaar', 'cao', 'schaal', 'trede', 'salaris', 'uren', 'leeftijd', 'loonheffingskorting', 'vakantiegeldPct', 'eindejaarsPct',
-  'pensioenWerkgeverPct', 'pensioenWerknemerPct', 'sector', 'toeslaguren', 'reiskosten', 'team', 'aantalMedewerkers', 'turnstile'];
+/** Bij elke fout van de edge het veld waar hij bij hoort: daar springt de focus heen. */
+const VELD_ID: Record<string, string> = {
+  rol: 'calc-wie-werknemer', jaar: 'calc-jaar', cao: 'calc-cao', gebouw: 'calc-gebouw', schaal: 'calc-schaal', trede: 'calc-trede', salaris: 'calc-salaris',
+  uren: 'calc-uren', leeftijd: 'calc-leeftijd', loonheffingskorting: 'calc-lhk-ja', vakantiegeldPct: 'calc-vg', eindejaarsPct: 'calc-ejl',
+  pensioen: 'calc-pensioen', pensioenWerkgeverPct: 'calc-pwg', pensioenWerknemerPct: 'calc-pwn', sector: 'calc-sector', toeslaguren: 'calc-avond',
+  reiskosten: 'calc-reis', team: 'calc-team', aantalMedewerkers: 'calc-team', contract: 'calc-contract-vast', turnstile: 'calc-turnstile',
+};
+/** Velden die in een ingeklapt blok staan: bij een fout gaat het blok open. */
+const IN_VAKANTIE = ['vakantiegeldPct', 'eindejaarsPct'];
+const IN_TOESLAG = ['toeslaguren', 'reiskosten'];
 
-const specBedrag = (r: Specregel) => (r.bedrag == null ? (r.tekst ?? '') : r.af ? `− ${euro(r.bedrag)}` : euro(r.bedrag));
+const BEDRIJFSVELDEN = ['contract', 'team', 'aantalMedewerkers', 'sector'];
 
-export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: string; sitekey: string | null; nonce?: string; pagina: CalculatorPad }) {
+/** "Vakantiegeld: je bouwt ..." met het deel voor de dubbele punt vet, zoals op de pdf. */
+const metKop = (zin: string): ReactNode => {
+  const i = zin.indexOf(': ');
+  return i > 0 ? <><b>{zin.slice(0, i + 1)}</b>{zin.slice(i + 1)}</> : zin;
+};
+
+export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRol }: {
+  edges: string; sitekey: string | null; nonce?: string; pagina: CalculatorPad; rol: Rol;
+}) {
+  const [rol, setRol] = useState<Rol>(startRol);
+  const werkgever = rol === 'werkgever';
   const [caos, setCaos] = useState<Cao[] | null>(null);
   const [jaren, setJaren] = useState<number[]>([]);
   const [jaar, setJaar] = useState('');
@@ -161,14 +187,12 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
   const [uren, setUren] = useState('');
   const [leeftijd, setLeeftijd] = useState('');
   const [toeslag, setToeslag] = useState<Record<string, string>>({});
-  const [team, setTeam] = useState<string | null>(null);
-  // CALC2
+  const [team, setTeam] = useState('2-5');
   const [sectoren, setSectoren] = useState<Record<string, Sector[]>>({});
   const [per, setPer] = useState<Per>('maand');
   const [salaris, setSalaris] = useState('');
   /** Heeft de bezoeker het salaris zelf getypt? Dan vullen we het niet meer voor. */
   const [salarisZelf, setSalarisZelf] = useState(false);
-  /** Het antwoord van de edge, met de invoer waarvoor het gold: een oud antwoord telt niet. */
   const [loonAntwoord, setLoonAntwoord] = useState<{ sleutel: string; loon: CaoLoon } | null>(null);
   const [contract, setContract] = useState<'vast' | 'flex'>('vast');
   const [vg, setVg] = useState('8');
@@ -178,14 +202,18 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
   const [pWn, setPWn] = useState('');
   const [sector, setSector] = useState('');
   const [reis, setReis] = useState('');
-  const [pdfBezig, setPdfBezig] = useState(false);
+  const [vakantieOpen, setVakantieOpen] = useState(false);
+  const [toeslagOpen, setToeslagOpen] = useState(false);
+  /** Welk vraagteken open staat; er staat er altijd hooguit een open. */
+  const [hulp, setHulp] = useState<string | null>(null);
+  const [pdfBezig, setPdfBezig] = useState<string | null>(null);
   const [pdfFout, setPdfFout] = useState<string | null>(null);
-  /** bevestig: de sleutel (bedrag|periode) die de knop "Ja, dit bedrag klopt" bevestigt. */
   const [fout, setFout] = useState<{ tekst: string; veld?: string; bevestig?: string } | null>(null);
   const [bevestigd, setBevestigd] = useState<string | null>(null);
   const [rem, setRem] = useState<string | null>(null);
   const [bezig, setBezig] = useState(false);
   const [uitkomst, setUitkomst] = useState<Uitkomst | null>(null);
+  const [tab, setTab] = useState<'kosten' | 'loonstrook'>('kosten');
 
   const [email, setEmail] = useState('');
   const [vinkje, setVinkje] = useState(false);
@@ -198,6 +226,10 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
   const turnstileId = useRef<string | null>(null);
   const [turnstileKlaar, setTurnstileKlaar] = useState(false);
   const gestart = useRef(false);
+  const uitkomstKop = useRef<HTMLHeadingElement | null>(null);
+  /** Na een geslaagde berekening de uitkomst in beeld brengen en de kop voorlezen. */
+  const naarUitkomst = useRef(false);
+  const uid = useId();
 
   // ---- de lijst ----------------------------------------------------------------------------------
   useEffect(() => {
@@ -212,9 +244,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
         if (weg) return;
         if (!r.ok || !Array.isArray(j?.caos)) throw new Error('lijst');
         const lijst = j.caos as Cao[];
-        const js: number[] = Array.isArray(j.jaren) && j.jaren.length
-          ? (j.jaren as number[])
-          : [...new Set(lijst.map((c) => c.jaar))];
+        const js: number[] = Array.isArray(j.jaren) && j.jaren.length ? (j.jaren as number[]) : [...new Set(lijst.map((c) => c.jaar))];
         js.sort((a, b) => b - a);
         setCaos(lijst);
         setJaren(js);
@@ -236,6 +266,8 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
     turnstileId.current = ts.render(turnstileVak.current, {
       sitekey,
       language: 'nl',
+      // Op een smal scherm (320 breed) past het gewone vak van 300 px niet: dan het compacte.
+      size: turnstileVak.current.clientWidth < 300 ? 'compact' : 'normal',
       callback: (t: string) => setToken(t),
       'expired-callback': () => setToken(null),
       'error-callback': () => setToken(null),
@@ -259,22 +291,18 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
   };
 
   // ---- invoer ------------------------------------------------------------------------------------
-  /** Alleen de cao's van het gekozen jaar. Is een cijfer nog niet gepubliceerd, dan staat er Voorlopig bij. */
   const vanJaar = useMemo(() => (caos ?? []).filter((c) => String(c.jaar) === jaar), [caos, jaar]);
   const gekozen = useMemo(() => vanJaar.find((c) => c.sleutel === cao) ?? null, [vanJaar, cao]);
   const geenCao = cao === 'geen';
   const gebouwen = gekozen?.gebouwen ?? [];
   const metGebouw = gebouwen.length > 1;
   const gekozenGebouw = metGebouw ? gebouwen.find((g) => g.naam === gebouw) ?? null : null;
-  /** De werkweek waarmee het cao-loon is omgerekend: die van de gekozen loontabel (Wonen 37), anders die van de cao. */
   const voltijd = gekozenGebouw?.voltijdWeek ?? gekozen?.voltijdWeek ?? null;
   const schalen = (gekozen?.schalen ?? []).filter((x) => !metGebouw || x.gebouw === gebouw);
   const treden = schalen.find((x) => x.schaal === schaal)?.treden ?? [];
-
   const vierWeken = gekozen?.tijdvak === 'vierweken';
   const voorlopigCao = (gekozen?.voorlopig?.length ?? 0) > 0 || (gekozen?.loon != null && gekozen.loon.modus !== 'schaal' && gekozen.loon.modus !== 'geen');
 
-  /** Een andere cao: de voorinvulling van die cao (vakantiegeld, eindejaarsuitkering, de eenheid van het loon). */
   const kiesCao = (sleutel: string) => {
     setCao(sleutel);
     setSchaal('');
@@ -285,20 +313,18 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
     setGebouw((c?.gebouwen ?? []).find((g) => g.hoofdregel)?.naam ?? c?.gebouwen?.[0]?.naam ?? '');
     setVg(String(c?.vakantiegeldPct ?? 8).replace('.', ','));
     setEjl(String(c?.eindejaarsPct ?? 0).replace('.', ','));
-    // "Salaris per" blijft wat de bezoeker had (DEV STAAT 4): een andere cao zet het nooit stil om.
     if (sleutel !== 'geen') setPensioen('geen');
   };
 
-  // HET CAO-LOON VOORINVULLEN. Zodra cao, schaal, trede, uren en leeftijd er zijn, vraagt de calculator de edge wat
-  // het loon op de tabel is (of het minimumloon), in de drie eenheden. Rekenen doet de edge, met de rekenweg.
+  // HET CAO-LOON VOORINVULLEN (CALC2): de edge rekent het loon op de tabel (of het minimumloon) in drie eenheden.
   const uGetal = leesGetal(uren);
   const lGetal = leesGetal(leeftijd);
   const lGeldig = lGetal != null && Number.isInteger(lGetal) && lGetal >= 15 && lGetal <= 80 ? lGetal : null;
   const tredeStand = tredenVoorLeeftijd(treden, lGeldig);
   const metJeugd = treden.some((t) => t.jeugd);
-  /** De trede die meegaat: de jeugdrij die de leeftijd kiest, of de gekozen trede als die bij de leeftijd past. */
   const tredeKeuze = tredeStand.stand === 'auto' ? tredeStand.treden[0].trede : tredeStand.treden.some((t) => t.trede === trede) ? trede : '';
-  const tredeHulp = tredeStand.stand === 'auto'
+  /** Een zin die vast onder het tredeveld moet staan: het veld kiest dan zelf, of er is iets te kiezen. */
+  const tredeZin = tredeStand.stand === 'auto'
     ? `Bij ${lGeldig} jaar geldt het jeugdloon van deze functie: de rij ${tredeStand.treden[0].label ?? tredeStand.treden[0].trede}. Die kiezen we vanzelf bij de leeftijd. Betaal je meer, vul dan het salaris in.`
     : tredeStand.stand === 'kies'
       ? 'Voor deze leeftijd kent de cao meer dan een rij. Kies de rij die past.'
@@ -306,8 +332,8 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
         ? 'Jonger dan 21? Vul de leeftijd in: het jeugdloon volgt daaruit.'
         : null;
   const loonSleutel = cao && (geenCao || (schaal && tredeKeuze)) && uGetal != null && !Number.isNaN(uGetal) && uGetal >= 1 && uGetal <= 60
-    && lGetal != null && Number.isInteger(lGetal) && lGetal >= 15 && lGetal <= 80
-    ? JSON.stringify([cao, geenCao ? null : schaal, geenCao ? null : tredeKeuze, uGetal, lGetal]) : null;
+    && lGeldig != null
+    ? JSON.stringify([cao, geenCao ? null : schaal, geenCao ? null : tredeKeuze, uGetal, lGeldig]) : null;
   const caoLoon = loonAntwoord && loonAntwoord.sleutel === loonSleutel ? loonAntwoord.loon : null;
   useEffect(() => {
     if (!loonSleutel) return;
@@ -330,20 +356,52 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
     return () => { weg = true; clearTimeout(t); };
   }, [edges, loonSleutel]);
 
-  // Zolang de bezoeker het salaris niet zelf typte, staat het cao-loon erin, in de gekozen eenheid.
   const salarisWaarde = salarisZelf ? salaris : caoLoon ? veldBedrag(caoLoon[per]) : '';
-
-  const salarisHulp = !caoLoon
-    ? (geenCao ? 'Niet lager dan het minimumloon voor de leeftijd. Vul eerst uren en leeftijd in. Reken je met een uurloon? Kies dan Uur bij Salaris per.' : 'Kies functie, trede, uren en leeftijd: dan vullen we het cao-loon in.')
-    : geenCao || caoLoon.ondergrens === 'minimumloon'
-      ? `Niet lager dan het minimumloon voor de leeftijd: ${euro(caoLoon[per])} ${PER_LABEL[per]}.${geenCao ? (per === 'uur' ? '' : ' Reken je met een uurloon? Kies dan Uur bij Salaris per.') : ' Dat ligt hier hoger dan het cao-loon.'}`
-      : `Cao-loon voor deze schaal en trede: ${euro(caoLoon[per])} ${PER_LABEL[per]}. Hoger mag, lager niet.`;
+  /** De uitleg bij het salaris: de zin van het ontwerp, en wat de ondergrens nu is. */
+  const salarisUitleg = [
+    geenCao
+      ? 'Het bedrag in je contract, voordat er iets af gaat.'
+      : 'Het bedrag in je contract, voordat er iets af gaat. Laat je het leeg, dan rekenen we met het loon uit de cao.',
+    !caoLoon
+      ? (geenCao ? 'Niet lager dan het minimumloon voor de leeftijd. Vul eerst uren en leeftijd in.' : 'Kies functie, trede, uren en leeftijd: dan vullen we het cao-loon in.')
+      : geenCao || caoLoon.ondergrens === 'minimumloon'
+        ? `Niet lager dan het minimumloon voor de leeftijd: ${euro(caoLoon[per])} ${PER_LABEL[per]}.${geenCao ? '' : ' Dat ligt hier hoger dan het cao-loon.'}`
+        : `Cao-loon voor deze schaal en trede: ${euro(caoLoon[per])} ${PER_LABEL[per]}. Hoger mag, lager niet.`,
+    'Reken je met een uurloon? Kies dan per uur.',
+  ].join(' ');
 
   const aangeraakt = () => {
     if (gestart.current) return;
     gestart.current = true;
     meet('calculator_start');
   };
+
+  // EEN FOUT SPRINGT NAAR HET VELD: het blok staat open zolang er een fout in staat, en de focus gaat naar het veld.
+  const vakantieZichtbaar = vakantieOpen || IN_VAKANTIE.includes(fout?.veld ?? '');
+  const toeslagZichtbaar = toeslagOpen || IN_TOESLAG.includes(fout?.veld ?? '');
+  useEffect(() => {
+    if (!fout?.veld) return;
+    const id = VELD_ID[fout.veld];
+    const t = setTimeout(() => {
+      const el = id ? document.getElementById(id) : null;
+      if (el) {
+        el.focus({ preventScroll: true });
+        el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+    }, 30);
+    return () => clearTimeout(t);
+  }, [fout]);
+
+  // DE UITKOMST KOMT IN BEELD en de kop wordt voorgelezen (de sectie is aria-live, en de kop krijgt de focus).
+  useEffect(() => {
+    if (!naarUitkomst.current || !uitkomst) return;
+    naarUitkomst.current = false;
+    const k = uitkomstKop.current;
+    if (k) {
+      k.focus({ preventScroll: true });
+      k.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+  }, [uitkomst]);
 
   const bereken = async (bevestiging: string | null = bevestigd) => {
     setFout(null);
@@ -371,18 +429,17 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
         ? `Dit salaris ligt onder het wettelijk minimumloon voor deze leeftijd en deze uren: ${euro(caoLoon[per])} ${PER_LABEL[per]}. Lager mag niet.`
         : `Dit salaris ligt onder het cao-loon voor deze functie en trede: ${euro(caoLoon[per])} ${PER_LABEL[per]}. Lager mag niet volgens de cao; hoger mag wel.` });
     }
-    // EEN BEDRAG DAT NIET BIJ DE PERIODE PAST (DEV STAAT 4): eerst bevestigen, dan rekenen. Dezelfde grenzen en
-    // zinnen als de edge (SALARIS_GRENS in proforma-openbaar/invoer.ts), die zonder bevestiging ook weigert.
     const boven = sal != null && sal > SALARIS_GRENS[per];
     if (boven && bevestiging !== `${sal}|${per}`) {
       return setFout({ veld: 'salaris', bevestig: `${sal}|${per}`, tekst: per === 'uur'
-        ? `Is dit een bedrag per maand? Kies dan Maand bij Salaris per. Klopt ${euro(sal)} per uur, bevestig het dan.`
+        ? `Is dit een bedrag per maand? Kies dan per maand. Klopt ${euro(sal)} per uur, bevestig het dan.`
         : `Klopt dit bedrag? ${euro(sal)} ${PER_LABEL[per]} is hoger dan we hier verwachten. Bevestig het, of pas het aan.` });
     }
     const pct = (v: string, veld: string, naam: string) => {
       const w = leesGetal(v);
       if (w == null) return { w: null };
-      if (Number.isNaN(w) || w < 0 || w > (veld.startsWith('pensioen') ? 40 : 30)) return { fout: { tekst: `Vul ${naam} in, van 0 tot en met ${veld.startsWith('pensioen') ? 40 : 30} procent.`, veld } };
+      const max = veld.startsWith('pensioen') ? 40 : 30;
+      if (Number.isNaN(w) || w < 0 || w > max) return { fout: { tekst: `Vul ${naam} in, van 0 tot en met ${max} procent.`, veld } };
       return { w };
     };
     const vgP = pct(vg, 'vakantiegeldPct', 'een vakantiegeld');
@@ -398,22 +455,25 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
     }
     const reisW = leesGetal(reis);
     if (reisW != null && (Number.isNaN(reisW) || reisW < 0 || reisW > 5000)) return setFout({ tekst: 'Vul de reiskostenvergoeding per maand in, van 0 tot en met 5.000 euro.', veld: 'reiskosten' });
-    if (!team) return setFout({ tekst: 'Kies hoeveel medewerkers je hebt.', veld: 'team' });
     if (!token) return setFout({ tekst: 'Wacht tot de controle tegen robots klaar is.', veld: 'turnstile' });
 
+    // Een werknemer krijgt de vragen over het bedrijf niet; de edge rekent dan met vast, 2 tot 5 en geen sector
+    // (WERKNEMER_VAST in proforma-openbaar/document.ts), en zet dat zelf ook.
+    const bedrijf = werkgever
+      ? { contract, aantalMedewerkers: team, sector: sector || null }
+      : { contract: 'vast', aantalMedewerkers: '2-5', sector: null };
     setBezig(true);
     try {
       const r = await fetch(`${edges}/proforma-openbaar`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          actie: 'bereken', jaar: Number(jaar), cao, schaal: geenCao ? undefined : schaal, trede: geenCao ? undefined : tredeKeuze,
-          urenPerWeek: u, leeftijd: l, loonheffingskorting: lhk === 'ja', toeslaguren, aantalMedewerkers: team, turnstile: token,
-          // CALC2. Het salaris alleen als het afwijkt van het cao-loon; leeg is het cao-loon.
-          salaris: sal != null && !(caoLoon && Math.abs(sal - caoLoon[per]) < 0.005) ? sal : null, salarisPer: per, ...(boven ? { salarisBevestigd: true } : {}), contract,
+          actie: 'bereken', rol, jaar: Number(jaar), cao, schaal: geenCao ? undefined : schaal, trede: geenCao ? undefined : tredeKeuze,
+          urenPerWeek: u, leeftijd: l, loonheffingskorting: lhk === 'ja', toeslaguren, turnstile: token,
+          salaris: sal != null && !(caoLoon && Math.abs(sal - caoLoon[per]) < 0.005) ? sal : null, salarisPer: per, ...(boven ? { salarisBevestigd: true } : {}),
           vakantiegeldPct: vgP.w, eindejaarsPct: ejlP.w, pensioen: geenCao ? pensioen : 'geen',
           pensioenWerkgeverPct: geenCao && pensioen === 'eigen' ? wgP.w : null, pensioenWerknemerPct: geenCao && pensioen === 'eigen' ? wnP.w : null,
-          sector: sector || null, reiskosten: reisW && reisW > 0 ? reisW : null,
+          reiskosten: reisW && reisW > 0 ? reisW : null, ...bedrijf,
         }),
       });
       const j = await r.json().catch(() => null);
@@ -421,38 +481,52 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
         setRem(typeof j.fout === 'string' ? j.fout : 'Je hebt er vandaag genoeg gerekend, maak een gratis account.');
         return;
       }
-      if (!r.ok || !j || typeof j.perMaand !== 'number') {
+      if (!r.ok || !j || typeof j.perMaand !== 'number' || j.documenten?.versie !== 1) {
         setFout({ tekst: typeof j?.fout === 'string' ? j.fout : 'Er ging iets mis aan onze kant. Probeer het later opnieuw.', veld: j?.veld });
         return;
       }
+      naarUitkomst.current = true;
       setUitkomst(j as Uitkomst);
+      setTab('kosten');
       setMailGoed(false);
       setMailFout(null);
-      // CALC2: ook het contract en of er een voorlopig cijfer in zat. Nooit een bedrag of salaris.
-      meet('calculator_berekend', { calculator_cao: cao, calculator_medewerkers: team, calculator_contract: contract,
-        calculator_voorlopig: (j as Uitkomst).voorlopig ? 'ja' : 'nee' });
+      setPdfFout(null);
+      // Nooit een bedrag, leeftijd of salaris. De rol sinds CALC3.
+      meet('calculator_berekend', { calculator_rol: rol, calculator_cao: cao, calculator_medewerkers: bedrijf.aantalMedewerkers,
+        calculator_contract: bedrijf.contract, calculator_voorlopig: (j as Uitkomst).voorlopig ? 'ja' : 'nee' });
     } catch {
-      setFout({ tekst: 'De calculator is nu niet te bereiken. Probeer het later opnieuw.' });
+      setFout({ tekst: 'De rekenhulp is nu niet te bereiken. Probeer het later opnieuw.' });
     } finally {
       setBezig(false);
       nieuwToken();
     }
   };
 
+  const docs = uitkomst?.documenten ?? null;
+  /** Een werkgever ziet loonkosten alleen bij een berekening met de vragen over het bedrijf. */
+  const moetOpnieuw = werkgever && docs != null && docs.rol === 'werknemer';
+  const toonLoonstrook = docs != null && !moetOpnieuw && (!werkgever || tab === 'loonstrook');
+  const toonKosten = docs != null && werkgever && !moetOpnieuw && tab === 'kosten';
+  const perTekst = docs?.per === 'vierweken' ? 'per 4 weken' : 'per maand';
+
   const stuur = async () => {
     setMailFout(null);
     setMailGoed(false);
-    if (!uitkomst) return;
+    if (!uitkomst || moetOpnieuw) return;
     const adres = email.trim();
-    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(adres)) return setMailFout('Vul een geldig e-mailadres in.');
+    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(adres)) {
+      setMailFout('Vul een geldig e-mailadres in.');
+      document.getElementById('calc-mail')?.focus();
+      return;
+    }
     if (!token) return setMailFout('Wacht tot de controle tegen robots klaar is.');
     setMailBezig(true);
     try {
       const r = await fetch(`${edges}/proforma-openbaar`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        // CALC-NA: het pad van deze pagina, voor de knop Reken opnieuw in de mail.
-        body: JSON.stringify({ actie: 'mail', email: adres, vinkje, bewijs: uitkomst.bewijs, turnstile: token, pagina }),
+        // Het vinkje staat alleen bij de werkgever; bij een werknemer zet de edge het ook zelf op nee.
+        body: JSON.stringify({ actie: 'mail', rol, email: adres, vinkje: werkgever && vinkje, bewijs: uitkomst.bewijs, turnstile: token, pagina }),
       });
       const j = await r.json().catch(() => null);
       if (r.status === 429 && j?.rem) {
@@ -464,7 +538,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
         return;
       }
       setMailGoed(true);
-      meet('calculator_email', { calculator_vinkje: vinkje ? 'ja' : 'nee' });
+      meet('calculator_email', { calculator_rol: rol, calculator_vinkje: werkgever && vinkje ? 'ja' : 'nee' });
     } catch {
       setMailFout('De mail kon nu niet worden verstuurd. Probeer het later opnieuw.');
     } finally {
@@ -473,16 +547,16 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
     }
   };
 
-  /** Download als pdf: de edge maakt hem uit het bewijs van deze berekening; dezelfde bedragen, geen persoonsgegevens. */
-  const downloadPdf = async () => {
+  /** Download: de edge maakt de pdf uit het bewijs van deze berekening; dezelfde bedragen, geen persoonsgegevens. */
+  const downloadPdf = async (document_: 'loonstrook' | 'loonkosten') => {
     if (!uitkomst) return;
     setPdfFout(null);
-    setPdfBezig(true);
+    setPdfBezig(document_);
     try {
       const r = await fetch(`${edges}/proforma-openbaar`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ actie: 'pdf', bewijs: uitkomst.bewijs }),
+        body: JSON.stringify({ actie: 'pdf', bewijs: uitkomst.bewijs, document: document_ }),
       });
       if (!r.ok || !(r.headers.get('content-type') ?? '').startsWith('application/pdf')) {
         const j = await r.json().catch(() => null);
@@ -490,7 +564,8 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
         else setPdfFout(typeof j?.fout === 'string' ? j.fout : 'De pdf kon nu niet worden gemaakt. Probeer het later opnieuw.');
         return;
       }
-      const naam = /filename="([^"]+)"/.exec(r.headers.get('content-disposition') ?? '')?.[1] ?? 'proforma-loonstrook.pdf';
+      const standaard = document_ === 'loonstrook' ? `proforma-loonstrook-${uitkomst.jaar}.pdf` : `loonkosten-${uitkomst.jaar}.pdf`;
+      const naam = /filename="([^"]+)"/.exec(r.headers.get('content-disposition') ?? '')?.[1] ?? standaard;
       const url = URL.createObjectURL(await r.blob());
       const a = document.createElement('a');
       a.href = url;
@@ -499,16 +574,18 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      meet('calculator_pdf', { calculator_cao: uitkomst.cao.sleutel, calculator_voorlopig: uitkomst.voorlopig ? 'ja' : 'nee' });
+      meet('calculator_pdf', { calculator_rol: rol, calculator_document: document_, calculator_cao: uitkomst.cao.sleutel,
+        calculator_voorlopig: uitkomst.voorlopig ? 'ja' : 'nee' });
     } catch {
       setPdfFout('De pdf kon nu niet worden gemaakt. Probeer het later opnieuw.');
     } finally {
-      setPdfBezig(false);
+      setPdfBezig(null);
     }
   };
 
-  const foutBij = (veld: string) => (fout?.veld === veld ? (
-    <div className={s.fout} role="alert">
+  // ---- de bouwstenen van het formulier -------------------------------------------------------------
+  const foutTekst = (veld: string) => (fout?.veld === veld ? (
+    <div className={s.fout} role="alert" id={`${uid}-fout-${veld}`}>
       {fout.tekst}
       {fout.bevestig && (
         <div className={s.knoppen}>
@@ -519,7 +596,173 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
       )}
     </div>
   ) : null);
+
+  /**
+   * Een rij: label links, veld in het midden, rechts een vraagteken dat de uitleg opent (aria-expanded,
+   * aria-controls). Onder het veld staat alleen een fout of een zin die er echt moet staan.
+   */
+  const rij = (o: { id: string; label: string; veld: ReactNode; uitleg?: string | null; zin?: ReactNode; fouten?: string[]; groep?: boolean }) => {
+    const hulpId = `${uid}-uitleg-${o.id}`;
+    const open = hulp === o.id;
+    return (
+      <div className={s.rij} key={o.id}>
+        {o.groep ? <div className={s.lb} id={`${uid}-lb-${o.id}`}>{o.label}</div> : <label htmlFor={o.id} className={s.lb}>{o.label}</label>}
+        <div className={s.v}>{o.veld}</div>
+        {o.uitleg ? (
+          <button type="button" className={s.q} aria-label={`Uitleg bij ${o.label}`} aria-expanded={open} aria-controls={hulpId}
+            onClick={() => setHulp(open ? null : o.id)}>
+            <span aria-hidden="true">?</span>
+          </button>
+        ) : <span className={s.qLeeg} aria-hidden="true" />}
+        {o.uitleg && <div className={s.uit} id={hulpId} hidden={!open}>{o.uitleg}</div>}
+        {(o.zin || (o.fouten ?? [o.id.replace(/^calc-/, '')]).some((v) => fout?.veld === v)) && (
+          <div className={s.onderVeld}>
+            {o.zin && <div className={s.zinOnder}>{o.zin}</div>}
+            {(o.fouten ?? []).map((v) => <div key={v}>{foutTekst(v)}</div>)}
+          </div>
+        )}
+      </div>
+    );
+  };
+  const invalid = (veld: string) => (fout?.veld === veld ? { 'aria-invalid': true as const, 'aria-describedby': `${uid}-fout-${veld}` } : {});
   const dicht = !sitekey;
+
+  const toeslagSamen = (() => {
+    const uurSom = TOESLAGEN.reduce((a, { sleutel }) => { const w = leesGetal(toeslag[sleutel] ?? ''); return a + (w && w > 0 ? w : 0); }, 0);
+    const r = leesGetal(reis);
+    const delen = [uurSom > 0 ? `${String(uurSom).replace('.', ',')} uur` : null, r && r > 0 ? euro(r) : null].filter(Boolean);
+    return delen.length ? delen.join(' · ') : 'geen';
+  })();
+  const ejlTekst = (leesGetal(ejl) ?? 0) > 0 ? procent(ejl) : 'geen';
+
+  const wisselRol = (r: Rol) => {
+    if (r === rol) return;
+    setRol(r);
+    setHulp(null);
+    setMailFout(null);
+    setMailGoed(false);
+    setPdfFout(null);
+    setTab('kosten');
+    if (fout?.veld && BEDRIJFSVELDEN.includes(fout.veld)) setFout(null);
+  };
+
+  // ---- de vellen -------------------------------------------------------------------------------------
+  const velKop = (titel: string, feiten: Feit[], kop: boolean) => (
+    <div className={s.velKop}>
+      <div className={s.velTitel}>
+        <div>
+          <h2 className={s.h2} ref={kop ? uitkomstKop : undefined} tabIndex={kop ? -1 : undefined}>{titel}</h2>
+          <div className={s.velSub}>{docs!.jaar} · {perTekst} · peildatum {dagNl(uitkomst!.peildatum)}</div>
+        </div>
+        <span className={s.tag}>PROFORMA</span>
+      </div>
+      <dl className={s.feit}>
+        {feiten.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.waarde}</dd></div>)}
+      </dl>
+    </div>
+  );
+  const regel = (r: Docregel, af = false) => (
+    <div className={s.reg} key={r.naam}>
+      <span className={s.n}>{r.naam}</span>
+      <span className={s.b}>{af || r.af ? `− ${euro(r.bedrag)}` : euro(r.bedrag)}</span>
+      {r.uitleg && <span className={s.t}>{r.uitleg}</span>}
+      {(r.delen?.length ?? 0) > 1 && (
+        <div className={s.delen}>
+          {r.delen!.map((d) => (
+            <div className={s.sub} key={d.naam}>
+              <span>{d.naam}{d.uitleg ? <span className={s.subUitleg}>{d.uitleg}</span> : null}</span>
+              <span>{euro(d.bedrag)}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+  const voorlopigRegel = uitkomst?.voorlopig ? (
+    <div className={s.voorlopig}><span className={s.vl}>Voorlopig</span> {uitkomst.voorlopig.zinnen.join(' ')}</div>
+  ) : null;
+
+  const loonstrookVel = docs && (
+    <div className={s.vel}>
+      {velKop('Proforma loonstrook', docs.feiten.loonstrook, !werkgever || tab === 'loonstrook')}
+      <div className={s.velLijf}>
+        {regel(docs.loonstrook.bruto)}
+        <h3 className={s.gt}>Wat eraf gaat</h3>
+        {docs.loonstrook.eraf.map((r) => regel(r, true))}
+        {docs.loonstrook.erbij.length > 0 && (
+          <>
+            <h3 className={s.gt}>Wat erbij komt</h3>
+            {docs.loonstrook.erbij.map((r) => regel(r))}
+          </>
+        )}
+        <div className={s.blok}>
+          <div>
+            <div className={s.blokKop}>Netto {perTekst}</div>
+            <div className={s.blokOnder}>Wat je overhoudt, als indicatie</div>
+          </div>
+          <div className={s.groot}>{euro(docs.loonstrook.netto)}</div>
+        </div>
+        <div className={s.balk}>
+          <div className={s.balkLijn} aria-hidden="true">
+            <span style={{ width: `${Math.max(0, Math.min(100, docs.loonstrook.vanElke100))}%` }} className={s.balkNetto} />
+            <span className={s.balkRest} />
+          </div>
+          <div className={s.balkZin}>Van elke € 100 bruto houd je <b>{euro(docs.loonstrook.vanElke100)}</b> over.</div>
+        </div>
+        {docs.loonstrook.opbouw.length > 0 && (
+          <div className={s.opbouw}>{docs.loonstrook.opbouw.map((z) => <p key={z}>{metKop(z)}</p>)}</div>
+        )}
+        {voorlopigRegel}
+      </div>
+    </div>
+  );
+
+  const nietMee = (uitkomst?.nietMeegerekend ?? []).filter((n) => toonKosten || !/werkhervattingskas/i.test(n.post));
+  const kostenVel = docs && (
+    <div className={s.vel}>
+      {velKop('Loonkosten', docs.feiten.loonkosten, true)}
+      <div className={s.velLijf}>
+        {regel({ naam: 'Brutoloon', bedrag: docs.loonkosten.bruto, uitleg: 'Wat je met je medewerker afspreekt.' })}
+        <h3 className={s.gt}>Wat er voor jou bij komt</h3>
+        {docs.loonkosten.groepen.map((g) => (
+          <div key={g.sleutel}>
+            <div className={s.reg}><span className={s.n}>{g.titel}</span><span className={s.b}>{euro(g.totaal)}</span></div>
+            <div className={s.delen}>
+              {g.regels.map((r) => <div className={s.sub} key={r.naam}><span>{r.naam}</span><span>{r.af ? `− ${euro(r.bedrag)}` : euro(r.bedrag)}</span></div>)}
+            </div>
+          </div>
+        ))}
+        {docs.loonkosten.vergoedingen.length > 0 && (
+          <div>
+            <div className={s.reg}><span className={s.n}>Vergoedingen zonder belasting</span>
+              <span className={s.b}>{euro(docs.loonkosten.vergoedingen.reduce((a, r) => a + Math.round(r.bedrag * 100), 0) / 100)}</span></div>
+            <div className={s.delen}>
+              {docs.loonkosten.vergoedingen.map((r) => <div className={s.sub} key={r.naam}><span>{r.naam}</span><span>{euro(r.bedrag)}</span></div>)}
+            </div>
+          </div>
+        )}
+        <div className={s.blok}>
+          <div>
+            <div className={s.blokKop}>Loonkosten {perTekst}</div>
+            <div className={s.blokOnder}>{docs.loonkosten.perJaar != null ? `Per jaar ${euro(docs.loonkosten.perJaar)}` : 'Per jaar niet te berekenen'}</div>
+          </div>
+          <div className={s.groot}>{euro(docs.loonkosten.perMaand)}</div>
+        </div>
+        <p className={s.zinKosten}>
+          Elke € 100 bruto kost je <b>{euro(docs.loonkosten.per100)}</b>. Je medewerker houdt {euro(docs.loonstrook.netto)} netto over.
+        </p>
+        {nietMee.map((n) => (
+          <p className={s.klein} key={n.post}><b>Niet meegerekend:</b> {n.post}.{n.reden ? ` ${n.reden}` : ''}</p>
+        ))}
+        {voorlopigRegel}
+      </div>
+    </div>
+  );
+
+  const aannames = docs?.aannames ? (werkgever && !moetOpnieuw ? docs.aannames.loonkosten : docs.aannames.loonstrook) : (uitkomst?.aannames ?? []);
+  const privacy = werkgever
+    ? <>We bewaren je e-mailadres alleen als je het invult, met je keuze voor het vinkje. Afmelden kan altijd, met de link onder elke mail. Lees de <Link href="/privacy">privacyverklaring</Link>.</>
+    : <>We bewaren je e-mailadres alleen als je het invult, om deze berekening te sturen. Afmelden kan altijd, met de link onder de mail. Lees de <Link href="/privacy">privacyverklaring</Link>.</>;
 
   return (
     <div className={s.wrap}>
@@ -532,402 +775,320 @@ export default function Calculator({ edges, sitekey, nonce, pagina }: { edges: s
           onReady={() => setTurnstileKlaar(true)}
         />
       )}
-      <form
-        className={s.form}
-        noValidate
-        onSubmit={(e) => {
-          e.preventDefault();
-          void bereken();
-        }}
-        onFocusCapture={aangeraakt}
-      >
-        <div className={s.kopRij}>
-          <h2 className={s.h2}>Loonkostenberekening</h2>
-          <span className={s.verplicht}>Velden met * zijn verplicht</span>
+      <form className={s.form} noValidate onSubmit={(e) => { e.preventDefault(); void bereken(); }} onFocusCapture={aangeraakt}>
+        <div className={s.wie} role="group" aria-label="Voor wie reken je?">
+          {([['werknemer', 'Wat houd ik over?', 'Voor werknemers'], ['werkgever', 'Wat kost het mij?', 'Voor werkgevers']] as const).map(([r, kop, sub]) => (
+            <button key={r} id={`calc-wie-${r}`} type="button" aria-pressed={rol === r} onClick={() => { aangeraakt(); wisselRol(r); }}>
+              <b>{kop}</b><span>{sub}</span>
+            </button>
+          ))}
         </div>
-        <div className={s.sec}>1 · Jaar en cao</div>
-        <div className={s.grid2}>
-          <div>
-            <label htmlFor="calc-jaar">Jaar *</label>
-            <select
-              id="calc-jaar"
-              value={jaar}
-              onChange={(e) => { setJaar(e.target.value); kiesCao(''); }}
-              aria-invalid={fout?.veld === 'jaar'}
-            >
-              {jaren.length === 0 && <option value="">{lijstFout ? 'Niet te laden' : 'Laden'}</option>}
-              {jaren.map((j) => <option key={j} value={String(j)}>{j}</option>)}
-            </select>
-            <div className={s.hulp}>Staat er Voorlopig bij, dan rekenen we met de laatst bekende cijfers en zeggen we welke.</div>
-            {foutBij('jaar')}
-          </div>
-          <div>
-            <label htmlFor="calc-cao">Cao *</label>
-            <select id="calc-cao" value={cao} onChange={(e) => kiesCao(e.target.value)} aria-invalid={fout?.veld === 'cao'}>
-              <option value="">{caos ? 'Kies je cao' : lijstFout ? 'Niet te laden' : 'Laden'}</option>
-              {vanJaar.filter((c) => c.sleutel !== 'geen').map((c) => (
-                <option key={c.sleutel} value={c.sleutel}>
-                  {c.naam} ({c.sleutel}){(c.voorlopig?.length ?? 0) > 0 || (c.loon && c.loon.modus !== 'schaal') ? ' · voorlopig' : ''}
-                </option>
-              ))}
-              {vanJaar.filter((c) => c.sleutel === 'geen').map((c) => (
-                <option key={c.sleutel} value={c.sleutel}>{c.naam}</option>
-              ))}
-            </select>
-            <div className={s.hulp}>
-              {vanJaar.some((c) => c.sleutel !== 'geen') ? 'Kies je eigen cao. Staat hij er niet bij, kies dan Geen cao.' : caoHulptekst()}
-            </div>
-            {lijstFout && <div className={s.fout} role="alert">{lijstFout}</div>}
-            {foutBij('cao')}
-          </div>
-          {!geenCao && (
-            <>
-              {metGebouw && (
-                <div>
-                  <label htmlFor="calc-gebouw">Loontabel *</label>
-                  <select id="calc-gebouw" value={gebouw} onChange={(e) => { setGebouw(e.target.value); setSchaal(''); setTrede(''); }}>
-                    {gebouwen.map((g) => <option key={g.naam} value={g.naam}>{g.naam}</option>)}
-                  </select>
-                  <div className={s.hulp}>{gekozenGebouw?.uitleg ?? 'Deze cao heeft meer dan een loontabel. Kies die van je bedrijf.'}</div>
+
+        <div className={s.eerste}>
+          {rij({
+            id: 'calc-salaris', label: 'Bruto salaris', uitleg: salarisUitleg, fouten: ['salaris'],
+            zin: vierWeken ? 'Deze cao rekenen we per 4 weken: zo maakt het pensioenfonds de uren bekend.' : null,
+            veld: (
+              <div className={s.duo}>
+                <div className={s.euro}>
+                  <span aria-hidden="true">€</span>
+                  <input id="calc-salaris" type="text" inputMode="decimal" value={salarisWaarde} placeholder={caoLoon ? veldBedrag(caoLoon[per]) : ''}
+                    onChange={(e) => { setSalaris(e.target.value); setSalarisZelf(e.target.value.trim() !== ''); }} {...invalid('salaris')} />
                 </div>
-              )}
-              <div>
-                <label htmlFor="calc-schaal">Functie of schaal *</label>
-                <select id="calc-schaal" value={schaal} disabled={!cao} onChange={(e) => { setSchaal(e.target.value); setTrede(''); }}>
-                  <option value="">Kies een functie</option>
-                  {schalen.map((x) => <option key={x.schaal} value={x.schaal}>{x.label ?? x.schaal}</option>)}
+                <select aria-label="Salaris per" value={per} onChange={(e) => setPer(e.target.value as Per)}>
+                  <option value="maand">per maand</option>
+                  <option value="uur">per uur</option>
+                  <option value="vierweken">per 4 weken</option>
                 </select>
-                {foutBij('schaal')}
               </div>
-              <div>
-                <label htmlFor="calc-trede">Trede of ervaringsjaar *</label>
-                <select id="calc-trede" value={tredeKeuze} disabled={!schaal || tredeStand.stand === 'auto'} onChange={(e) => setTrede(e.target.value)}>
-                  {tredeStand.stand !== 'auto' && <option value="">Kies</option>}
-                  {tredeStand.treden.map((x) => <option key={x.trede} value={x.trede}>{x.label ?? x.trede}{x.jeugd ? ' (jeugdloon)' : ''}</option>)}
-                </select>
-                {tredeHulp && <div className={s.hulp}>{tredeHulp}</div>}
-                {foutBij('trede')}
+            ),
+          })}
+          {rij({
+            id: 'calc-uren', label: 'Uren per week', fouten: ['uren'],
+            uitleg: `De uren in het contract.${voltijd ? ` Voltijd is ${metGebouw ? 'bij deze loontabel' : 'bij deze cao'} ${String(voltijd).replace('.', ',')} uur.` : ''}`,
+            veld: <input id="calc-uren" type="text" inputMode="decimal" placeholder="bijv. 32" value={uren} onChange={(e) => setUren(e.target.value)} {...invalid('uren')} />,
+          })}
+          {rij({
+            id: 'calc-leeftijd', label: 'Leeftijd', fouten: ['leeftijd'], uitleg: 'Telt mee voor jeugdloon, minimumloon en pensioen.',
+            veld: <input id="calc-leeftijd" type="text" inputMode="numeric" placeholder="bijv. 28" value={leeftijd} onChange={(e) => setLeeftijd(e.target.value)} {...invalid('leeftijd')} />,
+          })}
+          {rij({
+            id: 'calc-lhk', label: 'Loonheffingskorting', groep: true, fouten: ['loonheffingskorting'],
+            uitleg: 'Korting op de belasting. Kies ja bij je hoofdbaan. Heb je twee banen, dan geldt de korting maar bij een van de twee.',
+            veld: (
+              <div className={s.chips} role="group" aria-labelledby={`${uid}-lb-calc-lhk`}>
+                {(['ja', 'nee'] as const).map((w) => (
+                  <button key={w} id={`calc-lhk-${w}`} type="button" className={s.chip} aria-pressed={lhk === w} onClick={() => setLhk(w)}>
+                    {w === 'ja' ? 'Ja' : 'Nee'}
+                  </button>
+                ))}
               </div>
-            </>
-          )}
-        </div>
-        {gekozen && !geenCao && voorlopigCao && (
-          <div className={s.note}>
-            <span className={s.vl}>Voorlopig</span>
-            <br />
-            {gekozen.loon && gekozen.loon.modus !== 'schaal' && gekozen.loon.tabelJaar
-              ? `De loontabel van deze cao voor ${gekozen.jaar} is nog niet gepubliceerd. We rekenen met de laatst bekende loontabel (${gekozen.loon.tabelJaar}) en met de premies en belastingen van ${gekozen.jaar}, zoals Emma dat ook in de app doet. Zodra de nieuwe tabel er is, verdwijnt dit label.`
-              : `Nog niet elk cijfer van deze cao voor ${gekozen.jaar} is gepubliceerd. Waar dat zo is, rekenen we met het laatst bekende cijfer en met de premies en belastingen van ${gekozen.jaar}, zoals Emma dat ook in de app doet. Bij de uitkomst staat welk onderdeel. Zodra het nieuwe cijfer er is, verdwijnt dit label.`}
-          </div>
-        )}
-        {geenCao && (
-          <div className={s.hulp}>
-            Zonder cao rekenen we met het wettelijk minimumloon voor de leeftijd, en zonder pensioenpremie. Een verplicht
-            bedrijfstakpensioenfonds hangt aan je branche en niet aan een cao. Valt je bedrijf onder zo&apos;n fonds, of heb je
-            zelf een pensioenregeling, dan komt die premie erbij.
-          </div>
-        )}
-
-        <div className={s.sec}>2 · Salaris en uren</div>
-        <div className={s.grid2}>
-          <div>
-            <label htmlFor="calc-per">Salaris per *</label>
-            <select id="calc-per" value={per} onChange={(e) => setPer(e.target.value as Per)}>
-              <option value="maand">Maand</option>
-              <option value="uur">Uur</option>
-              <option value="vierweken">4 weken</option>
-            </select>
-            {vierWeken && <div className={s.hulp}>Deze cao rekenen we per 4 weken: zo maakt het pensioenfonds de uren bekend.</div>}
-          </div>
-          <div>
-            <label htmlFor="calc-salaris">Bruto salaris *</label>
-            <div className={s.euro}>
-              <span aria-hidden="true">€</span>
-              <input
-                id="calc-salaris"
-                type="text"
-                inputMode="decimal"
-                value={salarisWaarde}
-                placeholder={caoLoon ? veldBedrag(caoLoon[per]) : ''}
-                onChange={(e) => { setSalaris(e.target.value); setSalarisZelf(e.target.value.trim() !== ''); }}
-                aria-invalid={fout?.veld === 'salaris'}
-              />
-            </div>
-            <div className={s.hulp}>{salarisHulp}</div>
-            {foutBij('salaris')}
-          </div>
-          <div>
-            <label htmlFor="calc-uren">Uren per week *</label>
-            <input id="calc-uren" type="number" inputMode="decimal" min={1} max={60} step="0.5" placeholder="bijv. 24" value={uren} onChange={(e) => setUren(e.target.value)} />
-            <div className={s.hulp}>Volgens het contract.{voltijd ? ` Voltijd is ${metGebouw ? 'bij deze loontabel' : 'bij deze cao'} ${String(voltijd).replace('.', ',')} uur.` : ''}</div>
-            {foutBij('uren')}
-          </div>
-          <div>
-            <label htmlFor="calc-leeftijd">Leeftijd *</label>
-            <input id="calc-leeftijd" type="number" inputMode="numeric" min={15} max={80} step={1} placeholder="bijv. 28" value={leeftijd} onChange={(e) => setLeeftijd(e.target.value)} />
-            <div className={s.hulp}>Telt mee bij jeugdlonen, minimumloon en pensioen.</div>
-            {foutBij('leeftijd')}
-          </div>
-          <div>
-            <label htmlFor="calc-lhk">Loonheffingskorting *</label>
-            <select id="calc-lhk" value={lhk} onChange={(e) => setLhk(e.target.value === 'nee' ? 'nee' : 'ja')}>
-              <option value="ja">Ja, toepassen</option>
-              <option value="nee">Nee</option>
-            </select>
-            <div className={s.hulp}>Meestal ja, bij de hoofdbaan.</div>
-            {foutBij('loonheffingskorting')}
-          </div>
+            ),
+          })}
+          {rij({
+            id: 'calc-jaar', label: 'Jaar', fouten: ['jaar'], uitleg: 'De belasting en premies van dit jaar.',
+            veld: (
+              <select id="calc-jaar" value={jaar} onChange={(e) => { setJaar(e.target.value); kiesCao(''); }} {...invalid('jaar')}>
+                {jaren.length === 0 && <option value="">{lijstFout ? 'Niet te laden' : 'Laden'}</option>}
+                {jaren.map((j) => <option key={j} value={String(j)}>{j}</option>)}
+              </select>
+            ),
+          })}
         </div>
 
-        <div className={s.sec}>3 · Contract en premies</div>
-        <fieldset className={s.fieldset}>
-          <legend>Soort contract *</legend>
-          <div className={s.chips}>
-            {CONTRACTEN.map((c) => (
-              <button key={c.waarde} type="button" className={s.chip} aria-pressed={contract === c.waarde} onClick={() => { aangeraakt(); setContract(c.waarde); }}>
-                {c.label}
-              </button>
-            ))}
-          </div>
-          <div className={s.hulp}>Vast en schriftelijk: lage WW-premie. Tijdelijk, oproep of nulurencontract: hoge WW-premie.</div>
-        </fieldset>
-        <div className={s.grid2}>
-          <div>
-            <label htmlFor="calc-vg">Vakantiegeld</label>
-            <div className={s.pct}>
-              <input id="calc-vg" type="text" inputMode="decimal" value={vg} onChange={(e) => setVg(e.target.value)} aria-invalid={fout?.veld === 'vakantiegeldPct'} />
-              <span>%</span>
-            </div>
-            <div className={s.hulp}>
-              {gekozen && !geenCao ? `Volgens de cao: ${String(gekozen.vakantiegeldPct ?? 8).replace('.', ',')}%.` : 'Wettelijk minimaal 8%.'}
-            </div>
-            {foutBij('vakantiegeldPct')}
-          </div>
-          <div>
-            <label htmlFor="calc-ejl">Eindejaarsuitkering of 13e maand</label>
-            <div className={s.pct}>
-              <input id="calc-ejl" type="text" inputMode="decimal" value={ejl} onChange={(e) => setEjl(e.target.value)} aria-invalid={fout?.veld === 'eindejaarsPct'} />
-              <span>%</span>
-            </div>
-            <div className={s.hulp}>
-              {gekozen && !geenCao
-                ? (gekozen.eindejaarsPct ? `Volgens de cao: ${String(gekozen.eindejaarsPct).replace('.', ',')}%.` : 'Volgens de cao: geen.')
-                : 'Alleen als je dat hebt afgesproken.'}
-            </div>
-            {foutBij('eindejaarsPct')}
-          </div>
-        </div>
-        <div>
-          <label htmlFor={geenCao ? 'calc-pensioen' : undefined}>Pensioen</label>
-          {!geenCao && (
-            <div className={s.tekst}>
-              {gekozen?.pensioenfondsen?.length
-                ? `Volgens de cao: ${gekozen.pensioenfondsen.join(' en ')}. Dat rekenen we vanzelf mee, met de premies van het fonds.`
-                : 'Volgens de cao. Dat rekenen we vanzelf mee.'}
-            </div>
-          )}
-          {geenCao && (
-            <>
-              <div className={s.grid2}>
+        <div className={s.sectie}>
+          <h3 className={s.sectieKop}>Cao en functie</h3>
+          {rij({
+            id: 'calc-cao', label: 'Cao', fouten: ['cao'],
+            uitleg: [
+              'Staat vaak in het contract. Weet je het niet, kies dan Geen cao: we rekenen dan zonder pensioenpremie.',
+              vanJaar.some((c) => c.sleutel !== 'geen') ? null : caoHulptekst(),
+              gekozen && !geenCao && voorlopigCao
+                ? (gekozen.loon && gekozen.loon.modus !== 'schaal' && gekozen.loon.tabelJaar
+                  ? `Voorlopig: de loontabel van deze cao voor ${gekozen.jaar} is nog niet gepubliceerd. We rekenen met de laatst bekende loontabel (${gekozen.loon.tabelJaar}) en met de premies en belastingen van ${gekozen.jaar}. Zodra de nieuwe tabel er is, verdwijnt dit label.`
+                  : `Voorlopig: nog niet elk cijfer van deze cao voor ${gekozen.jaar} is gepubliceerd. Waar dat zo is, rekenen we met het laatst bekende cijfer en met de premies en belastingen van ${gekozen.jaar}. Bij de uitkomst staat welk onderdeel.`)
+                : null,
+            ].filter(Boolean).join(' '),
+            zin: lijstFout ? <span className={s.fout} role="alert">{lijstFout}</span> : null,
+            veld: (
+              <select id="calc-cao" value={cao} onChange={(e) => kiesCao(e.target.value)} {...invalid('cao')}>
+                <option value="">{caos ? 'Kies je cao' : lijstFout ? 'Niet te laden' : 'Laden'}</option>
+                {vanJaar.filter((c) => c.sleutel !== 'geen').map((c) => (
+                  <option key={c.sleutel} value={c.sleutel}>
+                    {c.naam}{(c.voorlopig?.length ?? 0) > 0 || (c.loon && c.loon.modus !== 'schaal') ? ' · voorlopig' : ''}
+                  </option>
+                ))}
+                {vanJaar.filter((c) => c.sleutel === 'geen').map((c) => <option key={c.sleutel} value={c.sleutel}>Geen cao of weet ik niet</option>)}
+              </select>
+            ),
+          })}
+          {!geenCao && metGebouw && rij({
+            id: 'calc-gebouw', label: 'Loontabel', fouten: ['gebouw'],
+            uitleg: gekozenGebouw?.uitleg ?? 'Deze cao heeft meer dan een loontabel. Kies die van je bedrijf.',
+            veld: (
+              <select id="calc-gebouw" value={gebouw} onChange={(e) => { setGebouw(e.target.value); setSchaal(''); setTrede(''); }}>
+                {gebouwen.map((g) => <option key={g.naam} value={g.naam}>{g.naam}</option>)}
+              </select>
+            ),
+          })}
+          {!geenCao && rij({
+            id: 'calc-schaal', label: 'Functie', fouten: ['schaal'], uitleg: 'De functie of schaal uit de cao.',
+            veld: (
+              <select id="calc-schaal" value={schaal} disabled={!cao} onChange={(e) => { setSchaal(e.target.value); setTrede(''); }} {...invalid('schaal')}>
+                <option value="">{cao ? 'Kies een functie' : 'Kies eerst een cao'}</option>
+                {schalen.map((x) => <option key={x.schaal} value={x.schaal}>{x.label ?? x.schaal}</option>)}
+              </select>
+            ),
+          })}
+          {!geenCao && rij({
+            id: 'calc-trede', label: 'Trede', fouten: ['trede'], uitleg: 'Meestal het aantal jaren ervaring in de functie.', zin: tredeZin,
+            veld: (
+              <select id="calc-trede" value={tredeKeuze} disabled={!schaal || tredeStand.stand === 'auto'} onChange={(e) => setTrede(e.target.value)} {...invalid('trede')}>
+                {tredeStand.stand !== 'auto' && <option value="">{schaal ? 'Kies' : 'Kies eerst een functie'}</option>}
+                {tredeStand.treden.map((x) => <option key={x.trede} value={x.trede}>{x.label ?? x.trede}{x.jeugd ? ' (jeugdloon)' : ''}</option>)}
+              </select>
+            ),
+          })}
+          {geenCao && rij({
+            id: 'calc-pensioen', label: 'Pensioen', fouten: ['pensioenWerkgeverPct', 'pensioenWerknemerPct'],
+            uitleg: 'Zonder cao rekenen we zonder pensioenpremie. Een verplicht bedrijfstakpensioenfonds hangt aan je branche en niet aan een cao. Valt je bedrijf onder zo\'n fonds, of is er een eigen regeling, kies dan Eigen regeling en vul de premies in, in procenten van het brutoloon.',
+            veld: (
+              <div className={s.stapel}>
                 <select id="calc-pensioen" value={pensioen} onChange={(e) => setPensioen(e.target.value === 'eigen' ? 'eigen' : 'geen')}>
                   <option value="geen">Geen pensioenregeling</option>
                   <option value="eigen">Eigen regeling</option>
                 </select>
                 {pensioen === 'eigen' && (
                   <div className={s.twee}>
-                    <input type="text" inputMode="decimal" aria-label="Werkgeversdeel in procenten" placeholder="werkgever %" value={pWg} onChange={(e) => setPWg(e.target.value)} />
-                    <input type="text" inputMode="decimal" aria-label="Werknemersdeel in procenten" placeholder="werknemer %" value={pWn} onChange={(e) => setPWn(e.target.value)} />
+                    <label className={s.pctVeld}>Werkgever
+                      <span className={s.pct}><input id="calc-pwg" type="text" inputMode="decimal" value={pWg} onChange={(e) => setPWg(e.target.value)} {...invalid('pensioenWerkgeverPct')} /><span>%</span></span>
+                    </label>
+                    <label className={s.pctVeld}>Werknemer
+                      <span className={s.pct}><input id="calc-pwn" type="text" inputMode="decimal" value={pWn} onChange={(e) => setPWn(e.target.value)} {...invalid('pensioenWerknemerPct')} /><span>%</span></span>
+                    </label>
                   </div>
                 )}
               </div>
-              <div className={s.hulp}>Een verplicht bedrijfstakpensioenfonds hangt aan je branche en niet aan een cao. Valt je bedrijf onder zo&apos;n fonds, kies dan Eigen regeling en vul die premies in, over het brutoloon.</div>
-              {foutBij('pensioenWerkgeverPct')}
-              {foutBij('pensioenWerknemerPct')}
-            </>
-          )}
-        </div>
-        <div className={s.grid2}>
-          <div>
-            <label htmlFor="calc-sector">Sector (voor de Werkhervattingskas)</label>
-            <select id="calc-sector" value={sector} onChange={(e) => setSector(e.target.value)}>
-              <option value="">Weet ik niet, niet meerekenen</option>
-              {(sectoren[jaar] ?? []).map((x) => <option key={x.code} value={x.code}>{x.code} · {x.naam}</option>)}
-            </select>
-            <div className={s.hulp}>Staat op je beschikking van de Belastingdienst. Met je sector rekenen we de sectorpremie mee.</div>
-            {foutBij('sector')}
-          </div>
+            ),
+          })}
         </div>
 
-        <details className={s.details}>
-          <summary>4 · Toeslagen en vergoedingen (niet verplicht)</summary>
-          <div className={s.grid3}>
-            {TOESLAGEN.map(({ sleutel, label }) => (
-              <div key={sleutel}>
-                <label htmlFor={`calc-${sleutel}`}>{label} uren</label>
-                <input
-                  id={`calc-${sleutel}`}
-                  type="number"
-                  inputMode="decimal"
-                  min={0}
-                  max={300}
-                  value={toeslag[sleutel] ?? ''}
-                  placeholder="0"
-                  onChange={(e) => setToeslag((t) => ({ ...t, [sleutel]: e.target.value }))}
-                />
-              </div>
-            ))}
-            <div>
-              <label htmlFor="calc-reis">Reiskosten onbelast</label>
+        {werkgever && (
+          <div className={s.sectie}>
+            <h3 className={s.sectieKop}>Je bedrijf</h3>
+            {rij({
+              id: 'calc-contract', label: 'Contract', groep: true, fouten: ['contract'],
+              uitleg: 'Vast en op papier: lage WW-premie. Tijdelijk, oproep of nuluren: hoge WW-premie.',
+              veld: (
+                <div className={s.chips} role="group" aria-labelledby={`${uid}-lb-calc-contract`}>
+                  {CONTRACTEN.map((c) => (
+                    <button key={c.waarde} id={`calc-contract-${c.waarde}`} type="button" className={s.chip} aria-pressed={contract === c.waarde} onClick={() => setContract(c.waarde)}>
+                      {c.label}
+                    </button>
+                  ))}
+                </div>
+              ),
+            })}
+            {rij({
+              id: 'calc-team', label: 'Medewerkers', fouten: ['team', 'aantalMedewerkers'],
+              uitleg: 'Bepaalt of je de premie voor een kleine of een grote werkgever betaalt.',
+              veld: (
+                <select id="calc-team" value={team} onChange={(e) => setTeam(e.target.value)} {...invalid('aantalMedewerkers')}>
+                  {[...AANTAL_MEDEWERKERS].sort((a, b) => (a.waarde === '2-5' ? -1 : b.waarde === '2-5' ? 1 : 0)).map((o) => (
+                    <option key={o.waarde} value={o.waarde}>{o.label}</option>
+                  ))}
+                </select>
+              ),
+            })}
+            {rij({
+              id: 'calc-sector', label: 'Sector', fouten: ['sector'],
+              uitleg: 'Staat op je beschikking van de Belastingdienst. Daarmee rekenen we de Werkhervattingskas mee.',
+              veld: (
+                <select id="calc-sector" value={sector} onChange={(e) => setSector(e.target.value)} {...invalid('sector')}>
+                  <option value="">Weet ik niet</option>
+                  {(sectoren[jaar] ?? []).map((x) => <option key={x.code} value={x.code}>{x.code} · {x.naam}</option>)}
+                </select>
+              ),
+            })}
+          </div>
+        )}
+
+        <details className={s.inklap} open={vakantieZichtbaar} onToggle={(e) => setVakantieOpen((e.target as HTMLDetailsElement).open)}>
+          <summary>Vakantiegeld en eindejaarsuitkering <em>{procent(vg)} · {ejlTekst}</em></summary>
+          {rij({
+            id: 'calc-vg', label: 'Vakantiegeld', fouten: ['vakantiegeldPct'], uitleg: 'Minimaal 8 procent volgens de wet. Je cao kan hoger zijn.',
+            veld: <span className={s.pct}><input id="calc-vg" type="text" inputMode="decimal" value={vg} onChange={(e) => setVg(e.target.value)} {...invalid('vakantiegeldPct')} /><span>%</span></span>,
+          })}
+          {rij({
+            id: 'calc-ejl', label: 'Eindejaarsuitkering', fouten: ['eindejaarsPct'], uitleg: 'Of een dertiende maand. Alleen als dat is afgesproken.',
+            veld: <span className={s.pct}><input id="calc-ejl" type="text" inputMode="decimal" value={ejl} onChange={(e) => setEjl(e.target.value)} {...invalid('eindejaarsPct')} /><span>%</span></span>,
+          })}
+        </details>
+
+        <details className={s.inklap} open={toeslagZichtbaar} onToggle={(e) => setToeslagOpen((e.target as HTMLDetailsElement).open)}>
+          <summary>Toeslagen en reiskosten <em>{toeslagSamen}</em></summary>
+          {TOESLAGEN.map(({ sleutel, label }, n) => rij({
+            id: `calc-${sleutel}`, label, fouten: n === TOESLAGEN.length - 1 ? ['toeslaguren'] : [],
+            uitleg: n === 0 ? 'Uren per maand. De toeslag zelf komt uit de cao. Zo ook voor nacht, zondag, feestdag en overwerk.' : null,
+            veld: (
+              <input id={`calc-${sleutel}`} type="text" inputMode="decimal" placeholder="0" value={toeslag[sleutel] ?? ''}
+                onChange={(e) => setToeslag((t) => ({ ...t, [sleutel]: e.target.value }))} {...(n === 0 ? invalid('toeslaguren') : {})} />
+            ),
+          }))}
+          {rij({
+            id: 'calc-reis', label: 'Reiskosten', fouten: ['reiskosten'], uitleg: 'Onbelaste vergoeding per maand.',
+            veld: (
               <div className={s.euro}>
                 <span aria-hidden="true">€</span>
-                <input id="calc-reis" type="text" inputMode="decimal" placeholder="0" value={reis} onChange={(e) => setReis(e.target.value)} />
+                <input id="calc-reis" type="text" inputMode="decimal" placeholder="0,00" value={reis} onChange={(e) => setReis(e.target.value)} {...invalid('reiskosten')} />
               </div>
-            </div>
-          </div>
-          <div className={s.hulp}>
-            Uren per maand. De toeslagpercentages komen uit de cao. Reiskosten per maand, alleen als de vergoeding onbelast mag
-            zijn, bijvoorbeeld voor woon-werkverkeer binnen de vrije kilometervergoeding van de Belastingdienst.
-          </div>
-          {foutBij('toeslaguren')}
-          {foutBij('reiskosten')}
+            ),
+          })}
         </details>
-        {/* Een legend staat altijd bovenaan zijn fieldset; het sectielabel staat er daarom voor. */}
-        <div className={s.sec}>5 · Je bedrijf</div>
-        <fieldset className={s.fieldset}>
-          <legend>Hoeveel medewerkers heb je? *</legend>
-          <div className={s.chips}>
-            {AANTAL_MEDEWERKERS.map((o) => (
-              <button
-                key={o.waarde}
-                type="button"
-                className={s.chip}
-                aria-pressed={team === o.waarde}
-                onClick={() => { aangeraakt(); setTeam(o.waarde); }}
-              >
-                {o.label}
-              </button>
-            ))}
-          </div>
-          <div className={s.hulp}>Bepaalt of je de WAO/WIA-premie voor een kleine of een grote werkgever betaalt.</div>
-          {foutBij('team')}
-          {foutBij('aantalMedewerkers')}
-        </fieldset>
+
         <div className={s.onder}>
-          <div ref={turnstileVak} className={s.turnstile} aria-label="Controle tegen robots" />
+          <div ref={turnstileVak} id="calc-turnstile" tabIndex={-1} className={s.turnstile} aria-label="Controle tegen robots" />
           <button type="submit" className={`${s.knop} ${s.primair}`} disabled={bezig || dicht}>
             {bezig ? 'Bezig met rekenen' : 'Bereken'}
           </button>
         </div>
-        {foutBij('turnstile')}
-        {fout && !fout.veld && <div className={s.fout} role="alert">{fout.tekst}</div>}
-        {fout?.veld && !VELDEN_MET_FOUT.includes(fout.veld) && (
-          <div className={s.fout} role="alert">{fout.tekst}</div>
-        )}
-        {dicht && <div className={s.hulp}>De calculator is hier nog niet open: de controle tegen robots is nog niet ingesteld.</div>}
+        {foutTekst('turnstile')}
+        {fout && (!fout.veld || !VELD_ID[fout.veld]) && <div className={s.fout} role="alert">{fout.tekst}</div>}
+        {dicht && <div className={s.zinOnder}>De rekenhulp is hier nog niet open: de controle tegen robots is nog niet ingesteld.</div>}
       </form>
 
-      <section className={s.uitkomst} aria-live="polite">
+      <section className={s.uitkomst} aria-live="polite" aria-label="Uitkomst">
         {rem && (
           <div className={s.rem} role="alert">
             <span>{rem}</span>
             <a className={`${s.knop} ${s.primair}`} href={SIGNUP_URL}>Start 14 dagen gratis</a>
           </div>
         )}
-        {!uitkomst && !rem && (
+        {!docs && !rem && (
           <div className={s.leeg}>
-            Vul de velden in en kies Bereken. Je ziet dan een specificatie per maand: wat je medewerker bruto en netto krijgt, je werkgeverslasten en de loonkosten per maand en per jaar, met de bronnen erbij. Die kun je als pdf downloaden.
+            {werkgever
+              ? 'Vul de velden in en kies Bereken. Je ziet dan je loonkosten per maand en per jaar, en de proforma loonstrook voor je medewerker. Beide kun je als pdf downloaden.'
+              : 'Vul de velden in en kies Bereken. Je ziet dan je proforma loonstrook: wat er van je bruto salaris af gaat en wat je netto overhoudt. Die kun je als pdf downloaden.'}
           </div>
         )}
-        {uitkomst && (
-          <>
-            <div className={s.kaart}>
-              <div className={s.kopRij}>
-                <h2 className={s.h2}>Specificatie {uitkomst.per === 'vierweken' ? 'per 4 weken' : 'per maand'}</h2>
-                <span className={s.kaartkop}>{uitkomst.jaar} · peildatum {dagNl(uitkomst.peildatum)}</span>
-              </div>
-              {uitkomst.voorlopig && <div className={s.vlRij}><span className={s.vl}>{uitkomst.voorlopig.label}</span></div>}
-              {uitkomst.specificatie && (
-                <table className={s.sp}>
-                  <tbody>
-                    <tr><th colSpan={2} scope="colgroup">Medewerker</th></tr>
-                    {uitkomst.specificatie.medewerker.map((r, n) => (
-                      <tr key={`m${n}`}><td>{r.omschrijving}</td><td>{specBedrag(r)}</td></tr>
-                    ))}
-                    <tr className={s.totaal}><td>Netto, indicatie</td><td>{euro(uitkomst.specificatie.netto)}</td></tr>
-                    <tr><th colSpan={2} scope="colgroup">Werkgeverslasten</th></tr>
-                    {uitkomst.specificatie.werkgever.map((r, n) => (
-                      <tr key={`w${n}`}><td>{r.omschrijving}</td><td>{specBedrag(r)}</td></tr>
-                    ))}
-                    <tr className={s.totaal}><td>Werkgeverslasten</td><td>{euro(uitkomst.specificatie.werkgeverslasten)}</td></tr>
-                  </tbody>
-                </table>
-              )}
-              <div className={s.medewerker}>
-                <div>
-                  <div className={s.klein2}>Voor de medewerker: netto {uitkomst.per === 'vierweken' ? 'per 4 weken' : 'per maand'}</div>
-                  <div className={`${s.groot} ${s.petrolTekst}`}>{euro(uitkomst.netto)}</div>
-                </div>
-                <div>
-                  <div className={s.klein2}>Bruto {uitkomst.per === 'vierweken' ? 'per 4 weken' : 'per maand'}</div>
-                  <div className={s.groot}>{uitkomst.bruto != null ? euro(uitkomst.bruto) : ''}</div>
-                </div>
-              </div>
-              <div className={s.loonkosten}>
-                <div>
-                  <div className={s.klein}>Voor jou als werkgever: loonkosten {uitkomst.per === 'vierweken' ? 'per 4 weken' : 'per maand'}</div>
-                  <div className={s.groot}>{euro(uitkomst.perMaand)}</div>
-                </div>
-                <div>
-                  <div className={s.klein}>Loonkosten per jaar</div>
-                  <div className={s.groot}>{uitkomst.perJaar != null ? euro(uitkomst.perJaar) : 'Niet te berekenen'}</div>
-                </div>
-              </div>
-              <div className={s.knoppen}>
-                <button type="button" className={`${s.knop} ${s.secundair}`} onClick={() => void downloadPdf()} disabled={pdfBezig}>
-                  {pdfBezig ? 'Bezig met de pdf' : 'Download als pdf'}
+        {moetOpnieuw && (
+          <div className={s.opnieuw} role="status">
+            <h2 className={s.h2}>Reken opnieuw voor je loonkosten</h2>
+            <p>
+              Deze berekening is voor een werknemer, zonder de vragen over je bedrijf. Vul bij Je bedrijf het contract, je
+              medewerkers en je sector in, en kies opnieuw Bereken. Je ziet dan je loonkosten en de proforma loonstrook.
+            </p>
+          </div>
+        )}
+        {docs && werkgever && !moetOpnieuw && (
+          <div className={s.tabs} role="group" aria-label="Kies het document">
+            {([['kosten', 'Jouw loonkosten'], ['loonstrook', 'Loonstrook medewerker']] as const).map(([id, label]) => (
+              <button key={id} type="button" className={s.tab} aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>
+            ))}
+          </div>
+        )}
+        {toonKosten && kostenVel}
+        {toonLoonstrook && loonstrookVel}
+
+        {docs && !moetOpnieuw && (
+          <div className={s.actie}>
+            <div className={s.knoppen}>
+              {werkgever ? (
+                <>
+                  <button type="button" className={`${s.knop} ${s.primair}`} onClick={() => void downloadPdf('loonkosten')} disabled={pdfBezig != null}>
+                    {pdfBezig === 'loonkosten' ? 'Bezig met de pdf' : 'Download loonkosten'}
+                  </button>
+                  <button type="button" className={`${s.knop} ${s.secundair}`} onClick={() => void downloadPdf('loonstrook')} disabled={pdfBezig != null}>
+                    {pdfBezig === 'loonstrook' ? 'Bezig met de pdf' : 'Download loonstrook medewerker'}
+                  </button>
+                </>
+              ) : (
+                <button type="button" className={`${s.knop} ${s.primair}`} onClick={() => void downloadPdf('loonstrook')} disabled={pdfBezig != null}>
+                  {pdfBezig === 'loonstrook' ? 'Bezig met de pdf' : 'Download proforma loonstrook'}
                 </button>
-              </div>
-              {pdfFout && <div className={s.fout} role="alert">{pdfFout}</div>}
-              <p className={s.zin}>{uitkomst.indicatie}</p>
-              {(uitkomst.bronnen?.length || uitkomst.nagekekenOp) && (
-                <div className={s.bronnen}>
-                  <b>Bronnen.</b> {(uitkomst.bronnen ?? []).join(' ')}
-                  {uitkomst.nagekekenOp ? ` Laatst nagekeken op ${dagNl(uitkomst.nagekekenOp)}.` : ''}
-                </div>
               )}
-              <details className={s.hoe}>
-                <summary>Hoe we rekenden</summary>
-                <ul>
-                  {(uitkomst.voorlopig?.zinnen ?? []).map((z) => <li key={z}>{z}</li>)}
-                  {uitkomst.aannames.map((a) => <li key={a}>{a}</li>)}
-                  {uitkomst.minimumloon && <li>{uitkomst.minimumloon}</li>}
-                  {uitkomst.nietMeegerekend.map((n) => (
-                    <li key={n.post}>Niet meegerekend: {n.post}.{n.reden ? ` ${n.reden}` : ''}</li>
-                  ))}
-                </ul>
-              </details>
             </div>
+            {pdfFout && <div className={s.fout} role="alert">{pdfFout}</div>}
             <div className={s.mail}>
-              <label htmlFor="calc-mail" className={s.veldnaam} style={{ margin: 0 }}>
-                Wil je deze berekening per mail? <span className={s.licht}>Niet verplicht</span>
-              </label>
+              <label htmlFor="calc-mail" className={s.mailKop}>Liever in je mail?</label>
+              <div className={s.mailZin}>
+                {werkgever
+                  ? 'Je krijgt twee pdf\'s in de bijlage: de loonkosten voor jou, en de proforma loonstrook die je aan je medewerker kunt geven.'
+                  : 'Je krijgt de proforma loonstrook als pdf in de bijlage.'}
+              </div>
               <div className={s.mailrij}>
-                <input id="calc-mail" type="email" autoComplete="email" placeholder="jij@jouwzaak.nl" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <input id="calc-mail" type="email" autoComplete="email" placeholder="naam@voorbeeld.nl" value={email} onChange={(e) => setEmail(e.target.value)}
+                  aria-invalid={mailFout ? true : undefined} />
                 <button type="button" className={`${s.knop} ${s.secundair}`} onClick={() => void stuur()} disabled={mailBezig}>
-                  {mailBezig ? 'Bezig met versturen' : 'Stuur de berekening'}
+                  {mailBezig ? 'Bezig met versturen' : 'Verstuur'}
                 </button>
               </div>
-              <label className={s.vinkje}>
-                <input type="checkbox" checked={vinkje} onChange={(e) => setVinkje(e.target.checked)} />
-                Stuur me af en toe een mail over inzicht in omzet, kosten en personeel.
-              </label>
-              <div className={s.privacy}>
-                We bewaren je e-mailadres alleen als je het invult, met je keuze voor het vinkje. Afmelden kan altijd, met de link onder elke mail. Lees de <Link href="/privacy">privacyverklaring</Link>.
-              </div>
+              {werkgever && (
+                <label className={s.vinkje}>
+                  <input type="checkbox" checked={vinkje} onChange={(e) => setVinkje(e.target.checked)} />
+                  Stuur me af en toe een mail over inzicht in omzet, kosten en personeel.
+                </label>
+              )}
+              <div className={s.privacy}>{privacy}</div>
               {mailFout && <div className={s.fout} role="alert">{mailFout}</div>}
-              {mailGoed && <div className={s.goed}>De berekening is verstuurd. Kijk in je mail.</div>}
+              {mailGoed && <div className={s.goed} role="status">De mail is verstuurd. Kijk in je inbox.</div>}
             </div>
-          </>
+          </div>
+        )}
+
+        <p className={s.slot}>Een proforma is een voorbeeldberekening. Het is geen officiële loonstrook en geen advies.</p>
+        {uitkomst && (
+          <details className={s.hoe}>
+            <summary>Hoe we rekenen en onze bronnen{uitkomst.nagekekenOp ? <em>nagekeken op {dagNl(uitkomst.nagekekenOp)}</em> : null}</summary>
+            <ul>
+              {(uitkomst.voorlopig?.zinnen ?? []).map((z) => <li key={z}>{z}</li>)}
+              {aannames.map((a) => <li key={a}>{a}</li>)}
+              {uitkomst.minimumloon && <li>{uitkomst.minimumloon}</li>}
+              {nietMee.map((n) => <li key={n.post}>Niet meegerekend: {n.post}.{n.reden ? ` ${n.reden}` : ''}</li>)}
+            </ul>
+            {(uitkomst.bronnen?.length ?? 0) > 0 && <p className={s.bronnen}><b>Bronnen.</b> {uitkomst.bronnen!.join(' ')}</p>}
+            <p className={s.bronnen}>{uitkomst.indicatie}</p>
+          </details>
         )}
       </section>
     </div>

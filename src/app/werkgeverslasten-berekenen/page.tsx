@@ -5,7 +5,10 @@ import { werkgeverslastenTekst } from '@/data/calculatorTitels';
 
 const SITE = 'https://www.emmastudio.nl';
 // Titels en teksten hangen aan één schakelaar: EIGEN_CAO_IN_TITEL in src/data/calculatorTitels.ts.
-const { titel: TITEL, beschrijving: BESCHRIJVING, intro: INTRO } = werkgeverslastenTekst();
+const { titel: TITEL, beschrijving: BESCHRIJVING } = werkgeverslastenTekst();
+// De kop en de zin op de pagina komen uit ontwerp versie 4 (CALC3) en hangen niet aan de schakelaar.
+const KOP = 'Werkgeverslasten berekenen';
+const ZIN = 'Zie wat een medewerker je kost, en geef je medewerker meteen een proforma loonstrook. Gratis en zonder inloggen.';
 
 export const metadata: Metadata = {
   title: TITEL,
@@ -18,9 +21,9 @@ export default function WerkgeverslastenBerekenen() {
   return (
     <CalculatorPagina
       pagina="/werkgeverslasten-berekenen"
-      h1={TITEL}
-      intro={INTRO}
-      sub="De uitkomst is een indicatie, geen loonstrook en geen advies. Emma maakt geen loonstroken. Bij elke uitkomst staan het jaar en de peildatum."
+      rol="werkgever"
+      h1={KOP}
+      intro={ZIN}
     />
   );
 }
