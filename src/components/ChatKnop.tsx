@@ -153,7 +153,7 @@ export default function ChatKnop() {
         onClick={() => setOpen(v => !v)}
         aria-expanded={open}
         aria-label={open ? 'Chat sluiten' : 'Stel een vraag aan Emma'}
-        className={`fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-4 z-50 flex items-center gap-2.5 rounded-emma-pill bg-emma-petrol ${rondje ? 'p-3.5' : 'px-4 py-3'} shadow-emma-pop transition-colors hover:bg-emma-petrol-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emma-coral sm:right-6 ${open ? 'max-sm:hidden' : ''}`}
+        className={`fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-4 z-50 flex items-center gap-2.5 rounded-emma-pill bg-emma-petrol ${rondje ? 'h-11 w-11 justify-center p-0' : 'px-4 py-3'} shadow-emma-pop transition-colors hover:bg-emma-petrol-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emma-coral sm:right-6 ${open ? 'max-sm:hidden' : ''}`}
       >
         <span className="flex h-2 w-2 shrink-0 rounded-full bg-emma-coral" aria-hidden="true" />
         <span className={rondje ? 'sr-only' : 'text-sm font-medium text-emma-creme'}>
