@@ -77,7 +77,7 @@
 .inklap summary::-webkit-details-marker { display: none; }
 .inklap summary::after { content: '+'; font: 600 22px/1 var(--body); color: var(--petrol); flex: none; }
 .inklap[open] > summary::after { content: '\2212'; }
-.inklap summary em { margin-left: auto; text-align: right; font-style: normal; font-weight: 400; color: var(--subtext); font-size: 14px; }
+.inklap summary em { margin-left: auto; white-space: nowrap; text-align: right; font-style: normal; font-weight: 400; color: var(--subtext); font-size: 14px; }
 
 .onder { border-top: 1px solid var(--line); padding-top: 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 .turnstile { flex: 1 1 220px; min-height: 65px; max-width: 100%; min-width: 0; }
@@ -109,7 +109,7 @@
 .vel { background: #fff; border: 1px solid var(--line-strong); border-radius: 16px; overflow: hidden; box-shadow: var(--sh-hover); }
 .velKop { padding: 24px 32px 18px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
 .velTitel { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-.h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -.02em; color: var(--ink); }
+.h2 { scroll-margin-top: 88px; margin: 0; font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -.02em; color: var(--ink); }
 .velSub { font-size: 15px; color: var(--subtext); margin-top: 4px; }
 .tag { display: inline-block; border: 1.5px solid var(--petrol); color: var(--petrol); border-radius: 6px; font: 600 12px/1 var(--mono); letter-spacing: .1em; padding: 6px 8px; }
 .feit { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; font-size: 14.5px; }
@@ -167,7 +167,7 @@
 .hoe summary::-webkit-details-marker { display: none; }
 .hoe summary::after { content: '+'; font: 600 22px/1 var(--body); color: var(--petrol); flex: none; }
 .hoe[open] > summary::after { content: '\2212'; }
-.hoe summary em { margin-left: auto; text-align: right; font-style: normal; font-weight: 400; color: var(--subtext); font-size: 14px; }
+.hoe summary em { margin-left: auto; white-space: nowrap; text-align: right; font-style: normal; font-weight: 400; color: var(--subtext); font-size: 14px; }
 .hoe ul { margin: 4px 0 0; padding-left: 18px; }
 .hoe li { margin-bottom: 4px; }
 .bronnen { margin: 10px 0 0; font-size: 13.5px; color: var(--subtext); }
