@@ -8,6 +8,7 @@ import { AANTAL_MEDEWERKERS, type CalculatorPad } from '@/lib/calculator';
 import { meet } from './meten';
 import { CHAT_KLEIN } from '@/components/ChatKnop';
 import type { CalculatorLijst } from '@/lib/calculatorLijst';
+import BladScherm, { type Bladen } from './Blad';
 import { NA_UITKOMST_WERKGEVER, caoHulptekst } from '@/data/calculatorTitels';
 import s from './Calculator.module.css';
 
@@ -55,8 +56,16 @@ type Cao = {
   eindejaarsPct?: number | null;
   pensioenfondsen?: string[];
   voorlopig?: string[];
+  /** CALC4: de Whk-sector die bij deze cao hoort, met het citaat uit de Regeling Wfsv (proforma-openbaar/whk.ts). */
+  whk?: WhkVoorstel | null;
 };
-type Sector = { code: string; naam: string };
+type Sector = { code: string; naam: string; percentage?: number | null };
+type WhkVoorstel = {
+  eenduidig: boolean; sector: string | null; keuzes: { sector: string; wanneer: string }[]; onderdeel: string; citaat: string;
+  bron: { titel: string; url: string };
+};
+type WhkKeuze = { sector: string; naam: string; percentage: number; bedrag: number; wanneer: string; gekozen: boolean };
+type WhkPunt = { sector: string; naam: string; percentage: number; bedrag: number };
 
 const JEUGDGRENS = 21;
 const pastBij = (t: Trede, l: number) => (t.van == null || l >= t.van) && (t.tm == null || l <= t.tm);
@@ -107,6 +116,10 @@ type Uitkomst = {
   per?: 'maand' | 'vierweken';
   voorlopig?: { label: string; zinnen: string[] } | null;
   documenten?: Documenten;
+  /** CALC4: de loonstrook en de loonkosten als blad, hetzelfde model als de pdf (packages/proformablad in de app). */
+  bladen?: Bladen;
+  whkKeuzes?: WhkKeuze[] | null;
+  whkBereik?: { laag: WhkPunt; hoog: WhkPunt } | null;
 };
 
 const TOESLAGEN: ReadonlyArray<{ sleutel: string; label: string }> = [
@@ -126,6 +139,8 @@ const vast = (t: string) => t.replace(/€ (?=[\d−-])/g, `€${HARDE_SPATIE}`)
 const euro = (n: number) =>
   `€${HARDE_SPATIE}${new Intl.NumberFormat('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)}`;
 const procent = (v: string) => `${v.trim() || '0'}%`;
+/** Een percentage van de edge: 2,12%, 0,335%. */
+const pctNl = (p: number) => `${new Intl.NumberFormat('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 3 }).format(p)}%`;
 
 /** 2027-01-01 naar 01-01-2027: een kalenderdag, zonder tijdzone. */
 const dagNl = (iso: string) => {
@@ -161,14 +176,14 @@ const CONTRACTEN: ReadonlyArray<{ waarde: 'vast' | 'flex'; label: string }> = [
 const VELD_ID: Record<string, string> = {
   rol: 'calc-wie-werknemer', jaar: 'calc-jaar', cao: 'calc-cao', gebouw: 'calc-gebouw', schaal: 'calc-schaal', trede: 'calc-trede', salaris: 'calc-salaris',
   uren: 'calc-uren', leeftijd: 'calc-leeftijd', loonheffingskorting: 'calc-lhk-ja', vakantiegeldPct: 'calc-vg', eindejaarsPct: 'calc-ejl',
-  pensioen: 'calc-pensioen', pensioenWerkgeverPct: 'calc-pwg', pensioenWerknemerPct: 'calc-pwn', sector: 'calc-sector', toeslaguren: 'calc-avond',
+  pensioen: 'calc-pensioen', pensioenWerkgeverPct: 'calc-pwg', pensioenWerknemerPct: 'calc-pwn', sector: 'calc-sector', whkPercentage: 'calc-whk', toeslaguren: 'calc-avond',
   reiskosten: 'calc-reis', team: 'calc-team', aantalMedewerkers: 'calc-team', contract: 'calc-contract-vast', turnstile: 'calc-turnstile',
 };
 /** Velden die in een ingeklapt blok staan: bij een fout gaat het blok open. */
 const IN_VAKANTIE = ['vakantiegeldPct', 'eindejaarsPct'];
 const IN_TOESLAG = ['toeslaguren', 'reiskosten'];
 
-const BEDRIJFSVELDEN = ['contract', 'team', 'aantalMedewerkers', 'sector'];
+const BEDRIJFSVELDEN = ['contract', 'team', 'aantalMedewerkers', 'sector', 'whkPercentage'];
 
 /** "Vakantiegeld: je bouwt ..." met het deel voor de dubbele punt vet, zoals op de pdf. */
 const metKop = (ruw: string): ReactNode => {
@@ -235,6 +250,10 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
   const [pWg, setPWg] = useState('');
   const [pWn, setPWn] = useState('');
   const [sector, setSector] = useState('');
+  /** Koos de bezoeker de sector zelf? Dan vullen we hem bij een andere cao niet meer voor (CALC4). */
+  const [sectorZelf, setSectorZelf] = useState(false);
+  /** Het eigen Whk-percentage uit de beschikking, leeg als er met de sector wordt gerekend (CALC4). */
+  const [whkPct, setWhkPct] = useState('');
   const [reis, setReis] = useState('');
   const [vakantieOpen, setVakantieOpen] = useState(false);
   const [toeslagOpen, setToeslagOpen] = useState(false);
@@ -355,6 +374,8 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
     setGebouw((c?.gebouwen ?? []).find((g) => g.hoofdregel)?.naam ?? c?.gebouwen?.[0]?.naam ?? '');
     if (!vgZelf) setVg(String(c?.vakantiegeldPct ?? 8).replace('.', ','));
     if (!ejlZelf) setEjl(String(c?.eindejaarsPct ?? 0).replace('.', ','));
+    // DE WHK-SECTOR VOORINVULLEN (CALC4): alleen als de cao eenduidig bij een sector hoort en de bezoeker niet zelf koos.
+    if (!sectorZelf) setSector(c?.whk?.eenduidig && c.whk.sector ? c.whk.sector : '');
   };
 
   // HET CAO-LOON VOORINVULLEN (CALC2): de edge rekent het loon op de tabel (of het minimumloon) in drie eenheden.
@@ -454,7 +475,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
     pensioen, pWg.trim(), pWn.trim(), reis.trim()]);
   // Het salaris telt alleen als de bezoeker het zelf invulde. Het cao-loon in het veld volgt uit de velden hierboven
   // en komt soms pas binnen nadat er gerekend is; telde het mee, dan stond de regel er zonder dat er iets veranderde.
-  const vingerBedrijf = JSON.stringify([contract, team, sector]);
+  const vingerBedrijf = JSON.stringify([contract, team, sector, whkPct.trim()]);
   const [gerekend, setGerekend] = useState<{ basis: string; bedrijf: string } | null>(null);
 
   const bereken = async (bevestiging: string | null = bevestigd) => {
@@ -509,13 +530,16 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
     }
     const reisW = leesGetal(reis);
     if (reisW != null && (Number.isNaN(reisW) || reisW < 0 || reisW > 5000)) return setFout({ tekst: 'Vul de reiskostenvergoeding per maand in, van 0 tot en met 5.000 euro.', veld: 'reiskosten' });
+    // Dezelfde grenzen als de edge (proforma-openbaar/invoer.ts): van 0,01 tot en met 20 procent.
+    const whkW = werkgever ? leesGetal(whkPct) : null;
+    if (whkW != null && (Number.isNaN(whkW) || whkW < 0.01 || whkW > 20)) return setFout({ tekst: 'Vul het Whk-percentage uit je beschikking in, of laat het leeg.', veld: 'whkPercentage' });
     if (!token) return setFout({ tekst: 'Wacht tot de controle tegen robots klaar is.', veld: 'turnstile' });
 
     // Een werknemer krijgt de vragen over het bedrijf niet; de edge rekent dan met vast, 2 tot 5 en geen sector
     // (WERKNEMER_VAST in proforma-openbaar/document.ts), en zet dat zelf ook.
     const bedrijf = werkgever
-      ? { contract, aantalMedewerkers: team, sector: sector || null }
-      : { contract: 'vast', aantalMedewerkers: '2-5', sector: null };
+      ? { contract, aantalMedewerkers: team, sector: sector || null, whkPercentage: whkW }
+      : { contract: 'vast', aantalMedewerkers: '2-5', sector: null, whkPercentage: null };
     setBezig(true);
     try {
       const r = await fetch(`${edges}/proforma-openbaar`, {
@@ -755,7 +779,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
 
   const loonstrookVel = docs && (
     <div className={s.vel}>
-      {velKop('Proforma loonstrook', docs.feiten.loonstrook, !werkgever || tab === 'loonstrook')}
+      {velKop('Proforma loonstrook', docs.feiten.loonstrook, false)}
       <div className={s.velLijf}>
         {regel(docs.loonstrook.bruto)}
         <h3 className={s.gt}>Wat eraf gaat</h3>
@@ -791,7 +815,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
   const nietMee = (uitkomst?.nietMeegerekend ?? []).filter((n) => toonKosten || !/werkhervattingskas/i.test(n.post));
   const kostenVel = docs && (
     <div className={s.vel}>
-      {velKop('Loonkosten', docs.feiten.loonkosten, true)}
+      {velKop('Loonkosten', docs.feiten.loonkosten, false)}
       <div className={s.velLijf}>
         {regel({ naam: 'Brutoloon', bedrag: docs.loonkosten.bruto, uitleg: 'Wat je met je medewerker afspreekt.' })}
         <h3 className={s.gt}>Wat er voor jou bij komt</h3>
@@ -827,6 +851,88 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
         ))}
         {voorlopigRegel}
       </div>
+    </div>
+  );
+
+  // ---- DE WHK-SECTOR BIJ DE CAO (CALC4) ------------------------------------------------------------------
+  const whk = gekozen?.whk ?? null;
+  const sectorNaam = (code: string) => (sectoren[jaar] ?? []).find((x) => x.code === code)?.naam ?? null;
+  const bronLink = whk ? <a className={s.bronLink} href={whk.bron.url} target="_blank" rel="noopener noreferrer">{whk.bron.titel}</a> : null;
+  const sectorZin: ReactNode = whkPct.trim() !== '' ? 'Je rekent met je eigen Whk-percentage; de sector telt dan niet voor de Whk.'
+    : whk && whk.eenduidig && whk.sector ? (
+      sector === whk.sector ? (
+        <>Bij deze cao hoort sector {whk.sector}{sectorNaam(whk.sector) ? `, ${sectorNaam(whk.sector)}` : ''}. Zo staat het in de {bronLink}, {whk.onderdeel}: <q>{whk.citaat}</q> Staat er op je beschikking een andere sector, kies die.</>
+      ) : (
+        <>Bij deze cao hoort volgens de {bronLink} sector {whk.sector}{sectorNaam(whk.sector) ? `, ${sectorNaam(whk.sector)}` : ''}. <button type="button" className={s.tekstknop} onClick={() => { setSector(whk.sector!); setSectorZelf(false); }}>Kies sector {whk.sector}</button></>
+      )
+    ) : whk && !whk.eenduidig ? (
+      <>
+        Bij deze cao kan je bedrijf in meer dan een sector vallen ({bronLink}). Kies de sector van je beschikking:
+        <span className={s.keuzes} role="group" aria-label="Sector bij deze cao">
+          {whk.keuzes.map((k) => (
+            <button key={k.sector} type="button" className={s.keuze} aria-pressed={sector === k.sector} onClick={() => { setSector(k.sector); setSectorZelf(true); }}>
+              <b>Sector {k.sector}{sectorNaam(k.sector) ? `, ${sectorNaam(k.sector)}` : ''}</b><span>{vast(k.wanneer)}</span>
+            </button>
+          ))}
+        </span>
+        Na Bereken zie je wat de Whk bij elke keuze is.
+      </>
+    ) : cao && !sector ? 'Kies de sector van je beschikking. Zonder sector rekenen we de Whk niet mee; na Bereken zie je wat die kan kosten.'
+      : null;
+
+  /** Na het rekenen: wat de regel Whk bij elke sector is die bij de cao kan horen, of de bandbreedte zonder sector. */
+  const whkNa = uitkomst && werkgever && !moetOpnieuw && docs?.rol === 'werkgever' ? (
+    (uitkomst.whkKeuzes?.length ?? 0) > 0 ? (
+      <div className={s.whkNa}>
+        <h3 className={s.whkKop}>Whk bij je sector</h3>
+        <p>{uitkomst.whkKeuzes!.some((k) => k.gekozen) ? 'Bij deze cao kan je bedrijf in meer dan een sector vallen. Zo verandert de premie voor de Werkhervattingskas per maand:' : 'Je koos geen sector, dus de Whk is niet meegerekend. Bij deze cao komt er per maand bij:'}</p>
+        <ul>
+          {uitkomst.whkKeuzes!.map((k) => (
+            <li key={k.sector}><span>Sector {k.sector}, {k.naam} ({pctNl(k.percentage)}){k.gekozen ? ', gekozen' : ''}</span><b>{euro(k.bedrag)}</b></li>
+          ))}
+        </ul>
+        <p className={s.whkOnder}>Je beschikking van de Belastingdienst zegt welke sector geldt. Kies hem bij Je bedrijf en reken opnieuw.</p>
+      </div>
+    ) : uitkomst.whkBereik ? (
+      <div className={s.whkNa}>
+        <h3 className={s.whkKop}>Whk bij je sector</h3>
+        <p>
+          Je koos geen sector, dus de premie voor de Werkhervattingskas is niet meegerekend. Die is per maand tussen {euro(uitkomst.whkBereik.laag.bedrag)} (sector {uitkomst.whkBereik.laag.sector}, {uitkomst.whkBereik.laag.naam}, {pctNl(uitkomst.whkBereik.laag.percentage)}) en {euro(uitkomst.whkBereik.hoog.bedrag)} (sector {uitkomst.whkBereik.hoog.sector}, {uitkomst.whkBereik.hoog.naam}, {pctNl(uitkomst.whkBereik.hoog.percentage)}).
+        </p>
+        <p className={s.whkOnder}>Kies bij Je bedrijf de sector van je beschikking en reken opnieuw.</p>
+      </div>
+    ) : null
+  ) : null;
+
+  // ---- EERST HET ANTWOORD (CALC4): netto of loonkosten groot bovenaan, dan het document --------------------------
+  const bladen = uitkomst?.bladen?.versie === 5 ? uitkomst.bladen : null;
+  const antwoord = docs && !moetOpnieuw ? (
+    <div className={s.antwoord}>
+      {werkgever ? (
+        <>
+          <h2 className={s.antwoordKop} ref={uitkomstKop} tabIndex={-1}>Loonkosten {perTekst}</h2>
+          <div className={s.antwoordBedrag}>{euro(docs.loonkosten.perMaand)}</div>
+          <p className={s.antwoordOnder}>
+            {docs.loonkosten.perJaar != null ? <>Per jaar <b>{euro(docs.loonkosten.perJaar)}</b>. </> : null}
+            Je medewerker houdt <b>{euro(docs.loonstrook.netto)}</b> netto over, van {euro(docs.loonstrook.bruto.bedrag)} bruto.
+          </p>
+        </>
+      ) : (
+        <>
+          <h2 className={s.antwoordKop} ref={uitkomstKop} tabIndex={-1}>Netto {perTekst}</h2>
+          <div className={s.antwoordBedrag}>{euro(docs.loonstrook.netto)}</div>
+          <p className={s.antwoordOnder}>
+            Van {euro(docs.loonstrook.bruto.bedrag)} bruto. Van elke €{HARDE_SPATIE}100 bruto houd je <b>{euro(docs.loonstrook.vanElke100)}</b> over.
+          </p>
+        </>
+      )}
+    </div>
+  ) : null;
+  const tabs = (
+    <div className={s.tabs} role="group" aria-label="Kies het document">
+      {([['kosten', 'Jouw loonkosten'], ['loonstrook', 'Loonstrook medewerker']] as const).map(([id, label]) => (
+        <button key={id} type="button" className={s.tab} aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>
+      ))}
     </div>
   );
 
@@ -1015,13 +1121,19 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
             })}
             {rij({
               id: 'calc-sector', label: 'Sector', fouten: ['sector'],
-              uitleg: 'Staat op je beschikking van de Belastingdienst. Daarmee rekenen we de Werkhervattingskas mee.',
+              uitleg: 'Staat op je beschikking van de Belastingdienst. Daarmee rekenen we de premie voor de Werkhervattingskas (Whk) mee. De beschikking beslist; wat wij voorstellen is de sector die volgens de Regeling Wfsv bij je cao hoort.',
+              zin: sectorZin,
               veld: (
-                <select id="calc-sector" value={sector} onChange={(e) => setSector(e.target.value)} {...invalid('sector')}>
+                <select id="calc-sector" value={sector} onChange={(e) => { setSector(e.target.value); setSectorZelf(true); }} {...invalid('sector')}>
                   <option value="">Weet ik niet</option>
                   {(sectoren[jaar] ?? []).map((x) => <option key={x.code} value={x.code}>{x.code} · {x.naam}</option>)}
                 </select>
               ),
+            })}
+            {rij({
+              id: 'calc-whk', label: 'Eigen Whk-percentage', fouten: ['whkPercentage'],
+              uitleg: 'Een middelgrote of grote werkgever krijgt van de Belastingdienst een eigen percentage voor de Whk, op de beschikking. Vul het in, dan rekenen we daarmee in plaats van met de sector. Laat het leeg als je het niet weet.',
+              veld: <span className={s.pct}><input id="calc-whk" type="text" inputMode="decimal" placeholder="leeg" value={whkPct} onChange={(e) => setWhkPct(e.target.value)} {...invalid('whkPercentage')} /><span>%</span></span>,
             })}
           </div>
         )}
@@ -1096,15 +1208,11 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
         {veranderd && !moetOpnieuw && (
           <p className={s.veranderd} role="status">Je hebt iets veranderd. Kies Bereken voor de nieuwe uitkomst.</p>
         )}
-        {docs && werkgever && !moetOpnieuw && (
-          <div className={s.tabs} role="group" aria-label="Kies het document">
-            {([['kosten', 'Jouw loonkosten'], ['loonstrook', 'Loonstrook medewerker']] as const).map(([id, label]) => (
-              <button key={id} type="button" className={s.tab} aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>
-            ))}
-          </div>
-        )}
-        {toonKosten && kostenVel}
-        {toonLoonstrook && loonstrookVel}
+        {antwoord}
+        {whkNa}
+        {docs && werkgever && !moetOpnieuw && tabs}
+        {toonKosten && (bladen?.loonkosten ? <BladScherm blad={bladen.loonkosten} /> : kostenVel)}
+        {toonLoonstrook && (bladen ? <BladScherm blad={bladen.loonstrook} /> : loonstrookVel)}
 
         {docs && !moetOpnieuw && (
           <div className={s.actie}>

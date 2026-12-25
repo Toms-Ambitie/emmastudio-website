@@ -51,7 +51,7 @@ async function haal(edges: string): Promise<CalculatorLijst> {
   return { jaren, caos: j.caos as unknown[], sectoren: j.sectoren && typeof j.sectoren === 'object' ? j.sectoren : {} };
 }
 
-const bewaard = unstable_cache(haal, ['calculator-lijst-v1'], { revalidate: LIJST_CACHE_SECONDEN });
+const bewaard = unstable_cache(haal, ['calculator-lijst-v2'], { revalidate: LIJST_CACHE_SECONDEN });
 
 /** Na een mislukte poging slaat deze instantie de server een poos over, zodat er geen pogingen opstapelen. */
 const OVERSLAAN_MS = 5 * 60 * 1000;

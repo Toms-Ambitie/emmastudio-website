@@ -1,0 +1,127 @@
+/* Het blad op het scherm (ronde CALC4), naar het ontwerp van het vel: .rCALC4-bijlagen/ontwerp/css.css in de app.
+   Dezelfde kleuren als de pdf: petrol #0E3D37 voor koppen en lijnen, #7C736A voor de rand, #CFC5B8 voor de fijne
+   lijnen, #6B625A voor de grijze kolommen (5,9:1 op wit). Breed of smal hangt af van de breedte van de uitkomst zelf
+   (container query), niet van het venster: op 768 staat de uitkomst onder het formulier en is ze breed genoeg. */
+
+.blad {
+  container-type: inline-size; background: #fff; border: 1px solid var(--line-strong); border-radius: 16px;
+  box-shadow: var(--sh-hover); padding: 26px 28px 20px; color: #1C1715; font: 400 14.5px/1.4 var(--body);
+  font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .blad { padding: 18px 16px 14px; } }
+
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; border-bottom: 2px solid #0E3D37; padding-bottom: 12px; }
+.logo { font: 700 28px/1 var(--display); letter-spacing: -.04em; }
+.logo i { color: #EB5C43; font-style: normal; }
+.titelvak { text-align: right; min-width: 0; }
+.titel { margin: 0; font: 700 22px/1.1 var(--display); letter-spacing: -.01em; color: #1C1715; }
+.tag { display: inline-block; border: 1.5px solid #0E3D37; color: #0E3D37; border-radius: 5px; font: 700 11.5px/1 var(--body);
+  letter-spacing: .09em; padding: 4px 6px; margin-left: 10px; vertical-align: 3px; }
+.sub { color: #4A423B; margin-top: 6px; font-size: 14px; }
+
+.wie { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; margin: 18px 0 16px; }
+.wie > div { min-width: 0; }
+.wieKop { color: #0E3D37; font-weight: 700; font-size: 13px; margin-bottom: 2px; }
+.wie b { display: block; font-size: 16px; font-weight: 700; }
+
+.geg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid #7C736A; margin: 0; }
+.geg div { padding: 6px 10px 5px; border-right: 1px solid #CFC5B8; border-bottom: 1px solid #CFC5B8; min-width: 0; }
+.geg div:nth-child(4n) { border-right: 0; }
+.geg div:nth-last-child(-n+4) { border-bottom: 0; }
+.geg dt { color: #6B625A; font-size: 12.5px; line-height: 1.25; }
+.geg dd { margin: 0; font-weight: 600; font-size: 14.5px; }
+
+.tabel { width: 100%; border-collapse: collapse; margin-top: 18px; border: 1px solid #7C736A; font-size: 14px; }
+.tabel th, .tabel td { padding: 5px 9px; text-align: right; border-right: 1px solid #CFC5B8; white-space: nowrap; vertical-align: top; }
+.tabel th:last-child, .tabel td:last-child { border-right: 0; }
+.tabel thead th { font-weight: 700; font-size: 12.5px; color: #0E3D37; padding: 8px 9px; border-bottom: 1.5px solid #0E3D37; vertical-align: bottom; }
+.kopRegel { display: block; }
+.tabel .links { text-align: left; white-space: normal; }
+.tabel tbody th { font-weight: 400; }
+.grijs { color: #6B625A; }
+.groep th { font-weight: 700 !important; color: #0E3D37; padding-top: 12px !important; font-size: 13.5px; border-right: 0 !important; }
+.subRij th, .subRij td { border-top: 1px solid #7C736A; font-weight: 700 !important; }
+.totaal th, .totaal td { border-top: 1.5px solid #0E3D37; font-weight: 700 !important; padding-top: 8px; padding-bottom: 8px; }
+.leeg td { height: 16px; padding: 0; }
+
+.omschrijving { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.omschrijving > span:first-child { padding-top: 1px; }
+/* De knop in de regel: breed een vraagteken (de uitleg), smal een plus (de cijfers en de uitleg). Het tikdoel is 32 px
+   in de tabel en 44 px op een telefoon. */
+.meer { flex: none; width: 32px; height: 26px; margin: -3px -6px -3px 0; border: 0; background: transparent; padding: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+.meer:focus-visible { outline: 3px solid var(--petrol); outline-offset: 1px; }
+.vraag { width: 19px; height: 19px; border-radius: 50%; border: 1.5px solid #0E3D37; color: #0E3D37; font: 700 11.5px/16px var(--body); text-align: center; box-sizing: border-box; }
+.meer[aria-expanded=true] .vraag { background: #0E3D37; color: #FBF4EA; }
+.plus { display: none; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #0E3D37; color: #0E3D37; font: 700 16px/20px var(--body); text-align: center; box-sizing: border-box; }
+.meer[aria-expanded=true] .plus { background: #0E3D37; color: #FBF4EA; }
+.alleenSmal { display: none; }
+
+.meerRij td { text-align: left; white-space: normal; background: var(--creme); padding: 8px 12px 10px; }
+.meerRij[hidden] { display: none; }
+.meerCijfers { display: none; margin: 0 0 6px; }
+.meerCijfers div { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+.meerCijfers dt { color: #4A423B; }
+.meerCijfers dd { margin: 0; font-weight: 600; white-space: nowrap; }
+.uitleg { margin: 0; font-size: 14px; line-height: 1.45; color: #4A423B; max-width: 60ch; }
+
+.slot { display: flex; justify-content: space-between; align-items: center; gap: 8px 18px; flex-wrap: wrap; border: 2px solid #0E3D37; margin-top: 16px; padding: 12px 16px; }
+.slotTitel { font: 700 19px/1.1 var(--display); }
+.slotOnder { font-size: 13.5px; color: #4A423B; margin-top: 3px; }
+.slotBedrag { font: 700 30px/1 var(--display); font-variant-numeric: tabular-nums; }
+
+.blokken { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 26px; margin-top: 18px; }
+.blokken section { min-width: 0; }
+.blokVol { grid-column: 1 / -1; }
+.blokTitel { margin: 0 0 4px; font: 700 13.5px/1.2 var(--body); color: #0E3D37; border-bottom: 1.5px solid #0E3D37; padding-bottom: 5px; letter-spacing: 0; }
+.blokRegels { margin: 0; }
+.blokRegels div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+.blokRegels dd { margin: 0; font-weight: 600; white-space: nowrap; }
+.blokTekst { margin: 4px 0 0; line-height: 1.45; color: #1C1715; }
+
+.voet { display: flex; justify-content: space-between; gap: 24px; margin-top: 20px; border-top: 1px solid #CFC5B8; padding-top: 8px; color: #4A423B; font-size: 12.5px; line-height: 1.45; }
+.voetRechts { flex: none; }
+
+/* SMAL: alleen de kolommen met smal; de rest onder de knop van de regel. De grens hangt af van het document: de loonstrook
+   heeft zeven kolommen en wordt smal onder 600 px, de loonkosten met vijf kolommen pas onder 460 px. */
+@container (max-width: 599.98px) {
+  .strook .breed { display: none; }
+  .strook .alleenSmal { display: flex; }
+  .strook .meerRij.alleenSmal { display: table-row; }
+  .strook .meerRij.alleenSmal[hidden] { display: none; }
+  .strook .meerCijfers { display: block; }
+  .strook .vraag { display: none; }
+  .strook .plus { display: block; }
+  .strook .meer { width: 44px; height: 44px; margin: -10px -12px -10px -4px; }
+  .strook .omschrijving { align-items: center; }
+}
+@container (max-width: 459.98px) {
+  .kosten .breed { display: none; }
+  .kosten .alleenSmal { display: flex; }
+  .kosten .meerRij.alleenSmal { display: table-row; }
+  .kosten .meerRij.alleenSmal[hidden] { display: none; }
+  .kosten .meerCijfers { display: block; }
+  .kosten .vraag { display: none; }
+  .kosten .plus { display: block; }
+  .kosten .meer { width: 44px; height: 44px; margin: -10px -12px -10px -4px; }
+  .kosten .omschrijving { align-items: center; }
+}
+@container (max-width: 559.98px) {
+  .tabel th, .tabel td { padding-left: 7px; padding-right: 7px; }
+  .wie { grid-template-columns: 1fr; }
+  .geg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .geg div:nth-child(4n) { border-right: 1px solid #CFC5B8; }
+  .geg div:nth-child(2n) { border-right: 0; }
+  .geg div:nth-last-child(-n+4) { border-bottom: 1px solid #CFC5B8; }
+  .geg div:nth-last-child(-n+2) { border-bottom: 0; }
+  .blokken { grid-template-columns: 1fr; }
+  .voet { flex-direction: column; gap: 4px; }
+  .top { flex-direction: column; align-items: flex-start; }
+  .titelvak { text-align: left; }
+  .slotBedrag { font-size: 28px; }
+}
+@container (max-width: 359.98px) {
+  .titel { font-size: 19px; }
+  .tag { margin-left: 6px; }
+}
