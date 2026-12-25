@@ -119,8 +119,12 @@ const TOESLAGEN: ReadonlyArray<{ sleutel: string; label: string }> = [
 
 /** Boven deze bedragen vraagt de rekenhulp eerst of het klopt (gelijk aan SALARIS_GRENS in de edge). */
 const SALARIS_GRENS: Record<Per, number> = { uur: 150, maand: 25000, vierweken: 23000 };
+/** CALC3-D: een harde spatie na het euroteken, zodat een regel nooit tussen het teken en het bedrag breekt. Ook voor de
+ *  zinnen van de edge (document.ts schrijft "€ 137,39" met een gewone spatie): `vast(zin)`. */
+const HARDE_SPATIE = '\u00A0';
+const vast = (t: string) => t.replace(/€ (?=[\d−-])/g, `€${HARDE_SPATIE}`);
 const euro = (n: number) =>
-  `€ ${new Intl.NumberFormat('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)}`;
+  `€${HARDE_SPATIE}${new Intl.NumberFormat('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)}`;
 const procent = (v: string) => `${v.trim() || '0'}%`;
 
 /** 2027-01-01 naar 01-01-2027: een kalenderdag, zonder tijdzone. */
@@ -167,7 +171,8 @@ const IN_TOESLAG = ['toeslaguren', 'reiskosten'];
 const BEDRIJFSVELDEN = ['contract', 'team', 'aantalMedewerkers', 'sector'];
 
 /** "Vakantiegeld: je bouwt ..." met het deel voor de dubbele punt vet, zoals op de pdf. */
-const metKop = (zin: string): ReactNode => {
+const metKop = (ruw: string): ReactNode => {
+  const zin = vast(ruw);
   const i = zin.indexOf(': ');
   return i > 0 ? <><b>{zin.slice(0, i + 1)}</b>{zin.slice(i + 1)}</> : zin;
 };
@@ -640,7 +645,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
   // ---- de bouwstenen van het formulier -------------------------------------------------------------
   const foutTekst = (veld: string) => (fout?.veld === veld ? (
     <div className={s.fout} role="alert" id={`${uid}-fout-${veld}`}>
-      {fout.tekst}
+      {vast(fout.tekst)}
       {fout.bevestig && (
         <div className={s.knoppen}>
           <button type="button" className={`${s.knop} ${s.secundair}`} onClick={() => { const k = fout.bevestig!; setBevestigd(k); void bereken(k); }}>
@@ -719,12 +724,12 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
     <div className={s.reg} key={r.naam}>
       <span className={s.n}>{r.naam}</span>
       <span className={s.b}>{af || r.af ? `− ${euro(r.bedrag)}` : euro(r.bedrag)}</span>
-      {r.uitleg && <span className={s.t}>{r.uitleg}</span>}
+      {r.uitleg && <span className={s.t}>{vast(r.uitleg)}</span>}
       {(r.delen?.length ?? 0) > 1 && (
         <div className={s.delen}>
           {r.delen!.map((d) => (
             <div className={s.sub} key={d.naam}>
-              <span>{d.naam}{d.uitleg ? <span className={s.subUitleg}>{d.uitleg}</span> : null}</span>
+              <span>{d.naam}{d.uitleg ? <span className={s.subUitleg}>{vast(d.uitleg)}</span> : null}</span>
               <span>{euro(d.bedrag)}</span>
             </div>
           ))}
@@ -764,7 +769,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
             <span style={{ width: `${Math.max(0, Math.min(100, docs.loonstrook.vanElke100))}%` }} className={s.balkNetto} />
             <span className={s.balkRest} />
           </div>
-          <div className={s.balkZin}>Van elke € 100 bruto houd je <b>{euro(docs.loonstrook.vanElke100)}</b> over.</div>
+          <div className={s.balkZin}>Van elke €{HARDE_SPATIE}100 bruto houd je <b>{euro(docs.loonstrook.vanElke100)}</b> over.</div>
         </div>
         {docs.loonstrook.opbouw.length > 0 && (
           <div className={s.opbouw}>{docs.loonstrook.opbouw.map((z) => <p key={z}>{metKop(z)}</p>)}</div>
@@ -806,10 +811,10 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
           <div className={s.groot}>{euro(docs.loonkosten.perMaand)}</div>
         </div>
         <p className={s.zinKosten}>
-          Elke € 100 bruto kost je <b>{euro(docs.loonkosten.per100)}</b>. Je medewerker houdt {euro(docs.loonstrook.netto)} netto over.
+          Elke €{HARDE_SPATIE}100 bruto kost je <b>{euro(docs.loonkosten.per100)}</b>. Je medewerker houdt {euro(docs.loonstrook.netto)} netto over.
         </p>
         {nietMee.map((n) => (
-          <p className={s.klein} key={n.post}><b>Niet meegerekend:</b> {n.post}.{n.reden ? ` ${n.reden}` : ''}</p>
+          <p className={s.klein} key={n.post}><b>Niet meegerekend:</b> {n.post}.{n.reden ? ` ${vast(n.reden)}` : ''}</p>
         ))}
         {voorlopigRegel}
       </div>
@@ -1052,7 +1057,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
           </button>
         </div>
         {foutTekst('turnstile')}
-        {fout && (!fout.veld || !VELD_ID[fout.veld]) && <div className={s.fout} role="alert">{fout.tekst}</div>}
+        {fout && (!fout.veld || !VELD_ID[fout.veld]) && <div className={s.fout} role="alert">{vast(fout.tekst)}</div>}
         {dicht && <div className={s.zinOnder}>De rekenhulp is hier nog niet open: de controle tegen robots is nog niet ingesteld.</div>}
       </form>
 
@@ -1151,14 +1156,14 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
             {(uitkomst.voorlopig?.zinnen?.length ?? 0) > 0 && (
               <>
                 <h3 className={s.hoeKop}>Voorlopig</h3>
-                <ul>{uitkomst.voorlopig!.zinnen.map((z) => <li key={z}>{z}</li>)}</ul>
+                <ul>{uitkomst.voorlopig!.zinnen.map((z) => <li key={z}>{vast(z)}</li>)}</ul>
                 <h3 className={s.hoeKop}>Aannames</h3>
               </>
             )}
             <ul>
-              {aannames.map((a) => <li key={a}>{a}</li>)}
+              {aannames.map((a) => <li key={a}>{vast(a)}</li>)}
               {uitkomst.minimumloon && <li>{uitkomst.minimumloon}</li>}
-              {nietMee.map((n) => <li key={n.post}>Niet meegerekend: {n.post}.{n.reden ? ` ${n.reden}` : ''}</li>)}
+              {nietMee.map((n) => <li key={n.post}>Niet meegerekend: {n.post}.{n.reden ? ` ${vast(n.reden)}` : ''}</li>)}
             </ul>
             {(uitkomst.bronnen?.length ?? 0) > 0 && <p className={s.bronnen}><b>Bronnen.</b> {uitkomst.bronnen!.join(' ')}</p>}
             <p className={s.bronnen}>{uitkomst.indicatie}</p>
