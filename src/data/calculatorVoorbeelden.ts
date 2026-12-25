@@ -61,7 +61,7 @@ export const PREMIES = {
 /** Hoeveel procent de loonkosten boven het brutoloon liggen bij het vaste contract, naar beneden afgerond. */
 export const OPSLAG_PROCENT = Math.floor(((VOORBEELD_WERKGEVER.vast.perMaand - VOORBEELD_WERKGEVER.vast.brutoloon) / VOORBEELD_WERKGEVER.vast.brutoloon) * 100);
 
-/** € 3.000,00 en € 3.000 (zonder centen) in Nederlandse notatie. */
+/** € 3.000,00 en € 3.000 (zonder centen) in Nederlandse notatie, met een harde spatie: het euroteken blijft bij het bedrag. */
 export const euro = (n: number, centen = true) =>
-  `€ ${n.toLocaleString('nl-NL', { minimumFractionDigits: centen ? 2 : 0, maximumFractionDigits: centen ? 2 : 0 })}`;
+  `€\u00A0${n.toLocaleString('nl-NL', { minimumFractionDigits: centen ? 2 : 0, maximumFractionDigits: centen ? 2 : 0 })}`;
 export const procent = (n: number) => `${n.toLocaleString('nl-NL', { maximumFractionDigits: 2 })}%`;
