@@ -26,13 +26,14 @@ import { after } from 'next/server';
 export type CalculatorLijst = { jaren: number[]; caos: unknown[]; sectoren: Record<string, unknown> };
 
 /** Zo lang mag het ophalen zelf duren; het gebeurt op de achtergrond, dus niemand wacht erop. */
-const TIJDGRENS_MS = 15000;
+const TIJDGRENS_MS = 55000;
 /** Zo lang wacht de pagina op de cache. Daarna gaat de pagina zonder lijst de deur uit en haalt de browser hem. */
 const WACHT_MS = 300;
 /** Hooguit een uur oud. */
 export const LIJST_CACHE_SECONDEN = 3600;
 
 async function haal(edges: string): Promise<CalculatorLijst> {
+  const t0 = Date.now();
   const r = await fetch(`${edges}/proforma-openbaar`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
@@ -43,6 +44,7 @@ async function haal(edges: string): Promise<CalculatorLijst> {
   const j = await r.json().catch(() => null);
   if (!r.ok || !j || !Array.isArray(j.caos) || j.caos.length === 0) throw new Error('lijst niet te lezen');
   const jaren = Array.isArray(j.jaren) && j.jaren.length ? (j.jaren as number[]) : [];
+  console.info(`calculator-lijst: opgehaald in ${Date.now() - t0} ms, ${j.caos.length} cao's`);
   return { jaren, caos: j.caos as unknown[], sectoren: j.sectoren && typeof j.sectoren === 'object' ? j.sectoren : {} };
 }
 
