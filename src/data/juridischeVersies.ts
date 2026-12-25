@@ -13,8 +13,11 @@
    (tools/juridisch-website.mjs --concept <datum> --basis <lokale site>), leest een lokale of preview-build de datum uit
    JURIDISCH_CONCEPTDATUM. Op productie telt alleen de constante hieronder. */
 
-/** De ingangsdatum van de privacyverklaring 1.11: 19 december 2026, de dag van de prod-uitrol (go van Tom, 19-12; ronde CALC-P). */
-const PRIVACY_1_11: string | null = '2026-12-19';
+/** De privacyverklaring 1.11 geldt sinds 19 december 2026 (go van Tom, 19-12; ronde CALC-P). */
+
+/** De ingangsdatum van de privacyverklaring 1.12: 26 december 2026 (akkoord van Tom op 25-12-2026, ronde CALC3-D). Tot die dag
+ *  geldt 1.11 en staat er een link naar /privacy/1.12. Dezelfde datum als in docs/juridisch/register.json van de app-repo. */
+const PRIVACY_1_12: string | null = '2026-12-26';
 
 function conceptDatum(): string | null {
   if (process.env.VERCEL_ENV === 'production') return null;
@@ -24,7 +27,7 @@ function conceptDatum(): string | null {
 
 export const NIEUW = {
   verwerkersovereenkomst: { versie: '1.6', pad: '/verwerkersovereenkomst', ingangsdatum: (): string | null => '2026-12-17' },
-  privacyverklaring: { versie: '1.11', pad: '/privacy', ingangsdatum: (): string | null => PRIVACY_1_11 ?? conceptDatum() },
+  privacyverklaring: { versie: '1.12', pad: '/privacy', ingangsdatum: (): string | null => PRIVACY_1_12 ?? conceptDatum() },
 } as const;
 
 export type JuridischeSoort = keyof typeof NIEUW;
