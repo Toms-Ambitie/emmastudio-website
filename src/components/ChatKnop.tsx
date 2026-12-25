@@ -24,8 +24,9 @@ const VERBORGEN_OP = ['/chat-test'];
 
 /* KLEIN: een pagina kan de knop tijdelijk tot alleen het rondje terugbrengen,
    met het venster-event `emma:chatklein` (detail true of false). Alleen de
-   rekenhulp doet dat, zolang er een uitkomst staat: op 1512 breed zweefde de
-   knop met tekst over de bedragen en over Verstuur. Andere pagina's sturen het
+   rekenhulp doet dat: zolang er een uitkomst staat (op 1512 breed zweefde de
+   knop met tekst over de bedragen en over Verstuur), en op een smal scherm
+   vanaf het begin (daar lag hij over het vraagteken bij Loonheffingskorting). Andere pagina's sturen het
    event nooit en houden de knop zoals hij was; bij een andere pagina gaat hij
    terug naar groot. */
 export const CHAT_KLEIN = 'emma:chatklein';

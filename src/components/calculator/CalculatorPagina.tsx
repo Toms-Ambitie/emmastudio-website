@@ -42,12 +42,14 @@ const LINK = 'font-medium text-emma-coral-strong underline underline-offset-2';
 
 /** "Je rekent zonder cao, of met een van deze cao's: A, B (voorlopig) en C." Uit de lijst van de rekenhulp. Leeg als de
  *  server de lijst niet had: dan staat de zin er niet, in plaats van een lijst die met de hand is bijgehouden. */
-function caoZin(namen: { naam: string; voorlopig: boolean }[]): string | null {
+function caoZin(namen: { naam: string; voorlopig: boolean }[], jaar: number): string | null {
   if (!namen.length) return null;
-  const delen = namen.map((c) => (c.voorlopig ? `${c.naam} (voorlopig)` : c.naam));
+  // Staat bij elke cao Voorlopig, dan een keer na de lijst in plaats van elf keer erachter (CALC3-D, opmerking van de lead).
+  const allemaal = namen.length > 1 && namen.every((c) => c.voorlopig);
+  const delen = namen.map((c) => (c.voorlopig && !allemaal ? `${c.naam} (voorlopig)` : c.naam));
   const lijst = delen.length === 1 ? delen[0] : `${delen.slice(0, -1).join(', ')} en ${delen[delen.length - 1]}`;
   // Wat Voorlopig betekent, zegt het blok "Per cao" er direct boven al.
-  return `Je rekent zonder cao, of met een van deze cao's: ${lijst}.`;
+  return `Je rekent zonder cao, of met een van deze cao's: ${lijst}.${allemaal ? ` Bij al deze cao's zijn een of meer cijfers voor ${jaar} nog voorlopig.` : ''}`;
 }
 
 function jsonLd(pagina: CalculatorPad, naam: string, beschrijving: string, vragen: Vraag[]) {
@@ -116,7 +118,8 @@ export default async function CalculatorPagina({ h1, intro, pagina, rol, naam, b
   const nonce = (await headers()).get('x-nonce') ?? undefined;
   const { edges, sitekey } = calculatorOmgeving();
   const lijst = await calculatorLijst(edges);
-  const zin = caoZin(caoNamen(lijst));
+  // Het jaar van de lijst (het nieuwste dat de rekenhulp kent), anders het jaar van de voorbeelden.
+  const zin = caoZin(caoNamen(lijst), lijst?.jaren.length ? Math.max(...lijst.jaren) : JAAR);
   const werkgever = rol === 'werkgever';
   const vragen = werkgever ? WERKGEVER.vragen : WERKNEMER.vragen;
   const w = VOORBEELD_WERKNEMER;

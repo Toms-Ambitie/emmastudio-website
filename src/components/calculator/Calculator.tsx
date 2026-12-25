@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Script from 'next/script';
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { SIGNUP_URL } from '@/data/modules';
 import { AANTAL_MEDEWERKERS, type CalculatorPad } from '@/lib/calculator';
 import { meet } from './meten';
@@ -185,6 +185,11 @@ function voorlopigKort(label: string | undefined | null, jaar: number): string |
   if (!deel) return null;
   return `${deel[0].toUpperCase()}${deel.slice(1)}. De cijfers voor ${jaar} zijn nog niet bekend.`;
 }
+
+/** Een smal scherm, op de grens van sm in Tailwind. */
+const SMAL = '(max-width: 639.98px)';
+const abonneerSmal = (op: () => void) => { const m = window.matchMedia(SMAL); m.addEventListener('change', op); return () => m.removeEventListener('change', op); };
+const isSmal = () => window.matchMedia(SMAL).matches;
 
 /** De eerste letter groot: "trede 1" wordt "Trede 1", "loongroep 1" wordt "Loongroep 1" (CALC3-B). */
 const hoofdletter = (t: string) => (t ? `${t[0].toUpperCase()}${t.slice(1)}` : t);
@@ -558,9 +563,13 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
 
   /* De chatknop wordt een rondje zolang er een uitkomst staat (zie ChatKnop.tsx). */
   const heeftUitkomst = docs != null;
+  // CALC3-D: op een smal scherm (onder sm, 640 px) vanaf het begin: daar lag de knop met tekst over het vraagteken bij
+  // Loonheffingskorting terwijl iemand invulde.
+  const smal = useSyncExternalStore(abonneerSmal, isSmal, () => false);
+  const klein = heeftUitkomst || smal;
   useEffect(() => {
-    window.dispatchEvent(new CustomEvent(CHAT_KLEIN, { detail: heeftUitkomst }));
-  }, [heeftUitkomst]);
+    window.dispatchEvent(new CustomEvent(CHAT_KLEIN, { detail: klein }));
+  }, [klein]);
   useEffect(() => () => { window.dispatchEvent(new CustomEvent(CHAT_KLEIN, { detail: false })); }, []);
   const toonLoonstrook = docs != null && !moetOpnieuw && (!werkgever || tab === 'loonstrook');
   const toonKosten = docs != null && werkgever && !moetOpnieuw && tab === 'kosten';

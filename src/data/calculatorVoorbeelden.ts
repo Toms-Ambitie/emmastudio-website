@@ -64,4 +64,5 @@ export const OPSLAG_PROCENT = Math.floor(((VOORBEELD_WERKGEVER.vast.perMaand - V
 /** € 3.000,00 en € 3.000 (zonder centen) in Nederlandse notatie, met een harde spatie: het euroteken blijft bij het bedrag. */
 export const euro = (n: number, centen = true) =>
   `€\u00A0${n.toLocaleString('nl-NL', { minimumFractionDigits: centen ? 2 : 0, maximumFractionDigits: centen ? 2 : 0 })}`;
-export const procent = (n: number) => `${n.toLocaleString('nl-NL', { maximumFractionDigits: 2 })}%`;
+/** 0,50%, 2,74%: altijd twee decimalen, zodat de percentages in een tabel gelijk staan. */
+export const procent = (n: number) => `${n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
