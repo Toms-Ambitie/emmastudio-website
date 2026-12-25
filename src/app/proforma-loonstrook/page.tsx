@@ -8,7 +8,7 @@ const SITE = 'https://www.emmastudio.nl';
 const { titel: TITEL, beschrijving: BESCHRIJVING } = proformaTekst();
 // De kop en de zin op de pagina komen uit ontwerp versie 4 (CALC3) en hangen niet aan de schakelaar.
 const KOP = 'Proforma loonstrook berekenen';
-const ZIN = 'Zie wat je netto overhoudt, en wat er van je bruto salaris af gaat. Gratis en zonder inloggen.';
+const ZIN = 'Zie wat je netto overhoudt, en wat er van je bruto salaris af gaat. Of reken terug van netto naar bruto. Gratis en zonder inloggen.';
 
 export const metadata: Metadata = {
   title: TITEL,

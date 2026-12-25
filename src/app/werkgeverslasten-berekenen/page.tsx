@@ -8,7 +8,7 @@ const SITE = 'https://www.emmastudio.nl';
 const { titel: TITEL, beschrijving: BESCHRIJVING } = werkgeverslastenTekst();
 // De kop en de zin op de pagina komen uit ontwerp versie 4 (CALC3) en hangen niet aan de schakelaar.
 const KOP = 'Werkgeverslasten berekenen';
-const ZIN = 'Zie wat een medewerker je kost, en geef je medewerker meteen een proforma loonstrook. Gratis en zonder inloggen.';
+const ZIN = 'Zie wat een medewerker je kost, en geef je medewerker meteen een proforma loonstrook. Je kunt ook rekenen vanaf het netto. Gratis en zonder inloggen.';
 
 export const metadata: Metadata = {
   title: TITEL,
