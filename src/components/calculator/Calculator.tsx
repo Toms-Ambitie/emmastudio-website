@@ -126,6 +126,8 @@ type Uitkomst = {
   richting?: { soort: 'netto'; gevraagd: number; bruto: number | null; netto: number; verschilCent: number; stappen: number; uurloon?: number } | null;
 };
 
+const WACHT_CONTROLE = 'Wacht tot de controle tegen robots klaar is.';
+
 const TOESLAGEN: ReadonlyArray<{ sleutel: string; label: string }> = [
   { sleutel: 'avond', label: 'Avonduren' },
   { sleutel: 'nacht', label: 'Nachturen' },
@@ -331,7 +333,12 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
       language: 'nl',
       // Op een smal scherm (320 breed) past het gewone vak van 300 px niet: dan het compacte.
       size: turnstileVak.current.clientWidth < 300 ? 'compact' : 'normal',
-      callback: (t: string) => setToken(t),
+      callback: (t: string) => {
+        setToken(t);
+        // De melding "wacht tot de controle klaar is" klopt vanaf hier niet meer: weg ermee.
+        setFout((f) => (f?.veld === 'turnstile' ? null : f));
+        setMailFout((f) => (f === WACHT_CONTROLE ? null : f));
+      },
       'expired-callback': () => setToken(null),
       'error-callback': () => setToken(null),
     });
@@ -549,7 +556,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
     // Dezelfde grenzen als de edge (proforma-openbaar/invoer.ts): van 0,01 tot en met 20 procent.
     const whkW = werkgever ? leesGetal(whkPct) : null;
     if (whkW != null && (Number.isNaN(whkW) || whkW < 0.01 || whkW > 20)) return setFout({ tekst: 'Vul het Whk-percentage uit je beschikking in, of laat het leeg.', veld: 'whkPercentage' });
-    if (!token) return setFout({ tekst: 'Wacht tot de controle tegen robots klaar is.', veld: 'turnstile' });
+    if (!token) return setFout({ tekst: WACHT_CONTROLE, veld: 'turnstile' });
 
     // Een werknemer krijgt de vragen over het bedrijf niet; de edge rekent dan met vast, 2 tot 5 en geen sector
     // (WERKNEMER_VAST in proforma-openbaar/document.ts), en zet dat zelf ook.
@@ -640,7 +647,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
       document.getElementById('calc-mail')?.focus();
       return;
     }
-    if (!token) return setMailFout('Wacht tot de controle tegen robots klaar is.');
+    if (!token) return setMailFout(WACHT_CONTROLE);
     setMailBezig(true);
     try {
       const r = await fetch(`${edges}/proforma-openbaar`, {
@@ -1307,7 +1314,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
               <div className={s.mailrij}>
                 <input id="calc-mail" type="email" autoComplete="email" placeholder="naam@voorbeeld.nl" value={email} onChange={(e) => setEmail(e.target.value)}
                   aria-invalid={mailFout ? true : undefined} />
-                <button type="button" className={`${s.knop} ${s.secundair}`} onClick={() => void stuur()} disabled={mailBezig || veranderd}>
+                <button type="button" className={`${s.knop} ${s.secundair}`} onClick={() => void stuur()} disabled={mailBezig || bezig || veranderd}>
                   {mailBezig ? 'Bezig met versturen' : 'Verstuur'}
                 </button>
               </div>
