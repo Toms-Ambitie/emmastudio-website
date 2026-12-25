@@ -7,7 +7,8 @@ import { SIGNUP_URL } from '@/data/modules';
 import { AANTAL_MEDEWERKERS, type CalculatorPad } from '@/lib/calculator';
 import { meet } from './meten';
 import { CHAT_KLEIN } from '@/components/ChatKnop';
-import { caoHulptekst } from '@/data/calculatorTitels';
+import type { CalculatorLijst } from '@/lib/calculatorLijst';
+import { NA_UITKOMST_WERKGEVER, caoHulptekst } from '@/data/calculatorTitels';
 import s from './Calculator.module.css';
 
 /**
@@ -183,14 +184,21 @@ function voorlopigKort(label: string | undefined | null, jaar: number): string |
 /** De eerste letter groot: "trede 1" wordt "Trede 1", "loongroep 1" wordt "Loongroep 1" (CALC3-B). */
 const hoofdletter = (t: string) => (t ? `${t[0].toUpperCase()}${t.slice(1)}` : t);
 
-export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRol }: {
+/** Jaren uit de lijst, nieuwste eerst. */
+const jarenVan = (j: { jaren?: unknown; caos: Cao[] }): number[] =>
+  (Array.isArray(j.jaren) && j.jaren.length ? (j.jaren as number[]) : [...new Set(j.caos.map((c) => c.jaar))]).slice().sort((a, b) => b - a);
+
+export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRol, beginLijst }: {
   edges: string; sitekey: string | null; nonce?: string; pagina: CalculatorPad; rol: Rol;
+  /** De lijst, op de server opgehaald (CALC3-D, src/lib/calculatorLijst.ts). Null: dan haalt de browser hem op. */
+  beginLijst?: CalculatorLijst | null;
 }) {
+  const begin = beginLijst ? { caos: beginLijst.caos as Cao[], jaren: jarenVan({ jaren: beginLijst.jaren, caos: beginLijst.caos as Cao[] }) } : null;
   const [rol, setRol] = useState<Rol>(startRol);
   const werkgever = rol === 'werkgever';
-  const [caos, setCaos] = useState<Cao[] | null>(null);
-  const [jaren, setJaren] = useState<number[]>([]);
-  const [jaar, setJaar] = useState('');
+  const [caos, setCaos] = useState<Cao[] | null>(begin?.caos ?? null);
+  const [jaren, setJaren] = useState<number[]>(begin?.jaren ?? []);
+  const [jaar, setJaar] = useState(begin?.jaren[0] != null ? String(begin.jaren[0]) : '');
   const [lhk, setLhk] = useState<'ja' | 'nee'>('ja');
   const [lijstFout, setLijstFout] = useState<string | null>(null);
   const [cao, setCao] = useState('');
@@ -201,7 +209,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
   const [leeftijd, setLeeftijd] = useState('');
   const [toeslag, setToeslag] = useState<Record<string, string>>({});
   const [team, setTeam] = useState('2-5');
-  const [sectoren, setSectoren] = useState<Record<string, Sector[]>>({});
+  const [sectoren, setSectoren] = useState<Record<string, Sector[]>>((beginLijst?.sectoren as Record<string, Sector[]> | undefined) ?? {});
   const [per, setPer] = useState<Per>('maand');
   const [salaris, setSalaris] = useState('');
   /** Heeft de bezoeker het salaris zelf getypt? Dan vullen we het niet meer voor. */
@@ -248,7 +256,10 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
   const uid = useId();
 
   // ---- de lijst ----------------------------------------------------------------------------------
+  // Had de server hem al (beginLijst), dan vraagt de browser niets. Anders zoals voorheen.
+  const lijstVanServer = begin != null;
   useEffect(() => {
+    if (lijstVanServer) return;
     let weg = false;
     fetch(`${edges}/proforma-openbaar`, {
       method: 'POST',
@@ -260,8 +271,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
         if (weg) return;
         if (!r.ok || !Array.isArray(j?.caos)) throw new Error('lijst');
         const lijst = j.caos as Cao[];
-        const js: number[] = Array.isArray(j.jaren) && j.jaren.length ? (j.jaren as number[]) : [...new Set(lijst.map((c) => c.jaar))];
-        js.sort((a, b) => b - a);
+        const js = jarenVan({ jaren: j.jaren, caos: lijst });
         setCaos(lijst);
         setJaren(js);
         if (j.sectoren && typeof j.sectoren === 'object') setSectoren(j.sectoren as Record<string, Sector[]>);
@@ -273,7 +283,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
     return () => {
       weg = true;
     };
-  }, [edges]);
+  }, [edges, lijstVanServer]);
 
   // ---- Turnstile -----------------------------------------------------------------------------------
   const zetTurnstile = useCallback(() => {
@@ -1125,6 +1135,12 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
               {mailFout && <div className={s.fout} role="alert">{mailFout}</div>}
               {mailGoed && <div className={s.goed} role="status">De mail is verstuurd. Kijk in je inbox.</div>}
             </div>
+            {/* CALC3-D: alleen bij de werkgever, onder het mailblok, in dezelfde kaart. */}
+            {werkgever && (
+              <p className={s.verder}>
+                {NA_UITKOMST_WERKGEVER} <Link href="/modules/loont">Bekijk EmmaLoont</Link>
+              </p>
+            )}
           </div>
         )}
 

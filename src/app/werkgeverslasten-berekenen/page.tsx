@@ -24,6 +24,8 @@ export default function WerkgeverslastenBerekenen() {
       rol="werkgever"
       h1={KOP}
       intro={ZIN}
+      naam={TITEL}
+      beschrijving={BESCHRIJVING}
     />
   );
 }

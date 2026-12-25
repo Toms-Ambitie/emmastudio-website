@@ -10,7 +10,8 @@
     "start": "next start",
     "lint": "eslint",
     "kennisbank": "node tools/kennisbank.mjs",
-    "og-card": "node tools/og-card/render.mjs"
+    "og-card": "node tools/og-card/render.mjs",
+    "controleer:voorbeelden": "node tools/controleer-voorbeelden.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.116.0",

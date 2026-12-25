@@ -1,3 +1,5 @@
+import { JAAR } from './calculatorVoorbeelden';
+
 /* ── CALCULATOR: BELOVEN WE "MET JE EIGEN CAO"? ─────────────────────────────
    Eén schakelaar voor de titels en teksten van /proforma-loonstrook en
    /werkgeverslasten-berekenen (ronde CALC-P, 19 december 2026, opdracht van
@@ -30,16 +32,14 @@ type PaginaTekst = { titel: string; beschrijving: string; intro: string };
 
 const PROFORMA: Record<'aan' | 'uit', PaginaTekst> = {
   aan: {
-    titel: 'Proforma loonstrook berekenen met je eigen cao',
-    beschrijving:
-      'Reken een proforma loonstrook, of pro forma loonstrook, uit met je eigen cao: werkgeverslasten per maand en per jaar en een indicatie van het netto. Gratis en zonder inloggen.',
+    titel: `Proforma loonstrook berekenen ${JAAR} met je eigen cao`,
+    beschrijving: `Bereken gratis je proforma loonstrook voor ${JAAR}, met je eigen cao. Zie wat er van je bruto salaris af gaat en wat je netto overhoudt. Zonder inloggen, met pdf.`,
     intro:
       'Zoek je een proforma loonstrook, of een pro forma loonstrook, om te zien wat een medewerker kost? Reken het hier uit met je eigen cao. Je ziet de werkgeverslasten per maand en per jaar, en een indicatie van het netto.',
   },
   uit: {
-    titel: 'Proforma loonstrook berekenen',
-    beschrijving:
-      'Reken een proforma loonstrook, of pro forma loonstrook, uit: werkgeverslasten per maand en per jaar en een indicatie van het netto. Gratis en zonder inloggen.',
+    titel: `Proforma loonstrook berekenen ${JAAR}`,
+    beschrijving: `Bereken gratis je proforma loonstrook voor ${JAAR}. Zie wat er van je bruto salaris af gaat en wat je netto overhoudt. Zonder inloggen, met pdf.`,
     intro:
       'Zoek je een proforma loonstrook, of een pro forma loonstrook, om te zien wat een medewerker kost? Reken het hier uit. Je ziet de werkgeverslasten per maand en per jaar, en een indicatie van het netto.',
   },
@@ -47,16 +47,14 @@ const PROFORMA: Record<'aan' | 'uit', PaginaTekst> = {
 
 const WERKGEVERSLASTEN: Record<'aan' | 'uit', PaginaTekst> = {
   aan: {
-    titel: 'Werkgeverslasten berekenen met je eigen cao',
-    beschrijving:
-      'Wat kost een medewerker je bovenop het brutoloon? Reken je werkgeverslasten uit met je eigen cao, per maand en per jaar. Gratis en zonder inloggen.',
+    titel: `Werkgeverslasten berekenen ${JAAR} met je eigen cao`,
+    beschrijving: `Wat kost een medewerker in ${JAAR}? Bereken gratis je werkgeverslasten met je eigen cao, per maand en per jaar, met de premies van ${JAAR} en een proforma loonstrook als pdf.`,
     intro:
       'Wat kost een medewerker je echt, bovenop het brutoloon? Reken je werkgeverslasten uit met je eigen cao: premies, pensioen, vakantiegeld en reserveringen, per maand en per jaar.',
   },
   uit: {
-    titel: 'Werkgeverslasten berekenen',
-    beschrijving:
-      'Wat kost een medewerker je bovenop het brutoloon? Reken je werkgeverslasten uit, per maand en per jaar. Gratis en zonder inloggen.',
+    titel: `Werkgeverslasten berekenen ${JAAR}`,
+    beschrijving: `Wat kost een medewerker in ${JAAR}? Bereken gratis je werkgeverslasten per maand en per jaar, met de premies van ${JAAR} en een proforma loonstrook als pdf.`,
     intro:
       'Wat kost een medewerker je echt, bovenop het brutoloon? Reken je werkgeverslasten uit: premies, vakantiegeld en reserveringen, per maand en per jaar.',
   },
@@ -81,3 +79,6 @@ export const caoBlok = (): { h: string; p: string } =>
         h: 'Per cao',
         p: 'Loontabel, pensioenpremie en fondsen per cao, uit de cao-tekst en de opgaven van de fondsen. Staat er Voorlopig bij, dan rekenen we met de laatst bekende cijfers en zeggen we welke. Bij elke uitkomst staan de bronnen en de datum waarop we ze nakeken.',
       };
+
+/** CALC3-D: de regel in de uitkomst van de rekenhulp, alleen bij de werkgever, onder het mailblok. */
+export const NA_UITKOMST_WERKGEVER = 'Wil je dit bewaren en meteen een contract maken? Dat kan in EmmaLoont.';

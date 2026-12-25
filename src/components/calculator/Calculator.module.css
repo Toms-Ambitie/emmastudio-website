@@ -159,6 +159,9 @@
 .vinkje input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; }
 .privacy { font-size: 13.5px; color: var(--subtext); line-height: 1.45; }
 .privacy a { color: var(--petrol); text-decoration: underline; }
+/* CALC3-D: de regel naar EmmaLoont onder het mailblok, alleen bij de werkgever. Rustig: geen knop, geen rood. */
+.verder { border-top: 1px solid var(--line); padding-top: 14px; margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2, #4A423B); }
+.verder a { color: var(--petrol); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .goed { font-size: 14.5px; color: var(--success); }
 
 .slot { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2, #4A423B); }

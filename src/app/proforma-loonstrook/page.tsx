@@ -24,6 +24,8 @@ export default function ProformaLoonstrook() {
       rol="werknemer"
       h1={KOP}
       intro={ZIN}
+      naam={TITEL}
+      beschrijving={BESCHRIJVING}
     />
   );
 }
