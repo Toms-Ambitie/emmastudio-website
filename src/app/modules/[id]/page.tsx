@@ -271,7 +271,7 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
                   ))}
                 </ul>
                 {feat.link && (
-                  <Link href={feat.link.href} className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-emma-coral hover:underline">
+                  <Link href={feat.link.href} className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-emma-coral-strong hover:underline">
                     {feat.link.label}<span aria-hidden="true">→</span>
                   </Link>
                 )}

@@ -38,7 +38,7 @@ const BLOKKEN = [
 
 const H2 = 'font-display text-[28px] font-bold tracking-[-0.02em] text-emma-ink';
 const SECTIE = 'px-5 md:px-8 lg:px-10';
-const LINK = 'font-medium text-emma-coral hover:underline';
+const LINK = 'font-medium text-emma-coral-strong underline underline-offset-2';
 
 /** "Je rekent zonder cao, of met een van deze cao's: A, B (voorlopig) en C." Uit de lijst van de rekenhulp. Leeg als de
  *  server de lijst niet had: dan staat de zin er niet, in plaats van een lijst die met de hand is bijgehouden. */
