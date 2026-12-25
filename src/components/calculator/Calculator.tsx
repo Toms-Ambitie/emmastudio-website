@@ -120,6 +120,8 @@ type Uitkomst = {
   bladen?: Bladen;
   whkKeuzes?: WhkKeuze[] | null;
   whkBereik?: { laag: WhkPunt; hoog: WhkPunt } | null;
+  /** CALC4: bij netto naar bruto, wat er gevraagd was en welk bruto de edge vond (proforma-openbaar/netto.ts). */
+  richting?: { soort: 'netto'; gevraagd: number; bruto: number | null; netto: number; verschilCent: number; stappen: number } | null;
 };
 
 const TOESLAGEN: ReadonlyArray<{ sleutel: string; label: string }> = [
@@ -236,6 +238,8 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
   const [team, setTeam] = useState('2-5');
   const [sectoren, setSectoren] = useState<Record<string, Sector[]>>((beginLijst?.sectoren as Record<string, Sector[]> | undefined) ?? {});
   const [per, setPer] = useState<Per>('maand');
+  /** CALC4: vult de bezoeker het bruto of het netto in? Bij netto zoekt de edge het bruto. */
+  const [richting, setRichting] = useState<'bruto' | 'netto'>('bruto');
   const [salaris, setSalaris] = useState('');
   /** Heeft de bezoeker het salaris zelf getypt? Dan vullen we het niet meer voor. */
   const [salarisZelf, setSalarisZelf] = useState(false);
@@ -418,9 +422,14 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
     return () => { weg = true; clearTimeout(t); };
   }, [edges, loonSleutel]);
 
-  const salarisWaarde = salarisZelf ? salaris : caoLoon ? veldBedrag(caoLoon[per]) : '';
+  const salarisWaarde = richting === 'netto' ? salaris : salarisZelf ? salaris : caoLoon ? veldBedrag(caoLoon[per]) : '';
+  /** Netto geldt per betaalperiode van de cao: per maand, of per 4 weken. */
+  const nettoPer: Per = vierWeken ? 'vierweken' : 'maand';
   /** De uitleg bij het salaris: de zin van het ontwerp, en wat de ondergrens nu is. */
-  const salarisUitleg = [
+  const salarisUitleg = richting === 'netto' ? [
+    `Wat er netto op de rekening moet komen, ${PER_LABEL[nettoPer]}. We zoeken het brutoloon dat daarbij hoort, met dezelfde berekening als de rest van de rekenhulp.`,
+    geenCao ? 'Lager dan het minimumloon kan het brutoloon niet: dan zeggen we dat.' : 'Lager dan het cao-loon kan het brutoloon niet: dan zeggen we dat.',
+  ].join(' ') : [
     geenCao
       ? 'Het bedrag in je contract, voordat er iets af gaat.'
       : 'Het bedrag in je contract, voordat er iets af gaat. Laat je het leeg, dan rekenen we met het loon uit de cao.',
@@ -471,7 +480,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
   // De vragen over het bedrijf tellen alleen bij een werkgeversuitkomst die als werkgever bekeken wordt: het netto
   // hangt er niet van af (toets V2 in de app).
   const vingerBasis = JSON.stringify([jaar, cao, gebouw, schaal, tredeKeuze, uren.trim(), leeftijd.trim(), lhk,
-    TOESLAGEN.map(({ sleutel }) => (toeslag[sleutel] ?? '').trim()), salarisZelf ? [salaris.trim(), per] : '', vg.trim(), ejl.trim(),
+    TOESLAGEN.map(({ sleutel }) => (toeslag[sleutel] ?? '').trim()), richting === 'netto' ? ['netto', salaris.trim()] : salarisZelf ? [salaris.trim(), per] : '', vg.trim(), ejl.trim(),
     pensioen, pWg.trim(), pWn.trim(), reis.trim()]);
   // Het salaris telt alleen als de bezoeker het zelf invulde. Het cao-loon in het veld volgt uit de velden hierboven
   // en komt soms pas binnen nadat er gerekend is; telde het mee, dan stond de regel er zonder dat er iets veranderde.
@@ -498,13 +507,15 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
       if (w > 0) toeslaguren[sleutel] = w;
     }
     const sal = leesGetal(salarisWaarde);
-    if (sal != null && (Number.isNaN(sal) || sal <= 0 || sal > 100000)) return setFout({ tekst: 'Vul een brutosalaris in, of laat het veld leeg voor het cao-loon.', veld: 'salaris' });
-    if (sal != null && caoLoon && sal < caoLoon[per] - 0.004) {
+    const netto = richting === 'netto';
+    if (netto && (sal == null || Number.isNaN(sal) || sal <= 0 || sal > 100000)) return setFout({ tekst: 'Vul het netto bedrag in dat je wilt overhouden.', veld: 'salaris' });
+    if (!netto && sal != null && (Number.isNaN(sal) || sal <= 0 || sal > 100000)) return setFout({ tekst: 'Vul een brutosalaris in, of laat het veld leeg voor het cao-loon.', veld: 'salaris' });
+    if (!netto && sal != null && caoLoon && sal < caoLoon[per] - 0.004) {
       return setFout({ veld: 'salaris', tekst: geenCao || caoLoon.ondergrens === 'minimumloon'
         ? `Dit salaris ligt onder het wettelijk minimumloon voor deze leeftijd en deze uren: ${euro(caoLoon[per])} ${PER_LABEL[per]}. Lager mag niet.`
         : `Dit salaris ligt onder het cao-loon voor deze functie en trede: ${euro(caoLoon[per])} ${PER_LABEL[per]}. Lager mag niet volgens de cao; hoger mag wel.` });
     }
-    const boven = sal != null && sal > SALARIS_GRENS[per];
+    const boven = !netto && sal != null && sal > SALARIS_GRENS[per];
     if (boven && bevestiging !== `${sal}|${per}`) {
       return setFout({ veld: 'salaris', bevestig: `${sal}|${per}`, tekst: per === 'uur'
         ? `Is dit een bedrag per maand? Kies dan per maand. Klopt ${euro(sal)} per uur, bevestig het dan.`
@@ -548,7 +559,9 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
         body: JSON.stringify({
           actie: 'bereken', rol, jaar: Number(jaar), cao, schaal: geenCao ? undefined : schaal, trede: geenCao ? undefined : tredeKeuze,
           urenPerWeek: u, leeftijd: l, loonheffingskorting: lhk === 'ja', toeslaguren, turnstile: token,
-          salaris: sal != null && !(caoLoon && Math.abs(sal - caoLoon[per]) < 0.005) ? sal : null, salarisPer: per, ...(boven ? { salarisBevestigd: true } : {}),
+          ...(netto
+            ? { richting: 'netto', netto: sal, salaris: null, salarisPer: nettoPer }
+            : { salaris: sal != null && !(caoLoon && Math.abs(sal - caoLoon[per]) < 0.005) ? sal : null, salarisPer: per, ...(boven ? { salarisBevestigd: true } : {}) }),
           vakantiegeldPct: vgP.w, eindejaarsPct: ejlP.w, pensioen: geenCao ? pensioen : 'geen',
           pensioenWerkgeverPct: geenCao && pensioen === 'eigen' ? wgP.w : null, pensioenWerknemerPct: geenCao && pensioen === 'eigen' ? wnP.w : null,
           reiskosten: reisW && reisW > 0 ? reisW : null, ...bedrijf,
@@ -572,7 +585,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
       setPdfFout(null);
       // Nooit een bedrag, leeftijd of salaris. De rol sinds CALC3.
       meet('calculator_berekend', { calculator_rol: rol, calculator_cao: cao, calculator_medewerkers: bedrijf.aantalMedewerkers,
-        calculator_contract: bedrijf.contract, calculator_voorlopig: (j as Uitkomst).voorlopig ? 'ja' : 'nee' });
+        calculator_contract: bedrijf.contract, calculator_voorlopig: (j as Uitkomst).voorlopig ? 'ja' : 'nee', calculator_richting: richting });
     } catch {
       setFout({ tekst: 'De rekenhulp is nu niet te bereiken. Probeer het later opnieuw.' });
     } finally {
@@ -906,8 +919,16 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
 
   // ---- EERST HET ANTWOORD (CALC4): netto of loonkosten groot bovenaan, dan het document --------------------------
   const bladen = uitkomst?.bladen?.versie === 5 ? uitkomst.bladen : null;
+  const gezocht = uitkomst?.richting?.soort === 'netto' ? uitkomst.richting : null;
+  const gezochtZin = gezocht && docs ? (
+    <p className={s.antwoordZoek}>
+      Voor {euro(gezocht.gevraagd)} netto {perTekst} is het brutoloon <b>{euro(docs.loonstrook.bruto.bedrag)}</b>
+      {gezocht.verschilCent === 0 ? '.' : `. Op de cent komt het niet uit: het netto is dan ${euro(gezocht.netto)}.`}
+    </p>
+  ) : null;
   const antwoord = docs && !moetOpnieuw ? (
     <div className={s.antwoord}>
+      {gezochtZin}
       {werkgever ? (
         <>
           <h2 className={s.antwoordKop} ref={uitkomstKop} tabIndex={-1}>Loonkosten {perTekst}</h2>
@@ -965,20 +986,37 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
 
         <div className={s.eerste}>
           {rij({
-            id: 'calc-salaris', label: 'Bruto salaris', uitleg: salarisUitleg, fouten: ['salaris'],
+            id: 'calc-salaris', label: richting === 'netto' ? 'Netto salaris' : 'Bruto salaris', uitleg: salarisUitleg, fouten: ['salaris'],
             zin: vierWeken ? 'Deze cao rekenen we per 4 weken: zo maakt het pensioenfonds de uren bekend.' : null,
             veld: (
-              <div className={s.duo}>
-                <div className={s.euro}>
-                  <span aria-hidden="true">€</span>
-                  <input id="calc-salaris" type="text" inputMode="decimal" value={salarisWaarde} placeholder={caoLoon ? veldBedrag(caoLoon[per]) : ''}
-                    onChange={(e) => { setSalaris(e.target.value); setSalarisZelf(e.target.value.trim() !== ''); }} {...invalid('salaris')} />
+              <div className={s.stapel}>
+                <div className={s.chips} role="group" aria-label="Vul je het bruto of het netto in?">
+                  {(['bruto', 'netto'] as const).map((w) => (
+                    <button key={w} id={`calc-richting-${w}`} type="button" className={s.chip} aria-pressed={richting === w}
+                      onClick={() => { if (w === richting) return; setRichting(w); setSalaris(''); setSalarisZelf(false); }}>
+                      {w === 'bruto' ? 'Bruto' : 'Netto'}
+                    </button>
+                  ))}
                 </div>
-                <select aria-label="Salaris per" value={per} onChange={(e) => setPer(e.target.value as Per)}>
-                  <option value="maand">per maand</option>
-                  <option value="uur">per uur</option>
-                  <option value="vierweken">per 4 weken</option>
-                </select>
+                <div className={s.duo}>
+                  <div className={s.euro}>
+                    <span aria-hidden="true">€</span>
+                    <input id="calc-salaris" type="text" inputMode="decimal" value={salarisWaarde}
+                      placeholder={richting === 'netto' ? 'bijv. 2200,00' : caoLoon ? veldBedrag(caoLoon[per]) : ''}
+                      onChange={(e) => { setSalaris(e.target.value); setSalarisZelf(e.target.value.trim() !== ''); }} {...invalid('salaris')} />
+                  </div>
+                  {richting === 'netto' ? (
+                    <select aria-label="Netto per" value={nettoPer} disabled>
+                      <option value={nettoPer}>{PER_LABEL[nettoPer]}</option>
+                    </select>
+                  ) : (
+                    <select aria-label="Salaris per" value={per} onChange={(e) => setPer(e.target.value as Per)}>
+                      <option value="maand">per maand</option>
+                      <option value="uur">per uur</option>
+                      <option value="vierweken">per 4 weken</option>
+                    </select>
+                  )}
+                </div>
               </div>
             ),
           })}

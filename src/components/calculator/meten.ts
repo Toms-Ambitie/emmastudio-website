@@ -10,6 +10,9 @@ import { toestemmingUitCookie } from '@/lib/domeincookies';
  *   calculator_pdf       { calculator_rol, calculator_document: 'loonstrook' | 'loonkosten', calculator_cao,
  *                          calculator_voorlopig: 'ja' | 'nee' }   (nieuw in CALC2)
  *
+ * CALC4: calculator_richting ('bruto' | 'netto') op berekend: vulde de bezoeker het bruto in, of het netto (en zocht de
+ * edge het bruto). Ook dit veld moet de marketing manager in GTM als variabele erbij zetten (verslag van CALC4).
+ *
  * CALC3: calculator_rol ('werknemer' | 'werkgever') op berekend, pdf en email, en calculator_document op pdf. Bij een
  * werknemer zijn medewerkers en contract de vaste waarden waarmee de edge rekent ('2-5', 'vast'), geen keuze.
  *

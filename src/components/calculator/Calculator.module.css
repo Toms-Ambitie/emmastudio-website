@@ -205,3 +205,6 @@
 .whkNa li b { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .whkKop { margin: 0; font: 700 16px/1.2 var(--body); letter-spacing: 0; color: var(--ink); }
 .whkOnder { font-size: 13.5px; color: var(--subtext); }
+/* CALC4 · netto naar bruto: de zin boven het grote bedrag. */
+.antwoordZoek { margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(251, 244, 234, .25); font-size: 15px; line-height: 1.5; color: rgba(251, 244, 234, .9); }
+.antwoordZoek b { color: var(--creme); white-space: nowrap; }
