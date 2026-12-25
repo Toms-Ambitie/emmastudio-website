@@ -64,6 +64,8 @@ type WhkVoorstel = {
   eenduidig: boolean; sector: string | null; keuzes: { sector: string; wanneer: string }[]; onderdeel: string; citaat: string;
   bron: { titel: string; url: string };
 };
+/** De sector die bij de cao hoort, of de eerste keuze als er meer kunnen (het gewone geval staat voorop in whk.ts). */
+const sectorVoorstel = (w: WhkVoorstel | null | undefined): string => w?.sector ?? w?.keuzes[0]?.sector ?? '';
 type WhkKeuze = { sector: string; naam: string; percentage: number; bedrag: number; wanneer: string; gekozen: boolean };
 type WhkPunt = { sector: string; naam: string; percentage: number; bedrag: number };
 
@@ -171,7 +173,7 @@ const PER_LABEL: Record<Per, string> = { maand: 'per maand', uur: 'per uur', vie
 
 const CONTRACTEN: ReadonlyArray<{ waarde: 'vast' | 'flex'; label: string }> = [
   { waarde: 'vast', label: 'Vast' },
-  { waarde: 'flex', label: 'Tijdelijk of oproep' },
+  { waarde: 'flex', label: 'Tijdelijk' },
 ];
 
 /** Bij elke fout van de edge het veld waar hij bij hoort: daar springt de focus heen. */
@@ -256,6 +258,8 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
   const [sector, setSector] = useState('');
   /** Koos de bezoeker de sector zelf? Dan vullen we hem bij een andere cao niet meer voor (CALC4). */
   const [sectorZelf, setSectorZelf] = useState(false);
+  /** De uitleg en de andere sectoren onder het veld Sector: pas open als de bezoeker erom vraagt. */
+  const [sectorOpen, setSectorOpen] = useState(false);
   /** Het eigen Whk-percentage uit de beschikking, leeg als er met de sector wordt gerekend (CALC4). */
   const [whkPct, setWhkPct] = useState('');
   const [reis, setReis] = useState('');
@@ -378,8 +382,9 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
     setGebouw((c?.gebouwen ?? []).find((g) => g.hoofdregel)?.naam ?? c?.gebouwen?.[0]?.naam ?? '');
     if (!vgZelf) setVg(String(c?.vakantiegeldPct ?? 8).replace('.', ','));
     if (!ejlZelf) setEjl(String(c?.eindejaarsPct ?? 0).replace('.', ','));
-    // DE WHK-SECTOR VOORINVULLEN (CALC4): alleen als de cao eenduidig bij een sector hoort en de bezoeker niet zelf koos.
-    if (!sectorZelf) setSector(c?.whk?.eenduidig && c.whk.sector ? c.whk.sector : '');
+    // DE WHK-SECTOR VOORINVULLEN (CALC4): de sector van de cao, en kan de cao in meer sectoren vallen, dan de eerste keuze
+    // van whk.ts: het gewone geval (een garage, een schildersbedrijf). De zin onder het veld zegt dat en laat hem wijzigen.
+    if (!sectorZelf) setSector(sectorVoorstel(c?.whk));
   };
 
   // HET CAO-LOON VOORINVULLEN (CALC2): de edge rekent het loon op de tabel (of het minimumloon) in drie eenheden.
@@ -881,38 +886,44 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
   // ---- DE WHK-SECTOR BIJ DE CAO (CALC4) ------------------------------------------------------------------
   const whk = gekozen?.whk ?? null;
   const sectorNaam = (code: string) => (sectoren[jaar] ?? []).find((x) => x.code === code)?.naam ?? null;
-  const bronLink = whk ? <a className={s.bronLink} href={whk.bron.url} target="_blank" rel="noopener noreferrer">{whk.bron.titel}</a> : null;
+  const voorstel = sectorVoorstel(whk);
+  const metNaam = (code: string) => `sector ${code}${sectorNaam(code) ? `, ${sectorNaam(code)}` : ''}`;
   const sectorZin: ReactNode = whkPct.trim() !== '' ? 'Je rekent met je eigen Whk-percentage; de sector telt dan niet voor de Whk.'
-    : whk && whk.eenduidig && whk.sector ? (
-      sector === whk.sector ? (
-        <>Bij deze cao hoort sector {whk.sector}{sectorNaam(whk.sector) ? `, ${sectorNaam(whk.sector)}` : ''}. Zo staat het in de {bronLink}, {whk.onderdeel}: <q>{whk.citaat}</q> Staat er op je beschikking een andere sector, kies die.</>
-      ) : (
-        <>Bij deze cao hoort volgens de {bronLink} sector {whk.sector}{sectorNaam(whk.sector) ? `, ${sectorNaam(whk.sector)}` : ''}. <button type="button" className={s.tekstknop} onClick={() => { setSector(whk.sector!); setSectorZelf(false); }}>Kies sector {whk.sector}</button></>
-      )
-    ) : whk && !whk.eenduidig ? (
+    : whk && voorstel ? (
       <>
-        Bij deze cao kan je bedrijf in meer dan een sector vallen ({bronLink}). Kies de sector van je beschikking:
-        <span className={s.keuzes} role="group" aria-label="Sector bij deze cao">
-          {whk.keuzes.map((k) => (
-            <button key={k.sector} type="button" className={s.keuze} aria-pressed={sector === k.sector} onClick={() => { setSector(k.sector); setSectorZelf(true); }}>
-              <b>Sector {k.sector}{sectorNaam(k.sector) ? `, ${sectorNaam(k.sector)}` : ''}</b><span>{vast(k.wanneer)}</span>
-            </button>
-          ))}
-        </span>
-        Na Bereken zie je wat de Whk bij elke keuze is.
+        {sector === voorstel
+          ? (whk.eenduidig ? 'Deze sector hoort bij je cao.' : 'Dit is de gewone sector bij deze cao.')
+          : `Bij deze cao is ${metNaam(voorstel)} gebruikelijk.`}{' '}
+        <button type="button" className={s.tekstknop} aria-expanded={sectorOpen} onClick={() => setSectorOpen(!sectorOpen)}>{sectorOpen ? 'Sluiten' : whk.eenduidig ? 'Waarom?' : 'Klopt dat niet?'}</button>
+        {sectorOpen && (
+          <span className={s.sectorUitleg}>
+            {whk.keuzes.length > 0 && (
+              <span className={s.keuzes} role="group" aria-label="Sector bij deze cao">
+                {whk.keuzes.map((k) => (
+                  <button key={k.sector} type="button" className={s.keuze} aria-pressed={sector === k.sector} onClick={() => { setSector(k.sector); setSectorZelf(k.sector !== voorstel); }}>
+                    <b>Sector {k.sector}{sectorNaam(k.sector) ? `, ${sectorNaam(k.sector)}` : ''}</b><span>{vast(k.wanneer)}</span>
+                  </button>
+                ))}
+              </span>
+            )}
+            <span>Je beschikking van de Belastingdienst beslist. Staat daar een andere sector, kies dan die.</span>
+            <span>Bron: <a className={s.bronLink} href={whk.bron.url} target="_blank" rel="noopener noreferrer">{whk.bron.titel}</a>, {whk.onderdeel}.</span>
+            {sector !== voorstel && <button type="button" className={s.tekstknop} onClick={() => { setSector(voorstel); setSectorZelf(false); }}>Terug naar sector {voorstel}</button>}
+          </span>
+        )}
       </>
     ) : cao && !sector ? 'Kies de sector van je beschikking. Zonder sector rekenen we de Whk niet mee; na Bereken zie je wat die kan kosten.'
       : null;
 
   /** Na het rekenen: wat de regel Whk bij elke sector is die bij de cao kan horen, of de bandbreedte zonder sector. */
   const whkNa = uitkomst && werkgever && !moetOpnieuw && docs?.rol === 'werkgever' ? (
-    (uitkomst.whkKeuzes?.length ?? 0) > 0 ? (
+    (uitkomst.whkKeuzes?.length ?? 0) > 0 && !uitkomst.whkKeuzes!.some((k) => k.gekozen) ? (
       <div className={s.whkNa}>
         <h3 className={s.whkKop}>Whk bij je sector</h3>
-        <p>{uitkomst.whkKeuzes!.some((k) => k.gekozen) ? 'Bij deze cao kan je bedrijf in meer dan een sector vallen. Zo verandert de premie voor de Werkhervattingskas per maand:' : 'Je koos geen sector, dus de Whk is niet meegerekend. Bij deze cao komt er per maand bij:'}</p>
+        <p>Je koos geen sector, dus de Whk is niet meegerekend. Bij deze cao komt er per maand bij:</p>
         <ul>
           {uitkomst.whkKeuzes!.map((k) => (
-            <li key={k.sector}><span>Sector {k.sector}, {k.naam} ({pctNl(k.percentage)}){k.gekozen ? ', gekozen' : ''}</span><b>{euro(k.bedrag)}</b></li>
+            <li key={k.sector}><span>Sector {k.sector}, {k.naam} ({pctNl(k.percentage)})</span><b>{euro(k.bedrag)}</b></li>
           ))}
         </ul>
         <p className={s.whkOnder}>Je beschikking van de Belastingdienst zegt welke sector geldt. Kies hem bij Je bedrijf en reken opnieuw.</p>
@@ -1174,7 +1185,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
             })}
             {rij({
               id: 'calc-sector', label: 'Sector', fouten: ['sector'],
-              uitleg: 'Staat op je beschikking van de Belastingdienst. Daarmee rekenen we de premie voor de Werkhervattingskas (Whk) mee. De beschikking beslist; wat wij voorstellen is de sector die volgens de Regeling Wfsv bij je cao hoort.',
+              uitleg: 'Staat op je beschikking van de Belastingdienst. Daarmee rekenen we de premie voor ziekte en arbeidsongeschiktheid mee (Whk).',
               zin: sectorZin,
               veld: (
                 <select id="calc-sector" value={sector} onChange={(e) => { setSector(e.target.value); setSectorZelf(true); }} {...invalid('sector')}>
@@ -1183,7 +1194,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
                 </select>
               ),
             })}
-            {rij({
+            {(team === 'meer-dan-20' || whkPct.trim() !== '' || fout?.veld === 'whkPercentage') && rij({
               id: 'calc-whk', label: 'Eigen Whk-percentage', fouten: ['whkPercentage'],
               uitleg: 'Een middelgrote of grote werkgever krijgt van de Belastingdienst een eigen percentage voor de Whk, op de beschikking. Vul het in, dan rekenen we daarmee in plaats van met de sector. Laat het leeg als je het niet weet.',
               veld: <span className={s.pct}><input id="calc-whk" type="text" inputMode="decimal" placeholder="leeg" value={whkPct} onChange={(e) => setWhkPct(e.target.value)} {...invalid('whkPercentage')} /><span>%</span></span>,
