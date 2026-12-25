@@ -121,7 +121,7 @@ type Uitkomst = {
   whkKeuzes?: WhkKeuze[] | null;
   whkBereik?: { laag: WhkPunt; hoog: WhkPunt } | null;
   /** CALC4: bij netto naar bruto, wat er gevraagd was en welk bruto de edge vond (proforma-openbaar/netto.ts). */
-  richting?: { soort: 'netto'; gevraagd: number; bruto: number | null; netto: number; verschilCent: number; stappen: number } | null;
+  richting?: { soort: 'netto'; gevraagd: number; bruto: number | null; netto: number; verschilCent: number; stappen: number; uurloon?: number } | null;
 };
 
 const TOESLAGEN: ReadonlyArray<{ sleutel: string; label: string }> = [
@@ -917,13 +917,17 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
     ) : null
   ) : null;
 
+  const centenTekst = (c: number) => `${Math.abs(c) < 100 ? `${Math.abs(c)} cent` : euro(Math.abs(c) / 100)} ${c > 0 ? 'meer' : 'minder'}`;
   // ---- EERST HET ANTWOORD (CALC4): netto of loonkosten groot bovenaan, dan het document --------------------------
   const bladen = uitkomst?.bladen?.versie === 5 ? uitkomst.bladen : null;
   const gezocht = uitkomst?.richting?.soort === 'netto' ? uitkomst.richting : null;
   const gezochtZin = gezocht && docs ? (
     <p className={s.antwoordZoek}>
       Voor {euro(gezocht.gevraagd)} netto {perTekst} is het brutoloon <b>{euro(docs.loonstrook.bruto.bedrag)}</b>
-      {gezocht.verschilCent === 0 ? '.' : `. Op de cent komt het niet uit: het netto is dan ${euro(gezocht.netto)}.`}
+      {gezocht.uurloon != null ? <>, met een uurloon van <b>{euro(gezocht.uurloon)}</b></> : null}
+      {gezocht.verschilCent === 0 ? '.' : gezocht.uurloon != null
+        ? `. Deze cao rekent met een uurloon, en een cent per uur scheelt meer dan een cent netto. Daarom is het netto ${euro(gezocht.netto)}, ${centenTekst(gezocht.verschilCent)} dan je vroeg.`
+        : `. Op de cent komt het niet uit: het netto is dan ${euro(gezocht.netto)}.`}
     </p>
   ) : null;
   const antwoord = docs && !moetOpnieuw ? (
