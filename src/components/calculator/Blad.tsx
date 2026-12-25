@@ -115,10 +115,18 @@ export default function BladScherm({ blad }: { blad: Blad }) {
             if (r.soort === 'groep') {
               return <tr key={i} className={s.groep}><th scope="rowgroup" colSpan={n} className={s.links}>{r.cellen[0]}</th></tr>;
             }
-            // Wat er op een telefoon onder de regel staat: de cellen van de brede kolommen die een getal hebben.
-            const verborgen = blad.kolommen.flatMap((k, j) => (j > 0 && !k.smal && r.cellen[j] != null ? [{ k, w: r.cellen[j]! }] : []));
+            // Wat er op een telefoon onder de regel staat: de cellen van de brede kolommen die een getal hebben. Een subtotaal
+            // en het totaal krijgen geen plus (Brutoloon herhaalt alleen zichzelf); hun uitleg blijft onder het vraagteken.
+            const somRij = r.soort === 'sub' || r.soort === 'totaal';
+            const verborgen = somRij ? [] : blad.kolommen.flatMap((k, j) => (j > 0 && !k.smal && r.cellen[j] != null ? [{ k, w: r.cellen[j]! }] : []));
             const heeftUitleg = !!r.uitleg;
             const knop = heeftUitleg || verborgen.length > 0;
+            // Een subtotaal met alleen getallen in de brede kolommen ("Loon waarover je belasting betaalt"): op een telefoon
+            // staat dat bedrag over de smalle getalkolommen heen, zodat de regel niet leeg lijkt.
+            const smalGetal = blad.kolommen.filter((k, j) => j > 0 && k.smal).length;
+            const overSmal = somRij && blad.kolommen.every((k, j) => j === 0 || !k.smal || r.cellen[j] == null)
+              ? blad.kolommen.map((k, j) => (j > 0 && !k.smal ? r.cellen[j] : null)).find((c) => c != null) ?? null
+              : null;
             const isOpen = open.has(i);
             const meerId = `${uid}-meer-${i}`;
             const klasse = r.soort === 'sub' ? s.subRij : r.soort === 'totaal' ? s.totaal : s.regel;
@@ -133,7 +141,7 @@ export default function BladScherm({ blad }: { blad: Blad }) {
                         <span className={s.omschrijving}>
                           <span>{cel}</span>
                           {knop && (
-                            <button type="button" className={`${s.meer} ${heeftUitleg ? '' : s.alleenSmal}`} aria-expanded={isOpen} aria-controls={meerId}
+                            <button type="button" className={`${s.meer} ${heeftUitleg ? '' : s.alleenSmal} ${somRij ? s.alleenVraag : ''}`} aria-expanded={isOpen} aria-controls={meerId}
                               aria-label={heeftUitleg ? `Meer over ${cel}` : `Meer cijfers bij ${cel}`} onClick={() => zet(i)}>
                               <span aria-hidden="true" className={s.vraag}>?</span>
                               <span aria-hidden="true" className={s.plus}>{isOpen ? '−' : '+'}</span>
@@ -143,8 +151,9 @@ export default function BladScherm({ blad }: { blad: Blad }) {
                       </th>
                     );
                   }
-                  return <td key={k.sleutel} className={cls}>{cel ?? ''}</td>;
+                  return <td key={k.sleutel} className={`${cls} ${overSmal != null && k.smal ? s.nietSmal : ''}`}>{cel ?? ''}</td>;
                 })}
+                {overSmal != null && smalGetal > 0 && <td className={s.overSmal} colSpan={smalGetal}>{overSmal}</td>}
               </tr>,
               knop ? (
                 <tr key={`${i}-meer`} className={`${s.meerRij} ${heeftUitleg ? '' : s.alleenSmal}`} id={meerId} hidden={!isOpen}>
