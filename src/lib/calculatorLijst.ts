@@ -1,4 +1,5 @@
 import { unstable_cache } from 'next/cache';
+import { after } from 'next/server';
 
 /**
  * DE LIJST VAN DE REKENHULP OP DE SERVER (ronde CALC3-D).
@@ -13,17 +14,21 @@ import { unstable_cache } from 'next/cache';
  *
  * OMGEVING. `edges` komt uit calculatorOmgeving(): productie leest prod, een preview en localhost dev.
  *
- * REGIO. De twee pagina's draaien in fra1 (`preferredRegion` in hun page.tsx). In iad1, de standaard van Vercel, draaide
- * de edge van Supabase in de VS, ver van de databank in Frankfurt, en de lijst doet veel kleine databankvragen: daar
- * haalde hij de tijdgrens nooit (gemeten 25-12-2026 in de preview: x-vercel-id fra1::iad1, 5,3 s, geen lijst).
+ * REGIO. De functies van de site draaien in iad1 (de projectinstelling van Vercel). Dan draait ook de edge van Supabase
+ * in de VS, ver van de databank in Frankfurt, en de lijst doet veel kleine databankvragen: gemeten 25-12-2026 in de
+ * preview haalde hij 4 s nooit. Daarom wacht de pagina niet op de edge. `preferredRegion = 'fra1'` werkt niet: Next 16
+ * geeft op Vercel alleen 'auto', 'global' en 'home' door. De regio van het hele project verzetten is een keuze voor Tom.
  *
- * NOOIT HANGEN. Een korte tijdgrens (TIJDGRENS_MS). Lukt het niet, of is het antwoord niet zoals verwacht, dan komt er
- * null terug en laadt de browser de lijst zoals voorheen. Een fout wordt niet bewaard: unstable_cache bewaart alleen
- * wat de functie teruggeeft, en bij een fout gooit die.
+ * NOOIT HANGEN. De pagina wacht hooguit WACHT_MS op de cache (zie calculatorLijst hieronder). Lukt het ophalen niet, of
+ * is het antwoord niet zoals verwacht, dan laadt de browser de lijst zoals voorheen. Een fout wordt niet bewaard:
+ * unstable_cache bewaart alleen wat de functie teruggeeft, en bij een fout gooit die.
  */
 export type CalculatorLijst = { jaren: number[]; caos: unknown[]; sectoren: Record<string, unknown> };
 
-const TIJDGRENS_MS = 4000;
+/** Zo lang mag het ophalen zelf duren; het gebeurt op de achtergrond, dus niemand wacht erop. */
+const TIJDGRENS_MS = 15000;
+/** Zo lang wacht de pagina op de cache. Daarna gaat de pagina zonder lijst de deur uit en haalt de browser hem. */
+const WACHT_MS = 300;
 /** Hooguit een uur oud. */
 export const LIJST_CACHE_SECONDEN = 3600;
 
@@ -43,21 +48,32 @@ async function haal(edges: string): Promise<CalculatorLijst> {
 
 const bewaard = unstable_cache(haal, ['calculator-lijst-v1'], { revalidate: LIJST_CACHE_SECONDEN });
 
-/** Na een mislukte poging slaat deze instantie de server een poos over, zodat niet elke bezoeker op de tijdgrens wacht. */
+/** Na een mislukte poging slaat deze instantie de server een poos over, zodat er geen pogingen opstapelen. */
 const OVERSLAAN_MS = 5 * 60 * 1000;
 let overslaanTot = 0;
+const TE_LAAT = Symbol('te laat');
 
-/** De lijst voor deze omgeving, of null: dan haalt de browser hem op. */
+/**
+ * De lijst voor deze omgeving, of null: dan haalt de browser hem op.
+ *
+ * NOOIT WACHTEN OP DE EDGE. Staat de lijst in de cache, dan is hij er binnen een paar milliseconden. Zo niet, dan gaat de
+ * pagina na WACHT_MS zonder lijst de deur uit, en vult de server de cache op de achtergrond (`after`), zodat de volgende
+ * bezoeker hem wel meteen heeft. Na het vullen ververst unstable_cache hem eens per uur op de achtergrond.
+ */
 export async function calculatorLijst(edges: string): Promise<CalculatorLijst | null> {
   if (Date.now() < overslaanTot) return null;
-  try {
-    return await bewaard(edges);
-  } catch (e) {
+  const bezig = bewaard(edges).catch((e: unknown) => {
     overslaanTot = Date.now() + OVERSLAAN_MS;
     // Geen bedrag en geen persoon: alleen waarom het niet lukte, zodat het in de logboeken van Vercel te zien is.
     console.warn(`calculator-lijst: van de server niet gelukt, de browser haalt hem (${e instanceof Error ? e.name : 'fout'})`);
     return null;
+  });
+  const r = await Promise.race([bezig, new Promise<typeof TE_LAAT>((ok) => setTimeout(() => ok(TE_LAAT), WACHT_MS))]);
+  if (r === TE_LAAT) {
+    after(async () => { await bezig; });
+    return null;
   }
+  return r;
 }
 
 /** De namen van de cao's op de lijst, in de volgorde van de lijst, met "voorlopig" erbij waar dat geldt. Zonder "Geen cao". */

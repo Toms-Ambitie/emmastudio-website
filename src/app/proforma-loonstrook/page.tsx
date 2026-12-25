@@ -4,9 +4,6 @@ import { OG_IMAGES } from '@/lib/og';
 import { proformaTekst } from '@/data/calculatorTitels';
 
 const SITE = 'https://www.emmastudio.nl';
-
-/* CALC3-D: in Frankfurt, dicht bij de databank achter de rekenhulp (zie src/lib/calculatorLijst.ts). */
-export const preferredRegion = 'fra1';
 // Titels en teksten hangen aan één schakelaar: EIGEN_CAO_IN_TITEL in src/data/calculatorTitels.ts.
 const { titel: TITEL, beschrijving: BESCHRIJVING } = proformaTekst();
 // De kop en de zin op de pagina komen uit ontwerp versie 4 (CALC3) en hangen niet aan de schakelaar.
