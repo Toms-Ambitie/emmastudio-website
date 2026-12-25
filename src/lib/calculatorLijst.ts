@@ -13,6 +13,10 @@ import { unstable_cache } from 'next/cache';
  *
  * OMGEVING. `edges` komt uit calculatorOmgeving(): productie leest prod, een preview en localhost dev.
  *
+ * REGIO. De twee pagina's draaien in fra1 (`preferredRegion` in hun page.tsx). In iad1, de standaard van Vercel, draaide
+ * de edge van Supabase in de VS, ver van de databank in Frankfurt, en de lijst doet veel kleine databankvragen: daar
+ * haalde hij de tijdgrens nooit (gemeten 25-12-2026 in de preview: x-vercel-id fra1::iad1, 5,3 s, geen lijst).
+ *
  * NOOIT HANGEN. Een korte tijdgrens (TIJDGRENS_MS). Lukt het niet, of is het antwoord niet zoals verwacht, dan komt er
  * null terug en laadt de browser de lijst zoals voorheen. Een fout wordt niet bewaard: unstable_cache bewaart alleen
  * wat de functie teruggeeft, en bij een fout gooit die.
@@ -39,11 +43,19 @@ async function haal(edges: string): Promise<CalculatorLijst> {
 
 const bewaard = unstable_cache(haal, ['calculator-lijst-v1'], { revalidate: LIJST_CACHE_SECONDEN });
 
+/** Na een mislukte poging slaat deze instantie de server een poos over, zodat niet elke bezoeker op de tijdgrens wacht. */
+const OVERSLAAN_MS = 5 * 60 * 1000;
+let overslaanTot = 0;
+
 /** De lijst voor deze omgeving, of null: dan haalt de browser hem op. */
 export async function calculatorLijst(edges: string): Promise<CalculatorLijst | null> {
+  if (Date.now() < overslaanTot) return null;
   try {
     return await bewaard(edges);
-  } catch {
+  } catch (e) {
+    overslaanTot = Date.now() + OVERSLAAN_MS;
+    // Geen bedrag en geen persoon: alleen waarom het niet lukte, zodat het in de logboeken van Vercel te zien is.
+    console.warn(`calculator-lijst: van de server niet gelukt, de browser haalt hem (${e instanceof Error ? e.name : 'fout'})`);
     return null;
   }
 }
