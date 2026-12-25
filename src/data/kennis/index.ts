@@ -1,3 +1,4 @@
+import { rekenhulpenMarkdown } from '@/data/rekenhulpen';
 import { MODULES, MODULE_ORDER, MODULE_STATUS, LAUNCHED, APP_URL, SIGNUP_URL, modulePrijzenZin } from '@/data/modules';
 import { PACKAGES, packageListPrice, formatPrice } from '@/data/packages';
 import { FAQ, SECURITY } from '@/data/home';
@@ -313,6 +314,9 @@ const MOET_WEL = [
   // De cao-dekking. Verdwijnt deze regel, dan gokt Emma weer over cao's, en
   // dat was precies de klacht: "ik kan niet zien of jouw cao erin zit."
   'volledig ingelezen en gecontroleerd',
+  // CALC3-D: de twee gratis rekenhulpen. Verdwijnt het blok, dan weet Emma niet dat ze bestaan.
+  '/proforma-loonstrook',
+  '/werkgeverslasten-berekenen',
 ];
 
 function keurKennisbasis(tekst: string): void {
@@ -372,6 +376,7 @@ export function bouwKennisbasis(): string {
     prijsBlok(),
     modulesBlok(),
     pakkettenBlok(),
+    rekenhulpenMarkdown('## De gratis rekenhulpen op de website'),
     beginnenBlok(),
     veiligheidBlok(),
     vergelijkBlok(),

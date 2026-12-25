@@ -40,15 +40,14 @@ const H2 = 'font-display text-[28px] font-bold tracking-[-0.02em] text-emma-ink'
 const SECTIE = 'px-5 md:px-8 lg:px-10';
 const LINK = 'font-medium text-emma-coral hover:underline';
 
-/** "Je rekent zonder cao, of met een van deze cao's: A, B (voorlopig) en C." Uit de lijst van de rekenhulp. */
+/** "Je rekent zonder cao, of met een van deze cao's: A, B (voorlopig) en C." Uit de lijst van de rekenhulp. Leeg als de
+ *  server de lijst niet had: dan staat de zin er niet, in plaats van een lijst die met de hand is bijgehouden. */
 function caoZin(namen: { naam: string; voorlopig: boolean }[]): string | null {
   if (!namen.length) return null;
   const delen = namen.map((c) => (c.voorlopig ? `${c.naam} (voorlopig)` : c.naam));
   const lijst = delen.length === 1 ? delen[0] : `${delen.slice(0, -1).join(', ')} en ${delen[delen.length - 1]}`;
-  const voorlopig = namen.some((c) => c.voorlopig)
-    ? ' Bij een cao met voorlopig is een deel van de cijfers voor het jaar nog niet bekend; dan rekenen we met het laatst bekende cijfer en zeggen we welk.'
-    : '';
-  return `Je rekent zonder cao, of met een van deze cao's: ${lijst}.${voorlopig}`;
+  // Wat Voorlopig betekent, zegt het blok "Per cao" er direct boven al.
+  return `Je rekent zonder cao, of met een van deze cao's: ${lijst}.`;
 }
 
 function jsonLd(pagina: CalculatorPad, naam: string, beschrijving: string, vragen: Vraag[]) {

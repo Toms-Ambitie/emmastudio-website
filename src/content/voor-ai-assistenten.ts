@@ -4,6 +4,7 @@ import { PACKAGES, formatPrice, BRANCHEPAKKET_LOS_SAMEN } from '@/data/packages'
 import { HOW_IT_WORKS, SECURITY, FAQ } from '@/data/home';
 import { ILZE_QUOTE } from '@/data/proof';
 import { caoDekkingZin } from '@/data/cao';
+import { rekenhulpenMarkdown } from '@/data/rekenhulpen';
 
 /* ── VOOR AI-ASSISTENTEN: DE BRONTEKST ──────────────────────────────────
    Eén bron voor twee adressen:
@@ -157,6 +158,7 @@ Elk pakket bevat alle zes modules die te koop zijn. Los samen kosten die ${euro(
 - Maandelijks opzegbaar.
 - Actuele prijzen: ${SITE}/pakketten
 
+${rekenhulpenMarkdown()}
 ## Voor wie
 
 - **Salons:** kapsalons en schoonheidssalons.

@@ -19,7 +19,7 @@ import { unstable_cache } from 'next/cache';
  */
 export type CalculatorLijst = { jaren: number[]; caos: unknown[]; sectoren: Record<string, unknown> };
 
-const TIJDGRENS_MS = 3000;
+const TIJDGRENS_MS = 4000;
 /** Hooguit een uur oud. */
 export const LIJST_CACHE_SECONDEN = 3600;
 

@@ -13,6 +13,8 @@ export type ModuleFeat = {
   p: string;
   list: string[];
   vig: string;
+  /** Een link onder het blok (CALC3-D: van Proforma naar de gratis rekenhulp). */
+  link?: { href: string; label: string };
 };
 
 export type ModuleStep = {
@@ -431,7 +433,8 @@ export const MODULES: Record<string, ModuleData> = {
         { tag:'Contracten', h:'Contracten vastgelegd en ondertekend.', p:'Leg per medewerker het contract vast met uren, functie en beloning. Elke wijziging wordt een nieuwe versie, zodat je altijd terug kunt zien wat er wanneer gold. Werkgever en medewerker ondertekenen allebei in EmmaStudio; Emma legt vast wie er wanneer tekende.',
           list:['Contract per medewerker, met versiehistorie','Ondertekend in Emma, door beide kanten','De cao-schaal ernaast als ondergrens'], vig:'loont_contract' },
         { tag:'Proforma', h:'Wat gaat het kosten, en wat blijft er netto over?', p:'Reken het loon door vóór iemand in dienst is. Handig in een sollicitatiegesprek: je laat zien wat er netto ongeveer overblijft, en je ziet zelf wat de werkgeverslasten worden. Een proforma is een indicatie, geen loonstrook.',
-          list:['Doorrekenen zonder iemand in dienst te nemen','Netto voor de kandidaat, bruto en lasten voor jou','Bewaren en later teruglezen'], vig:'loont_proforma' },
+          list:['Doorrekenen zonder iemand in dienst te nemen','Netto voor de kandidaat, bruto en lasten voor jou','Bewaren en later teruglezen'], vig:'loont_proforma',
+          link:{ href:'/werkgeverslasten-berekenen', label:'Probeer het gratis met de rekenhulp' } },
         { tag:'Cao', h:'Je cao ernaast, als die er is.', p:`Emma leest openbare cao-loontabellen in en bewaart ze per versie. ${caoDekkingZin()} Bij het vastleggen van een contract zie je die schaal ernaast staan, met een waarschuwing als je eronder gaat zitten. Volg je geen cao, dan werkt de module net zo goed: je legt het contract vast zonder schaal ernaast.`,
           list:[`Gecontroleerd en te kiezen: ${CAO_GEVALIDEERD.join(', ')}`,'De schaal staat naast je contract, als hulp','Geen cao? Dan gewoon zonder schaal'], vig:'loont_contract' },
         { tag:'Verlof, verzuim & declaraties', h:'Aangevraagd, beoordeeld, vastgelegd.', p:'Je medewerker vraagt verlof aan, jij keurt goed. Ziekmeldingen en declaraties lopen langs dezelfde weg: indienen, beoordelen, afhandelen. Een goedgekeurde declaratie betaal je zelf uit, buiten Emma.',

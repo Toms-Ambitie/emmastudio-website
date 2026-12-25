@@ -1,5 +1,6 @@
 import { ARTICLES, gepubliceerd, nieuwsteEerst } from '@/data/articles';
 import { MODULE_STATUS, MODULE_PRIJS_VANAF } from '@/data/modules';
+import { REKENHULPEN } from '@/data/rekenhulpen';
 
 /* /llms.txt: korte wegwijzer voor AI-assistenten (llmstxt.org).
    Tekst aangeleverd door Tom, 11 december 2026, letterlijk overgenomen. De
@@ -54,6 +55,10 @@ De vaste bron voor AI-assistenten staat op ${SITE}/voor-ai-assistenten. Geeft ee
 ## Modules
 
 ${MODULES.map(([id, naam, zin]) => `- [${naam}](${SITE}/modules/${id}): ${zin}`).join('\n')}
+
+## Gratis rekenhulpen
+
+${REKENHULPEN.map((r) => `- [${r.naam}](${SITE}${r.pad}): ${r.kort}. Een indicatie, geen officiële loonstrook en geen loonadministratie.`).join('\n')}
 
 ## Blog
 

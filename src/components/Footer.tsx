@@ -72,6 +72,9 @@ export default function Footer() {
             <Link href="/vergelijk">Vergelijk</Link>
             <Link href="/veiligheid">Veiligheid</Link>
             <Link href="/kennisbank">Kennisbank</Link>
+            {/* CALC3-D: de twee gratis rekenhulpen */}
+            <Link href="/proforma-loonstrook">Proforma loonstrook</Link>
+            <Link href="/werkgeverslasten-berekenen">Werkgeverslasten</Link>
           </div>
           <div className="foot__col">
             <h2>Emma</h2>
