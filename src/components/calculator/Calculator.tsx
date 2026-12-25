@@ -572,8 +572,19 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
         setRem(typeof j.fout === 'string' ? j.fout : 'Je hebt er vandaag genoeg gerekend, maak een gratis account.');
         return;
       }
+      // Een edge van voor CALC4 weigert het veld netto met "De calculator kent dit veld niet."
+      if (netto && r.status === 400 && typeof j?.fout === 'string' && /kent dit veld niet/.test(j.fout)) {
+        setFout({ tekst: 'Rekenen vanaf het netto kan op dit moment niet. Kies Bruto, of probeer het later opnieuw.' });
+        return;
+      }
       if (!r.ok || !j || typeof j.perMaand !== 'number' || j.documenten?.versie !== 1) {
         setFout({ tekst: typeof j?.fout === 'string' ? j.fout : 'Er ging iets mis aan onze kant. Probeer het later opnieuw.', veld: j?.veld });
+        return;
+      }
+      // Een edge van voor CALC4 kent het netto niet en rekent dan met het cao-loon. Dat bedrag tonen we niet als het
+      // antwoord op een netto: de website mag eerder uit dan de edge (zie de uitrolvolgorde in .rCALC4-verslag.md).
+      if (netto && j.richting?.soort !== 'netto') {
+        setFout({ tekst: 'Rekenen vanaf het netto kan op dit moment niet. Kies Bruto, of probeer het later opnieuw.' });
         return;
       }
       naarUitkomst.current = true;
