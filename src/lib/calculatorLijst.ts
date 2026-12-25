@@ -18,6 +18,8 @@ import { after } from 'next/server';
  * in de VS, ver van de databank in Frankfurt, en de lijst doet veel kleine databankvragen: gemeten 25-12-2026 in de
  * preview haalde hij 4 s nooit. Daarom wacht de pagina niet op de edge. `preferredRegion = 'fra1'` werkt niet: Next 16
  * geeft op Vercel alleen 'auto', 'global' en 'home' door. De regio van het hele project verzetten is een keuze voor Tom.
+ * De kop x-region laat de edge zelf in Frankfurt draaien: gemeten op prod 25-12-2026 vanuit de VS 2,4 tot 3,0 s in plaats
+ * van 11 s (een koude start daar duurde 38 s).
  *
  * NOOIT HANGEN. De pagina wacht hooguit WACHT_MS op de cache (zie calculatorLijst hieronder). Lukt het ophalen niet, of
  * is het antwoord niet zoals verwacht, dan laadt de browser de lijst zoals voorheen. Een fout wordt niet bewaard:
@@ -36,7 +38,8 @@ async function haal(edges: string): Promise<CalculatorLijst> {
   const t0 = Date.now();
   const r = await fetch(`${edges}/proforma-openbaar`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    // De databank staat in Frankfurt. Zonder deze kop draait de edge naast de server van Vercel, in de VS (zie REGIO).
+    headers: { 'content-type': 'application/json', 'x-region': 'eu-central-1' },
     body: JSON.stringify({ actie: 'lijst' }),
     cache: 'no-store',
     signal: AbortSignal.timeout(TIJDGRENS_MS),
