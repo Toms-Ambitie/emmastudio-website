@@ -74,7 +74,8 @@ export default function Footer() {
             <Link href="/kennisbank">Kennisbank</Link>
             {/* CALC3-D: de twee gratis rekenhulpen */}
             <Link href="/proforma-loonstrook">Proforma loonstrook</Link>
-            <Link href="/werkgeverslasten-berekenen">Werkgeverslasten</Link>
+            {/* Zacht afbreekstreepje: als één woord maakte "Werkgeverslasten" de kolom op 320 breed te breed (scrollWidth 335). */}
+            <Link href="/werkgeverslasten-berekenen">{'Werkgevers\u00ADlasten'}</Link>
           </div>
           <div className="foot__col">
             <h2>Emma</h2>
