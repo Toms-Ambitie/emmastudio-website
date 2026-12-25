@@ -1,0 +1,62 @@
+{
+ "na-proforma-loonstrook.json": {
+  "url": "lokaal next start/proforma-loonstrook",
+  "scores": {
+   "performance": 90,
+   "accessibility": 100,
+   "best-practices": 96,
+   "seo": 100
+  },
+  "lcp": "3.5 s"
+ },
+ "na-werkgeverslasten-berekenen.json": {
+  "url": "lokaal next start/werkgeverslasten-berekenen",
+  "scores": {
+   "performance": 91,
+   "accessibility": 100,
+   "best-practices": 96,
+   "seo": 100
+  },
+  "lcp": "3.5 s"
+ },
+ "prod-proforma-loonstrook.json": {
+  "url": "https://www.emmastudio.nl/proforma-loonstrook",
+  "scores": {
+   "performance": 70,
+   "accessibility": 92,
+   "best-practices": 100,
+   "seo": 100
+  },
+  "lcp": "6.9 s"
+ },
+ "prod-werkgeverslasten-berekenen.json": {
+  "url": "https://www.emmastudio.nl/werkgeverslasten-berekenen",
+  "scores": {
+   "performance": 70,
+   "accessibility": 92,
+   "best-practices": 100,
+   "seo": 100
+  },
+  "lcp": "6.9 s"
+ },
+ "proforma-loonstrook.json": {
+  "url": "lokaal next start/proforma-loonstrook",
+  "scores": {
+   "performance": 91,
+   "accessibility": 92,
+   "best-practices": 96,
+   "seo": 100
+  },
+  "lcp": "3.5 s"
+ },
+ "werkgeverslasten-berekenen.json": {
+  "url": "lokaal next start/werkgeverslasten-berekenen",
+  "scores": {
+   "performance": 68,
+   "accessibility": 92,
+   "best-practices": 96,
+   "seo": 100
+  },
+  "lcp": "7.9 s"
+ }
+}

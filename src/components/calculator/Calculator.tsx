@@ -1058,7 +1058,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
         </div>
 
         <div className={s.sectie}>
-          <h3 className={s.sectieKop}>Cao en functie</h3>
+          <h2 className={s.sectieKop}>Cao en functie</h2>
           {rij({
             id: 'calc-cao', label: 'Cao', fouten: ['cao'],
             uitleg: [
@@ -1136,7 +1136,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
 
         {werkgever && (
           <div className={s.sectie}>
-            <h3 className={s.sectieKop}>Je bedrijf</h3>
+            <h2 className={s.sectieKop}>Je bedrijf</h2>
             {rij({
               id: 'calc-contract', label: 'Contract', groep: true, fouten: ['contract'],
               uitleg: 'Vast en op papier: lage WW-premie. Tijdelijk, oproep of nuluren: hoge WW-premie.',
@@ -1214,7 +1214,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
         </details>
 
         <div className={s.onder}>
-          <div ref={turnstileVak} id="calc-turnstile" tabIndex={-1} className={s.turnstile} aria-label="Controle tegen robots" />
+          <div ref={turnstileVak} id="calc-turnstile" tabIndex={-1} className={s.turnstile} role="group" aria-label="Controle tegen robots" />
           <button type="submit" className={`${s.knop} ${s.primair}`} disabled={bezig || dicht}>
             {bezig ? 'Bezig met rekenen' : 'Bereken'}
           </button>
