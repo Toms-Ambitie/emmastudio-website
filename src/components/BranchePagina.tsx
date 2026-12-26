@@ -3,9 +3,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Voetregel from '@/components/Voetregel';
 import ModuleFaq from '@/components/ModuleFaq';
-import { BRANCHEPAKKET_LOS_SAMEN, BRANCHEPAKKET_PRIJS, formatPrice } from '@/data/packages';
+import { BRANCHEPAKKET_LOS_SAMEN, BRANCHEPAKKET_PRIJS, PACKAGES, formatPrice } from '@/data/packages';
+import { LAUNCHED } from '@/data/modules';
 import type { Branchepagina } from '@/data/branchepaginas';
 import { OG_IMAGES } from '@/lib/og';
+import { ORGANISATIE, SITE } from '@/lib/schema';
 
 /**
  * De opbouw van de branchepagina's /salons, /horeca en /installateurs (ronde LANDING, 26-12-2026).
@@ -23,6 +25,59 @@ const KNOP = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-emm
 const PRIJSREGEL = `€ ${formatPrice(BRANCHEPAKKET_PRIJS)} per maand voor je hele team, exclusief btw · 14 dagen gratis · maandelijks opzegbaar`;
 const AFSCHRIJVEN = 'Je vult je betaalgegevens meteen in. Er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets.';
 
+/**
+ * Gestructureerde gegevens (LANDING2): het pakket als SoftwareApplication met één aanbod, en het kruimelpad
+ * Home > Pakketten > pakket. Alleen wat de pagina zelf zegt: het bedrag komt uit BRANCHEPAKKET_PRIJS, per maand en
+ * exclusief btw. Geen reviews en geen beoordeling. InStock alleen als het pakket echt te koop is (purchasable in
+ * packages.ts, volgt plans.purchasable op prod) en de aanmelding open staat; anders PreOrder, zoals op de modulepagina's.
+ */
+function brancheJsonLd(pagina: Branchepagina) {
+  const pakket = PACKAGES.find((p) => p.name === pagina.label);
+  if (!pakket) throw new Error(`branchepagina ${pagina.pad}: "${pagina.label}" staat niet in PACKAGES`);
+  const url = `${SITE}${pagina.pad}`;
+  const koopbaar = pakket.purchasable && LAUNCHED;
+  const prijs = BRANCHEPAKKET_PRIJS.toFixed(2);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'SoftwareApplication',
+        '@id': `${url}#software`,
+        name: pagina.label,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+        inLanguage: 'nl-NL',
+        description: pagina.beschrijving,
+        url,
+        offers: {
+          '@type': 'Offer',
+          price: prijs,
+          priceCurrency: 'EUR',
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: prijs,
+            priceCurrency: 'EUR',
+            valueAddedTaxIncluded: false,
+            billingDuration: 'P1M',
+            unitText: 'per maand',
+          },
+          availability: koopbaar ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
+          url: koopbaar ? pagina.aanmeldUrl : url,
+        },
+        publisher: ORGANISATIE,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+          { '@type': 'ListItem', position: 2, name: 'Pakketten', item: `${SITE}/pakketten` },
+          { '@type': 'ListItem', position: 3, name: pagina.label, item: url },
+        ],
+      },
+    ],
+  };
+}
+
 export default function BranchePagina({ pagina, boodschap }: { pagina: Branchepagina; boodschap?: string }) {
   const k = boodschap && boodschap in pagina.boodschappen ? boodschap : pagina.standaard;
   const b = pagina.boodschappen[k];
@@ -32,6 +87,7 @@ export default function BranchePagina({ pagina, boodschap }: { pagina: Branchepa
 
   return (
     <main id="main-content">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(brancheJsonLd(pagina)) }} />
       {/* 1 · HERO. Kop en knop boven de vouw op 1440x900 en 390x844; de afdruk naast de tekst, op een telefoon eronder. */}
       <section className={`bg-emma-petrol text-emma-creme ${SECTIE}`}>
         <div className="mx-auto grid max-w-7xl items-center gap-10 pb-16 pt-24 md:pt-28 lg:grid-cols-[1fr_1.15fr] lg:gap-14 lg:pb-20">

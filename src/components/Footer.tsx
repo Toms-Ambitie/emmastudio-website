@@ -69,6 +69,10 @@ export default function Footer() {
             <Link href="/#hoe">Hoe het werkt</Link>
             <Link href="/#prijs">Prijs</Link>
             <Link href="/pakketten">Pakketten</Link>
+            {/* LANDING2: de drie pakketpagina's, direct onder Pakketten. */}
+            <Link href="/salons">Emma voor Salons</Link>
+            <Link href="/horeca">Emma voor Horeca</Link>
+            <Link href="/installateurs">Emma voor Installateurs</Link>
             <Link href="/vergelijk">Vergelijk</Link>
             <Link href="/veiligheid">Veiligheid</Link>
             <Link href="/kennisbank">Kennisbank</Link>

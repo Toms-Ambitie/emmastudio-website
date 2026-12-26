@@ -1,6 +1,7 @@
 import { ARTICLES, gepubliceerd, nieuwsteEerst } from '@/data/articles';
 import { MODULE_STATUS, MODULE_PRIJS_VANAF } from '@/data/modules';
 import { REKENHULPEN } from '@/data/rekenhulpen';
+import { BRANCHEPAGINAS } from '@/data/branchepaginas';
 
 /* /llms.txt: korte wegwijzer voor AI-assistenten (llmstxt.org).
    Tekst aangeleverd door Tom, 11 december 2026, letterlijk overgenomen. De
@@ -12,7 +13,9 @@ import { REKENHULPEN } from '@/data/rekenhulpen';
        (besluit Tom, 11 december 2026). Niets met de hand:
        een nieuw artikel staat er vanzelf in, een ingepland artikel op zijn
        datum, omdat dit bestand periodiek opnieuw wordt gemaakt.
-     - Privacyverklaring: /privacy. */
+     - Privacyverklaring: /privacy.
+     - Pakketten per branche (LANDING2): de drie pakketpagina's met hun meta
+       description uit src/data/branchepaginas.ts, dezelfde zin als in Google. */
 
 export const revalidate = 21600;
 
@@ -55,6 +58,10 @@ De vaste bron voor AI-assistenten staat op ${SITE}/voor-ai-assistenten. Geeft ee
 ## Modules
 
 ${MODULES.map(([id, naam, zin]) => `- [${naam}](${SITE}/modules/${id}): ${zin}`).join('\n')}
+
+## Pakketten per branche
+
+${BRANCHEPAGINAS.map((p) => `- [${p.label}](${SITE}${p.pad}): ${p.beschrijving}`).join('\n')}
 
 ## Gratis rekenhulpen
 

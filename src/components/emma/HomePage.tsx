@@ -712,6 +712,16 @@ function PackagesSection() {
         ))}
       </div>
 
+      {/* LANDING2: de drie pakketpagina's, alleen namen en links. Zelfde kop- en linkstijl als de kaarten en /pakketten. */}
+      <nav aria-labelledby="jouw-vak" className="mt-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+        <h3 id="jouw-vak" className="font-display text-lg font-bold text-emma-ink">Emma voor jouw vak</h3>
+        {PACKAGES.filter((pkg) => pkg.pagina).map((pkg) => (
+          <Link key={pkg.name} href={pkg.pagina!} className="text-sm font-medium text-emma-coral-strong underline underline-offset-2">
+            {pkg.name}
+          </Link>
+        ))}
+      </nav>
+
       <p className="mt-8 text-center text-sm text-emma-subtext">
         {PACKAGES_SECTION.foot}
       </p>

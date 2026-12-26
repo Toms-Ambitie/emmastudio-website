@@ -43,8 +43,9 @@ export type Branchepagina = {
   vragen: { q: string; a: string }[];
   /** Achtergrond van de prijsband: de branchetint uit brandbook v2.1, p. 13 (als volledige klasse, voor Tailwind). */
   prijsband: string;
-  /** Kleur van "per maand, exclusief btw" in de prijsband: subtekst haalt op de installateurstint maar 4,44:1, dus
-   *  daar de lopende-tekstkleur (7,66:1). */
+  /** Kleur van "per maand, exclusief btw" in de prijsband. Subtekst (#6E655C) haalt AA (4,5:1) niet op de salontint
+   *  (4,23:1) en de installateurstint (4,44:1); daar staat de lopende-tekstkleur (7,30:1 en 7,66:1). Op de horecatint
+   *  haalt subtekst 4,55:1. */
   prijsbandSubtekst: string;
   verderLezen: { href: string; tekst: string };
   aanmeldUrl: string;
@@ -119,8 +120,8 @@ export const SALONS: Branchepagina = {
   ],
   pastHet: 'Emma koppelt met e-Boekhouden.nl en Moneybird. Een rechtstreekse koppeling met je boekingssoftware is er nog niet. Je uploadt je omzetoverzicht, en Emma leest het bedrag en de periode eruit. Jij controleert.',
   vragen: VRAGEN,
-  prijsband: 'bg-[#F4EADB]',
-  prijsbandSubtekst: 'text-emma-subtext',
+  prijsband: 'bg-[#ECDCC0]',
+  prijsbandSubtekst: 'text-emma-ink-2',
   verderLezen: { href: '/kennisbank/emmastudio-voor-kappers', tekst: 'EmmaStudio nu ook volledig voor kappers' },
   aanmeldUrl: SIGNUP_URL,
 };
@@ -162,11 +163,13 @@ export const INSTALLATEURS: Branchepagina = {
   pad: '/installateurs',
   label: 'Emma voor Installateurs',
   titel: 'Emma voor Installateurs · Facturen, cijfers en je team op één plek',
-  beschrijving: `Online bedrijfssoftware voor je installatiebedrijf: facturen en cijfers op één scherm, je team met de cao ernaast. ${PRIJS}, 14 dagen gratis.`,
+  // Kop en beschrijving noemen de koppeling: zonder e-Boekhouden.nl of Moneybird vraagt EmmaBoekt eerst om te koppelen
+  // (boekt/index.ts:784), dus het facturenoverzicht is alleen waar mét koppeling (LANDING2, 26-12-2026).
+  beschrijving: `Online bedrijfssoftware voor je installatiebedrijf: koppel e-Boekhouden.nl of Moneybird en zie je facturen op één scherm, je team met de cao ernaast. ${PRIJS}, 14 dagen gratis.`,
   boodschappen: {
     inzicht: {
       kop: 'Zien wat er openstaat en wat er binnen is',
-      alinea: 'Je facturen op één scherm: wat op tijd is, wat betaald is en wat te laat is. Zonder dat je je boekhoudpakket opent. Jij doet je werk. Emma de rest.',
+      alinea: 'Koppel e-Boekhouden.nl of Moneybird en zie je facturen op één scherm: wat op tijd is, wat betaald is en wat te laat is. Zonder dat je je boekhoudpakket opent. Jij doet je werk. Emma de rest.',
       beeld: '/assets/app/boekt.jpg',
       alt: 'Het scherm Facturen van EmmaBoekt: wat openstaat, betaald en te laat is, bij een demo-installatiebedrijf.',
       blok: 'omzet',

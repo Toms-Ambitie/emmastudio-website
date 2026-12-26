@@ -5,6 +5,7 @@ import { HOW_IT_WORKS, SECURITY, FAQ } from '@/data/home';
 import { ILZE_QUOTE } from '@/data/proof';
 import { caoDekkingZin } from '@/data/cao';
 import { rekenhulpenMarkdown } from '@/data/rekenhulpen';
+import { BRANCHEPAGINAS } from '@/data/branchepaginas';
 
 /* ── VOOR AI-ASSISTENTEN: DE BRONTEKST ──────────────────────────────────
    Eén bron voor twee adressen:
@@ -151,6 +152,9 @@ Elk pakket bevat alle zes modules die te koop zijn. Los samen kosten die ${euro(
 | Emma voor Salons | Boekt, Waakt, Loont, Vindt, Ziet, Coacht | € 69 |
 | Emma voor Horeca | Boekt, Waakt, Loont, Vindt, Ziet, Coacht | € 69 |
 | Emma voor Installateurs | Boekt, Waakt, Loont, Vindt, Ziet, Coacht | € 69 |
+
+**Pagina per pakket:**
+${BRANCHEPAGINAS.map((p) => `- [${p.label}](${SITE}${p.pad}): ${p.beschrijving}`).join('\n')}
 
 **Voorwaarden van de prijzen:**
 - Alle prijzen zijn per maand, exclusief btw, per onderneming en ongeacht het aantal gebruikers.
