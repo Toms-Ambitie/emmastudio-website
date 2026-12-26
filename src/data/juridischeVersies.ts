@@ -5,19 +5,16 @@
    naar de nieuwe versie, en op de ingangsdatum zelf wisselt de website vanzelf. De datum is dezelfde als in
    docs/juridisch/register.json van de app-repo.
 
-   WAAROM PER SOORT (ronde CALC). De verwerkersovereenkomst 1.6 geldt sinds 17 december 2026; de privacyverklaring 1.11 krijgt
-   haar eigen datum, de dag van de uitrol naar prod. Tom vult PRIVACY_1_11 in op die dag, gelijk met
+   WAAROM PER SOORT (ronde CALC). Een soort kan een nieuwe versie krijgen zonder de andere. De datum is gelijk aan
    `node tools/juridisch1/versie-maken.mjs --datum <die dag>` in de app-repo.
 
    CONCEPTDATUM, ALLEEN BUITEN PRODUCTIE. Om de websitetekst op de byte naast het concept te leggen voordat Tom de datum kiest
    (tools/juridisch-website.mjs --concept <datum> --basis <lokale site>), leest een lokale of preview-build de datum uit
    JURIDISCH_CONCEPTDATUM. Op productie telt alleen de constante hieronder. */
 
-/** De privacyverklaring 1.11 geldt sinds 19 december 2026 (go van Tom, 19-12; ronde CALC-P). */
-
-/** De ingangsdatum van de privacyverklaring 1.12: 26 december 2026 (akkoord van Tom op 25-12-2026, ronde CALC3-D). Tot die dag
- *  geldt 1.11 en staat er een link naar /privacy/1.12. Dezelfde datum als in docs/juridisch/register.json van de app-repo. */
-const PRIVACY_1_12: string | null = '2026-12-26';
+/** De verwerkersovereenkomst 1.7 en de privacyverklaring 1.13: 27 december 2026 (opdracht van Tom op 26-12-2026, ronde JURTEKST4).
+ *  Tot die dag gelden 1.6 en 1.12, met een link naar de nieuwe versie. Dezelfde datum als in docs/juridisch/register.json van de app-repo. */
+const JURTEKST4: string | null = '2026-12-27';
 
 function conceptDatum(): string | null {
   if (process.env.VERCEL_ENV === 'production') return null;
@@ -26,8 +23,8 @@ function conceptDatum(): string | null {
 }
 
 export const NIEUW = {
-  verwerkersovereenkomst: { versie: '1.6', pad: '/verwerkersovereenkomst', ingangsdatum: (): string | null => '2026-12-17' },
-  privacyverklaring: { versie: '1.12', pad: '/privacy', ingangsdatum: (): string | null => PRIVACY_1_12 ?? conceptDatum() },
+  verwerkersovereenkomst: { versie: '1.7', pad: '/verwerkersovereenkomst', ingangsdatum: (): string | null => JURTEKST4 ?? conceptDatum() },
+  privacyverklaring: { versie: '1.13', pad: '/privacy', ingangsdatum: (): string | null => JURTEKST4 ?? conceptDatum() },
 } as const;
 
 export type JuridischeSoort = keyof typeof NIEUW;

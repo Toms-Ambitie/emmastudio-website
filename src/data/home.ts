@@ -216,7 +216,7 @@ export const SECURITY = {
   cards: [
     { title: 'Jouw data, jouw eigendom', desc: 'Je gegevens worden alleen verwerkt om de modules te laten werken. Je bedrijfsgegevens, zoals je boekhouding en loon, worden nooit verkocht of gedeeld. De website meet bezoek met je toestemming via de cookiemelding.' },
     { title: 'Versleuteld gekoppeld', desc: 'Koppel je Emma aan een externe dienst, dan wordt je sleutel versleuteld opgeslagen en nooit getoond.' },
-    { title: 'Opgeslagen in de EU', desc: 'Je bedrijfsdata staat binnen de Europese Unie, op servers in Frankfurt. Onze website en e-mailverzending lopen via Amerikaanse dienstverleners onder Europese standaardcontractbepalingen. Meer daarover lees je in ons privacybeleid.' },
+    { title: 'Opgeslagen in de EU', desc: 'Je bedrijfsdata staat binnen de Europese Unie, op servers in Frankfurt. Eens per week maken we een extra back-up; die staat versleuteld bij GitHub in de Verenigde Staten. Onze website en e-mailverzending lopen via Amerikaanse dienstverleners onder Europese standaardcontractbepalingen. Meer daarover lees je in ons privacybeleid.' },
   ],
 };
 
@@ -236,7 +236,7 @@ export const FAQ = {
     { q: 'Welke modules kan ik nu gebruiken?', a: `Zes. EmmaBoekt voor je boekhouding, EmmaWaakt voor je cijfers, EmmaZiet voor je markt, EmmaVindt voor personeel werven, EmmaCoacht voor gesprekken met je team en EmmaLoont voor contracten, verlof en je cao. ${modulePrijzenZin()}. Je begint met 14 dagen gratis en betaalt pas vanaf dag 15. EmmaSchrijft en EmmaPromoot zijn in ontwikkeling. Op elke modulepagina zie je waar een module staat.` },
     { q: 'Kan ik Emma gewoon een vraag stellen over mijn cijfers?', a: 'Ja. In EmmaStudio zit Vraag Emma: je typt een vraag over je eigen administratie, bijvoorbeeld wie er nog niet heeft betaald, en het antwoord komt uit je eigen gegevens. Emma zegt er altijd bij waarop het antwoord is gebaseerd en linkt naar het scherm waar je het zelf kunt nakijken.' },
     { q: 'Wat gebeurt er na die 14 dagen?', a: 'Bij het starten vul je je betaalgegevens in, met automatische incasso of een kaart. De eerste 14 dagen wordt er niets afgeschreven. Zeg je voor dag 15 op, dan betaal je niets. Opzeggen doe je zelf in EmmaStudio, onder Abonnement. Zeg je niet op, dan loopt je abonnement door en betaal je vanaf dag 15 per maand.' },
-    { q: 'Hoe zit het met privacy en beveiliging?', a: 'Je bedrijfsdata staat binnen de Europese Unie, op servers in Frankfurt. Onze website en e-mailverzending lopen via Amerikaanse dienstverleners onder Europese standaardcontractbepalingen. Je gegevens worden alleen verwerkt om Emma te laten werken. Je bedrijfsgegevens, zoals je boekhouding en loon, worden nooit verkocht of gedeeld. De website meet bezoek met je toestemming via de cookiemelding. De koppeling met je boekhouding is versleuteld en voldoet aan de AVG.' },
+    { q: 'Hoe zit het met privacy en beveiliging?', a: 'Je bedrijfsdata staat binnen de Europese Unie, op servers in Frankfurt. Eens per week maken we een extra back-up; die staat versleuteld bij GitHub in de Verenigde Staten. Onze website en e-mailverzending lopen via Amerikaanse dienstverleners onder Europese standaardcontractbepalingen. Je gegevens worden alleen verwerkt om Emma te laten werken. Je bedrijfsgegevens, zoals je boekhouding en loon, worden nooit verkocht of gedeeld. De website meet bezoek met je toestemming via de cookiemelding. De koppeling met je boekhouding is versleuteld en voldoet aan de AVG.' },
   ],
 };
 

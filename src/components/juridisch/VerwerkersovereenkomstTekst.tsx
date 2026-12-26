@@ -11,12 +11,12 @@ import VersieRegel from './VersieRegel';
 
    De subverwerkerslijst is NIET verzonnen maar afgelezen uit de code van het
    platform: Supabase (database + opslag), Vercel (hosting), Stripe (betalingen),
-   Resend (e-mail), en de AI-laag in supabase/functions/ai/ die op twee providers
+   Resend (e-mail), GitHub (de wekelijkse back-up, kopie-prod.yml in de app-repo), en de AI-laag in supabase/functions/ai/ die op twee providers
    uitkomt: Anthropic (api.anthropic.com, providers.ts) en Google (Gemini, zie
    models.json). Die laatste twee zijn geen detail: bonnen, facturen en financiele
    overzichten gaan er doorheen. Ze horen dus in de lijst, niet erbuiten. */
 
-/* Versie 1.6 staat er naast de versie die nu geldt; alleen de stukken achter `nieuw` verschillen. De woorden komen uit
+/* Versie 1.7 staat er naast 1.6 (geldt sinds 17 december 2026); alleen de stukken achter `nieuw` verschillen. De woorden komen uit
    docs/juridisch van de app-repo en zijn daar op de byte mee te vergelijken (tools/juridisch-website.mjs). */
 export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?: boolean }) {
   return (
@@ -32,13 +32,9 @@ export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?:
 
             <h1>Verwerkersovereenkomst</h1>
             {nieuw ? (
-              <>
-                <p className="legal__meta">Toms Ambitie · Versie 1.6 · Ingangsdatum: {INGANGSDATUM_TEKST}</p>
-              </>
+              <p className="legal__meta">Toms Ambitie · Versie 1.7 · Ingangsdatum: {INGANGSDATUM_TEKST}</p>
             ) : (
-              <>
-                <p className="legal__meta">Toms Ambitie · Versie 1.5 · Ingangsdatum: 16 december 2026</p>
-              </>
+              <p className="legal__meta">Toms Ambitie · Versie 1.6 · Ingangsdatum: 17 december 2026</p>
             )}
 
             <p>
@@ -82,8 +78,8 @@ export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?:
                 <tbody>
                   <tr><td>Jouw medewerkers, ook na hun vertrek</td><td>Naam, adres, contactgegevens, geboortedatum, BSN, bankrekeningnummer, contractgegevens, salaris, verlof, verzuim, declaraties, en de loonstroken en jaaropgaven die je in Emma zet.</td><td>EmmaLoont</td></tr>
                   <tr>
-                    <td>Jouw klanten en relaties</td>
-                    <td>Naam, adres, contactgegevens, factuur- en betaalgegevens.</td>
+                    <td>{nieuw ? 'Jouw klanten, leveranciers en andere relaties' : 'Jouw klanten en relaties'}</td>
+                    <td>{nieuw ? 'Naam, adres, contactgegevens, factuur- en betaalgegevens, ook als Emma die uit je boekhoudpakket haalt.' : 'Naam, adres, contactgegevens, factuur- en betaalgegevens.'}</td>
                     <td>EmmaBoekt</td>
                   </tr>
                   <tr>
@@ -133,6 +129,9 @@ export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?:
               <li>toegang op basis van rollen, waarbij een medewerker van jouw bedrijf alleen zijn eigen gegevens ziet;</li>
               <li>een auditlog van handelingen in het systeem;</li>
               <li>dagelijkse back-ups van de database;</li>
+              {nieuw && (
+                <li>elke week een extra back-up van de database en de bestanden, buiten onze databaseleverancier, versleuteld met een sleutel die alleen wij hebben;</li>
+              )}
               <li>loondocumenten staan in een afgesloten opslag. Een link om er een te openen werkt zestig seconden, en elke keer openen wordt vastgelegd;</li>
               <li>de eigenaar opent loondocumenten alleen na inloggen met een tweede stap.</li>
             </ul>
@@ -154,48 +153,27 @@ export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?:
                 <tbody>
                   <tr><td>Supabase</td><td>Database en bestandsopslag van het platform</td><td>Europese Unie (Frankfurt)</td></tr>
                   <tr><td>Vercel</td><td>Hosting van de applicatie en de website</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
+                  {nieuw && (
+                    <tr><td>GitHub</td><td>De wekelijkse extra back-up van de database en de bestanden. Een tijdelijke server van GitHub maakt de back-up, versleutelt hem daar en verwijdert daarna de onversleutelde versie. GitHub bewaart alleen de versleutelde back-up, ten hoogste 90 dagen</td><td>Verenigde Staten (EU-VS Data Privacy Framework en SCC&apos;s)</td></tr>
+                  )}
                   <tr><td>Stripe</td><td>Verwerking van abonnementsbetalingen</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
                   <tr><td>Resend</td><td>Verzending van e-mail, waaronder facturen en berichten dat er iets klaarstaat</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
-                  {nieuw ? (
-                    <>
-                      <tr><td>Anthropic</td><td>Analyse en opstellen van tekst: grootboeksuggesties, wekelijkse adviezen, de antwoorden van Vraag Emma, offerteteksten, vacatureteksten en conceptberichten aan kandidaten, het lezen van openbare teampagina&apos;s bij het zoeken naar kandidaten, het koppelen van diensten aan die van concurrenten, het samenvatten van reviews en advies over prijs en positie, en gespreksaanzetten, samenvattingen en patronen bij coaching</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
-                    </>
-                  ) : (
-                    <>
-                      <tr><td>Anthropic</td><td>Analyse van tekst: grootboeksuggesties, wekelijkse adviezen, de antwoorden van Vraag Emma, en het opstellen van conceptberichten en gespreksaanzetten</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
-                    </>
-                  )}
-                  {nieuw ? (
-                    <>
-                      <tr><td>Google</td><td>Uitlezen van bonnen, facturen, financiële overzichten, overzichten van medewerkers en de loonregels van loondocumenten (OCR en tekstherkenning), en het uitlezen van prijzen op openbare websites van concurrenten en op je eigen website</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
-                    </>
-                  ) : (
-                    <>
-                      <tr><td>Google</td><td>Uitlezen van bonnen, facturen, financiële overzichten en de loonregels van loondocumenten (OCR en tekstherkenning)</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
-                    </>
-                  )}
+                  <tr><td>Anthropic</td><td>Analyse en opstellen van tekst: grootboeksuggesties, wekelijkse adviezen, de antwoorden van Vraag Emma, offerteteksten, vacatureteksten en conceptberichten aan kandidaten, het lezen van openbare teampagina&apos;s bij het zoeken naar kandidaten, het koppelen van diensten aan die van concurrenten, het samenvatten van reviews en advies over prijs en positie, en gespreksaanzetten, samenvattingen en patronen bij coaching</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
+                  <tr><td>Google</td><td>Uitlezen van bonnen, facturen, financiële overzichten, overzichten van medewerkers en de loonregels van loondocumenten (OCR en tekstherkenning), en het uitlezen van prijzen op openbare websites van concurrenten en op je eigen website</td><td>Verenigde Staten (SCC&apos;s)</td></tr>
                 </tbody>
               </table>
             </div>
-            {nieuw ? (
-              <>
-                <p>7.2 <b>Over de AI-partijen.</b> Bonnen, facturen en financiële overzichten die je uploadt, gaan langs Google om uitgelezen te worden. Voor een voorstel voor de grootboekrekening gaat de uitgelezen tekst daarna langs Anthropic. Van een loonstrook of jaaropgave sturen wij nooit het document zelf. Wij maken er eerst zelf tekst van; een scan lezen wij in jouw eigen browser. Alleen regels over loon gaan naar Google, zonder naam, BSN, rekeningnummer, adres en geboortedatum. Regels over ziekte, arbeidsongeschiktheid of een vakbond filteren wij op trefwoorden; die sturen wij niet mee en lezen wij niet uit. Een regel die alleen met een code is afgedrukt, herkent het filter niet. Wij nemen de diensten van Anthropic en Google uitsluitend af onder zakelijke voorwaarden die het gebruik van jouw gegevens voor het trainen van modellen uitsluiten. Emma stuurt per taak alleen wat daarvoor nodig is, en niets gebeurt automatisch: Emma stelt voor, jij bevestigt. Wij gebruiken jouw gegevens zelf nooit om AI-modellen te trainen. De kopie uit artikel 10.5 van de Algemene Voorwaarden gebruiken wij alleen om de loonberekening in Emma te bouwen en te controleren.</p>
-              </>
-            ) : (
-              <>
-                <p>7.2 <b>Over de AI-partijen.</b> Bonnen, facturen en financiële overzichten die je uploadt, gaan langs Anthropic of Google om uitgelezen te worden. Van een loonstrook of jaaropgave sturen wij nooit het document zelf. Wij maken er eerst zelf tekst van; een scan lezen wij in jouw eigen browser. Alleen regels over loon gaan naar Google, zonder naam, BSN, rekeningnummer, adres en geboortedatum. Regels over ziekte, arbeidsongeschiktheid of een vakbond filteren wij op trefwoorden; die sturen wij niet mee en lezen wij niet uit. Een regel die alleen met een code is afgedrukt, herkent het filter niet. Wij nemen de diensten van Anthropic en Google uitsluitend af onder zakelijke voorwaarden die het gebruik van jouw gegevens voor het trainen van modellen uitsluiten. Emma stuurt per taak alleen wat daarvoor nodig is, en niets gebeurt automatisch: Emma stelt voor, jij bevestigt. Wij gebruiken jouw gegevens zelf nooit om AI-modellen te trainen. De kopie uit artikel 10.5 van de Algemene Voorwaarden gebruiken wij alleen om de loonberekening in Emma te bouwen en te controleren.</p>
-              </>
-            )}
+            <p>7.2 <b>Over de AI-partijen.</b> Bonnen, facturen en financiële overzichten die je uploadt, gaan langs Google om uitgelezen te worden. Voor een voorstel voor de grootboekrekening gaat de uitgelezen tekst daarna langs Anthropic. Van een loonstrook of jaaropgave sturen wij nooit het document zelf. Wij maken er eerst zelf tekst van; een scan lezen wij in jouw eigen browser. Alleen regels over loon gaan naar Google, zonder naam, BSN, rekeningnummer, adres en geboortedatum. Regels over ziekte, arbeidsongeschiktheid of een vakbond filteren wij op trefwoorden; die sturen wij niet mee en lezen wij niet uit. Een regel die alleen met een code is afgedrukt, herkent het filter niet. Wij nemen de diensten van Anthropic en Google uitsluitend af onder zakelijke voorwaarden die het gebruik van jouw gegevens voor het trainen van modellen uitsluiten. Emma stuurt per taak alleen wat daarvoor nodig is, en niets gebeurt automatisch: Emma stelt voor, jij bevestigt. Wij gebruiken jouw gegevens zelf nooit om AI-modellen te trainen. De kopie uit artikel 10.5 van de Algemene Voorwaarden gebruiken wij alleen om de loonberekening in Emma te bouwen en te controleren.</p>
             <p>
               7.3 Willen wij een subverwerker toevoegen of vervangen, dan melden wij dat minimaal 30
               dagen van tevoren per e-mail. Maak je bezwaar en komen we er niet uit, dan mag je het
               abonnement kosteloos opzeggen tegen de datum van de wijziging.
             </p>
-            <p>
-              7.4 Koppel je Emma aan een boekhoudpakket, zoals e-Boekhouden.nl, dan is die partij
-              geen subverwerker van ons. Je hebt daar een eigen relatie mee; wij wisselen alleen
-              gegevens uit op jouw instructie.
-            </p>
+            {nieuw ? (
+              <p>7.4 Koppel je Emma aan een boekhoudpakket, zoals e-Boekhouden.nl of Moneybird, dan is die partij geen subverwerker van ons. Je hebt daar een eigen relatie mee; wij wisselen alleen gegevens uit op jouw instructie. Emma haalt uit je pakket op wat ze nodig heeft, zoals je relaties, facturen, openstaande posten, grootboekrekeningen en je omzet en kosten, en bewaart dat in het platform. Emma boekt in je pakket alleen wat jij bevestigt. Verbreek je de koppeling, dan haalt Emma niets meer op.</p>
+            ) : (
+              <p>7.4 Koppel je Emma aan een boekhoudpakket, zoals e-Boekhouden.nl, dan is die partij geen subverwerker van ons. Je hebt daar een eigen relatie mee; wij wisselen alleen gegevens uit op jouw instructie.</p>
+            )}
 
             <h2>Artikel 8. Rechten van betrokkenen en datalekken</h2>
             <p>
@@ -228,6 +206,9 @@ export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?:
             <p>9.2 Wil je dat we eerder verwijderen, dan doen we dat op jouw schriftelijke verzoek, behalve waar een wettelijke bewaarplicht die op ons rust dat verhindert.</p>
             <p>9.3 Eindigt de overeenkomst, dan verwijderen wij de loondocumenten binnen 30 dagen: de bestanden, de gegevens die wij eruit overnamen, en de lijst van wie ze opende. Wij mailen je vooraf de dag. Je haalt ze voor die dag op met een export. Een export die je zelf maakte, blijft daarna nog hooguit 30 dagen in de exportopslag staan en wordt dan ook verwijderd. Wil je dat wij de loondocumenten langer bewaren, dan vraag je dat ons voor die dag schriftelijk, met de reden en de einddatum.</p>
             <p>9.4 Is tijdens de overeenkomst de bewaartermijn van loondocumenten voorbij, of is een medewerker twee jaar uit dienst en staan er nog ziekmeldingen, dan vragen wij jou of die gegevens weg mogen. Wij herinneren je daar twee keer aan, steeds na 30 dagen. Krijgen wij 30 dagen na de tweede herinnering geen antwoord, dan verwijderen wij ze. Dat is een vaste instructie van jou aan ons. Je kunt ze langer laten staan met een reden uit onze lijst en een einddatum. De termijnen staan in de Privacyverklaring.</p>
+            {nieuw && (
+              <p>9.5 Wat wij verwijderen, kan nog een tijd in een back-up staan. De dagelijkse back-ups van de database bewaren wij 7 dagen, de wekelijkse versleutelde back-up ten hoogste 90 dagen. Daarna is het ook daar weg. Wij gebruiken een back-up alleen om gegevens te herstellen na een storing of verlies. Zetten wij een back-up terug, dan verwijderen wij opnieuw wat al verwijderd was.</p>
+            )}
 
             <h2>Artikel 10. Controle</h2>
             <p>
@@ -266,10 +247,9 @@ export default function VerwerkersovereenkomstTekst({ nieuw = false }: { nieuw?:
               <li><b>Versie 1.3</b>, 10 december 2026: in artikel 1.1 staat de vestigingsplaats in plaats van het volledige adres. Inhoudelijk is er niets gewijzigd: de verwerker blijft Toms Ambitie, KvK {BEDRIJF.kvk}. Het volledige adres staat op <Link href="/contact">/contact</Link>.</li>
               <li><b>Versie 1.4</b>, 16 december 2026: loonstroken en jaaropgaven van je boekhouder staan erin (artikel 3, 6, 7 en 9). Resend verstuurt geen loonstroken meer. In artikel 9.2 staat nu dat het om een bewaarplicht van ons gaat, niet van jou.</li>
               <li><b>Versie 1.5</b>, 16 december 2026: de kopie van loonstroken om Emma te verbeteren valt buiten deze overeenkomst; daarvoor zijn wij zelf verantwoordelijk (artikel 1.3, 4.2 en 7.2). In artikel 7.1 staat nu ook dat Anthropic de antwoorden van Vraag Emma opstelt.</li>
+              <li><b>Versie 1.6</b>, 17 december 2026: in artikel 7.1 staat nu bij Anthropic en Google elke taak waarvoor Emma ze inzet, ook bij werving, concurrenten en coaching, en dat Google overzichten van medewerkers en de prijzen op je eigen website uitleest. In artikel 7.2 staat nu dat Google bonnen en facturen uitleest. Er komt geen nieuwe subverwerker bij.</li>
               {nieuw && (
-                <>
-                  <li><b>Versie 1.6</b>, {INGANGSDATUM_TEKST}: in artikel 7.1 staat nu bij Anthropic en Google elke taak waarvoor Emma ze inzet, ook bij werving, concurrenten en coaching, en dat Google overzichten van medewerkers en de prijzen op je eigen website uitleest. In artikel 7.2 staat nu dat Google bonnen en facturen uitleest. Er komt geen nieuwe subverwerker bij.</li>
-                </>
+                <li><b>Versie 1.7</b>, {INGANGSDATUM_TEKST}: GitHub staat nu in artikel 7.1. Daar staat onze wekelijkse extra back-up; die liep al sinds september 2026, maar GitHub ontbrak in de lijst. Hoe lang iets in een back-up blijft staan, staat in artikel 9.5. In artikel 3 en 7.4 staat nu wat Emma uit je boekhoudpakket haalt.</li>
               )}
             </ul>
 

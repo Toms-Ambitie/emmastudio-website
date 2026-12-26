@@ -41,7 +41,7 @@ export default function Cookiebeleid() {
             </div>
 
             <h1>Cookiebeleid</h1>
-            <p className="legal__meta">Toms Ambitie · Versie 1.3 · Ingangsdatum: 11 december 2026</p>
+            <p className="legal__meta">Toms Ambitie · Versie 1.4 · Ingangsdatum: 27 december 2026</p>
 
             <p>
               Dit cookiebeleid legt uit welke cookies en vergelijkbare technieken wij gebruiken op
@@ -176,7 +176,8 @@ export default function Cookiebeleid() {
               Europese Commissie voor het Verenigd Koninkrijk, hernieuwd in december 2025. Voor
               sub-verwerkers hanteert CookieYes een verwerkersovereenkomst met
               EU-standaardcontractbepalingen. Gegevens die je invoert <em>in</em> het
-              Emma-platform staan op servers binnen de Europese Unie (Frankfurt).
+              Emma-platform staan op servers binnen de Europese Unie (Frankfurt); een wekelijkse extra
+              back-up staat versleuteld bij GitHub in de Verenigde Staten.
             </p>
             <p>
               Microsoft Clarity is een dienst van Microsoft. Microsoft kan de gegevens van Clarity ook

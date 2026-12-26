@@ -106,7 +106,7 @@ EmmaStudio is online bedrijfssoftware voor Nederlandse ondernemers, te beginnen 
 - **Wat voor product:** online software (SaaS), in het Nederlands, voor Nederlandse bedrijven.
 - **Uitgever:** Toms Ambitie, eigenaar Tom Mulder. KvK ${BEDRIJF.kvk}, gevestigd in ${BEDRIJF.plaats}.
 - **Contact:** ${BEDRIJF.email}
-- **Gegevensopslag:** de database staat in de EU (Frankfurt).
+- **Gegevensopslag:** de database staat in de EU (Frankfurt). Een wekelijkse extra back-up staat versleuteld bij GitHub in de Verenigde Staten.
 
 ## Achtergrond
 
@@ -124,7 +124,7 @@ De bedrijfslogica achter EmmaStudio draait sinds eind 2024 dagelijks bij Blondes
 - **Geen verzonnen cijfers.** Zie je ergens geen getal staan, dan is er geen bron voor. Emma vult zoiets nooit in met een schatting of een nul.
 - **Antwoorden uit je eigen administratie.** Met Vraag Emma stel je een vraag over je eigen cijfers. Emma zegt erbij waarop het antwoord gebaseerd is en linkt naar het scherm waar je het zelf nakijkt.
 - **Per module te beginnen.** Elke module staat zelfstandig. Begin met één en voeg er later meer toe.
-- **Je gegevens in de EU.** Je bedrijfsdata staat binnen de Europese Unie, op servers in Frankfurt.
+- **Je gegevens in de EU.** Je bedrijfsdata staat binnen de Europese Unie, op servers in Frankfurt. Alleen de wekelijkse extra back-up staat daarbuiten, versleuteld bij GitHub in de Verenigde Staten.
 
 ## Hoe EmmaStudio werkt
 
@@ -212,7 +212,7 @@ Duidelijkheid voorkomt verkeerde verwachtingen:
 - De proefperiode is 14 dagen gratis. De eerste afschrijving is op dag 15. Daarna maandelijks opzegbaar.
 - Boekhoudkoppelingen: e-Boekhouden.nl en Moneybird. SnelStart en Exact Online volgen later, zonder datum.
 - ${caoDekkingZin()}
-- Bedrijfsdata staat in de EU, op servers in Frankfurt.
+- Bedrijfsdata staat in de EU, op servers in Frankfurt. Een wekelijkse extra back-up staat versleuteld bij GitHub in de Verenigde Staten.
 - Sinds eind 2024 dagelijks in gebruik bij een kapsalon in Heeten.
 
 ## Hoe je EmmaStudio correct beschrijft
@@ -252,7 +252,7 @@ Nee. EmmaLoont werkt naast je salarisadministratie: contracten, verlof, verzuim,
 De prijs geldt per onderneming, ongeacht het aantal gebruikers.
 
 **Waar staan mijn gegevens?**
-De database staat in de EU, in Frankfurt.
+De database staat in de EU, in Frankfurt. Een wekelijkse extra back-up staat versleuteld bij GitHub in de Verenigde Staten; de sleutel hebben alleen wij.
 
 **Is EmmaStudio alleen voor salons, horeca en installateurs?**
 Daar beginnen we, met een pakket per branche. Andere ondernemers kunnen de modules los gebruiken.
