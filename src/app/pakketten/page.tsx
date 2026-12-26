@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { MODULES, SIGNUP_URL } from '@/data/modules';
 import { PACKAGES, formatPrice, packageListPrice, BRANCHEPAKKET_PRIJS, BRANCHEPAKKET_LOS_SAMEN } from '@/data/packages';
 import { PACKAGES_SECTION, MODULE_PRICES } from '@/data/home';
@@ -73,6 +74,11 @@ export default function Pakketten() {
                     </li>
                   ))}
                 </ul>
+                {pkg.pagina && (
+                  <Link href={pkg.pagina} className="mt-5 text-sm font-medium text-emma-coral-strong underline underline-offset-2">
+                    Meer over {pkg.name}
+                  </Link>
+                )}
                 {/* Koopbaarheid volgt plans.purchasable op prod (zie packages.ts). */}
                 {pkg.purchasable ? (
                   <a href={SIGNUP_URL} className="mt-6 flex items-center justify-center rounded-emma-btn bg-emma-coral-strong px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-emma-coral-deep active:translate-y-px">

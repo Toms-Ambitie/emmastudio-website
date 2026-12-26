@@ -13,7 +13,7 @@ leestijd: 4
 verder-lezen-intro: Meer hierover:
 verder-lezen:
   - /modules/loont | EmmaLoont, je personeelsadministratie
-  - /pakketten | Emma voor Salons, het complete pakket
+  - /salons | Emma voor Salons, het complete pakket
   - /modules/vindt | EmmaVindt om een nieuwe kapper te vinden
 ---
 

@@ -10,6 +10,7 @@ import { SUPPORT } from './kennis/support';
 import { bouwKennisbasis } from './kennis/index';
 import { loonbeloften } from './loonBewaking';
 import * as voorAi from '../content/voor-ai-assistenten';
+import { BRANCHEPAGINAS } from './branchepaginas';
 
 /** Codesporenbewaking.
  *
@@ -79,6 +80,7 @@ export function controleerCodesporen(): void {
     },
     'src/data/kennis/support.ts': SUPPORT,
     'src/content/voor-ai-assistenten.ts': voorAi,
+    'src/data/branchepaginas.ts': BRANCHEPAGINAS,
     'chatbotkennis (bouwKennisbasis)': bouwKennisbasis(),
   };
   const treffers: string[] = [];

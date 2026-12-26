@@ -39,6 +39,8 @@ export type Package = {
   status: string;
   /** Is dit pakket vandaag echt af te nemen (plans.purchasable op prod)? */
   purchasable: boolean;
+  /** De eigen pagina van het pakket, als die er is (ronde LANDING). */
+  pagina?: string;
 };
 
 /** Som van de losse modules in een pakket, per maand. */
@@ -71,6 +73,7 @@ export const PACKAGES: Package[] = [
     modules: ZES_MODULES,
     status: 'Nu te koop',
     purchasable: true,
+    pagina: '/salons',
   },
   {
     name: 'Emma voor Horeca',
@@ -79,6 +82,7 @@ export const PACKAGES: Package[] = [
     modules: ZES_MODULES,
     status: 'Nu te koop',
     purchasable: true,
+    pagina: '/horeca',
   },
   {
     name: 'Emma voor Installateurs',
@@ -87,6 +91,7 @@ export const PACKAGES: Package[] = [
     modules: ZES_MODULES,
     status: 'Nu te koop',
     purchasable: true,
+    pagina: '/installateurs',
   },
   {
     name: 'Emma Compleet',

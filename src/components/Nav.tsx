@@ -64,7 +64,8 @@ export default function Nav() {
 
   // RONDE CALC: /salons is een landingspagina voor advertenties met één boodschap en één knop
   // (calc-ontwerp/Salons.dc.html). Daar alleen het woordmerk, zonder menu en zonder tweede knop.
-  if (pathname === '/salons') {
+  // Ronde LANDING: /horeca en /installateurs hebben dezelfde opbouw, dus dezelfde kop.
+  if (pathname === '/salons' || pathname === '/horeca' || pathname === '/installateurs') {
     return (
       <header className="fixed inset-x-0 top-0 z-50 border-b border-emma-line/60 bg-emma-creme/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center px-5 md:px-8 lg:px-10">

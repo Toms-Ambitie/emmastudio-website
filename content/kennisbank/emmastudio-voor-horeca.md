@@ -13,6 +13,7 @@ leestijd: 4
 verder-lezen-intro: Meer hierover:
 verder-lezen:
   - /modules/loont | EmmaLoont, je personeelsadministratie
+  - /horeca | Emma voor Horeca, alle zes modules in één pakket
   - /modules/ziet | EmmaZiet, je markt en concurrenten in beeld
   - /vergelijk | EmmaLoont naast wat je nu doet
 ---

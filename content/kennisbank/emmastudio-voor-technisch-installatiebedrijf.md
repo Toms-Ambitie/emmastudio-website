@@ -13,7 +13,7 @@ leestijd: 4
 verder-lezen-intro: Meer hierover:
 verder-lezen:
   - /modules/loont | EmmaLoont, je personeelsadministratie
-  - /pakketten | Emma voor Installateurs, alle zes modules in één pakket
+  - /installateurs | Emma voor Installateurs, alle zes modules in één pakket
   - /vergelijk | EmmaLoont naast wat je nu doet
 ---
 
