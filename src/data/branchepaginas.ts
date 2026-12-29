@@ -15,8 +15,8 @@ import { FAQ } from './home';
  *     twee pagina's beloven we dus geen zoektocht in je regio, alleen wat los daarvan werkt: vacature met concepttekst
  *     (Vacatures.tsx:24, 185), kandidaten op een bord en zelf toevoegen, en een berichtconcept dat jij verstuurt
  *     (Prospects.tsx:148, 185-188).
- *   - Geen koppeling met kassa- of installatiesoftware. Omzet komt uit e-Boekhouden.nl of Moneybird (koppelbaar = true
- *     op prod; Exact Online en SnelStart false), of uit een upload die Emma leest en jij controleert (WaaktUpload.tsx:37,
+ *   - Geen koppeling met kassa- of installatiesoftware. Omzet komt uit e-Boekhouden.nl, Moneybird of Exact Online (koppelbaar = true
+ *     op prod; SnelStart false), of uit een upload die Emma leest en jij controleert (WaaktUpload.tsx:37,
  *     286 "Boekings- of kassasysteem", 1317 "PDF, schermafdruk (PNG of JPG), Excel of CSV").
  *   - De cao: Horeca- en aanverwante bedrijf (182, 792 cellen, 0 afwijkingen) en Technisch Installatiebedrijf (2297, 660
  *     cellen, 0 afwijkingen), allebei op prod. De loonschaal staat bij het contract en Emma waarschuwt onder de cao
@@ -72,7 +72,7 @@ const VRAGEN = [
 const PRIJS = `€ ${formatPrice(BRANCHEPAKKET_PRIJS)} per maand`;
 
 /** Omzet en kosten: dezelfde zin als op /salons (koppeling of upload, nagekeken in CALC3-D). */
-const BLOK_OMZET = { id: 'omzet', h: 'Omzet en kosten naast elkaar', p: 'Koppel e-Boekhouden.nl of Moneybird, of upload je omzet- en kostenoverzicht als Excel, pdf of schermafdruk. Emma zet ze op één scherm, met je doel ernaast.' };
+const BLOK_OMZET = { id: 'omzet', h: 'Omzet en kosten naast elkaar', p: 'Koppel e-Boekhouden.nl, Moneybird of Exact Online, of upload je omzet- en kostenoverzicht als Excel, pdf of schermafdruk. Emma zet ze op één scherm, met je doel ernaast.' };
 
 /** Personeel werven zonder zoektocht in de regio (zie boven: voor horeca en installateurs niet aangetoond). */
 const BLOK_WERVEN = { id: 'personeel', h: 'Personeel werven', p: 'Leg een vacature vast en Emma schrijft er een concepttekst bij, die jij zelf plaatst. Kandidaten zet je op één bord, van nieuw tot match. Voor je bericht aan een kandidaat schrijft Emma een concept dat jij verstuurt.' };
@@ -115,10 +115,10 @@ export const SALONS: Branchepagina = {
   ],
   stappen: [
     { h: 'Maak een account', p: 'Met je e-mailadres. Daarna vul je je bedrijf in; Emma zoekt het op bij de KvK. Je vult je betaalgegevens in, en de eerste 14 dagen zijn gratis.' },
-    { h: 'Koppel of upload je cijfers', p: 'Koppel e-Boekhouden.nl of Moneybird. Werk je zonder een van die twee, dan upload je je omzet- en kostenoverzicht.' },
+    { h: 'Koppel of upload je cijfers', p: 'Koppel e-Boekhouden.nl, Moneybird of Exact Online. Werk je zonder een van die drie, dan upload je je omzet- en kostenoverzicht.' },
     { h: 'Nodig je team uit', p: 'Zet je medewerkers erin en stuur ze een uitnodiging. Ze krijgen een eigen inlog voor hun contract, verlof en declaraties.' },
   ],
-  pastHet: 'Emma koppelt met e-Boekhouden.nl en Moneybird. Een rechtstreekse koppeling met je boekingssoftware is er nog niet. Je uploadt je omzetoverzicht, en Emma leest het bedrag en de periode eruit. Jij controleert.',
+  pastHet: 'Emma koppelt met e-Boekhouden.nl, Moneybird en Exact Online. Een rechtstreekse koppeling met je boekingssoftware is er nog niet. Je uploadt je omzetoverzicht, en Emma leest het bedrag en de periode eruit. Jij controleert.',
   vragen: VRAGEN,
   prijsband: 'bg-[#ECDCC0]',
   prijsbandSubtekst: 'text-emma-ink-2',
@@ -148,10 +148,10 @@ export const HORECA: Branchepagina = {
   ],
   stappen: [
     { h: 'Maak een account', p: 'Met je e-mailadres. Daarna vul je je bedrijf in; Emma zoekt het op bij de KvK. Je kiest je vak, en Emma voor Horeca staat bovenaan. Je vult je betaalgegevens in; 14 dagen lang betaal je niets.' },
-    { h: 'Koppel of upload je cijfers', p: 'Koppel e-Boekhouden.nl of Moneybird. Werk je zonder een van die twee, dan upload je je omzet- en kostenoverzicht.' },
+    { h: 'Koppel of upload je cijfers', p: 'Koppel e-Boekhouden.nl, Moneybird of Exact Online. Werk je zonder een van die drie, dan upload je je omzet- en kostenoverzicht.' },
     { h: 'Nodig je team uit', p: 'Zet je medewerkers erin en stuur ze een uitnodiging. Ze krijgen een eigen inlog voor hun contract, verlof en declaraties.' },
   ],
-  pastHet: 'Emma koppelt met e-Boekhouden.nl en Moneybird. SnelStart en Exact Online volgen later, zonder datum. Een rechtstreekse koppeling met je kassasysteem is er niet. Je uploadt je omzetoverzicht, en Emma leest het bedrag en de periode eruit. Jij controleert.',
+  pastHet: 'Emma koppelt met e-Boekhouden.nl, Moneybird en Exact Online. SnelStart volgt later, zonder datum. Een rechtstreekse koppeling met je kassasysteem is er niet. Je uploadt je omzetoverzicht, en Emma leest het bedrag en de periode eruit. Jij controleert.',
   vragen: VRAGEN,
   prijsband: 'bg-[#F3E3D2]',
   prijsbandSubtekst: 'text-emma-subtext',
@@ -163,13 +163,13 @@ export const INSTALLATEURS: Branchepagina = {
   pad: '/installateurs',
   label: 'Emma voor Installateurs',
   titel: 'Emma voor Installateurs · Facturen, cijfers en je team op één plek',
-  // Kop en beschrijving noemen de koppeling: zonder e-Boekhouden.nl of Moneybird vraagt EmmaBoekt eerst om te koppelen
+  // Kop en beschrijving noemen de koppeling: zonder e-Boekhouden.nl, Moneybird of Exact Online vraagt EmmaBoekt eerst om te koppelen
   // (boekt/index.ts:784), dus het facturenoverzicht is alleen waar mét koppeling (LANDING2, 26-12-2026).
-  beschrijving: `Online bedrijfssoftware voor je installatiebedrijf: koppel e-Boekhouden.nl of Moneybird en zie je facturen op één scherm, je team met de cao ernaast. ${PRIJS}, 14 dagen gratis.`,
+  beschrijving: `Online bedrijfssoftware voor je installatiebedrijf: koppel e-Boekhouden.nl, Moneybird of Exact Online en zie je facturen op één scherm, je team met de cao ernaast. ${PRIJS}, 14 dagen gratis.`,
   boodschappen: {
     inzicht: {
       kop: 'Zien wat er openstaat en wat er binnen is',
-      alinea: 'Koppel e-Boekhouden.nl of Moneybird en zie je facturen op één scherm: wat op tijd is, wat betaald is en wat te laat is. Zonder dat je je boekhoudpakket opent. Jij doet je werk. Emma de rest.',
+      alinea: 'Koppel e-Boekhouden.nl, Moneybird of Exact Online en zie je facturen op één scherm: wat op tijd is, wat betaald is en wat te laat is. Zonder dat je je boekhoudpakket opent. Jij doet je werk. Emma de rest.',
       beeld: '/assets/app/boekt.jpg',
       alt: 'Het scherm Facturen van EmmaBoekt: wat openstaat, betaald en te laat is, bij een demo-installatiebedrijf.',
       blok: 'omzet',
@@ -183,10 +183,10 @@ export const INSTALLATEURS: Branchepagina = {
   ],
   stappen: [
     { h: 'Maak een account', p: 'Met je e-mailadres. Daarna vul je je bedrijf in; Emma zoekt het op bij de KvK. Je kiest je vak, en Emma voor Installateurs staat bovenaan. Je vult je betaalgegevens in; 14 dagen lang betaal je niets.' },
-    { h: 'Koppel of upload je cijfers', p: 'Koppel e-Boekhouden.nl of Moneybird. Werk je zonder een van die twee, dan upload je je omzet- en kostenoverzicht.' },
+    { h: 'Koppel of upload je cijfers', p: 'Koppel e-Boekhouden.nl, Moneybird of Exact Online. Werk je zonder een van die drie, dan upload je je omzet- en kostenoverzicht.' },
     { h: 'Nodig je team uit', p: 'Zet je medewerkers erin en stuur ze een uitnodiging. Ze krijgen een eigen inlog voor hun contract, verlof en declaraties.' },
   ],
-  pastHet: 'Emma koppelt met e-Boekhouden.nl en Moneybird. SnelStart en Exact Online volgen later, zonder datum. Een rechtstreekse koppeling met je installatie- of offertesoftware is er niet. Je uploadt je omzetoverzicht, en Emma leest het bedrag en de periode eruit. Jij controleert.',
+  pastHet: 'Emma koppelt met e-Boekhouden.nl, Moneybird en Exact Online. SnelStart volgt later, zonder datum. Een rechtstreekse koppeling met je installatie- of offertesoftware is er niet. Je uploadt je omzetoverzicht, en Emma leest het bedrag en de periode eruit. Jij controleert.',
   vragen: VRAGEN,
   prijsband: 'bg-[#DDE4E8]',
   prijsbandSubtekst: 'text-emma-ink-2',

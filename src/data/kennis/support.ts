@@ -38,7 +38,7 @@ je aanzet, niet voor een pakket waar de helft ongebruikt in blijft zitten.
 
 **"Zit ik ergens aan vast?"**
 Nee. Maandelijks opzegbaar, en je data blijft van jou. Bij EmmaBoekt staat je
-volledige boekhouding gewoon in e-Boekhouden.nl of Moneybird: stop je met Emma, dan verlies
+volledige boekhouding gewoon in e-Boekhouden.nl, Moneybird of Exact Online: stop je met Emma, dan verlies
 je niets, want de boekhouding stond daar toch al.
 
 **"Waarom is er geen gratis versie?"**
@@ -73,9 +73,13 @@ sneller maakt. Je logt alleen bijna nooit meer rechtstreeks in.
 Dan kun je EmmaBoekt gebruiken. Je koppelt Moneybird door in Moneybird zelf
 toestemming te geven; je boekhouding blijft daar staan.
 
-**"Ik gebruik SnelStart / Exact."**
-Vandaag koppelt EmmaBoekt met e-Boekhouden.nl en Moneybird.
-SnelStart en Exact Online volgen later, zonder datum. Tot die er zijn, kun je
+**"Ik gebruik Exact Online."**
+Dan kun je EmmaBoekt gebruiken. Je koppelt door in Exact Online zelf toestemming
+te geven; je boekhouding blijft daar staan.
+
+**"Ik gebruik SnelStart."**
+Vandaag koppelt EmmaBoekt met e-Boekhouden.nl, Moneybird en Exact Online.
+SnelStart volgt later, zonder datum. Tot die er is, kun je
 EmmaWaakt al gebruiken: je uploadt dan een omzet- en kostenoverzicht uit je
 eigen pakket.
 

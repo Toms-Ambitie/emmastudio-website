@@ -229,7 +229,7 @@ export const FAQ = {
   eyebrow: 'Vragen',
   title: 'Goede vragen.',
   items: [
-    { q: 'Moet ik mijn boekhoudsoftware vervangen?', a: 'Nee. EmmaBoekt is een schil rond je bestaande boekhoudpakket. De koppeling werkt met e-Boekhouden.nl en Moneybird. SnelStart en Exact Online volgen later, zonder datum. Het onderliggende pakket blijft de bron van waarheid. Stop je met Emma? Dan staat je volledige administratie gewoon in je eigen pakket.' },
+    { q: 'Moet ik mijn boekhoudsoftware vervangen?', a: 'Nee. EmmaBoekt is een schil rond je bestaande boekhoudpakket. De koppeling werkt met e-Boekhouden.nl, Moneybird en Exact Online. SnelStart volgt later, zonder datum. Het onderliggende pakket blijft de bron van waarheid. Stop je met Emma? Dan staat je volledige administratie gewoon in je eigen pakket.' },
     { q: 'Kan ik met een module beginnen en later uitbreiden?', a: `Ja. Elke module is zelfstandig levensvatbaar. Begin met EmmaBoekt voor €${MODULE_PRICE.boekt} per maand. Voeg er later andere modules aan toe.` },
     { q: 'Wat als ik stop met Emma?', a: 'Je verliest geen data. Alles wat je via Emma doet, landt ook in je onderliggende pakket. Emma is een schil, geen kooi. Je data blijft van jou.' },
     { q: 'Wat kost Emma?', a: `${modulePrijzenZin()}, exclusief btw. Een branchepakket met alle zes modules kost €${BRANCHEPAKKET_PRIJS} per maand. Je begint met 14 dagen gratis en je kunt maandelijks opzeggen.` },

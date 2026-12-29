@@ -156,7 +156,7 @@ administratie compleet transformeert!"
 
 Zo wel: "EmmaBoekt is een schil rond je bestaande boekhouding. Je maakt er
 facturen mee en boekt bonnen in; de administratie zelf blijft in
-e-Boekhouden.nl of Moneybird staan. €${MODULE_PRICE.boekt} per maand, exclusief btw."
+e-Boekhouden.nl, Moneybird of Exact Online staan. €${MODULE_PRICE.boekt} per maand, exclusief btw."
 
 # Over prijzen en pakketten
 

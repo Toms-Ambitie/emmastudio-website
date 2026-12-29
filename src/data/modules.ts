@@ -118,8 +118,8 @@ export const MODULE_PRIJS_VANAF = Math.min(
  *  van modules/[id]/page.tsx. */
 export const MODULE_SEO: Record<string, { title: string; desc: string }> = {
   boekt: {
-    title: 'EmmaBoekt · Schil om e-Boekhouden.nl en Moneybird',
-    desc: 'EmmaBoekt legt een rustige schil over e-Boekhouden.nl of Moneybird. Facturen maken, bonnetjes inlezen, offertes versturen. Je boekhouding blijft waar hij is.',
+    title: 'EmmaBoekt · Schil om e-Boekhouden.nl, Moneybird en Exact Online',
+    desc: 'EmmaBoekt legt een rustige schil over e-Boekhouden.nl, Moneybird of Exact Online. Facturen maken, bonnetjes inlezen, offertes versturen. Je boekhouding blijft waar hij is.',
   },
   waakt: {
     title: 'EmmaWaakt · Financieel dashboard en advies op je cijfers',
@@ -333,9 +333,9 @@ const WACHTLIJST_ANTWOORD = (naam: string) =>
 export const MODULES: Record<string, ModuleData> = {
   boekt:{
     id:'boekt', name:'Boekt', num:'01', price:MODULE_PRICE.boekt, accentVar:'--m-boekt',
-    chip:'Werkt bovenop e-Boekhouden.nl of Moneybird',
+    chip:'Werkt bovenop e-Boekhouden.nl, Moneybird of Exact Online',
     head:'Boekhouden zonder je boekhoud­software aan te raken.',
-    intro:'EmmaBoekt is de schil om e-Boekhouden.nl of Moneybird. Je boekhouding blijft daar staan, maar het werk doe je in Emma: bonnetjes doorsturen, facturen maken, offertes versturen. Je logt bijna nooit meer rechtstreeks in.',
+    intro:'EmmaBoekt is de schil om e-Boekhouden.nl, Moneybird of Exact Online. Je boekhouding blijft daar staan, maar het werk doe je in Emma: bonnetjes doorsturen, facturen maken, offertes versturen. Je logt bijna nooit meer rechtstreeks in.',
     heroVig:'boekt_inlezen',
     does:{
       title:'Wat EmmaBoekt voor je doet.',
@@ -358,22 +358,22 @@ export const MODULES: Record<string, ModuleData> = {
           list:['Debiteuren en crediteuren live uit je boekhouding','Openstaand bedrag en betaalgedrag per klant','Herinnering en laatste aanmaning vanuit Emma'],
           vig:'boekt_openstaand' },
         { tag:'Je pakket blijft', h:'De motor blijft waar hij is.',
-          p:'EmmaBoekt werkt bovenop e-Boekhouden.nl of Moneybird. Alles wat je in Emma doet, staat gewoon in je boekhouding. Geen migratie, geen dubbel werk, en je accountant houdt toegang zoals altijd. SnelStart en Exact Online volgen later, zonder datum.',
+          p:'EmmaBoekt werkt bovenop e-Boekhouden.nl, Moneybird of Exact Online. Alles wat je in Emma doet, staat gewoon in je boekhouding. Geen migratie, geen dubbel werk, en je accountant houdt toegang zoals altijd. SnelStart volgt later, zonder datum.',
           list:['Koppeling in een paar minuten, toegang versleuteld','Geen migratie, geen dubbel werk','Je accountant houdt gewoon toegang'],
           vig:'boekt_schil' },
       ],
     },
     steps:{ title:'Zo werkt het.', items:[
-      { n:'01 · KOPPEL', h:'Verbind je boekhoudpakket', p:'Koppel e-Boekhouden.nl of Moneybird in een paar minuten. Je toegang wordt versleuteld opgeslagen en nooit getoond.' },
+      { n:'01 · KOPPEL', h:'Verbind je boekhoudpakket', p:'Koppel e-Boekhouden.nl, Moneybird of Exact Online in een paar minuten. Je toegang wordt versleuteld opgeslagen en nooit getoond.' },
       { n:'02 · STUUR DOOR', h:'Bonnen naar je inbox', p:'Stuur bonnetjes en inkomende facturen door of sleep ze in je inbox. Emma leest ze en zet een voorstel klaar.' },
       { n:'03 · BEVESTIG', h:'Jij houdt de regie', p:'Controleer het voorstel van Emma, pas aan waar nodig en klik op Boeken. Niets gebeurt zonder jou.' },
       { n:'04 · KLAAR', h:'Alles staat in je boekhouding', p:'Elke boeking en factuur staat direct goed in je boekhoudpakket. Je btw-aangifte doe je daar of bij je boekhouder, zoals je gewend bent.' },
     ] },
     faq:[
-      { q:'Vervangt EmmaBoekt mijn boekhoudpakket?', a:'Nee, juist niet. e-Boekhouden.nl of Moneybird blijft de motor van je boekhouding en alles blijft daar netjes staan. Emma is de schil eromheen die het dagelijkse werk makkelijker, sneller en leuker maakt. Je logt alleen bijna nooit meer rechtstreeks in.' },
+      { q:'Vervangt EmmaBoekt mijn boekhoudpakket?', a:'Nee, juist niet. e-Boekhouden.nl, Moneybird of Exact Online blijft de motor van je boekhouding en alles blijft daar netjes staan. Emma is de schil eromheen die het dagelijkse werk makkelijker, sneller en leuker maakt. Je logt alleen bijna nooit meer rechtstreeks in.' },
       { q:'Boekt Emma dingen automatisch?', a:'Nee. Emma leest je bonnen en facturen, herkent de bedragen en stelt de juiste boeking voor, met de reden erbij. Jij controleert en bevestigt. Niets verdwijnt vanzelf in je administratie.' },
       { q:'Werkt het samen met mijn accountant?', a:'Ja. Je accountant houdt gewoon toegang tot je boekhoudpakket en blijft eindverantwoordelijk. Emma neemt het voorbereidende werk over, zodat er minder uren overblijven om te factureren.' },
-      { q:'Ik gebruik SnelStart. Kan ik ook meedoen?', a:'Nog niet. EmmaBoekt werkt met e-Boekhouden.nl en Moneybird. SnelStart en Exact Online volgen later, zonder datum. Laat je e-mail achter, dan hoor je het als ze er zijn.' },
+      { q:'Ik gebruik SnelStart. Kan ik ook meedoen?', a:'Nog niet. EmmaBoekt werkt met e-Boekhouden.nl, Moneybird en Exact Online. SnelStart volgt later, zonder datum. Laat je e-mail achter, dan hoor je het als hij er is.' },
       { q:'Wat kost EmmaBoekt?', a:`€${MODULE_PRICE.boekt} per maand, exclusief btw. Je probeert Emma eerst 14 dagen gratis en je kunt maandelijks opzeggen.` },
       { q:'Kan ik de boekhoudmodule nu al gebruiken?', a: LAUNCHED
           ? 'Ja. De boekhoudmodule is de eerste module van Emma en is nu te gebruiken. Je probeert het 14 dagen gratis. Je betaalgegevens vul je meteen in, met automatische incasso of een kaart, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets. Maak een account aan op app.emmastudio.nl/signup en je bent binnen een paar minuten gekoppeld.'
@@ -675,7 +675,7 @@ export const VIGNETTES: Record<string, string> = {
   boekt_schil:`
     <div class="vig__row vig__row--head"><span class="vig__dot"></span> Gekoppeld</div>
     <div class="vig__li"><span class="vig__tick">✓</span><span>eBoekhouden.nl</span><b class="vig__pill">verbonden</b></div>
-    <div class="vig__li"><span class="vig__tick">✓</span><span>Moneybird</span><b class="vig__pill">kan ook</b></div>
+    <div class="vig__li"><span class="vig__tick">✓</span><span>Moneybird of Exact Online</span><b class="vig__pill">kan ook</b></div>
     <div class="vig__insight"><span class="vig__spark">◆</span> Jij werkt in Emma. Je cijfers blijven <b>op hun plek</b></div>`,
   waakt_doel:`
     <div class="vig__row vig__row--head"><span class="vig__dot"></span> Omzet vs. doel</div>

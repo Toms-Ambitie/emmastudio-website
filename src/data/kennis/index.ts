@@ -230,8 +230,8 @@ function vergelijkBlok(): string {
     'concurrentprijs die hieronder niet staat.',
     '',
     'Belangrijk bij EmmaBoekt: boekhoudpakketten zijn geen concurrenten maar de',
-    'motor waar Emma bovenop werkt. Vandaag koppelt EmmaBoekt met e-Boekhouden.nl en',
-    'Moneybird. SnelStart en Exact Online volgen later, zonder datum.',
+    'motor waar Emma bovenop werkt. Vandaag koppelt EmmaBoekt met e-Boekhouden.nl,',
+    'Moneybird en Exact Online. SnelStart volgt later, zonder datum.',
     '',
   ];
   for (const [id, v] of Object.entries(MODULE_VERGELIJK)) {
@@ -276,7 +276,7 @@ function beginnenBlok(): string {
         'achterlaten via het wachtlijstformulier op de homepage.',
     `Inloggen doen bestaande klanten op ${APP_URL}.`,
     '',
-    'Voor EmmaBoekt is een account bij e-Boekhouden.nl of Moneybird nodig; die koppel je',
+    'Voor EmmaBoekt is een account bij e-Boekhouden.nl, Moneybird of Exact Online nodig; die koppel je',
     'eenmalig. De andere modules werken zonder boekhoudkoppeling.',
     '',
   ].join('\n');

@@ -69,7 +69,7 @@ export const MODULE_VERGELIJK: Record<string, ModuleVergelijk> = {
     kop: 'Je eigen pakket, zonder het uitzoekwerk',
     emma:
       `Jouw boekhoudpakket als motor plus EmmaBoekt à €${MODULE_PRICE.boekt} per maand. ` +
-      'Vandaag werkt EmmaBoekt met e-Boekhouden.nl en Moneybird; SnelStart en Exact Online volgen later, zonder datum.',
+      'Vandaag werkt EmmaBoekt met e-Boekhouden.nl, Moneybird en Exact Online; SnelStart volgt later, zonder datum.',
     ankers: [
       { naam: 'Zelf boeken in je eigen pakket', prijs: 'geen extra kosten', toelichting: 'wel je eigen tijd: inloggen, de juiste rekening kiezen en elke boeking zelf afmaken' },
       { naam: 'Je bonnen laten inboeken door je boekhouder', prijs: '€50 tot €125 per uur', toelichting: 'uurtarief van een boekhouder, excl. btw (Qonto, juni 2026)' },
