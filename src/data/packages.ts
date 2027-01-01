@@ -27,7 +27,8 @@ import { MODULE_ORDER, MODULE_PRICE } from './modules';
  *
  *  KOOPBAARHEID. `purchasable` volgt `plans.purchasable` op Supabase prod,
  *  gemeten 9 december 2026: Salons, Horeca en Installateurs staan daar op
- *  true, Emma Compleet op false. Verandert dat, werk het dan HIER bij; de kaarten
+ *  true, Emma Compleet op false. Sinds 1 januari 2027 staat daar ook Emma voor
+ *  Ondernemers op true: het pakket voor elk vak zonder eigen branchepakket. Verandert dat, werk het dan HIER bij; de kaarten
  *  en de chatbot lezen dit veld. */
 export type Package = {
   name: string;
@@ -92,6 +93,14 @@ export const PACKAGES: Package[] = [
     status: 'Nu te koop',
     purchasable: true,
     pagina: '/installateurs',
+  },
+  {
+    name: 'Emma voor Ondernemers',
+    price: BRANCHEPAKKET_PRIJS,
+    desc: 'Voor elk ander vak, van garage en fotograaf tot juwelier en kledingwinkel.',
+    modules: ZES_MODULES,
+    status: 'Nu te koop',
+    purchasable: true,
   },
   {
     name: 'Emma Compleet',

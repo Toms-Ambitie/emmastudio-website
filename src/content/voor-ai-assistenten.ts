@@ -87,7 +87,7 @@ markdown-versie: ${SITE}/voor-ai-assistenten.md
 metatitel: "EmmaStudio voor AI-assistenten: feiten, modules en prijzen"
 metabeschrijving: "De vaste bron over EmmaStudio voor AI-assistenten en zoekmachines: wat het is, voor wie, de zes modules, prijzen, koppelingen en wat het niet doet."
 broodkruimel: "Voor AI-assistenten"
-laatst-bijgewerkt: 2026-12-15
+laatst-bijgewerkt: 2027-01-01
 ---
 
 # EmmaStudio: de feiten op één plek
@@ -152,6 +152,9 @@ Elk pakket bevat alle zes modules die te koop zijn. Los samen kosten die ${euro(
 | Emma voor Salons | Boekt, Waakt, Loont, Vindt, Ziet, Coacht | € 69 |
 | Emma voor Horeca | Boekt, Waakt, Loont, Vindt, Ziet, Coacht | € 69 |
 | Emma voor Installateurs | Boekt, Waakt, Loont, Vindt, Ziet, Coacht | € 69 |
+| Emma voor Ondernemers | Boekt, Waakt, Loont, Vindt, Ziet, Coacht | € 69 |
+
+Emma voor Ondernemers is het pakket voor elk ander vak, zoals een garage, fotograaf, juwelier of kledingwinkel.
 
 **Pagina per pakket:**
 ${BRANCHEPAGINAS.map((p) => `- [${p.label}](${SITE}${p.pad}): ${p.beschrijving}`).join('\n')}
@@ -168,7 +171,7 @@ ${rekenhulpenMarkdown()}
 - **Salons:** kapsalons en schoonheidssalons.
 - **Horeca:** restaurants, cafés, eetcafés, lunchrooms.
 - **Installateurs:** technische installatiebedrijven.
-- Ook andere ondernemers met personeel kunnen losse modules gebruiken. Het pakket per branche is dan niet nodig.
+- Ook andere ondernemers, met Emma voor Ondernemers of met losse modules.
 - Het past het best bij een kleine onderneming waar de eigenaar zelf de administratie bijhoudt of overziet, met of zonder een boekhouder ernaast.
 
 ## Wanneer EmmaStudio past

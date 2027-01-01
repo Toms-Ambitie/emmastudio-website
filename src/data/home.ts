@@ -190,7 +190,7 @@ export const MODULE_PRICES = {
    voor wie wil horen wanneer Emma Compleet er is. */
 export const PACKAGES_SECTION = {
   title: 'Of kies een pakket.',
-  intro: `We bundelen alle zes modules per branche, voor €${BRANCHEPAKKET_PRIJS} per maand. Los samen kosten ze €${BRANCHEPAKKET_LOS_SAMEN}. De pakketten voor salons, horeca en installateurs zijn er nu.`,
+  intro: `We bundelen alle zes modules in een pakket, voor €${BRANCHEPAKKET_PRIJS} per maand. Los samen kosten ze €${BRANCHEPAKKET_LOS_SAMEN}. Er is een pakket voor salons, horeca en installateurs, en Emma voor Ondernemers voor elk ander vak.`,
   foot: `Elke module blijft ook los te gebruiken: vanaf €${MODULE_PRIJS_VANAF}/mnd, excl. BTW en maandelijks opzegbaar.`,
   waitlist: {
     heading: 'Wil je weten wanneer Emma Compleet er is?',

@@ -10,8 +10,8 @@ import { OG_IMAGES } from '@/lib/og';
 const SITE = 'https://www.emmastudio.nl';
 const emmaName = (id: string) => `Emma${MODULES[id]?.name ?? id.charAt(0).toUpperCase() + id.slice(1)}`;
 
-const META_TITLE = 'EmmaStudio-pakketten · Voor salons, horeca en installateurs';
-const META_DESC = `EmmaStudio bundelt alle zes modules per branche. Emma voor Salons, Emma voor Horeca en Emma voor Installateurs kosten elk €${formatPrice(BRANCHEPAKKET_PRIJS)} per maand, los samen €${BRANCHEPAKKET_LOS_SAMEN}.`;
+const META_TITLE = 'EmmaStudio-pakketten · Voor salons, horeca, installateurs en elk ander vak';
+const META_DESC = `EmmaStudio bundelt alle zes modules. Emma voor Salons, Horeca, Installateurs en Ondernemers kosten elk €${formatPrice(BRANCHEPAKKET_PRIJS)} per maand, los samen €${BRANCHEPAKKET_LOS_SAMEN}.`;
 
 export const metadata: Metadata = {
   title: META_TITLE,
@@ -44,7 +44,7 @@ export default function Pakketten() {
       {/* Pakketkaarten. Koopbare pakketten krijgen de CTA; de rest toont zijn status. */}
       <section className="px-5 pt-8 md:px-8 lg:px-10">
         <div className="mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {PACKAGES.map((pkg) => (
               <div key={pkg.name} className="flex flex-col overflow-hidden rounded-emma-card border border-emma-line bg-emma-paper p-6 transition-all hover:shadow-emma-hover">
                 <h2 className="font-display text-lg font-bold text-emma-ink">{pkg.name}</h2>
