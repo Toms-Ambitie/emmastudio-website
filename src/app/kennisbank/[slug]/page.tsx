@@ -85,16 +85,18 @@ function Check({ color }: { color: string }) {
 
 /** Coverlaag met terugval: foto als die er is, anders het gekleurde vlak met
  *  watermerk. Zelfde patroon als op de overzichtspagina. */
-function CoverLayer({ article, decorSize, sizes, priority = false }: {
+function CoverLayer({ article, decorSize, sizes, priority = false, alt = '' }: {
   article: { image?: string; imagePosition?: string; glyph: string };
   decorSize: number;
   sizes: string;
   priority?: boolean;
+  /** Alleen de cover boven het artikel krijgt een alt-tekst; op de kaarten staat de titel er al bij. */
+  alt?: string;
 }) {
   if (!article.image) return <CoverDecor glyph={article.glyph} size={decorSize} />;
   return (
     <>
-      <Image src={article.image} alt="" fill sizes={sizes} priority={priority} className="object-cover" style={article.imagePosition ? { objectPosition: article.imagePosition } : undefined} />
+      <Image src={article.image} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" style={article.imagePosition ? { objectPosition: article.imagePosition } : undefined} />
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-black/20" aria-hidden="true" />
     </>
   );
@@ -156,6 +158,35 @@ function renderBlock(block: ArticleBlock, accent: string, i: number) {
           ))}
         </ol>
       );
+    case 'table': {
+      /* Tabel (2 januari 2027). Op een telefoon schuift alleen de tabel zelf als hij
+         niet past, nooit de hele pagina. Kolommen met alleen bedragen of percentages
+         staan rechts uitgelijnd, met tabular-nums. */
+      const rechts = block.kop.map((_, c) => block.rijen.every(r => /^(€\s?)?[\d.,]+%?$/.test((r[c] ?? '').replace(/<[^>]+>/g, ''))));
+      const inhoud = (tekst: string) => (block.html ? { dangerouslySetInnerHTML: { __html: tekst } } : { children: tekst });
+      return (
+        <div key={i} className="mt-6 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emma-coral" role="region" aria-label={`Tabel: ${block.kop.map(k => k.replace(/<[^>]+>/g, '')).join(', ')}`} tabIndex={0}>
+          <table className="w-full border-collapse text-left text-base leading-snug text-emma-ink-2">
+            <thead>
+              <tr>
+                {block.kop.map((k, c) => (
+                  <th key={c} scope="col" className={`border-b-2 py-2.5 pr-4 align-bottom font-semibold text-emma-ink last:pr-0 ${rechts[c] ? 'text-right' : ''}`} style={{ borderColor: accent }} {...inhoud(k)} />
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rijen.map((rij, r) => (
+                <tr key={r} className="border-b border-emma-line">
+                  {rij.map((x, c) => c === 0
+                    ? <th key={c} scope="row" className="py-2.5 pr-4 font-normal text-emma-ink" {...inhoud(x)} />
+                    : <td key={c} className={`py-2.5 pr-4 last:pr-0 ${rechts[c] ? 'whitespace-nowrap text-right' : ''}`} style={rechts[c] ? { fontVariantNumeric: 'tabular-nums' } : undefined} {...inhoud(x)} />)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    }
     case 'hr':
       return <hr key={i} className="mt-10 border-emma-line" />;
     default:
@@ -220,7 +251,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <section className="px-5 pt-10 md:px-8 lg:px-10">
         <div className="mx-auto max-w-4xl">
           <div className="relative flex h-56 items-center justify-center overflow-hidden rounded-emma-card md:h-72" style={{ backgroundColor: accent }}>
-            <CoverLayer article={article} decorSize={240} priority sizes="(max-width: 896px) 100vw, 896px" />
+            <CoverLayer article={article} decorSize={240} priority sizes="(max-width: 896px) 100vw, 896px" alt={article.imageAlt} />
             {!article.image && (
               <div className="relative flex h-16 w-16 items-center justify-center rounded-emma-squircle bg-white/15 text-white" aria-hidden="true">
                 <Glyph id={article.glyph} size={34} />

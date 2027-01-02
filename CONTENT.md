@@ -64,6 +64,7 @@ Nog een alinea, met **vet**, *cursief* en een [link naar EmmaWaakt](/modules/waa
 | Veld | Wat het doet | Als je het weglaat |
 |---|---|---|
 | `beeldpositie` | Welk deel van het beeld in beeld blijft, bijvoorbeeld `center 20%` bij een staand portret, zodat het gezicht niet wegvalt. | Het midden van het beeld. |
+| `beeldalt` | Korte beschrijving van het beeld voor wie het niet ziet (alt-tekst) boven het artikel. | Het beeld telt als versiering. |
 | `sectie` | `kennisbank` (uitleg, tijdloos) of `blog` (verhaal over Emma zelf). | `kennisbank` |
 | `leestijd` | Aantal minuten, als getal: `4`. | De site rekent het uit. |
 | `accentkleur` | Een eigen kleur voor stip en kaart, bijvoorbeeld `#AE8232`. | De vaste kleur van de module. |
@@ -91,6 +92,7 @@ toont GitHub het bestand netjes.
 | `> Een zin die eruit springt` | Een groot citaat in de kleur van het artikel |
 | `::: notitie`, de tekst, dan `:::` op een eigen regel | Een kader met een notitie |
 | `---` op een eigen regel | Een scheidingslijn |
+| Een tabel: kopregel `\| Kop \| Kop \|`, dan `\|---\|---\|`, dan de rijen | Een tabel die op een telefoon zelf zijwaarts schuift, niet de hele pagina |
 
 Gebruik geen kop met één `#`: de titel komt uit de frontmatter.
 
