@@ -1876,3 +1876,6 @@ a:focus:not(:focus-visible) {
   .cky-consent-container .cky-notice-btn-wrapper .cky-btn-accept{ flex:0 0 auto !important; padding:10px 22px !important; }
   .cky-consent-container .cky-notice-btn-wrapper .cky-btn-customize{ order:0; flex:0 0 auto !important; width:auto !important; padding:4px 8px !important; }
 }
+/* De knop van CookieYes om je keuze later te wijzigen (linksonder) schuift op de branchepagina's mee omhoog boven
+   de vaste aanmeldknop, net als de chatknop. --vaste-knop is 0 als die knop er niet staat. */
+.cky-btn-revisit-wrapper.cky-revisit-bottom-left{ bottom:calc(8px + var(--vaste-knop, 0px)) !important; transition:bottom .2s; }
