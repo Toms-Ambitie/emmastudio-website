@@ -32,7 +32,7 @@ const STANDAARD_ACCENT = { boekt:'#2F7A6E', waakt:'#44857C', loont:'#40548F', vi
 const STANDAARD_INTRO = 'Meer hierover:';
 
 const VERPLICHT = ['titel','metatitel','metabeschrijving','slug','auteur','publicatiedatum','categorie','beeld','module'];
-const OPTIONEEL = ['beeldpositie','sectie','leestijd','accentkleur','uitgelicht','volgorde','verder-lezen-intro','verder-lezen','concept'];
+const OPTIONEEL = ['beeldpositie','beeldalt','sectie','leestijd','accentkleur','uitgelicht','volgorde','verder-lezen-intro','verder-lezen','concept'];
 const PAYOFF = 'Jij doet je werk. Emma de rest.';
 
 const fouten = [];
@@ -126,6 +126,26 @@ function leesBody(md, bestand) {
       const inhoud = [];
       while (i < regels.length && /^>\s?/.test(regels[i])) { inhoud.push(regels[i].replace(/^>\s?/, '').trim()); i++; }
       blokken.push({ t: 'pull', v: inhoud.join(' ') });
+      continue;
+    }
+    if (/^\|/.test(r.trim())) {
+      // Tabel (toegevoegd 2 januari 2027, artikel minimumloon-2027-werkgever): een kopregel,
+      // een scheidingsregel met streepjes en daaronder de rijen, elk als | cel | cel |.
+      const tabelregels = [];
+      while (i < regels.length && /^\|/.test(regels[i].trim())) { tabelregels.push(regels[i].trim()); i++; }
+      const cellen = x => x.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+      if (tabelregels.length < 3 || !cellen(tabelregels[1]).every(c => /^:?-{3,}:?$/.test(c))) {
+        fout(bestand, `tabel "${tabelregels[0]}": schrijf een kopregel, dan een regel als |---|---| en daaronder de rijen.`);
+        continue;
+      }
+      const kop = cellen(tabelregels[0]);
+      const rijen = tabelregels.slice(2).map(cellen);
+      const scheef = rijen.find(rij => rij.length !== kop.length);
+      if (scheef) fout(bestand, `tabelrij "| ${scheef.join(' | ')} |" heeft ${scheef.length} cellen, de kop heeft er ${kop.length}.`);
+      const html = [...kop, ...rijen.flat()].some(heeftOpmaak);
+      const cel = c => (html ? inline(c) : c);
+      // v: alle cellen op een rij, zodat de controles (payoff, streepjes, bedragen, loon) ook de tabel lezen.
+      blokken.push({ t: 'table', kop: kop.map(cel), rijen: rijen.map(rij => rij.map(cel)), v: [...kop, ...rijen.flat()].map(cel), ...(html ? { html: true } : {}) });
       continue;
     }
     const lijst = r.match(/^(-|\d+\.)\s+/);
@@ -255,6 +275,7 @@ for (const naam of bestanden) {
     read: `${minuten} min`,
     image: `/kennisbank/${beeldNaam}`,
     ...(v.beeldpositie ? { imagePosition: v.beeldpositie } : {}),
+    ...(v.beeldalt ? { imageAlt: v.beeldalt } : {}),
     author: v.auteur,
     ...(v.uitgelicht === 'ja' ? { featured: true } : {}),
     body: blokken,

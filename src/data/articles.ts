@@ -22,6 +22,9 @@ export type ArticleBlock =
   | { t: 'note'; v: string }
   | { t: 'ul'; v: string[]; html?: true }
   | { t: 'ol'; v: string[]; html?: true }
+  /** Tabel (2 januari 2027). `v` bevat alle cellen op een rij, alleen voor de
+   *  controles; de pagina tekent `kop` en `rijen`. */
+  | { t: 'table'; kop: string[]; rijen: string[][]; v: string[]; html?: true }
   | { t: 'hr' };
 
 export type Article = {
@@ -41,6 +44,9 @@ export type Article = {
    *  liggend is: een staand portret zou bij de standaard (center) op borsthoogte
    *  worden bijgesneden. */
   imagePosition?: string;
+  /** Alt-tekst van het coverbeeld op de artikelpagina (frontmatterveld `beeldalt`).
+   *  Zonder dit veld is het beeld decoratief (alt=""), zoals tot nu toe. */
+  imageAlt?: string;
   author: string;
   featured?: boolean;
   /** Voorbereiding op de latere blog/kennisbank-splitsing. Nu nog geen filter
