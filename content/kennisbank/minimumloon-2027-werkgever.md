@@ -6,8 +6,9 @@ slug: minimumloon-2027-werkgever
 auteur: Het team van Emma
 publicatiedatum: 2027-01-02
 categorie: Personeel
-beeld: loon-zonder-loonbureau.jpg
-beeldalt: Een ervaren vakman en een jonge medewerker in overall bekijken samen een papier aan de werkbank
+beeld: minimumloon-2027-werkgever.jpg
+beeldpositie: center 30%
+beeldalt: Een bakker en een jonge medewerker zetten samen vers brood in de schappen van een kleine bakkerij
 module: loont
 ---
 
