@@ -5,7 +5,7 @@
    Er stond "Kappers is de eerste, en er staan er inmiddels tientallen klaar".
    Sindsdien is dit de ene plek die site én chatbot lezen.
 
-   Gemeten op productie op 9 december 2026, tegen `cao_regelset` (de bron
+   Gemeten op productie op 2 januari 2027, tegen `cao_regelset` (de bron
    waarmee Emma rekent) en de celverificatie per branche:
 
      branche                                cellen geverifieerd / afwijkingen
@@ -19,10 +19,14 @@
           Goud- en zilvernijverheid           660 / 0
           Isolatie                            642 / 0
           Metaalbewerking                     660 / 0
+          Retail non-food                   1.113 / 0   (nieuw, december 2026)
 
-   Alle tien rekenen op prod en alle tien zijn cel voor cel tegen de bron
-   gecontroleerd zonder afwijkingen. Zie `.rATLAS-verslag.md` in de app-repo
-   (meting 9 oktober) en `docs/branchestand.md` voor de volledige meting.
+   Alle elf rekenen op prod en alle elf zijn cel voor cel tegen de bron
+   gecontroleerd zonder afwijkingen. Kappers heeft sinds de jaarwissel een
+   tweede, vertaalde regelset (480 cellen, 0 afwijkingen) naast de kern;
+   dat is dezelfde branche, geen twaalfde. Zie `.rATLAS-verslag.md` in de
+   app-repo (meting 9 oktober) en `docs/branchestand.md` voor de volledige
+   meting.
 
    LET OP: `cao_versie` (de AVV-inleespijplijn, met tientallen concepten) is
    NIET de maat. Die zegt wat Emma in de Staatscourant heeft gezien, niet wat
@@ -45,6 +49,7 @@ export const CAO_GEVALIDEERD = [
   'Metaalbewerking',
   'Isolatie',
   'Goud- en zilvernijverheid',
+  'Retail non-food',
 ] as const;
 
 /** Ingelezen via de AVV-pijplijn maar nog niet vertaald en gecontroleerd,
@@ -52,7 +57,7 @@ export const CAO_GEVALIDEERD = [
  *  ingelezen is, is ook vertaald en gecontroleerd. */
 export const CAO_IN_VOORBEREIDING = 0;
 
-export const CAO_GEMETEN_OP = '9 december 2026';
+export const CAO_GEMETEN_OP = '2 januari 2027';
 
 /** Eén zin over de dekking, voor site en chatbot. Enkelvoud en meervoud
  *  worden hier afgehandeld zodat er straks niet "1 cao's" komt te staan. */
