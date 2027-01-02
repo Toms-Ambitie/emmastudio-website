@@ -194,7 +194,7 @@ export const PACKAGES_SECTION = {
   foot: `Elke module blijft ook los te gebruiken: vanaf €${MODULE_PRIJS_VANAF}/mnd, excl. BTW en maandelijks opzegbaar.`,
   waitlist: {
     heading: 'Wil je weten wanneer Emma Compleet er is?',
-    sub: 'Laat je e-mailadres achter. Je hoort het als eerste.',
+    sub: 'Laat je e-mailadres achter. Dan mailen we je zodra het er is.',
     button: 'Houd me op de hoogte',
   },
 };

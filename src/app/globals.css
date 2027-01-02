@@ -1835,3 +1835,44 @@ button:focus:not(:focus-visible),
 a:focus:not(:focus-visible) {
   outline: none;
 }
+
+/* ── Cookiemelding (CookieYes) compact, ronde CONVERSIE1 (2-1-2027) ─────────────
+   Alleen vorm en kleur. Tekst, knoppen en de werking blijven van CookieYes: er
+   wordt niets verborgen en niets eerder of later geladen. CookieYes zet een deel
+   van zijn kleuren inline op de knoppen, daarom staan die regels op !important.
+   Op een telefoon is de balk hooguit 270 px hoog (was 412 px op 390 x 664):
+   kleinere tekst, "Alles afwijzen" en "Accepteer alles" naast elkaar en even
+   groot in petrol, "Aanpassen" eronder als tekstlink. */
+.cky-consent-container .cky-consent-bar{ padding:14px 20px 8px !important; border-radius:16px 16px 0 0; }
+.cky-consent-container .cky-notice-content-wrapper{ padding:0 !important; }
+.cky-consent-container .cky-title{ padding:0 !important;  font-family:var(--body) !important; font-size:16px !important; font-weight:600 !important; line-height:1.3 !important; margin:0 0 6px !important; color:#1C1715 !important; }
+.cky-consent-container .cky-notice-des,
+.cky-consent-container .cky-notice-des p{ padding:0 !important;  font-family:var(--body) !important; font-size:13px !important; line-height:1.4 !important; color:#4A423B !important; margin:0 !important; }
+.cky-consent-container .cky-notice-btn-wrapper{ display:flex !important; flex-direction:row !important; flex-wrap:wrap !important; gap:8px !important; margin:10px 0 0 !important; padding:0 !important; }
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn{ font-family:var(--body) !important; margin:0 !important; }
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn-reject,
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn-accept{
+  flex:1 1 0 !important; min-width:0 !important; min-height:44px !important; padding:10px 12px !important;
+  background:#0E3D37 !important; border:1px solid #0E3D37 !important; color:#FFFFFF !important;
+  border-radius:11px !important; font-size:15px !important; font-weight:600 !important; line-height:1.2 !important;
+}
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn-reject{ order:1; }
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn-accept{ order:2; }
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn-reject:hover,
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn-accept:hover{ background:#15514A !important; border-color:#15514A !important; opacity:1 !important; }
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn-customize{
+  order:3; flex:1 1 100% !important; width:100% !important; min-height:32px !important; padding:4px 0 !important;
+  background:transparent !important; border:0 !important; color:#0E3D37 !important;
+  font-size:14px !important; font-weight:500 !important; text-decoration:underline !important; text-underline-offset:3px;
+}
+.cky-consent-container .cky-btn:focus-visible{ outline:2px solid #EB5C43 !important; outline-offset:2px !important; }
+.cky-consent-container .cky-consent-bar > div:last-child{ padding:0 !important; }
+.cky-consent-container [data-cky-tag="powered-by"]{ padding:0 !important; margin:4px 0 0 !important; font-size:11px !important; }
+/* Desktop: één regel, de knoppen rechts naast de tekst; zelfde kleuren. */
+@media (min-width: 1024px){
+  .cky-consent-container .cky-consent-bar{ padding:18px 32px 10px !important; border-radius:0; }
+  .cky-consent-container .cky-notice-btn-wrapper{ flex-wrap:nowrap !important; margin:0 0 0 24px !important; align-items:center; }
+  .cky-consent-container .cky-notice-btn-wrapper .cky-btn-reject,
+  .cky-consent-container .cky-notice-btn-wrapper .cky-btn-accept{ flex:0 0 auto !important; padding:10px 22px !important; }
+  .cky-consent-container .cky-notice-btn-wrapper .cky-btn-customize{ order:0; flex:0 0 auto !important; width:auto !important; padding:4px 8px !important; }
+}

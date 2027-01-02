@@ -159,7 +159,7 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               {canSignup ? (
                 <>
-                  <a href={SIGNUP_URL} className="group inline-flex items-center justify-center gap-2 rounded-emma-btn bg-emma-coral-strong px-6 py-3 text-base font-semibold text-white transition-all hover:bg-emma-coral-deep active:translate-y-px">
+                  <a href={SIGNUP_URL} data-cta="hero" className="group inline-flex items-center justify-center gap-2 rounded-emma-btn bg-emma-coral-strong px-6 py-3 text-base font-semibold text-white transition-all hover:bg-emma-coral-deep active:translate-y-px">
                     Start 14 dagen gratis
                     <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
                   </a>
@@ -375,7 +375,7 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
               <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-emma-ink md:text-4xl">Begin zonder gedoe<span style={{ color: mc }}>.</span></h2>
               <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-emma-ink-2">Maak een account aan en start meteen. De eerste 14 dagen zijn gratis: je vult je betaalgegevens in, maar er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets.</p>
               <div className="mt-7 flex justify-center">
-                <a className="group inline-flex items-center justify-center gap-2 rounded-emma-btn bg-emma-coral-strong px-7 py-3.5 text-base font-semibold text-white transition-all hover:bg-emma-coral-deep active:translate-y-px" href={SIGNUP_URL}>
+                <a data-cta="slot" className="group inline-flex items-center justify-center gap-2 rounded-emma-btn bg-emma-coral-strong px-7 py-3.5 text-base font-semibold text-white transition-all hover:bg-emma-coral-deep active:translate-y-px" href={SIGNUP_URL}>
                   Start 14 dagen gratis
                   <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
                 </a>

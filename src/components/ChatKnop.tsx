@@ -28,7 +28,9 @@ const VERBORGEN_OP = ['/chat-test'];
    knop met tekst over de bedragen en over Verstuur), en op een smal scherm
    vanaf het begin (daar lag hij over het vraagteken bij Loonheffingskorting). Andere pagina's sturen het
    event nooit en houden de knop zoals hij was; bij een andere pagina gaat hij
-   terug naar groot. */
+   terug naar groot. Sinds CONVERSIE1 (2-1-2027) doen de drie branchepagina's het ook op een telefoon
+   (VasteAanmeldknop.tsx), en staat de knop boven hun vaste aanmeldknop: --vaste-knop is de hoogte daarvan, 0 als die
+   er niet staat. */
 export const CHAT_KLEIN = 'emma:chatklein';
 
 export default function ChatKnop() {
@@ -154,7 +156,7 @@ export default function ChatKnop() {
         onClick={() => setOpen(v => !v)}
         aria-expanded={open}
         aria-label={open ? 'Chat sluiten' : 'Stel een vraag aan Emma'}
-        className={`fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-4 z-50 flex items-center gap-2.5 rounded-emma-pill bg-emma-petrol ${rondje ? 'h-11 w-11 justify-center p-0' : 'px-4 py-3'} shadow-emma-pop transition-colors hover:bg-emma-petrol-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emma-coral sm:right-6 ${open ? 'max-sm:hidden' : ''}`}
+        className={`fixed bottom-[calc(1.5rem+var(--vaste-knop,0px)+env(safe-area-inset-bottom))] right-4 z-50 flex items-center gap-2.5 rounded-emma-pill bg-emma-petrol ${rondje ? 'h-11 w-11 justify-center p-0' : 'px-4 py-3'} shadow-emma-pop transition-colors hover:bg-emma-petrol-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emma-coral sm:right-6 ${open ? 'max-sm:hidden' : ''}`}
       >
         <span className="flex h-2 w-2 shrink-0 rounded-full bg-emma-coral" aria-hidden="true" />
         <span className={rondje ? 'sr-only' : 'text-sm font-medium text-emma-creme'}>

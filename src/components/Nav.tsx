@@ -209,6 +209,7 @@ export default function Nav() {
           {LAUNCHED ? (
             <a
               href={SIGNUP_URL}
+              data-cta="menu"
               className="group hidden items-center gap-1.5 rounded-emma-pill bg-emma-coral-strong px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-emma-coral-deep active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emma-ink sm:inline-flex"
             >
               Aan de slag
@@ -277,7 +278,7 @@ export default function Nav() {
               <Link href="/kennisbank" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2.5 text-sm font-medium text-emma-ink hover:bg-emma-creme">Kennisbank</Link>
               <a href={APP_URL} onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2.5 text-sm font-medium text-emma-ink-2 hover:bg-emma-creme">Inloggen</a>
               {LAUNCHED ? (
-                <a href={SIGNUP_URL} onClick={() => setMobileOpen(false)} className="mt-2 rounded-emma-btn bg-emma-coral-strong px-4 py-2.5 text-center text-sm font-semibold text-white">Aan de slag</a>
+                <a href={SIGNUP_URL} data-cta="menu" onClick={() => setMobileOpen(false)} className="mt-2 rounded-emma-btn bg-emma-coral-strong px-4 py-2.5 text-center text-sm font-semibold text-white">Aan de slag</a>
               ) : (
                 <Link href={WAITLIST_ANCHOR} onClick={() => setMobileOpen(false)} className="mt-2 rounded-emma-btn bg-emma-coral-strong px-4 py-2.5 text-center text-sm font-semibold text-white">Houd me op de hoogte</Link>
               )}

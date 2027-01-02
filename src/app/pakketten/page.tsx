@@ -81,7 +81,7 @@ export default function Pakketten() {
                 )}
                 {/* Koopbaarheid volgt plans.purchasable op prod (zie packages.ts). */}
                 {pkg.purchasable ? (
-                  <a href={SIGNUP_URL} className="mt-6 flex items-center justify-center rounded-emma-btn bg-emma-coral-strong px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-emma-coral-deep active:translate-y-px">
+                  <a href={SIGNUP_URL} data-cta="prijs" className="mt-6 flex items-center justify-center rounded-emma-btn bg-emma-coral-strong px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-emma-coral-deep active:translate-y-px">
                     Start 14 dagen gratis
                   </a>
                 ) : (

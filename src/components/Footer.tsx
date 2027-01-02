@@ -84,7 +84,7 @@ export default function Footer() {
           <div className="foot__col">
             <h2>Emma</h2>
             <a href={APP_URL}>Inloggen</a>
-            {LAUNCHED ? <a href={SIGNUP_URL}>Start 14 dagen gratis</a> : <Link href="/#wachtlijst">Houd me op de hoogte</Link>}
+            {LAUNCHED ? <a href={SIGNUP_URL} data-cta="voettekst">Start 14 dagen gratis</a> : <Link href="/#wachtlijst">Houd me op de hoogte</Link>}
             <Link href="/contact">Contact</Link>
             <Link href="/over">Over EmmaStudio</Link>
             <Link href="/algemene-voorwaarden">Algemene voorwaarden</Link>

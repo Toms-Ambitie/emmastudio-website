@@ -35,7 +35,10 @@ export type Branchepagina = {
   /** <title> en meta description; de canonical is altijd de kale URL. */
   titel: string;
   beschrijving: string;
-  boodschappen: Record<string, { kop: string; alinea: string; beeld: string; alt: string; blok: string }>;
+  boodschappen: Record<string, { kop: string; alinea: string; beeld: string; alt: string; blok: string;
+    /** Optioneel (CONVERSIE1, punt 5): een schermafdruk op telefoonbreedte uit het demobedrijf van deze branche, die op
+     *  een telefoon in de plaats van `beeld` staat. Zonder dit veld ziet de telefoon hetzelfde beeld als de desktop. */
+    beeldTelefoon?: { src: string; alt: string; breedte: number; hoogte: number } }>;
   standaard: string;
   blokken: readonly { id: string; h: string; p: string }[];
   stappen: readonly { h: string; p: string }[];
@@ -49,7 +52,18 @@ export type Branchepagina = {
   prijsbandSubtekst: string;
   verderLezen: { href: string; tekst: string };
   aanmeldUrl: string;
+  /** CONVERSIE1, punt 6: het blok direct onder de hero. Geen quote en geen foto. */
+  bewijs: { kop: string; tekst: string };
+  /** CONVERSIE1, punt 4: vier echte schermen uit het demobedrijf, op telefoonbreedte. Leeg = het blok "Kijk eerst rond"
+   *  en de tweede knop in de hero staan er niet. Alleen schermafdrukken: geen toegang tot het demo-account. */
+  rondkijken: readonly { titel: string; zin: string; src: string; alt: string; breedte: number; hoogte: number }[];
 };
+
+/** CONVERSIE1, punt 6 (2-1-2027): letterlijk uit de opdracht van Tom. Zelfde verhaal als PROOF_INTRO in proof.ts en
+ *  het artikel hoe-we-emma-bouwen (eind 2024, Blondes Incognito in Heeten). */
+const BEWIJS_KOP = 'Emma begon in een kapsalon.';
+const BEWIJS_TEKST = 'De omzet stond in het ene programma en de kosten in het andere. Daarom bouwde oprichter Tom Mulder eind 2024 zelf een dashboard. De bedrijfslogica daarachter draait sindsdien dagelijks bij Blondes Incognito, een kapsalon in Heeten.';
+const BEWIJS_FUNDAMENT = 'Op dat fundament is EmmaStudio gebouwd, voor elke ondernemer.';
 
 /** Een antwoord uit een bestaande FAQ, of een fout bij de build als de vraag verdwenen is. */
 function antwoord(lijst: readonly { q: string; a: string }[], vraag: string): string {
@@ -86,8 +100,9 @@ export const SALONS: Branchepagina = {
   // welk blok vooraan staat; zonder of met een onbekende waarde is het inzicht. Op die varianten lopen Meta-advertenties.
   boodschappen: {
     inzicht: {
-      kop: 'Je omzet en kosten op één scherm',
-      alinea: 'Aan het eind van de maand weten wat er overblijft. Emma zet je omzet en je kosten naast elkaar. Jij doet je werk. Emma de rest.',
+      // CONVERSIE1: kop en tekst gelijk aan de advertentie (letterlijk uit de opdracht).
+      kop: 'Weet wat er deze maand overblijft.',
+      alinea: 'Emma zet je omzet en kosten naast elkaar. Dan zie je per maand wat je salon overhoudt.',
       beeld: '/assets/app/waakt.jpg',
       alt: 'Het scherm Resultaten van EmmaWaakt: omzet en winstmarge van de maand naast het doel, bij een demosalon.',
       blok: 'omzet',
@@ -124,6 +139,8 @@ export const SALONS: Branchepagina = {
   prijsbandSubtekst: 'text-emma-ink-2',
   verderLezen: { href: '/kennisbank/emmastudio-voor-kappers', tekst: 'EmmaStudio nu ook volledig voor kappers' },
   aanmeldUrl: SIGNUP_URL,
+  bewijs: { kop: BEWIJS_KOP, tekst: BEWIJS_TEKST },
+  rondkijken: [],
 };
 
 export const HORECA: Branchepagina = {
@@ -133,8 +150,8 @@ export const HORECA: Branchepagina = {
   beschrijving: `Online bedrijfssoftware voor je horecazaak: omzet en kosten op één scherm, contracten, verlof en verzuim met de horeca-cao ernaast. ${PRIJS}, 14 dagen gratis.`,
   boodschappen: {
     inzicht: {
-      kop: 'Omzet en kosten van je zaak op één scherm',
-      alinea: 'Aan het eind van de maand weten wat er overblijft. Emma zet je omzet en je kosten naast elkaar, met je winst en je marge erbij. Jij doet je werk. Emma de rest.',
+      kop: 'Weet wat er deze maand overblijft.',
+      alinea: 'Emma zet je omzet en kosten naast elkaar, met je winst en je marge erbij. Dan zie je per maand wat je zaak overhoudt.',
       beeld: '/assets/app/overzicht.jpg',
       alt: 'Het Overzicht in EmmaStudio: omzet, winst en winstmarge van de maand naast elkaar, bij een demo-eetcafé.',
       blok: 'omzet',
@@ -157,6 +174,8 @@ export const HORECA: Branchepagina = {
   prijsbandSubtekst: 'text-emma-subtext',
   verderLezen: { href: '/kennisbank/emmastudio-voor-horeca', tekst: 'EmmaStudio nu ook voor de horeca' },
   aanmeldUrl: SIGNUP_URL,
+  bewijs: { kop: BEWIJS_KOP, tekst: `${BEWIJS_TEKST} ${BEWIJS_FUNDAMENT}` },
+  rondkijken: [],
 };
 
 export const INSTALLATEURS: Branchepagina = {
@@ -168,11 +187,22 @@ export const INSTALLATEURS: Branchepagina = {
   beschrijving: `Online bedrijfssoftware voor je installatiebedrijf: koppel e-Boekhouden.nl, Moneybird of Exact Online en zie je facturen op één scherm, je team met de cao ernaast. ${PRIJS}, 14 dagen gratis.`,
   boodschappen: {
     inzicht: {
-      kop: 'Zien wat er openstaat en wat er binnen is',
-      alinea: 'Koppel e-Boekhouden.nl, Moneybird of Exact Online en zie je facturen op één scherm: wat op tijd is, wat betaald is en wat te laat is. Zonder dat je je boekhoudpakket opent. Jij doet je werk. Emma de rest.',
+      kop: 'Zie wie er nog niet betaald heeft.',
+      alinea: 'Koppel e-Boekhouden.nl, Moneybird of Exact Online en zie je facturen op één scherm: wat op tijd is, wat betaald is en wat te laat is.',
       beeld: '/assets/app/boekt.jpg',
       alt: 'Het scherm Facturen van EmmaBoekt: wat openstaat, betaald en te laat is, bij een demo-installatiebedrijf.',
       blok: 'omzet',
+    },
+    // CONVERSIE1: ?boodschap=team. Nagegaan in de app (2-1-2027): de medewerker ziet onder Mijn omgeving zijn eigen
+    // contract, verlof, verzuim en declaraties, en de loonstroken en jaaropgaven van de boekhouder als de werkgever de
+    // kluis voor loondocumenten aanzet (MijnLoon.tsx, kluisstand.ts). De afdruk is die van /salons?boodschap=portaal:
+    // een echt scherm, maar van de demosalon; er is nog geen afdruk van dit scherm bij het demo-installatiebedrijf.
+    team: {
+      kop: 'Je monteurs zien het zelf.',
+      alinea: 'Contracten, verlof, verzuim en de loonstroken van je boekhouder op één plek. Je monteurs zien hun eigen gegevens in hun eigen omgeving.',
+      beeld: '/assets/app/loont.jpg',
+      alt: 'Het scherm Verlof en verzuim van EmmaLoont: twee verlofaanvragen die op je besluit wachten, bij een demosalon.',
+      blok: 'team',
     },
   },
   standaard: 'inzicht',
@@ -192,6 +222,8 @@ export const INSTALLATEURS: Branchepagina = {
   prijsbandSubtekst: 'text-emma-ink-2',
   verderLezen: { href: '/kennisbank/emmastudio-voor-technisch-installatiebedrijf', tekst: 'EmmaStudio nu ook voor het technisch installatiebedrijf' },
   aanmeldUrl: SIGNUP_URL,
+  bewijs: { kop: BEWIJS_KOP, tekst: `${BEWIJS_TEKST} ${BEWIJS_FUNDAMENT}` },
+  rondkijken: [],
 };
 
 export const BRANCHEPAGINAS = [SALONS, HORECA, INSTALLATEURS] as const;

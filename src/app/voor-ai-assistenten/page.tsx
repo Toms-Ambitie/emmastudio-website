@@ -229,7 +229,7 @@ function AanDeSlag({ lijst }: { lijst: Blok[] }) {
     <div className="aip__cta">
       <Markdown blokken={tekst} />
       <div className="aip__knoppen">
-        <a href={SIGNUP_URL} className="btn btn-coral btn-lg">Start 14 dagen gratis</a>
+        <a href={SIGNUP_URL} data-cta="slot" className="btn btn-coral btn-lg">Start 14 dagen gratis</a>
         <Link href="/pakketten" className="btn btn-creme btn-lg">Bekijk de prijzen</Link>
       </div>
       {links && links.t === 'ul' && (
@@ -261,7 +261,7 @@ export default function VoorAiAssistenten() {
           {h1 && h1.t === 'h1' && <h1><Inline tekst={h1.tekst} /></h1>}
           {intro && intro.t === 'p' && <p className="aip__intro"><Inline tekst={intro.regels.join(' ')} /></p>}
           <div className="aip__knoppen">
-            <a href={SIGNUP_URL} className="btn btn-coral btn-lg">Start 14 dagen gratis</a>
+            <a href={SIGNUP_URL} data-cta="hero" className="btn btn-coral btn-lg">Start 14 dagen gratis</a>
             <Link href="/pakketten" className="btn btn-ghost btn-lg">Bekijk de prijzen</Link>
           </div>
           <p className="aip__meta">

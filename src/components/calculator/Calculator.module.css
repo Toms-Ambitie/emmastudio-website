@@ -160,8 +160,12 @@
 .privacy { font-size: 13.5px; color: var(--subtext); line-height: 1.45; }
 .privacy a { color: var(--petrol); text-decoration: underline; }
 /* CALC3-D: de regel naar EmmaLoont onder het mailblok, alleen bij de werkgever. Rustig: geen knop, geen rood. */
-.verder { border-top: 1px solid var(--line); padding-top: 14px; margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2, #4A423B); }
-.verder a { color: var(--petrol); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.verder { border-top: 1px solid var(--line); padding-top: 18px; margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2, #4A423B); display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.verder p { margin: 0; max-width: 60ch; }
+.verderKop { margin: 0; font-family: var(--display); font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink, #1C1715); }
+.verder .knop { margin-top: 4px; text-decoration: none; }
+.verderOnder { font-size: 13.5px; color: var(--ink-2, #4A423B); }
+.verder a:not(.knop) { color: var(--petrol); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .goed { font-size: 14.5px; color: var(--success); }
 
 .slot { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2, #4A423B); }

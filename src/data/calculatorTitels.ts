@@ -1,3 +1,4 @@
+import { MODULE_PRICE } from './modules';
 import { JAAR } from './calculatorVoorbeelden';
 
 /* ── CALCULATOR: BELOVEN WE "MET JE EIGEN CAO"? ─────────────────────────────
@@ -80,5 +81,16 @@ export const caoBlok = (): { h: string; p: string } =>
         p: 'Loontabel, pensioenpremie en fondsen per cao, uit de cao-tekst en de opgaven van de fondsen. Staat er Voorlopig bij, dan rekenen we met de laatst bekende cijfers en zeggen we welke. Bij elke uitkomst staan de bronnen en de datum waarop we ze nakeken.',
       };
 
-/** CALC3-D: de regel in de uitkomst van de rekenhulp, alleen bij de werkgever, onder het mailblok. */
-export const NA_UITKOMST_WERKGEVER = 'Wil je dit bewaren en meteen een contract maken? Dat kan in EmmaLoont.';
+/** CONVERSIE1 (2-1-2027): het blok in de uitkomst van de rekenhulp, alleen bij de werkgever, onder het mailblok. Was
+ *  de regel "Wil je dit bewaren en meteen een contract maken? Dat kan in EmmaLoont." Letterlijk uit de opdracht van
+ *  Tom; het bedrag komt uit MODULE_PRICE. Nagegaan in de app (2-1-2027): de Proforma onder Administratie rekent uit wat
+ *  iemand kost en netto overhoudt en is te bewaren (Proforma.tsx, tabel loont_proforma, /personeel/proforma/bewaard);
+ *  het contract leg je vast met "Cao ... ernaast" als er een cao is (ContractModal.tsx). Direct onder het blok staat
+ *  op de pagina dat een proforma een voorbeeldberekening is. */
+export const NA_UITKOMST_WERKGEVER = {
+  kop: 'Ga je deze medewerker aannemen?',
+  tekst: 'In EmmaLoont reken je het loon door, bewaar je de berekening en leg je het contract vast, met je cao ernaast als die is ingelezen.',
+  knop: 'Start 14 dagen gratis',
+  onderKnop: `Je vult je betaalgegevens in. Vanaf dag 15 is het € ${MODULE_PRICE.loont} per maand, exclusief btw. Eerder stoppen kost niets.`,
+  link: 'Bekijk EmmaLoont',
+} as const;

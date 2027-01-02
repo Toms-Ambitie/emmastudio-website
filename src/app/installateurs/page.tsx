@@ -10,6 +10,10 @@ import { INSTALLATEURS } from '@/data/branchepaginas';
 
 export const metadata: Metadata = brancheMetadata(INSTALLATEURS);
 
-export default function Installateurs() {
-  return <BranchePagina pagina={INSTALLATEURS} />;
+// CONVERSIE1: ?boodschap=team kiest kop, tekst, afdruk en het blok vooraan; zonder of onbekend is het inzicht. De
+// canonical blijft de kale URL (brancheMetadata).
+export default async function Installateurs({ searchParams }: { searchParams: Promise<{ boodschap?: string | string[] }> }) {
+  const ruw = (await searchParams).boodschap;
+  const waarde = Array.isArray(ruw) ? ruw[0] : ruw;
+  return <BranchePagina pagina={INSTALLATEURS} boodschap={waarde} />;
 }

@@ -266,7 +266,7 @@ export default async function CalculatorPagina({ h1, intro, pagina, rol, naam, b
           <div className="flex flex-col items-start gap-3">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               {werkgever ? (
-                <a className="inline-flex min-h-11 items-center justify-center rounded-emma-btn bg-emma-coral-strong px-7 py-3.5 text-base font-semibold text-white transition-all hover:bg-emma-coral-deep active:translate-y-px" href={SIGNUP_URL}>
+                <a data-cta="slot" className="inline-flex min-h-11 items-center justify-center rounded-emma-btn bg-emma-coral-strong px-7 py-3.5 text-base font-semibold text-white transition-all hover:bg-emma-coral-deep active:translate-y-px" href={SIGNUP_URL}>
                   Start 14 dagen gratis
                 </a>
               ) : (

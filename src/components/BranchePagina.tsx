@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Voetregel from '@/components/Voetregel';
 import ModuleFaq from '@/components/ModuleFaq';
+import VasteAanmeldknop from '@/components/VasteAanmeldknop';
 import { BRANCHEPAKKET_LOS_SAMEN, BRANCHEPAKKET_PRIJS, PACKAGES, formatPrice } from '@/data/packages';
 import { LAUNCHED } from '@/data/modules';
 import type { Branchepagina } from '@/data/branchepaginas';
@@ -22,7 +23,9 @@ import { ORGANISATIE, SITE } from '@/lib/schema';
 const SECTIE = 'px-5 md:px-8 lg:px-10';
 const KNOP = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-emma-btn bg-emma-coral-strong px-7 py-3.5 text-base font-semibold text-white transition-all hover:bg-emma-coral-deep active:translate-y-px';
 
-const PRIJSREGEL = `€ ${formatPrice(BRANCHEPAKKET_PRIJS)} per maand voor je hele team, exclusief btw · 14 dagen gratis · maandelijks opzegbaar`;
+/** CONVERSIE1 (2-1-2027): de regel onder de eerste knop, op alle drie de pagina's en bij alle boodschappen. */
+const PRIJSREGEL = `Je vult je betaalgegevens in, maar betaalt pas vanaf dag 15: € ${formatPrice(BRANCHEPAKKET_PRIJS)} per maand voor je hele team, exclusief btw. Eerder stoppen kost niets.`;
+const KNOP_RUSTIG = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-emma-btn border border-emma-creme/45 px-7 py-3 text-base font-semibold text-emma-creme transition-colors hover:border-emma-creme hover:bg-emma-creme/10';
 const AFSCHRIJVEN = 'Je vult je betaalgegevens meteen in. Er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets.';
 
 /**
@@ -84,6 +87,7 @@ export default function BranchePagina({ pagina, boodschap }: { pagina: Branchepa
   // De boodschap vooraan, de andere blokken erachter in de vaste volgorde.
   const blokken = [...pagina.blokken.filter((x) => x.id === b.blok), ...pagina.blokken.filter((x) => x.id !== b.blok)];
   const aanmelden = pagina.aanmeldUrl;
+  const rondkijken = pagina.rondkijken.length > 0;
 
   return (
     <main id="main-content">
@@ -99,12 +103,20 @@ export default function BranchePagina({ pagina, boodschap }: { pagina: Branchepa
             <h1 className="max-w-[16ch] font-display text-[clamp(34px,5vw,60px)] font-extrabold leading-[1.02] tracking-[-.035em]">{b.kop}</h1>
             <p className="max-w-[46ch] text-[clamp(17px,1.6vw,20px)] leading-relaxed">{b.alinea}</p>
             <div className="mt-1 flex flex-col items-start gap-3">
-              <a className={KNOP} href={aanmelden}>Start 14 dagen gratis</a>
-              <span className="text-[13.5px] leading-relaxed text-emma-creme/80">{PRIJSREGEL}</span>
+              <a className={KNOP} href={aanmelden} data-cta="hero">Start 14 dagen gratis</a>
+              <span className="max-w-[46ch] text-[13.5px] leading-relaxed text-emma-creme/80">{PRIJSREGEL}</span>
+              {/* CONVERSIE1, punt 4: rustig, geen coral; schuift naar het blok met de schermen. Geen formulier. */}
+              {rondkijken && <a className={KNOP_RUSTIG} href="#kijk-rond" data-cta="kijk-rond">Kijk eerst rond</a>}
             </div>
           </div>
           <figure className="min-w-0">
-            <div className="overflow-hidden rounded-emma-card border border-emma-creme/15 bg-emma-paper shadow-emma-pop">
+            {/* CONVERSIE1, punt 5: op een telefoon een afdruk op telefoonbreedte als die er is; de desktop blijft gelijk. */}
+            {b.beeldTelefoon && (
+              <div className="mx-auto max-w-[340px] overflow-hidden rounded-emma-card border border-emma-creme/15 bg-emma-paper shadow-emma-pop md:hidden">
+                <Image src={b.beeldTelefoon.src} alt={b.beeldTelefoon.alt} width={b.beeldTelefoon.breedte} height={b.beeldTelefoon.hoogte} priority sizes="340px" className="h-auto w-full" />
+              </div>
+            )}
+            <div className={`overflow-hidden rounded-emma-card border border-emma-creme/15 bg-emma-paper shadow-emma-pop ${b.beeldTelefoon ? 'max-md:hidden' : ''}`}>
               <div className="relative aspect-[1568/707] w-full">
                 <Image src={b.beeld} alt={b.alt} fill priority sizes="(max-width: 1024px) 92vw, 52vw" className="object-cover object-left-top" />
               </div>
@@ -113,6 +125,45 @@ export default function BranchePagina({ pagina, boodschap }: { pagina: Branchepa
           </figure>
         </div>
       </section>
+
+      {/* 1b · BEWIJS (CONVERSIE1, punt 6): direct onder het eerste blok. Geen quote en geen foto. */}
+      <section className={`${SECTIE} pt-14 md:pt-16`}>
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-[68ch] rounded-emma-card border border-emma-line bg-emma-paper p-6 shadow-emma-card md:p-8">
+            <h2 className="font-display text-[24px] font-bold tracking-[-0.02em] text-emma-ink md:text-[28px]">{pagina.bewijs.kop}</h2>
+            <p className="mt-3 text-base leading-relaxed text-emma-ink-2">{pagina.bewijs.tekst}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 1c · KIJK EERST ROND (CONVERSIE1, punt 4): vier echte schermen op telefoonbreedte, met een veeg op een telefoon
+           en naast elkaar op een groter scherm. Alleen schermafdrukken; staat er niets in de data, dan is het blok weg. */}
+      {rondkijken && (
+        <section id="kijk-rond" className={`${SECTIE} scroll-mt-24 pt-16`} aria-labelledby="kijk-rond-kop">
+          <div className="mx-auto max-w-7xl">
+            <h2 id="kijk-rond-kop" className="font-display text-[28px] font-bold tracking-[-0.02em] text-emma-ink">Kijk eerst rond</h2>
+            <p className="mt-2 max-w-[62ch] text-base leading-relaxed text-emma-ink-2">Dit zijn echte schermen uit EmmaStudio, met voorbeeldgegevens van een demobedrijf.</p>
+            <ul className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0" role="list">
+              {pagina.rondkijken.map((x) => (
+                <li key={x.titel} className="w-[78%] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none">
+                  <figure>
+                    <div className="overflow-hidden rounded-emma-card border border-emma-line bg-emma-paper shadow-emma-card">
+                      <Image src={x.src} alt={x.alt} width={x.breedte} height={x.hoogte} sizes="(max-width: 768px) 78vw, 24vw" className="h-auto w-full" />
+                    </div>
+                    <figcaption className="mt-3">
+                      <span className="block font-display text-lg font-bold text-emma-ink">{x.titel}</span>
+                      <span className="mt-1 block text-[15px] leading-relaxed text-emma-ink-2">{x.zin}</span>
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6">
+              <a className={KNOP} href={aanmelden} data-cta="rondkijken">Start 14 dagen gratis</a>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 2 · WAT JE ERMEE DOET */}
       <section className={`${SECTIE} py-20`}>
@@ -174,7 +225,7 @@ export default function BranchePagina({ pagina, boodschap }: { pagina: Branchepa
             </p>
           </div>
           <div className="flex flex-col items-start gap-2">
-            <a className={KNOP} href={aanmelden}>Start 14 dagen gratis</a>
+            <a className={KNOP} href={aanmelden} data-cta="prijs">Start 14 dagen gratis</a>
             <p className="max-w-[44ch] text-sm leading-relaxed text-emma-ink-2">{AFSCHRIJVEN}</p>
           </div>
         </div>
@@ -192,10 +243,11 @@ export default function BranchePagina({ pagina, boodschap }: { pagina: Branchepa
       <section className={`bg-emma-petrol text-emma-creme ${SECTIE}`}>
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 py-16">
           <h2 className="font-display text-3xl font-extrabold tracking-tight md:text-[40px]">Jij doet je werk. Emma de rest.</h2>
-          <a className={KNOP} href={aanmelden}>Start 14 dagen gratis</a>
+          <a className={KNOP} href={aanmelden} data-cta="slot">Start 14 dagen gratis</a>
         </div>
       </section>
       <Voetregel />
+      <VasteAanmeldknop href={aanmelden} />
     </main>
   );
 }

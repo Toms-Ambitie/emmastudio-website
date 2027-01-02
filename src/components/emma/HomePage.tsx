@@ -109,7 +109,7 @@ function Hero() {
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
               {LAUNCHED ? (
-                <a href={SIGNUP_URL} className="group inline-flex items-center justify-center gap-2 rounded-emma-btn bg-emma-coral-strong px-7 py-3.5 text-base font-semibold text-white shadow-emma-card transition-all hover:bg-emma-coral-deep hover:shadow-emma-hover active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emma-boekt">
+                <a href={SIGNUP_URL} data-cta="hero" className="group inline-flex items-center justify-center gap-2 rounded-emma-btn bg-emma-coral-strong px-7 py-3.5 text-base font-semibold text-white shadow-emma-card transition-all hover:bg-emma-coral-deep hover:shadow-emma-hover active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emma-boekt">
                   Begin vandaag
                   <IconArrow size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
@@ -698,7 +698,7 @@ function PackagesSection() {
 
               {/* Koopbaarheid volgt plans.purchasable op prod (zie packages.ts). */}
               {pkg.purchasable ? (
-                <a href={SIGNUP_URL} className="mt-6 flex items-center justify-center rounded-emma-btn bg-emma-coral-strong px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-emma-coral-deep active:translate-y-px">
+                <a href={SIGNUP_URL} data-cta="prijs" className="mt-6 flex items-center justify-center rounded-emma-btn bg-emma-coral-strong px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-emma-coral-deep active:translate-y-px">
                   Start 14 dagen gratis
                 </a>
               ) : (

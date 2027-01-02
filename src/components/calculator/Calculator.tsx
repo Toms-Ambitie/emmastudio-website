@@ -288,6 +288,12 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
   const turnstileVak = useRef<HTMLDivElement | null>(null);
   const turnstileId = useRef<string | null>(null);
   const [turnstileKlaar, setTurnstileKlaar] = useState(false);
+  // CONVERSIE1 (2-1-2027): het script van de controle tegen robots laadt pas als de bezoeker het formulier aanraakt of
+  // het vak van de controle in de buurt van het scherm komt. Dat script haalt bij Cloudflare ruim 1,4 MB op en
+  // vertraagde zo de eerste weergave van de pagina op een telefoon. Aan de controle zelf verandert niets, en ook niet
+  // aan de toestemming: Turnstile laadde al los van de cookiekeuze en doet dat nog steeds, alleen later.
+  const [turnstileLaden, setTurnstileLaden] = useState(false);
+  const laadControle = useCallback(() => setTurnstileLaden(true), []);
   const gestart = useRef(false);
   const uitkomstKop = useRef<HTMLHeadingElement | null>(null);
   /** Na een geslaagde berekening de uitkomst in beeld brengen en de kop voorlezen. */
@@ -347,6 +353,17 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
   useEffect(() => {
     if (turnstileKlaar) zetTurnstile();
   }, [turnstileKlaar, zetTurnstile]);
+
+  useEffect(() => {
+    if (turnstileLaden || !sitekey) return;
+    const vak = turnstileVak.current;
+    if (!vak || typeof IntersectionObserver === 'undefined') { setTurnstileLaden(true); return; }
+    const kijker = new IntersectionObserver((regels) => {
+      if (regels.some((r) => r.isIntersecting)) setTurnstileLaden(true);
+    }, { rootMargin: '600px 0px' });
+    kijker.observe(vak);
+    return () => kijker.disconnect();
+  }, [turnstileLaden, sitekey]);
 
   useEffect(() => () => {
     const ts = (window as unknown as { turnstile?: TurnstileApi }).turnstile;
@@ -999,7 +1016,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
 
   return (
     <div className={s.wrap}>
-      {sitekey && (
+      {sitekey && turnstileLaden && (
         <Script
           id="turnstile"
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
@@ -1008,7 +1025,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
           onReady={() => setTurnstileKlaar(true)}
         />
       )}
-      <form className={s.form} noValidate onSubmit={(e) => { e.preventDefault(); void bereken(); }} onFocusCapture={aangeraakt}>
+      <form className={s.form} noValidate onSubmit={(e) => { e.preventDefault(); void bereken(); }} onFocusCapture={() => { laadControle(); aangeraakt(); }} onPointerDownCapture={laadControle}>
         <div className={s.wie} role="group" aria-label="Voor wie reken je?">
           {([['werknemer', 'Wat houd ik over?', 'Voor werknemers'], ['werkgever', 'Wat kost het mij?', 'Voor werkgevers']] as const).map(([r, kop, sub]) => (
             <button key={r} id={`calc-wie-${r}`} type="button" aria-pressed={rol === r} onClick={() => { aangeraakt(); wisselRol(r); }}>
@@ -1257,7 +1274,7 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
         {rem && (
           <div className={s.rem} role="alert">
             <span>{rem}</span>
-            <a className={`${s.knop} ${s.primair}`} href={SIGNUP_URL}>Start 14 dagen gratis</a>
+            <a className={`${s.knop} ${s.primair}`} href={SIGNUP_URL} data-cta="rekenhulp-uitkomst">Start 14 dagen gratis</a>
           </div>
         )}
         {!docs && !rem && (
@@ -1328,11 +1345,15 @@ export default function Calculator({ edges, sitekey, nonce, pagina, rol: startRo
               {mailFout && <div className={s.fout} role="alert">{mailFout}</div>}
               {mailGoed && <div className={s.goed} role="status">De mail is verstuurd. Kijk in je inbox.</div>}
             </div>
-            {/* CALC3-D: alleen bij de werkgever, onder het mailblok, in dezelfde kaart. */}
+            {/* CONVERSIE1: alleen bij de werkgever, onder het mailblok, in dezelfde kaart. De werknemer ziet dit niet. */}
             {werkgever && (
-              <p className={s.verder}>
-                {NA_UITKOMST_WERKGEVER} <Link href="/modules/loont">Bekijk EmmaLoont</Link>
-              </p>
+              <div className={s.verder}>
+                <h3 className={s.verderKop}>{NA_UITKOMST_WERKGEVER.kop}</h3>
+                <p>{NA_UITKOMST_WERKGEVER.tekst}</p>
+                <a className={`${s.knop} ${s.primair}`} href={SIGNUP_URL} data-cta="rekenhulp-uitkomst">{NA_UITKOMST_WERKGEVER.knop}</a>
+                <p className={s.verderOnder}>{NA_UITKOMST_WERKGEVER.onderKnop}</p>
+                <Link href="/modules/loont">{NA_UITKOMST_WERKGEVER.link}</Link>
+              </div>
             )}
           </div>
         )}
