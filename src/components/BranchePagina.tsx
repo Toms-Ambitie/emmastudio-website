@@ -24,7 +24,7 @@ const SECTIE = 'px-5 md:px-8 lg:px-10';
 const KNOP = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-emma-btn bg-emma-coral-strong px-7 py-3.5 text-base font-semibold text-white transition-all hover:bg-emma-coral-deep active:translate-y-px';
 
 /** CONVERSIE1 (2-1-2027): de regel onder de eerste knop, op alle drie de pagina's en bij alle boodschappen. */
-const PRIJSREGEL = `Je vult je betaalgegevens in, maar betaalt pas vanaf dag 15: € ${formatPrice(BRANCHEPAKKET_PRIJS)} per maand voor je hele team, exclusief btw. Eerder stoppen kost niets.`;
+const PRIJSREGEL = `Je vult je betaalgegevens in, maar betaalt pas vanaf dag 15: €\u00a0${formatPrice(BRANCHEPAKKET_PRIJS)} per maand voor je hele team, exclusief btw. Eerder stoppen kost niets.`;
 const KNOP_RUSTIG = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-emma-btn border border-emma-creme/45 px-7 py-3 text-base font-semibold text-emma-creme transition-colors hover:border-emma-creme hover:bg-emma-creme/10';
 const AFSCHRIJVEN = 'Je vult je betaalgegevens meteen in. Er wordt pas op dag 15 iets afgeschreven. Zeg je eerder op, dan betaal je niets.';
 

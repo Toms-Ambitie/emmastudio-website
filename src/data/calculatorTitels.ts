@@ -91,6 +91,6 @@ export const NA_UITKOMST_WERKGEVER = {
   kop: 'Ga je deze medewerker aannemen?',
   tekst: 'In EmmaLoont reken je het loon door, bewaar je de berekening en leg je het contract vast, met je cao ernaast als die is ingelezen.',
   knop: 'Start 14 dagen gratis',
-  onderKnop: `Je vult je betaalgegevens in. Vanaf dag 15 is het € ${MODULE_PRICE.loont} per maand, exclusief btw. Eerder stoppen kost niets.`,
+  onderKnop: `Je vult je betaalgegevens in. Vanaf dag 15 is het €\u00a0${MODULE_PRICE.loont} per maand, exclusief btw. Eerder stoppen kost niets.`,
   link: 'Bekijk EmmaLoont',
 } as const;
